@@ -1,0 +1,348 @@
+[
+  {
+    "assumedLagMinutes": 0,
+    "earlierGateByMinutes": 0,
+    "strictExact": 2,
+    "exPostRangeIfTimesResolved": [
+      2,
+      4
+    ],
+    "outerClockOnlyExact": 4,
+    "counts": {
+      "earlier": 2,
+      "same-minute": 2,
+      "later": 2,
+      "unplaced": 2,
+      "unavailable": 2
+    },
+    "byHistory": [
+      [
+        "EA",
+        "earlier"
+      ],
+      [
+        "EB",
+        "same-minute"
+      ],
+      [
+        "EC",
+        "later"
+      ],
+      [
+        "ED",
+        "unplaced"
+      ],
+      [
+        "EP",
+        "unavailable"
+      ],
+      [
+        "BA",
+        "earlier"
+      ],
+      [
+        "BB",
+        "same-minute"
+      ],
+      [
+        "BC",
+        "later"
+      ],
+      [
+        "BD",
+        "unplaced"
+      ],
+      [
+        "BP",
+        "unavailable"
+      ]
+    ]
+  },
+  {
+    "assumedLagMinutes": 1,
+    "earlierGateByMinutes": 0,
+    "strictExact": 0,
+    "exPostRangeIfTimesResolved": [
+      0,
+      2
+    ],
+    "outerClockOnlyExact": 3,
+    "counts": {
+      "same-minute": 2,
+      "later": 4,
+      "unplaced": 2,
+      "unavailable": 2
+    },
+    "byHistory": [
+      [
+        "EA",
+        "same-minute"
+      ],
+      [
+        "EB",
+        "later"
+      ],
+      [
+        "EC",
+        "later"
+      ],
+      [
+        "ED",
+        "unplaced"
+      ],
+      [
+        "EP",
+        "unavailable"
+      ],
+      [
+        "BA",
+        "same-minute"
+      ],
+      [
+        "BB",
+        "later"
+      ],
+      [
+        "BC",
+        "later"
+      ],
+      [
+        "BD",
+        "unplaced"
+      ],
+      [
+        "BP",
+        "unavailable"
+      ]
+    ]
+  },
+  {
+    "assumedLagMinutes": 2,
+    "earlierGateByMinutes": 0,
+    "strictExact": 0,
+    "exPostRangeIfTimesResolved": [
+      0,
+      2
+    ],
+    "outerClockOnlyExact": 3,
+    "counts": {
+      "later": 6,
+      "unplaced": 2,
+      "unavailable": 2
+    },
+    "byHistory": [
+      [
+        "EA",
+        "later"
+      ],
+      [
+        "EB",
+        "later"
+      ],
+      [
+        "EC",
+        "later"
+      ],
+      [
+        "ED",
+        "unplaced"
+      ],
+      [
+        "EP",
+        "unavailable"
+      ],
+      [
+        "BA",
+        "later"
+      ],
+      [
+        "BB",
+        "later"
+      ],
+      [
+        "BC",
+        "later"
+      ],
+      [
+        "BD",
+        "unplaced"
+      ],
+      [
+        "BP",
+        "unavailable"
+      ]
+    ]
+  },
+  {
+    "assumedLagMinutes": 0,
+    "earlierGateByMinutes": 1,
+    "strictExact": 0,
+    "exPostRangeIfTimesResolved": [
+      0,
+      2
+    ],
+    "outerClockOnlyExact": 4,
+    "counts": {
+      "same-minute": 2,
+      "later": 4,
+      "unplaced": 2,
+      "unavailable": 2
+    },
+    "byHistory": [
+      [
+        "EA",
+        "same-minute"
+      ],
+      [
+        "EB",
+        "later"
+      ],
+      [
+        "EC",
+        "later"
+      ],
+      [
+        "ED",
+        "unplaced"
+      ],
+      [
+        "EP",
+        "unavailable"
+      ],
+      [
+        "BA",
+        "same-minute"
+      ],
+      [
+        "BB",
+        "later"
+      ],
+      [
+        "BC",
+        "later"
+      ],
+      [
+        "BD",
+        "unplaced"
+      ],
+      [
+        "BP",
+        "unavailable"
+      ]
+    ]
+  },
+  {
+    "assumedLagMinutes": 1,
+    "earlierGateByMinutes": 1,
+    "strictExact": 0,
+    "exPostRangeIfTimesResolved": [
+      0,
+      2
+    ],
+    "outerClockOnlyExact": 3,
+    "counts": {
+      "later": 6,
+      "unplaced": 2,
+      "unavailable": 2
+    },
+    "byHistory": [
+      [
+        "EA",
+        "later"
+      ],
+      [
+        "EB",
+        "later"
+      ],
+      [
+        "EC",
+        "later"
+      ],
+      [
+        "ED",
+        "unplaced"
+      ],
+      [
+        "EP",
+        "unavailable"
+      ],
+      [
+        "BA",
+        "later"
+      ],
+      [
+        "BB",
+        "later"
+      ],
+      [
+        "BC",
+        "later"
+      ],
+      [
+        "BD",
+        "unplaced"
+      ],
+      [
+        "BP",
+        "unavailable"
+      ]
+    ]
+  },
+  {
+    "assumedLagMinutes": 2,
+    "earlierGateByMinutes": 1,
+    "strictExact": 0,
+    "exPostRangeIfTimesResolved": [
+      0,
+      2
+    ],
+    "outerClockOnlyExact": 3,
+    "counts": {
+      "later": 6,
+      "unplaced": 2,
+      "unavailable": 2
+    },
+    "byHistory": [
+      [
+        "EA",
+        "later"
+      ],
+      [
+        "EB",
+        "later"
+      ],
+      [
+        "EC",
+        "later"
+      ],
+      [
+        "ED",
+        "unplaced"
+      ],
+      [
+        "EP",
+        "unavailable"
+      ],
+      [
+        "BA",
+        "later"
+      ],
+      [
+        "BB",
+        "later"
+      ],
+      [
+        "BC",
+        "later"
+      ],
+      [
+        "BD",
+        "unplaced"
+      ],
+      [
+        "BP",
+        "unavailable"
+      ]
+    ]
+  }
+]

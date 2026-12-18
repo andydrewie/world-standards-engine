@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="848" viewBox="0 0 1060 848" lang="zh-Hant" role="img" aria-labelledby="title" aria-describedby="description" font-family="Liberation Sans,Arial,Noto Sans CJK TC,PingFang TC,Microsoft JhengHei,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title id="title">多查一次值得嗎？</title>
+<desc id="description">假設 100,000 筆查詢中有 1,000 件異常。原團隊已成功補救 250 件，新增查核可望補救 400 件。若重疊 250 件，僅新增 150 件，平均每筆淨損 111.68 美元。若完全不重疊，新增 400 件，平均每筆淨得 138.32 美元。每筆成本 261.68 美元，至少要新增 262 件補救才有正效益。兩種情境均屬假設。</desc>
+<!-- Mermaid SHA-256 3b0faf3384e812eceeac4f63cd8786594d0fc52bf01bb34d2d93ecb305589514 -->
+<rect x="1" y="1" width="1058" height="846" rx="14" fill="#fbf8ef" stroke="#d5dbcf" stroke-width="1.5"/>
+<g id="masthead">
+<text x="40" y="45" fill="#913d19" font-size="21" font-weight="700" text-anchor="start">18</text>
+<path d="M74.65 28.2L74.65 45" fill="none" stroke="#913d19" stroke-width="2"/>
+<text x="88.3" y="45" fill="#913d19" font-size="21" font-weight="700" text-anchor="start">100,000 筆查詢 · 美元</text>
+<text x="40" y="101" fill="#0c3436" font-size="47" font-weight="700" text-anchor="start" font-family="Liberation Serif,Times New Roman,Noto Serif CJK TC,Songti TC,serif">多查一次值得嗎？</text>
+<path d="M40 126L1020 126" fill="none" stroke="#a4bcb3" stroke-width="1.5"/>
+</g>
+<g id="same-two-counts">
+<text x="40" y="169" fill="#345757" font-size="24" font-weight="700" text-anchor="start">在 1,000 件異常案件中</text>
+<text x="40" y="259" fill="#205477" font-size="72" font-weight="700" text-anchor="start" font-family="Liberation Serif,Times New Roman,Noto Serif CJK TC,Songti TC,serif">250</text>
+<text x="206" y="222" fill="#0c3436" font-size="24" font-weight="400" text-anchor="start">原團隊</text>
+<text x="206" y="255" fill="#0c3436" font-size="24" font-weight="400" text-anchor="start">已補救的件數</text>
+<text x="557" y="259" fill="#09685d" font-size="72" font-weight="700" text-anchor="start" font-family="Liberation Serif,Times New Roman,Noto Serif CJK TC,Songti TC,serif">400</text>
+<text x="723" y="222" fill="#0c3436" font-size="24" font-weight="400" text-anchor="start">新增查核</text>
+<text x="723" y="255" fill="#0c3436" font-size="24" font-weight="400" text-anchor="start">可望補救的件數</text>
+<path d="M530 192L530 268" fill="none" stroke="#a4bcb3" stroke-width="1.5"/>
+<path d="M40 299L1020 299" fill="none" stroke="#a4bcb3" stroke-width="1.5"/>
+</g>
+<g id="shared-cases">
+<text x="40" y="345" fill="#0c3436" font-size="23" font-weight="700" text-anchor="start">重疊最多</text>
+<text x="1020" y="345" fill="#345757" font-size="23" font-weight="700" text-anchor="end">每筆淨效益</text>
+<text x="1020" y="407" fill="#913d19" font-size="43" font-weight="700" text-anchor="end">−$111.68</text>
+<rect x="40" y="363" width="400" height="58" rx="0" fill="#dcebed" stroke="none" stroke-width="2"/>
+<text x="240.0" y="400.0" fill="#205477" font-size="23" font-weight="700" text-anchor="middle">重疊 250 件</text>
+<rect x="440" y="363" width="240" height="58" rx="0" fill="#09685d" stroke="none" stroke-width="2"/>
+<text x="560.0" y="400.0" fill="#fffefa" font-size="23" font-weight="700" text-anchor="middle">新增 150 件</text>
+</g>
+<g id="distinct-cases">
+<text x="40" y="464" fill="#0c3436" font-size="23" font-weight="700" text-anchor="start">完全不重疊</text>
+<text x="1020" y="526" fill="#09685d" font-size="43" font-weight="700" text-anchor="end">+$138.32</text>
+<rect x="40" y="482" width="640" height="58" rx="0" fill="#09685d" stroke="none" stroke-width="2"/>
+<text x="360.0" y="519.0" fill="#fffefa" font-size="23" font-weight="700" text-anchor="middle">新增 400 件</text>
+</g>
+<g id="incremental-costs">
+<rect x="40" y="571" width="980" height="143" rx="8" fill="#dcefe3" stroke="none" stroke-width="2"/>
+<path d="M490 591L490 694" fill="none" stroke="#a4bcb3" stroke-width="1.5"/>
+<text x="61" y="609" fill="#345757" font-size="22" font-weight="700" text-anchor="start">每多補救一件</text>
+<text x="61" y="647" fill="#0c3436" font-size="21" font-weight="400" text-anchor="start">$100,000 ÷ 100,000 筆查詢</text>
+<text x="61" y="688" fill="#09685d" font-size="25" font-weight="700" text-anchor="start">平均每筆增加 $1</text>
+<text x="517" y="609" fill="#345757" font-size="22" font-weight="700" text-anchor="start">額外成本</text>
+<text x="517" y="647" fill="#0c3436" font-size="21" font-weight="400" text-anchor="start">查詢費 $230 加誤報成本 $31.68</text>
+<text x="517" y="688" fill="#09685d" font-size="25" font-weight="700" text-anchor="start">平均每筆支出 $261.68</text>
+</g>
+<g id="takeaway">
+<path d="M1 740H1059V833Q1059 847 1045 847H15Q1 847 1 833Z" fill="#0c3436" stroke="none" stroke-width="0"/>
+<path d="M39 793L76 793" fill="none" stroke="#ffce8a" stroke-width="3.5"/>
+<path d="M0 0L-10 -5.5V5.5Z" fill="#ffce8a" transform="translate(76 793) rotate(0.0) scale(1.3)"/>
+<text x="100" y="783" fill="#ffce8a" font-size="25" font-weight="700" text-anchor="start">購買前先逐案比對。</text>
+<text x="100" y="817" fill="#fffefa" font-size="23" font-weight="400" text-anchor="start">至少要多補救 262 件，才有正效益。</text>
+<text x="1020" y="783" fill="#dcefe3" font-size="21" font-weight="700" text-anchor="end">實驗模型</text>
+<text x="1020" y="815" fill="#fffefa" font-size="21" font-weight="400" text-anchor="end">模擬案例</text>
+</g>
+</svg>

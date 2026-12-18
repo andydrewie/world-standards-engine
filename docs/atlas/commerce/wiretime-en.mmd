@@ -1,0 +1,29 @@
+flowchart TB
+    accTitle: Could the lender stop the wire?
+    %% title: Could the lender<br/>stop the wire?
+    accDescr: On 4 June 2026 in New York, the reviewer receives an insurance objection at 12:01. The lender has 59 minutes until the conditional 13:00 wire deadline. The reviewer cannot tell whether funds have been sent. At 13:10 a report reveals a 12:00 wire, assumed irreversible. The objection came one minute too late. Escalate the unresolved coverage issue. Effective notice to the agent and any right to suspend are unverified.
+    %% topic: New York · 4 Jun 2026
+    when["New York · 4 Jun 2026"]
+    desk["12:01<br/>Reviewer receives<br/>insurance objection"]
+    unknown["Wire status unknown"]
+    due["13:00 · §2.04<br/>Wire due to agent<br/>if conditions are<br/>met or waived."]
+    left["59<br/>min left"]
+    report["13:10<br/>Reviewer receives<br/>wire report"]
+    sent["Lender sent wire at 12:00"]
+    late["1<br/>min late"]
+    finality["12:01 objection<br/>came after the<br/>wire. Assume it<br/>was irreversible."]
+    action["Coverage disputed. Escalate.<br/>No proof of notice to the agent<br/>or a right to suspend funding."]
+    when --- desk & report
+    desk --> unknown
+    report --> sent
+    unknown --- due
+    sent --- finality
+    due --> left
+    finality --> late
+    left & late --> action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class action ink
+    classDef then fill:#dcebed,color:#205477,stroke:#205477
+    class unknown,left then
+    classDef later fill:#ffead4,color:#792e11,stroke:#923f1c
+    class sent,late later

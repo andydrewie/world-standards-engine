@@ -1,0 +1,36 @@
+# Additional comparison design
+
+This extension asks whether a method changes the result once each reviewer has the same evidence. The assessor had examined the earlier commerce release. The [concept record](concept-lock.json) preceded the new [wire agreement](../record/nv-trial.md). The owner later sent a candidate identifier before the executable lock. The assessor received no results and read no new evaluator source before locking the cases, expected findings, worksheet and grading rules. This sequence does not establish a trusted external timestamp. The components share a workspace and draw on the same specified decision policy.
+
+## What receives a score?
+
+One unit is one (fictional proposal, date, role, information condition). There are 81 packet/date/role groups and four conditions per group. A is the current institution’s information, B public material alone, C additionally authorized bilateral observations and D additionally authorized network observations. The independent worksheet and candidate each receive that exact packet under all four conditions. The worksheet models review using structured registers. It is a credible incumbent at A, with a same-information control at B, C and D. The candidate at A is a consistency check. The comparison gives a source to neither procedure ahead of the other.
+
+Each agreement on a valid request requires the exact route, sets of blocked and open questions, visible event identifiers, opportunity status, conditional exposure in integer cents or null, and four explicit denials. Order within a set is immaterial. Duplicates, missing fields, integer stand-ins for booleans, changed inputs, inconsistent repeated outputs or a rejected valid request fail. An exception on a malformed request counts only when it is a ValueError. Twenty invalid forms are counted once each in a separate group. No points accrue for producing longer output. Assess any additional claims about blame or money saved separately. A valid run is a statement about these fields and packets.
+
+- A missed stop includes asking for more evidence when the prescribed precaution was to hold. Count separate issue omissions even when a second blocker still forces a hold.
+- An eligible false alarm is any failure to refer a fully supported request. An improper referral is a referral with unresolved or blocking issues. Report unsupported certainty separately when an unresolved question disappears, including if it becomes an unsupported block. Score over-holds on non-hold requests.
+- Count visible and excluded rows at the applicable cutoff. A later-known record is excluded. Expired, revoked, wrong-revision or not-yet-effective rows remain visible if known and readable, while failing the current-use test. Visibility says nothing about leaks through other interfaces.
+- Exposure is modeled total commitment less modeled recovery. Released funds are already in the total. A modeled residual in a B packet arises from the supplied hypothetical terms, never discovery in a public document. A proposal identifier in a request gives no corroboration. The chance to request a change remains through the stated day. The wire does not encode a binding cancellation right.
+- Repeated condition cells, date sequences, role permutations and substitute-source pairs are correlated. Report the number of distinct submitted inputs in addition to the cells. The intentional pair of identical visible files is a limit test. The same supported referral is expected in both. A different unrecorded world cannot be detected in one. No empirical prevalence, statistical independence or predictive sensitivity follows from the totals.
+
+## Chronology and incremental information
+
+The arrival series checks each day from 2 through 10 June 2025. Baseline transaction records are known on the 2nd. The first observed mandatory stop in each condition is the first day the relevant discrepancy becomes usable. Report deadline margin to the 8th in calendar days. The paired simultaneous-access control checks the day before and day of a common arrival. Count no finite lead over an absent finding. Neither an investigation of a gap nor an unresolved field is the specific contradiction tested here. Timing under a day-end convention measures an opportunity. It cannot prove that a person would exercise an option or stop a payment.
+
+The refresh series samples dates on either side of a watch and follow-up checks. Use the first observed day of support after the watch, conditioned on supplied dated submissions. Do not describe the duration of an unresolved file as time lost in production. The substitute and complement series remove records individually and jointly while preserving other inputs. This tests whether a count of positive fields, removal effects or independent notices overstates incremental information. No effect on gross expenditure, institutional cooperation or case handling time can be identified by these tests.
+
+## What survived translation?
+
+| Concept | Treatment under the agreed one-lot interface |
+| --- | --- |
+| P01–P04 | Recipient, user, ownership, billing and beneficiary roles can differ. Evidence and contradictions are testable. Commercial assignments, actual agency rights, resale stages and discharge terms are outside the model. |
+| P05–P08 | Test one serial, site, operator, independent conflict, timing and operating tensions. The model cannot reconcile partial lots, quantities, custody sequences, competing shipments or actual onward transfers. |
+| P09–P11 | Test disjointness, role and age of records, revision changes and reader exclusions. The wire cannot authenticate declared sources, authority or omitted upstream ancestry. P12, competing economic claims across invoices, is untested. |
+| P13–P16 | Exercise inclusive dates, late observations, revocation, warnings and fresh reviews. An explicit revocation ends reliance. A new assertion alone cannot remove a conflicting current record. Intraday order and legal rights after payment remain unknown. |
+| P17–P20 | Compare staged releases and exact integer bounds on an assumed residual. No verified recovery is encoded. P19, economic aggregation across lots, is untested. The separately stipulated recovery amount cannot establish a collected sum. |
+| P21–P24 | Check positive controls, multiple independent issues, revision-local evidence, indistinguishable files and matched availability. Cross-lot contagion and actual omission rates cannot be scored. |
+| P25–P28 | Test conditions, recipient distinctions and cutoff-specific arrivals. P28, deployment of real hardware verification on historical dates, is outside the packet. See the [source review](economics.md). |
+| P29–P32 | Run conventional controls at every information level, remove complementary and substitute evidence, check eligible referrals and identify late options. Actual delays, actions, legal change, staff cost and resilience gains require other observations. |
+
+The rows in [the deck](deck.py) mark related ideas, including partial tests. These references do not imply completion of a broader hypothesis. All setting names, identifiers, dates and economic terms in the deck are invented. A difference among actors or records never establishes fraud or an attributable legal violation.

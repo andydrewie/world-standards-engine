@@ -1,0 +1,445 @@
+{
+  "version": "permission-matrix/1",
+  "asOf": "2026-12-15",
+  "researchDate": "2026-12-17",
+  "review": "synthetic-pending-professional-review",
+  "externalDisclosure": false,
+  "operationalAuthority": false,
+  "sourceIndex": {
+    "receipt": [
+      "ear-bis",
+      "ear-person",
+      "ear-ret",
+      "ear-exempt",
+      "ear-original",
+      "ear-disposal",
+      "ear-keep",
+      "ear-744",
+      "ear-743"
+    ],
+    "sg": [
+      "spdp",
+      "sg4",
+      "sg5",
+      "sg6",
+      "sg-ex",
+      "spdr",
+      "sg-r3",
+      "sg-r4",
+      "ear-744"
+    ],
+    "tw": [
+      "tw-act",
+      "tw-history",
+      "tw-prior",
+      "tw-secret",
+      "tw-secret-history",
+      "tw-security",
+      "tw-security-history",
+      "tw-start",
+      "tw-strategic",
+      "tw-strategic-history",
+      "tw-trade",
+      "tw-trade-history",
+      "ear-release",
+      "ear-access",
+      "ear-excl",
+      "ear-reexport"
+    ],
+    "us-content": [
+      "us-uc24",
+      "us-def",
+      "us-usr",
+      "us-pres",
+      "us-cross",
+      "us-notice"
+    ],
+    "us-metadata": [
+      "us-uc24",
+      "us-def",
+      "us-usr"
+    ],
+    "bank-underlying": [
+      "us-sar",
+      "us-share",
+      "us-date",
+      "us-move"
+    ],
+    "bank-report": [
+      "us-sar",
+      "us-share",
+      "us-date",
+      "us-move"
+    ]
+  },
+  "sourceFileSHA256": "6c190cc422ed9f5d48863e58ef6545161418a45c1c8c06dd1dc2b4a3925cd340",
+  "counts": {
+    "pending": 9,
+    "withhold": 11,
+    "candidate": 5,
+    "reject-template": 1
+  },
+  "rows": [
+    {
+      "name": "standard-no-grants",
+      "route": "receipt",
+      "scene": "delivered",
+      "state": "pending",
+      "failed": [],
+      "unknown": [
+        "inspect",
+        "release"
+      ],
+      "localExercise": null
+    },
+    {
+      "name": "dispatch-only",
+      "route": "receipt",
+      "scene": "sent",
+      "state": "withhold",
+      "failed": [
+        "current-delivery-or-access"
+      ],
+      "unknown": [],
+      "localExercise": null
+    },
+    {
+      "name": "delivery-recorded",
+      "route": "receipt",
+      "scene": "delivered",
+      "state": "candidate",
+      "failed": [],
+      "unknown": [],
+      "localExercise": {
+        "fields": 8,
+        "payloadBytes": 178,
+        "agreementHandoff": "hold-proposal"
+      }
+    },
+    {
+      "name": "refused-disclosure",
+      "route": "receipt",
+      "scene": "delivered",
+      "state": "withhold",
+      "failed": [
+        "release"
+      ],
+      "unknown": [],
+      "localExercise": null
+    },
+    {
+      "name": "no-grant-on-file",
+      "route": "receipt",
+      "scene": "no-grant",
+      "state": "withhold",
+      "failed": [
+        "current-delivery-or-access"
+      ],
+      "unknown": [],
+      "localExercise": null
+    },
+    {
+      "name": "withdrawn-access",
+      "route": "receipt",
+      "scene": "revoked",
+      "state": "withhold",
+      "failed": [
+        "current-delivery-or-access"
+      ],
+      "unknown": [],
+      "localExercise": null
+    },
+    {
+      "name": "expired-access",
+      "route": "receipt",
+      "scene": "expired",
+      "state": "withhold",
+      "failed": [
+        "current-delivery-or-access"
+      ],
+      "unknown": [],
+      "localExercise": null
+    },
+    {
+      "name": "new-audience",
+      "route": "receipt",
+      "scene": "delivered",
+      "state": "withhold",
+      "failed": [
+        "scope"
+      ],
+      "unknown": [],
+      "localExercise": null
+    },
+    {
+      "name": "resolved-correction",
+      "route": "receipt",
+      "scene": "corrected",
+      "state": "candidate",
+      "failed": [],
+      "unknown": [],
+      "localExercise": {
+        "fields": 8,
+        "payloadBytes": 200,
+        "agreementHandoff": "human-review"
+      }
+    },
+    {
+      "name": "opinion-withdrawn",
+      "route": "receipt",
+      "scene": "withdrawn",
+      "state": "candidate",
+      "failed": [],
+      "unknown": [],
+      "localExercise": {
+        "fields": 8,
+        "payloadBytes": 181,
+        "agreementHandoff": "seek-evidence"
+      }
+    },
+    {
+      "name": "identifiable-operator",
+      "route": "receipt",
+      "scene": "delivered",
+      "state": "pending",
+      "failed": [],
+      "unknown": [
+        "nonpersonal"
+      ],
+      "localExercise": null
+    },
+    {
+      "name": "unreviewed-history",
+      "route": "receipt",
+      "scene": "delivered",
+      "state": "pending",
+      "failed": [],
+      "unknown": [
+        "history"
+      ],
+      "localExercise": null
+    },
+    {
+      "name": "SG-local-basis-only",
+      "route": "sg",
+      "scene": null,
+      "state": "pending",
+      "failed": [],
+      "unknown": [
+        "contractComparable",
+        "countries"
+      ],
+      "localExercise": null
+    },
+    {
+      "name": "SG-wrong-onward-country",
+      "route": "sg",
+      "scene": null,
+      "state": "withhold",
+      "failed": [
+        "countries"
+      ],
+      "unknown": [],
+      "localExercise": null
+    },
+    {
+      "name": "SG-unsettled-user",
+      "route": "sg",
+      "scene": null,
+      "state": "withhold",
+      "failed": [
+        "accuracy"
+      ],
+      "unknown": [],
+      "localExercise": null
+    },
+    {
+      "name": "SG-comparable-only",
+      "route": "sg",
+      "scene": null,
+      "state": "pending",
+      "failed": [],
+      "unknown": [
+        "legitimateInterest"
+      ],
+      "localExercise": null
+    },
+    {
+      "name": "SG-limited-summary",
+      "route": "sg",
+      "scene": null,
+      "state": "candidate",
+      "failed": [],
+      "unknown": [],
+      "localExercise": null
+    },
+    {
+      "name": "TW-method-and-logs",
+      "route": "tw",
+      "scene": null,
+      "state": "withhold",
+      "failed": [
+        "secretAuthority"
+      ],
+      "unknown": [
+        "designation",
+        "orders"
+      ],
+      "localExercise": null
+    },
+    {
+      "name": "TW-remote-screen",
+      "route": "tw",
+      "scene": null,
+      "state": "pending",
+      "failed": [],
+      "unknown": [
+        "trade"
+      ],
+      "localExercise": null
+    },
+    {
+      "name": "TW-correction",
+      "route": "tw",
+      "scene": null,
+      "state": "withhold",
+      "failed": [
+        "accuracy"
+      ],
+      "unknown": [],
+      "localExercise": null
+    },
+    {
+      "name": "TW-checked-summary",
+      "route": "tw",
+      "scene": null,
+      "state": "candidate",
+      "failed": [],
+      "unknown": [],
+      "localExercise": null
+    },
+    {
+      "name": "US-covered-content",
+      "route": "us-content",
+      "scene": null,
+      "state": "withhold",
+      "failed": [
+        "coveredException"
+      ],
+      "unknown": [],
+      "localExercise": null
+    },
+    {
+      "name": "US-noncontent",
+      "route": "us-metadata",
+      "scene": null,
+      "state": "pending",
+      "failed": [],
+      "unknown": [
+        "serviceTerms"
+      ],
+      "localExercise": null
+    },
+    {
+      "name": "bank-report-query",
+      "route": "bank-report",
+      "scene": null,
+      "state": "reject-template",
+      "failed": [
+        "private-report-question"
+      ],
+      "unknown": [],
+      "localExercise": null
+    },
+    {
+      "name": "bank-original-invoice",
+      "route": "bank-underlying",
+      "scene": null,
+      "state": "pending",
+      "failed": [],
+      "unknown": [
+        "underlyingAuthority"
+      ],
+      "localExercise": null
+    },
+    {
+      "name": "retention-conflict",
+      "route": "tw",
+      "scene": null,
+      "state": "pending",
+      "failed": [],
+      "unknown": [
+        "retention"
+      ],
+      "localExercise": null
+    }
+  ],
+  "missingOrNegativeProbes": 228,
+  "costSensitivity": {
+    "assumptionsUSD": {
+      "fixed": 12000,
+      "hourly": 120,
+      "docketMinutes": 40,
+      "receiptMinutes": 24,
+      "receiptOverhead": 8,
+      "deniedAttempt": 5
+    },
+    "grossTimeValueUSD": 32,
+    "scenarios": [
+      {
+        "minutesSaved": 16,
+        "eligibleOf1000": 1000,
+        "annualNetUSD": 12000,
+        "minimumAnnualAttemptsAtFixedMix": 500
+      },
+      {
+        "minutesSaved": 16,
+        "eligibleOf1000": 600,
+        "annualNetUSD": 400,
+        "minimumAnnualAttemptsAtFixedMix": 970
+      },
+      {
+        "minutesSaved": 16,
+        "eligibleOf1000": 250,
+        "annualNetUSD": -9750,
+        "minimumAnnualAttemptsAtFixedMix": 5336
+      },
+      {
+        "minutesSaved": 4,
+        "eligibleOf1000": 1000,
+        "annualNetUSD": -12000,
+        "minimumAnnualAttemptsAtFixedMix": null
+      },
+      {
+        "minutesSaved": 4,
+        "eligibleOf1000": 600,
+        "annualNetUSD": -14000,
+        "minimumAnnualAttemptsAtFixedMix": null
+      },
+      {
+        "minutesSaved": 4,
+        "eligibleOf1000": 250,
+        "annualNetUSD": -15750,
+        "minimumAnnualAttemptsAtFixedMix": null
+      },
+      {
+        "minutesSaved": 0,
+        "eligibleOf1000": 1000,
+        "annualNetUSD": -20000,
+        "minimumAnnualAttemptsAtFixedMix": null
+      },
+      {
+        "minutesSaved": 0,
+        "eligibleOf1000": 600,
+        "annualNetUSD": -18800,
+        "minimumAnnualAttemptsAtFixedMix": null
+      },
+      {
+        "minutesSaved": 0,
+        "eligibleOf1000": 250,
+        "annualNetUSD": -17750,
+        "minimumAnnualAttemptsAtFixedMix": null
+      }
+    ]
+  }
+}

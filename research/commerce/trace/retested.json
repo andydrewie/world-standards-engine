@@ -1,0 +1,46 @@
+{
+  "missing-middle-seal": {
+    "checks": {
+      "custody": [
+        "open",
+        "changed-link"
+      ],
+      "custody-chain": [
+        "conflict",
+        "broken-seal"
+      ]
+    },
+    "engineSha256": "de03af04ef34d8e4e0b766ff4d4c87befc4b8979ecfe7e4189a0b8b7366549f8",
+    "handoff": "hold-proposal",
+    "inputSha256": "fcf28d41a93565d69401cbe29698e840e21f49429cc123f18a70ccd88654492a",
+    "permissions": {
+      "approve": false,
+      "authorize": false,
+      "execute": false,
+      "publish": false
+    },
+    "resultDigest": "3db8673e081fca563075aa43a02a268876196c8673be699be22c764fcbdd4f7f"
+  },
+  "premature-replacement": {
+    "checks": {
+      "custody": [
+        "conflict",
+        "opposed"
+      ],
+      "custody-chain": [
+        "supported",
+        "reconciled"
+      ]
+    },
+    "engineSha256": "de03af04ef34d8e4e0b766ff4d4c87befc4b8979ecfe7e4189a0b8b7366549f8",
+    "handoff": "hold-proposal",
+    "inputSha256": "76d14c58419dba5e1e2c7ae5836dc3a3cd21e0b0713e1080fa365f238de91b44",
+    "permissions": {
+      "approve": false,
+      "authorize": false,
+      "execute": false,
+      "publish": false
+    },
+    "resultDigest": "06388bd278bb997c618151118c4fe5b21baa79abbff5eec1f405754e6de2409b"
+  }
+}

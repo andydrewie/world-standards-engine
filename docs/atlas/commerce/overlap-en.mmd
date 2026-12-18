@@ -1,0 +1,28 @@
+flowchart TB
+    accTitle: Is a second check worth it?
+    %% title: Is a second<br/>check worth it?
+    accDescr: Assume 100,000 requests and 1,000 adverse cases. The current team protects 250. A second check could protect 400. If 250 overlap, only 150 are new and the net loss is US$111.68 per request. If none overlap, all 400 are new and the net gain is US$138.32. At a cost of US$261.68 per request, 262 additional successes are needed for a gain. These are fictional alternatives.
+    %% topic: 100,000 requests · USD
+    cohort["100,000 requests · USD<br/>Among 1,000 adverse cases"]
+    team["250<br/>already protected<br/>by the current team"]
+    second["400<br/>could benefit from<br/>the second check"]
+    shared["Maximum overlap<br/>250 shared<br/>150 new"]
+    distinct["No overlap<br/>400 new"]
+    net["Net per request"]
+    loss["−$111.68"]
+    gain["+$138.32"]
+    value["Per new success<br/>$100,000 ÷ 100,000 requests<br/>= $1 per request"]
+    expense["Extra costs<br/>$230 fee + $31.68<br/>for false alarms<br/>= $261.68 per request"]
+    action["Match cases before buying.<br/>A gain requires at least<br/>262 additional successes."]
+    cohort --- team & second & value & expense
+    team & second & value & expense --> net
+    net --> shared & distinct
+    shared --> loss
+    distinct --> gain
+    loss & gain --> action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class action ink
+    classDef negative fill:#ffead4,color:#792e11,stroke:#923f1c
+    class loss negative
+    classDef positive fill:#dcefe3,color:#09685d,stroke:#09685d
+    class gain positive

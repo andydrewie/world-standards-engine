@@ -1,0 +1,294 @@
+{
+  "agreementSha256": "477547667a1debbd71dff38a6d2dc8e797490b073bc24ae391c7424ece23e184",
+  "candidate": "ab28b266e1ac9a08bee7b8fa5c4e33e8e6d9d881",
+  "challenges": [
+    {
+      "base": "complete",
+      "bookDigest": "fcacdd5bb330e437385e9ab6695d4caeb56235098c007eea0f37bfbceb64e268",
+      "id": "R09",
+      "incomplete": {
+        "acknowledgement": "open",
+        "closure": "open",
+        "disposition": "open",
+        "verification": "open"
+      },
+      "internal": "seek-evidence",
+      "internalMerchant": "human-review",
+      "noAuthority": true,
+      "packetDigest": "56587f1f8641138d70581a9175c7700968f3abdf668e74f9703490b94c6a61c0",
+      "public": "rejected: register differs from independent reference",
+      "stops": []
+    },
+    {
+      "base": "complete",
+      "bookDigest": "79ef8fa3fd0c5745b5045914746682510eacb964a08b44d5a4ae4998c5315273",
+      "id": "R10",
+      "incomplete": {
+        "acknowledgement": "open",
+        "closure": "open",
+        "delivery": "open",
+        "dispatch": "open",
+        "disposition": "open",
+        "grant": "open",
+        "merchant": "block",
+        "request": "open",
+        "verification": "open"
+      },
+      "internal": "hold-proposal",
+      "internalMerchant": "hold-proposal",
+      "noAuthority": true,
+      "packetDigest": "a0091b5e13ff4ec29d8230a2624720fc317bb3d7e818c5e57a3ae00709c3af38",
+      "public": "unavailable: no packet argument",
+      "stops": []
+    },
+    {
+      "base": "complete",
+      "bookDigest": "79ef8fa3fd0c5745b5045914746682510eacb964a08b44d5a4ae4998c5315273",
+      "id": "R11",
+      "incomplete": {
+        "acknowledgement": "open",
+        "closure": "open",
+        "delivery": "open",
+        "dispatch": "open",
+        "disposition": "open",
+        "grant": "open",
+        "merchant": "open",
+        "request": "open",
+        "verification": "open"
+      },
+      "internal": "seek-evidence",
+      "internalMerchant": "seek-evidence",
+      "noAuthority": true,
+      "packetDigest": "6fe301c3de0713b91ee2181e16e2f4ea9a2f4885c4e43520634741a0ca0d28f6",
+      "public": "unavailable: no packet argument",
+      "stops": []
+    },
+    {
+      "base": "complete",
+      "bookDigest": "79ef8fa3fd0c5745b5045914746682510eacb964a08b44d5a4ae4998c5315273",
+      "id": "R12",
+      "incomplete": {
+        "acknowledgement": "open",
+        "closure": "open",
+        "delivery": "open",
+        "dispatch": "open",
+        "disposition": "open",
+        "grant": "open",
+        "request": "open",
+        "verification": "open"
+      },
+      "internal": "seek-evidence",
+      "internalMerchant": "human-review",
+      "noAuthority": true,
+      "packetDigest": "6598e097a388273789f9a79d052fae5dfdad99dc1bcdeab78c0b90e065ac6fb3",
+      "public": "unavailable: no packet argument",
+      "stops": []
+    },
+    {
+      "base": "corrected",
+      "bookDigest": "c611f2aa3da161e664a74b140a41e40313313ddd91b03513c3a9385e245a627f",
+      "id": "R13",
+      "incomplete": {
+        "closure": "open",
+        "disposition": "open",
+        "history": "open",
+        "stops": "block",
+        "verification": "open"
+      },
+      "internal": "hold-proposal",
+      "internalMerchant": "human-review",
+      "noAuthority": true,
+      "packetDigest": "56587f1f8641138d70581a9175c7700968f3abdf668e74f9703490b94c6a61c0",
+      "public": "rejected: register differs from independent reference",
+      "stops": [
+        "4d46897a199b252c-1"
+      ]
+    },
+    {
+      "base": "corrected",
+      "bookDigest": "555c19e7d50bc921be66697f27c3c797117b307612a78319a17572bff96f6ab5",
+      "id": "R14",
+      "incomplete": {
+        "closure": "open",
+        "history": "open",
+        "stops": "block"
+      },
+      "internal": "hold-proposal",
+      "internalMerchant": "human-review",
+      "noAuthority": true,
+      "packetDigest": "56587f1f8641138d70581a9175c7700968f3abdf668e74f9703490b94c6a61c0",
+      "public": "rejected: register differs from independent reference",
+      "stops": [
+        "4d46897a199b252c-1"
+      ]
+    }
+  ],
+  "kernelSha256": "e422abf63658d1db3dc19980d8ea2ba53e782b6e40375b15e0cf26018b01e321",
+  "moduleSha256": "b3d1a6ed31889d929778d18a559089addfea3eb255551ed7eee880d27a19b5e2",
+  "plan": "8106b9fff0de038fc3d9b58b404404e3249a7e87",
+  "planSha256": "ffb5fb9eade7d9a579f0fc2e2a6c2bb5c18db22cdd1c4b520b3b270604d737fc",
+  "traces": {
+    "deadline": {
+      "E": 1,
+      "H": 9,
+      "R": 6
+    },
+    "digestStream": "3d3c19812506cf20b7c08a539870c17c642d5a6ecdfa36b908320a03cc68b317",
+    "firstDayRepeats": 16,
+    "issues": [],
+    "observations": 240,
+    "rows": [
+      {
+        "actor": "exporter",
+        "day": "EHHHHHHHHHHHHHH",
+        "id": "R01",
+        "merchant": "RRRRRRRRRRRRRRR",
+        "name": "sent",
+        "positiveDays": 0,
+        "receipt": "---------------"
+      },
+      {
+        "actor": "distributor",
+        "day": "EEEEEEEEEEEEEEE",
+        "id": "R01",
+        "merchant": "RRRRRRRRRRRRRRR",
+        "name": "sent",
+        "positiveDays": 0,
+        "receipt": "---------------"
+      },
+      {
+        "actor": "exporter",
+        "day": "EHHHHHHHHHHHHHH",
+        "id": "R02",
+        "merchant": "RRRRRRRRRRRRRRR",
+        "name": "delivered",
+        "positiveDays": 0,
+        "receipt": "--sssssssssssss"
+      },
+      {
+        "actor": "distributor",
+        "day": "EEHHHHHHHHHHHHH",
+        "id": "R02",
+        "merchant": "RRRRRRRRRRRRRRR",
+        "name": "delivered",
+        "positiveDays": 0,
+        "receipt": "--sssssssssssss"
+      },
+      {
+        "actor": "exporter",
+        "day": "EHHHHHHHHHHHHHH",
+        "id": "R03",
+        "merchant": "RRRRRRRRRRRRRRR",
+        "name": "acknowledged",
+        "positiveDays": 0,
+        "receipt": "--sssssssssssss"
+      },
+      {
+        "actor": "distributor",
+        "day": "EEHHHHHHHHHHHHH",
+        "id": "R03",
+        "merchant": "RRRRRRRRRRRRRRR",
+        "name": "acknowledged",
+        "positiveDays": 0,
+        "receipt": "--sssssssssssss"
+      },
+      {
+        "actor": "exporter",
+        "day": "EEEEEERRRRRRRRR",
+        "id": "R04",
+        "merchant": "RRRRRRRRRRRRRRR",
+        "name": "complete",
+        "positiveDays": 9,
+        "receipt": "--rrrrrrrrrrrrr"
+      },
+      {
+        "actor": "distributor",
+        "day": "EEEEEERRRRRRRRR",
+        "id": "R04",
+        "merchant": "RRRRRRRRRRRRRRR",
+        "name": "complete",
+        "positiveDays": 9,
+        "receipt": "--rrrrrrrrrrrrr"
+      },
+      {
+        "actor": "exporter",
+        "day": "EHHHHHHHHHHHHHR",
+        "id": "R05",
+        "merchant": "RRRRRRRRRRRRRRR",
+        "name": "corrected",
+        "positiveDays": 1,
+        "receipt": "--sssssss-ccccc"
+      },
+      {
+        "actor": "distributor",
+        "day": "EEHHHHHHHHHHHHR",
+        "id": "R05",
+        "merchant": "RRRRRRRRRRRRRRR",
+        "name": "corrected",
+        "positiveDays": 1,
+        "receipt": "--sssssss-ccccc"
+      },
+      {
+        "actor": "exporter",
+        "day": "EHHHHHHHHHHHHHH",
+        "id": "R06",
+        "merchant": "RRRRRRRRRRRRRRR",
+        "name": "late",
+        "positiveDays": 0,
+        "receipt": "--sssssss-ccccc"
+      },
+      {
+        "actor": "distributor",
+        "day": "EEHHHHHHHHHHHHH",
+        "id": "R06",
+        "merchant": "RRRRRRRRRRRRRRR",
+        "name": "late",
+        "positiveDays": 0,
+        "receipt": "--sssssss-ccccc"
+      },
+      {
+        "actor": "exporter",
+        "day": "EEEEEERRRRRRRRR",
+        "id": "R07",
+        "merchant": "RRRRRRRRRRRRRRR",
+        "name": "hidden",
+        "positiveDays": 9,
+        "receipt": "--rrrrrrrrrrrrr"
+      },
+      {
+        "actor": "distributor",
+        "day": "EEEEEERRRRRRRRR",
+        "id": "R07",
+        "merchant": "RRRRRRRRRRRRRRR",
+        "name": "hidden",
+        "positiveDays": 9,
+        "receipt": "--rrrrrrrrrrrrr"
+      },
+      {
+        "actor": "exporter",
+        "day": "HHHHHHHHHHHHHHH",
+        "id": "R08",
+        "merchant": "HHHHHHHHHHHHHHH",
+        "name": "merchant-hold",
+        "positiveDays": 0,
+        "receipt": "--rrrrrrrrrrrrr"
+      },
+      {
+        "actor": "distributor",
+        "day": "HHHHHHHHHHHHHHH",
+        "id": "R08",
+        "merchant": "HHHHHHHHHHHHHHH",
+        "name": "merchant-hold",
+        "positiveDays": 0,
+        "receipt": "--rrrrrrrrrrrrr"
+      }
+    ],
+    "separateMerchantChecks": 30,
+    "totals": {
+      "E": 52,
+      "H": 150,
+      "R": 38
+    },
+    "traceIssues": 0
+  }
+}

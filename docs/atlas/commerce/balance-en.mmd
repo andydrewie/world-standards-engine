@@ -1,0 +1,25 @@
+flowchart TB
+    accTitle: Can one balance cover both?
+    %% title: Can one balance<br/>cover both?
+    accDescr: A fictional AC-8 export line has strict internal limits of 1,200 units and US$6,000,000. Shipping 400 units worth US$2,000,000 leaves 800 units and US$4,000,000. A requests that entire balance. B requests one unit worth US$5,000. Either fits alone. Counting both and the earlier shipment gives 1,201 units and US$6,005,000. Pause the batch. Neither request has priority or shipping approval.
+    %% topic: AC-8 · Internal limits
+    %% parallel: Simultaneous requests
+    limit["Fictional export line<br/>No overage allowed<br/>1,200 units<br/>US$6,000,000"]
+    shipped["Already shipped<br/>400 units<br/>US$2,000,000"]
+    balance["One shared balance<br/>800 units<br/>US$4,000,000"]
+    a["A<br/>800 units<br/>US$4,000,000<br/>Fits alone"]
+    b["B<br/>1 unit<br/>US$5,000<br/>Fits alone"]
+    total["Shipped + A + B<br/>1,201 units<br/>US$6,005,000"]
+    excess["1 unit over<br/>US$5,000 over"]
+    action["Pause the batch.<br/>Neither request has priority<br/>or approval to ship."]
+    limit & shipped --> balance
+    balance --> a & b
+    a & b --> total
+    total --> excess
+    excess --> action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class action ink
+    classDef remaining fill:#dcefe3,color:#09685d,stroke:#09685d
+    class balance remaining
+    classDef risk fill:#ffead4,color:#792e11,stroke:#923f1c
+    class total,excess risk

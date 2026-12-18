@@ -1,0 +1,25 @@
+# Independent paper controls and keys, frozen before coding
+
+Private synthetic desk exercise, 17 December 2026. The author has read the enforcement record and vendor manuals. These are handwritten policy labels and challenge cases, with no blind or external validation. The prior plan remains unchanged. No decision engine or ERP replay supplies the labels.
+
+Four successive close-of-review snapshots 0, 1, 2, 3. The last useful decision is close 2. Include only facts received through each close. Within a close all facts may be read together. Assume perfect maintenance and zero processing delay for each method in the main test. Processing delay is a sensitivity question. A snapshot gives R = pass this limited check to human review, Q = freeze for missing evidence or an unresolved indicator, H = freeze for a confirmed mismatch or an uncovered named party. Neither R nor a correction permits a transfer. The policy is fictional.
+
+One record per chain. **A** and **B** are separate customers. Each has one open line at one site, one approved part and one required processor, which for this specific channel must be the named receiving party. No other parties are reviewed in this exercise. A fact code starts with receipt time and then the following.
+
+* O, revision 0 or 1, receiving party u, v, p or ?, then + (a perfect candidate flag for p from a site cue), . (site checked with no candidate), or ? (site missing). Order editions are immutable. A higher order revision supersedes prior order facts. An unchanged party may appear in an edited order. The cue can be a shared address. It establishes no identity on its own.
+* I, matching order revision, and processor u, v or p from independent instructions. An independently resolved replacement is issued against a new revision. A current instruction is never inferred from a prior edition. If a later order is a correction, take the latest matching set. If incomplete, keep it stopped pending evidence.
+* L, edition 1 or 2. Edition zero is current and clear initially. Edition one is required from close 1, and names p. Until that edition is received, a review from 1 cannot rely on the stale list. Optional official edition 2 clears p on receipt and takes precedence. An address cue is material only when p is on the current list.
+* G, order revision, customer A or B, inclusive start and end. Independently verified exception bound to this processor p, customer and exact document edition. It may be issued before entry into this register. No authority transfers to a different order revision, party or customer.
+* D, order revision. Independent finding that an apparent site match is unrelated, scoped to edition one and the same order and instruction. Count only if reached after or with all those facts and both known roles are ordinary. Earlier opinions and opinions from another edition cannot settle a new cue.
+
+### Manual worksheet
+
+Use latest received order revision. Check latest applicable list, current instruction, site, signed reviews and exceptions for that revision.
+
+1. Mark H if both role and instruction are present and they differ. This is an integrity hold even with a grant, or before any listing. Mark H if p appears in either confirmed role while listed and no case-matched, in-force grant is known. H outranks Q.
+2. Mark Q for absent order, missing named role, site or instruction, or stale list. Also mark Q for a live candidate cue when neither role confirms p and no usable D resolves the cue.
+3. Otherwise mark R. A newer complete correction can close the discrepancy. A public removal alone settles only the list-related issue.
+
+Compare with three deliberately idealized alternatives. All get the same available evidence and poll every close, with perfect list refresh as soon as the feed arrives. All require the order, named role and list currency. S screens only the named receiving party against that list and respects a scoped grant for p. A adds site completeness and the candidate cue with the same treatment of D, but still screens only the named receiving party. B also maps and independently screens the instructed processor and requires it present. Only the worksheet and relational replay test whether the two roles must coincide. For A and B, an active cue already confirmed by a named screened p needs no additional D, with the same scoped grant still required. These are comparison assumptions favoring a maintained incumbent. They do not describe vendor defaults.
+
+Count four snapshots per row. Compare H or Q against R as a blocking decision, distinguish first H from first freeze, and compare reversals by 2. A late recovery cannot be backfilled. Duplicate public-only rows are an intentional observational control, not independent evidence. They stand for opposite underlying worlds with no private identifying data. A queue that delays reading all evidence by one period is a sensitivity only. Compare symmetric delays and either side receiving earlier attention. No throughput, legal or monetary claim.

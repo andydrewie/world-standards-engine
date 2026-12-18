@@ -1,0 +1,31 @@
+flowchart TB
+    accTitle: 能預付 4 萬美元嗎？
+    %% title: 能預付<br/>4 萬美元嗎？
+    accDescr: 預付 4 萬美元未超過總曝險上限，但現金比底線少 5,000 美元。降到 35,000 美元並在十天內恢復供應，即符合本例資金條件。多一美分或多一天會分別觸及不同限制。
+    %% topic: 供應商預付款
+    cash["現金<br/>$150,000"]
+    committed["已承諾支出<br/>$40,000"]
+    stress["壓力情境<br/>$45,000"]
+    reserve["保留現金<br/>$30,000"]
+    room["可動用<br/>$35,000"]
+    gross["總曝險上限<br/>$100,000"]
+    prior["尚未結清<br/>$60,000"]
+    request["申請預付<br/>$40,000"]
+    short["暫緩<br/>短少 $5,000"]
+    cover["庫存 8 天，<br/>容許缺料 2 天"]
+    %% amount: 預付金額（美元）
+    %% days: 恢復供應
+    %% decision: 資金查核
+    fit["$35,000<br/>10 天<br/>符合限制"]
+    cent["$35,000.01<br/>10 天<br/>低於現金底線"]
+    delay["$35,000<br/>11 天<br/>缺料 3 天"]
+    action["核對現金及恢復供應天數。<br/>付款仍須另行核准。"]
+    cash --- committed & stress & reserve & room
+    gross --- prior & request
+    room & request --> short
+    short & cover -->|預付金額與恢復天數| fit & cent & delay
+    fit --> action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class room ink
+    classDef risk fill:#ffead4,color:#792e11,stroke:#923f1c
+    class short,cent,delay risk

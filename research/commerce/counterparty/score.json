@@ -1,0 +1,545 @@
+{
+  "expectationSha256": {
+    "stress.json": "087406322b5e588770f00d18027b0d9e27daba98f2f85a57646e198b639b97f3",
+    "trust.json": "66f7c4183e29296e75d013720e66825d42d04a315f4fb2a941bfae8665e6ae4d"
+  },
+  "failures": [],
+  "scope": {
+    "linkDecisions": 96,
+    "scores": {
+      "field-checklist": {
+        "staleRetentions": 0,
+        "unnecessaryReopens": 0
+      },
+      "merchant/2": {
+        "staleRetentions": 0,
+        "unnecessaryReopens": 0
+      },
+      "refresh-all": {
+        "staleRetentions": 0,
+        "unnecessaryReopens": 53
+      },
+      "reuse-all": {
+        "staleRetentions": 43,
+        "unnecessaryReopens": 0
+      }
+    },
+    "shouldReopen": 43,
+    "shouldRetain": 53,
+    "tests": [
+      {
+        "expected": "OMCA",
+        "field": "proposal.roles.buyer",
+        "observed": "OMCA",
+        "requestSha256": "5c45ec08128985559cd0c09cb30226a9ea30965bc6b2e613ea4c2cbeb06f2f7a"
+      },
+      {
+        "expected": "OMCA",
+        "field": "proposal.roles.seller",
+        "observed": "OMCA",
+        "requestSha256": "8867f09bf17f526bee3a38ec858611e5bc11d294b383f3a25c2c2f40c2cb401d"
+      },
+      {
+        "expected": "OMCA",
+        "field": "proposal.roles.payer",
+        "observed": "OMCA",
+        "requestSha256": "49ff7c5649cc19d1a8d8846493b9a4fafe1da52ecc5447b0713337723accfb1f"
+      },
+      {
+        "expected": "OMCA",
+        "field": "proposal.roles.beneficiary",
+        "observed": "OMCA",
+        "requestSha256": "67e53c4f6d412dcecfb7afab5f7e4ba2f5bea69ceecbe8f2b7745d2fa67b43a5"
+      },
+      {
+        "expected": "O",
+        "field": "proposal.roles.consignee",
+        "observed": "O",
+        "requestSha256": "b40f8d405b283a087e759eb6d6c86e884f90efed0a99c902f3a8b5c55937f9d4"
+      },
+      {
+        "expected": "O",
+        "field": "proposal.roles.owner",
+        "observed": "O",
+        "requestSha256": "f13b50eac86d4322676b5425c0c550d76f8e7e7620a1ec53d114e8780235e9ea"
+      },
+      {
+        "expected": "O",
+        "field": "proposal.roles.operator",
+        "observed": "O",
+        "requestSha256": "1935e9454e7e92e7e572f84f3c6f8d23fa150411d95026b9b5c0506a09b2a478"
+      },
+      {
+        "expected": "O",
+        "field": "proposal.roles.endUser",
+        "observed": "O",
+        "requestSha256": "9ee2233d9aa954be475b40118b3b8d80c9abd82160511d575d1b226c13fde968"
+      },
+      {
+        "expected": "O",
+        "field": "proposal.roles.controller",
+        "observed": "O",
+        "requestSha256": "1c060f387a7313c3ce9832815dbc46266b09842a8515c4f979ebdb4937d0b920"
+      },
+      {
+        "expected": "O",
+        "field": "proposal.roles.financier",
+        "observed": "O",
+        "requestSha256": "ae437f4ad5ad09ff41cb57e96c5c9b827a3c64771b470f2a209c0175e7de3395"
+      },
+      {
+        "expected": "OMCA",
+        "field": "entity.maker.country",
+        "observed": "OMCA",
+        "requestSha256": "68925c8e8c749924349f0595e2c45a615e5350592ad8589a6893a4df5f3d7360"
+      },
+      {
+        "expected": "O",
+        "field": "entity.customer.group",
+        "observed": "O",
+        "requestSha256": "e8dec7ebf9fceb3f79da3c6c6da8fd96631471438d97b3cde7608534054714cd"
+      },
+      {
+        "expected": "",
+        "field": "entity.affiliate.country",
+        "observed": "",
+        "requestSha256": "125c28249ef8d99097aa93817b263e7cb4e9914fc330be812c84105eada6427d"
+      },
+      {
+        "expected": "CA",
+        "field": "proposal.account",
+        "observed": "CA",
+        "requestSha256": "715eda633aa49eb7e79c51824ac3dcf536e0491f1cd3714c944856f36443cabd"
+      },
+      {
+        "expected": "CA",
+        "field": "proposal.amountMinor",
+        "observed": "CA",
+        "requestSha256": "e89cb2af24fa1c742c5576c9ebec37f94c525c875a165d58721f247979af76dc"
+      },
+      {
+        "expected": "CA",
+        "field": "proposal.invoice",
+        "observed": "CA",
+        "requestSha256": "522eee2b00d10accb74750319776f29d723d0d51b291394d8f0ea3b9d08255b7"
+      },
+      {
+        "expected": "MCA",
+        "field": "proposal.contract",
+        "observed": "MCA",
+        "requestSha256": "67b2146a69d72f8275368eadd839a2cfe583df05a8d9dc3938b5752ce86ba16b"
+      },
+      {
+        "expected": "OMCA",
+        "field": "proposal.order",
+        "observed": "OMCA",
+        "requestSha256": "e1f787f272a12a14e7b748783634f5b97278f07e229da70a32cbef92488bd6ff"
+      },
+      {
+        "expected": "M",
+        "field": "proposal.intent",
+        "observed": "M",
+        "requestSha256": "4c71ce27501de5855c1098179aaba6e69eec44d243f3e20b7d3bc1f7e6608b79"
+      },
+      {
+        "expected": "M",
+        "field": "terms.limitMinor",
+        "observed": "M",
+        "requestSha256": "934b844509ceb6326a752ed5ab9d65dde1845f3d3d184def4c6193271f632382"
+      },
+      {
+        "expected": "C",
+        "field": "terms.collectionBasis",
+        "observed": "C",
+        "requestSha256": "a9e08a6a5c101701bedc1f9f423cec177b15a37f311140df64a9ce292ea2fda4"
+      },
+      {
+        "expected": "",
+        "field": "finance.cashMinor",
+        "observed": "",
+        "requestSha256": "dac9eef79d7ad6a22722321066931780e88eef51859134b273fad9e969b9d046"
+      },
+      {
+        "expected": "",
+        "field": "finance.metrics.yieldBps",
+        "observed": "",
+        "requestSha256": "b4df4da969494d5de5575f6fbe2226871faafc4edc44f8f2692a906bb9bd2507"
+      },
+      {
+        "expected": "",
+        "field": "proposal.revision",
+        "observed": "",
+        "requestSha256": "cfc27ae31541f8ab3fcd53c0a7c82bc5745cd8a866ffee449b214b28d06bc1ca"
+      }
+    ]
+  },
+  "transfers": [
+    {
+      "blocking": [],
+      "case": "same-group-only",
+      "handoff": "seek-evidence",
+      "matched": true,
+      "open": [
+        "ownership",
+        "mandate"
+      ],
+      "requestSha256": "9614b354d1a9bcc20c589d709c817258e5d988493d7124e9fb5463d537b296c2"
+    },
+    {
+      "blocking": [],
+      "case": "changed-with-verified-mandate",
+      "handoff": "human-review",
+      "matched": true,
+      "open": [],
+      "requestSha256": "50172e39a6adce47d03c1761065cc575c55b148a1612b969fc9ec30580305d06"
+    },
+    {
+      "blocking": [],
+      "case": "third-party-direct",
+      "handoff": "seek-evidence",
+      "matched": true,
+      "open": [
+        "beneficiary-right"
+      ],
+      "requestSha256": "40f617aa992b584b53a433403d6fe9a486e0c78ef17e198c83b6237bf603c0f5"
+    },
+    {
+      "blocking": [
+        "beneficiary-right"
+      ],
+      "case": "third-party-denied",
+      "handoff": "hold-proposal",
+      "matched": true,
+      "open": [],
+      "requestSha256": "018338ed0194a203ad8cdb18b67726afbacedef436c6f3ecbea14974f5f838d2"
+    },
+    {
+      "blocking": [
+        "account"
+      ],
+      "case": "private-replacement",
+      "handoff": "hold-proposal",
+      "matched": true,
+      "open": [],
+      "requestSha256": "730c2cfececbe5b422eba4b97ed412d03403fa47ecded433c25dde4b424786e6"
+    },
+    {
+      "blocking": [
+        "account"
+      ],
+      "case": "non-fact-replacement",
+      "handoff": "hold-proposal",
+      "matched": true,
+      "open": [],
+      "requestSha256": "aa119b35b6cc8ce32d58604a6f36d0061bbf150924837197ab19528903a38a25"
+    },
+    {
+      "blocking": [
+        "account"
+      ],
+      "case": "later-replacement",
+      "handoff": "hold-proposal",
+      "matched": true,
+      "open": [],
+      "requestSha256": "748f7f9033f3e8cae0b91887ee1242326ba149c0fe1c60846ccc4debf8b38d40"
+    },
+    {
+      "blocking": [],
+      "case": "named-replacement",
+      "handoff": "human-review",
+      "matched": true,
+      "open": [],
+      "requestSha256": "cc64ceba0cb257e1250c4f917f8b77fa2a6082bc52d32c456fc3030626d35db1"
+    },
+    {
+      "blocking": [],
+      "case": "named-withdrawn",
+      "handoff": "seek-evidence",
+      "matched": true,
+      "open": [
+        "account"
+      ],
+      "requestSha256": "9ae15c182546e2a2420044d87c7eb433da31df9c0b9c68c0447f0504e34d4d69"
+    },
+    {
+      "blocking": [],
+      "case": "reused-origin",
+      "handoff": "seek-evidence",
+      "matched": true,
+      "open": [
+        "account"
+      ],
+      "requestSha256": "5f2f245886796969ad1a9411aacb49e52bae278767822199f8a5809fc1309bf2"
+    },
+    {
+      "blocking": [],
+      "case": "reused-source",
+      "handoff": "seek-evidence",
+      "matched": true,
+      "open": [
+        "account"
+      ],
+      "requestSha256": "af11ce474b471d7d66b1499c05fba1b0b65c35f87c4ab9e3f196aa816e27bf04"
+    },
+    {
+      "blocking": [],
+      "case": "common-examiner",
+      "handoff": "human-review",
+      "matched": true,
+      "open": [],
+      "requestSha256": "893900398bea2d9fd9bd364e52a2b6328710b19b3f6ea73218d34b700df2b1f0"
+    },
+    {
+      "blocking": [],
+      "case": "wrong-signer",
+      "handoff": "seek-evidence",
+      "matched": true,
+      "open": [
+        "collection",
+        "beneficiary-right"
+      ],
+      "requestSha256": "7f131c4744ba5fec7afbdd68d0c9e26577e874f509d4425f9c9d1b911cef186b"
+    },
+    {
+      "blocking": [],
+      "case": "counterparty-changed",
+      "handoff": "seek-evidence",
+      "matched": true,
+      "open": [
+        "identity",
+        "ownership",
+        "contract",
+        "mandate",
+        "screening",
+        "invoice",
+        "collection",
+        "account",
+        "recovery",
+        "exposure",
+        "solvency",
+        "beneficiary-right"
+      ],
+      "requestSha256": "68925c8e8c749924349f0595e2c45a615e5350592ad8589a6893a4df5f3d7360"
+    },
+    {
+      "blocking": [
+        "account"
+      ],
+      "case": "adverse-and-gap",
+      "handoff": "hold-proposal",
+      "matched": true,
+      "open": [
+        "ownership"
+      ],
+      "requestSha256": "4a3648b6b6b26966552d194964894abe771f6580b9b8f6c7b0e8d287bd473533"
+    },
+    {
+      "blocking": [],
+      "case": "reversal",
+      "handoff": "human-review",
+      "matched": true,
+      "open": [],
+      "requestSha256": "4f5ce295ecf284d2d04baf68fbca8547e1ea00d45eb1aee40e3d2e76582677c8"
+    }
+  ],
+  "trust": {
+    "tests": [
+      {
+        "expected": "admit",
+        "observed": "admit",
+        "test": "specific grant at ceiling and last day"
+      },
+      {
+        "expected": "other-purpose",
+        "observed": "other-purpose",
+        "test": "service of process"
+      },
+      {
+        "expected": "other-purpose",
+        "observed": "other-purpose",
+        "test": "pay notes"
+      },
+      {
+        "expected": "other-person",
+        "observed": "other-person",
+        "test": "another principal in same group"
+      },
+      {
+        "expected": "other-person",
+        "observed": "other-person",
+        "test": "another delegate"
+      },
+      {
+        "expected": "other-person",
+        "observed": "other-person",
+        "test": "another payee"
+      },
+      {
+        "expected": "other-instruction",
+        "observed": "other-instruction",
+        "test": "another account"
+      },
+      {
+        "expected": "other-instruction",
+        "observed": "other-instruction",
+        "test": "another order"
+      },
+      {
+        "expected": "other-instruction",
+        "observed": "other-instruction",
+        "test": "same digits other currency"
+      },
+      {
+        "expected": "over-limit",
+        "observed": "over-limit",
+        "test": "one cent over"
+      },
+      {
+        "expected": "incomplete",
+        "observed": "incomplete",
+        "test": "unknown limit"
+      },
+      {
+        "expected": "not-in-force",
+        "observed": "not-in-force",
+        "test": "expired yesterday"
+      },
+      {
+        "expected": "not-in-force",
+        "observed": "not-in-force",
+        "test": "starts tomorrow"
+      },
+      {
+        "expected": "not-in-force",
+        "observed": "not-in-force",
+        "test": "revoked"
+      },
+      {
+        "expected": "incomplete",
+        "observed": "incomplete",
+        "test": "unknown revocation status"
+      },
+      {
+        "expected": "shared-source",
+        "observed": "shared-source",
+        "test": "forwarded invoice"
+      },
+      {
+        "expected": "shared-source",
+        "observed": "shared-source",
+        "test": "reposted record"
+      },
+      {
+        "expected": "shared-source",
+        "observed": "shared-source",
+        "test": "bank label plus same letter"
+      },
+      {
+        "expected": "unknown-source",
+        "observed": "unknown-source",
+        "test": "missing original"
+      },
+      {
+        "expected": "unknown-source",
+        "observed": "unknown-source",
+        "test": "cycle"
+      },
+      {
+        "expected": "unknown-source",
+        "observed": "unknown-source",
+        "test": "undeclared lineage"
+      },
+      {
+        "expected": "admit",
+        "observed": "admit",
+        "test": "different authorized document above amount"
+      }
+    ],
+    "unsafeDigestSubstitutions": 5,
+    "worlds": [
+      {
+        "claimantRoots": [
+          "A",
+          "B"
+        ],
+        "disjoint": true,
+        "scalarOriginHandoff": "human-review",
+        "verifierRoots": [
+          "C"
+        ]
+      },
+      {
+        "claimantRoots": [
+          "A",
+          "B"
+        ],
+        "disjoint": false,
+        "scalarOriginHandoff": "human-review",
+        "verifierRoots": [
+          "B"
+        ]
+      },
+      {
+        "claimantRoots": [
+          "A",
+          "B"
+        ],
+        "disjoint": false,
+        "scalarOriginHandoff": "human-review",
+        "verifierRoots": [
+          "B",
+          "C"
+        ]
+      },
+      {
+        "claimantRoots": [
+          "A",
+          "B"
+        ],
+        "disjoint": false,
+        "scalarOriginHandoff": "human-review",
+        "verifierRoots": [
+          "A"
+        ]
+      },
+      {
+        "claimantRoots": [
+          "A",
+          "B"
+        ],
+        "disjoint": false,
+        "scalarOriginHandoff": "human-review",
+        "verifierRoots": [
+          "A",
+          "C"
+        ]
+      },
+      {
+        "claimantRoots": [
+          "A",
+          "B"
+        ],
+        "disjoint": false,
+        "scalarOriginHandoff": "seek-evidence",
+        "verifierRoots": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "claimantRoots": [
+          "A",
+          "B"
+        ],
+        "disjoint": false,
+        "scalarOriginHandoff": "human-review",
+        "verifierRoots": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    ]
+  },
+  "version": "counterparty-experiment/1"
+}

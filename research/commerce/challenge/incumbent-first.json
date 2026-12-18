@@ -1,0 +1,135 @@
+{
+  "results": {
+    "M01": {
+      "reserve": "supported",
+      "recovery": "supported",
+      "exposure": "supported",
+      "gross": 10000000
+    },
+    "M02": {
+      "reserve": "block",
+      "recovery": "supported",
+      "exposure": "supported",
+      "gross": 10000000
+    },
+    "M03": {
+      "reserve": "supported",
+      "recovery": "supported",
+      "exposure": "supported",
+      "gross": 9500000
+    },
+    "M04": {
+      "reserve": "block",
+      "recovery": "supported",
+      "exposure": "supported",
+      "gross": 9500001
+    },
+    "M05": {
+      "reserve": "supported",
+      "recovery": "supported",
+      "exposure": "supported",
+      "gross": 9499999
+    },
+    "M06": {
+      "reserve": "supported",
+      "recovery": "block",
+      "exposure": "supported",
+      "gross": 9500000
+    },
+    "M07": {
+      "reserve": "supported",
+      "recovery": "supported",
+      "exposure": "block",
+      "gross": 10000001
+    },
+    "M08": {
+      "reserve": "supported",
+      "recovery": "supported",
+      "exposure": "supported",
+      "gross": 10000000
+    },
+    "M09": {
+      "reserve": "supported",
+      "recovery": "supported",
+      "exposure": "supported",
+      "gross": 9500000
+    },
+    "M10": {
+      "reserve": "block",
+      "recovery": "block",
+      "exposure": "block",
+      "gross": 10000001
+    },
+    "M11": {
+      "reserve": "supported",
+      "recovery": "supported",
+      "exposure": "supported",
+      "gross": 10000000
+    },
+    "M12": {
+      "reserve": "supported",
+      "recovery": "supported",
+      "exposure": "supported",
+      "gross": 9400000
+    },
+    "M13": {
+      "reserve": "supported",
+      "recovery": "supported",
+      "exposure": "block",
+      "gross": 10500000
+    },
+    "M14": {
+      "reserve": "block",
+      "recovery": "supported",
+      "exposure": "supported",
+      "gross": 9500000
+    },
+    "M15": {
+      "reserve": "open",
+      "recovery": "supported",
+      "exposure": "supported",
+      "gross": 9500000
+    },
+    "M16": {
+      "reserve": "block",
+      "recovery": "supported",
+      "exposure": "supported",
+      "gross": 9500000
+    },
+    "M17": {
+      "reserve": "block",
+      "recovery": "supported",
+      "exposure": "block",
+      "gross": null
+    },
+    "M18": {
+      "reserve": "supported",
+      "recovery": "supported",
+      "exposure": "open",
+      "gross": null
+    },
+    "M19": {
+      "reserve": "supported",
+      "recovery": "open",
+      "exposure": "supported",
+      "gross": 9500000
+    },
+    "M20": {
+      "reserve": "open",
+      "recovery": "supported",
+      "exposure": "supported",
+      "gross": 9500000
+    }
+  },
+  "assessment": {
+    "requests": 20,
+    "matchesByField": {
+      "reserve": 20,
+      "exposure": 20,
+      "recovery": 20,
+      "gross": 20
+    },
+    "matchingRequests": 20,
+    "differences": {}
+  }
+}

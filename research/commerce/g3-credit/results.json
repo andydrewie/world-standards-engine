@@ -1,0 +1,1019 @@
+{
+  "cases": {
+    "W03": {
+      "inputSha256": "7dd1b89b74ccdce3fc824e3d897027a18b8fd2ed7651e08d53611f60c7eb3e3c",
+      "originalRoute": "human-review",
+      "conditionalResidualCents": 3500000,
+      "factoredControls": [
+        "W01",
+        "W02",
+        "W03",
+        "W06",
+        "W07",
+        "W08"
+      ],
+      "legacyScopedObservations": {
+        "exposure": [],
+        "priority": [],
+        "assignment": []
+      },
+      "originalImplementation": "98c32406899e88bcabefe80984e80a4290812eaea9c4d47c1ad98c891fe02c8e",
+      "scopes": {
+        "law": {
+          "priorKeys": [],
+          "current": [
+            "priority",
+            "assignment"
+          ]
+        },
+        "contract": {
+          "priorKeys": [
+            "contract",
+            "mandate",
+            "invoice",
+            "collection",
+            "account",
+            "solvency"
+          ],
+          "current": [
+            "contract",
+            "mandate",
+            "invoice",
+            "collection",
+            "account",
+            "exposure",
+            "solvency",
+            "assignment"
+          ]
+        },
+        "buyer": {
+          "priorKeys": [
+            "identity",
+            "ownership",
+            "contract",
+            "mandate",
+            "screening",
+            "invoice",
+            "collection",
+            "account",
+            "solvency",
+            "priority"
+          ],
+          "current": [
+            "identity",
+            "ownership",
+            "contract",
+            "mandate",
+            "screening",
+            "invoice",
+            "collection",
+            "account",
+            "exposure",
+            "solvency",
+            "priority",
+            "assignment"
+          ]
+        },
+        "invoice": {
+          "priorKeys": [
+            "invoice",
+            "collection",
+            "account",
+            "priority",
+            "assignment"
+          ],
+          "current": [
+            "invoice",
+            "collection",
+            "account",
+            "exposure",
+            "priority",
+            "assignment"
+          ]
+        }
+      },
+      "experiments": [
+        {
+          "test": "untouched",
+          "before": {
+            "route": "seek-evidence",
+            "reasons": {
+              "exposure": "changed-link",
+              "priority": "changed-link",
+              "assignment": "changed-link",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "aligned": {
+            "route": "seek-evidence",
+            "reasons": {
+              "exposure": "other-scope",
+              "priority": "other-scope",
+              "assignment": "other-scope",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "draft": "not-fully-corroborated",
+          "evidenceChangesFromParent": 0,
+          "additional": 0,
+          "match": true
+        },
+        {
+          "test": "lawOnly",
+          "before": {
+            "route": "seek-evidence",
+            "reasons": {
+              "exposure": "changed-link",
+              "priority": "changed-link",
+              "assignment": "changed-link",
+              "competing-claims": "law-requires-opinion",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "aligned": {
+            "route": "seek-evidence",
+            "reasons": {
+              "exposure": "other-scope",
+              "priority": "other-scope",
+              "assignment": "other-scope",
+              "competing-claims": "law-requires-opinion",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "draft": "recheck-context",
+          "evidenceChangesFromParent": 0,
+          "additional": 0,
+          "match": true
+        },
+        {
+          "test": "invalidRewrite",
+          "before": {
+            "route": "human-review",
+            "reasons": {},
+            "recognized": 3500000,
+            "ceiling": 3500000,
+            "earlier": null
+          },
+          "aligned": {
+            "route": "human-review",
+            "reasons": {},
+            "recognized": 3500000,
+            "ceiling": 3500000,
+            "earlier": null
+          },
+          "draft": "not-legacy-attachment",
+          "evidenceChangesFromParent": 6,
+          "additional": 0,
+          "match": true
+        },
+        {
+          "test": "alreadyComplete",
+          "before": {
+            "route": "human-review",
+            "reasons": {},
+            "recognized": 3500000,
+            "ceiling": 3500000,
+            "earlier": null
+          },
+          "aligned": {
+            "route": "human-review",
+            "reasons": {},
+            "recognized": 3500000,
+            "ceiling": 3500000,
+            "earlier": null
+          },
+          "draft": "not-legacy-attachment",
+          "evidenceChangesFromParent": 0,
+          "additional": 6,
+          "match": true
+        },
+        {
+          "test": "staleOnly",
+          "before": {
+            "route": "seek-evidence",
+            "reasons": {
+              "exposure": "changed-link",
+              "priority": "changed-link",
+              "assignment": "changed-link",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "aligned": {
+            "route": "human-review",
+            "reasons": {},
+            "recognized": 3500000,
+            "ceiling": 3500000,
+            "earlier": null
+          },
+          "draft": "holder-may-review-draft",
+          "evidenceChangesFromParent": 0,
+          "additional": 6,
+          "match": true
+        },
+        {
+          "test": "noExposureVerification",
+          "before": {
+            "route": "seek-evidence",
+            "reasons": {
+              "exposure": "changed-link",
+              "priority": "changed-link",
+              "assignment": "changed-link",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "aligned": {
+            "route": "seek-evidence",
+            "reasons": {
+              "exposure": "other-scope"
+            },
+            "recognized": 3500000,
+            "ceiling": 3500000,
+            "earlier": null
+          },
+          "draft": "not-fully-corroborated",
+          "evidenceChangesFromParent": 0,
+          "additional": 5,
+          "match": true
+        },
+        {
+          "test": "linkedSource",
+          "before": {
+            "route": "seek-evidence",
+            "reasons": {
+              "exposure": "changed-link",
+              "priority": "changed-link",
+              "assignment": "changed-link",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "aligned": {
+            "route": "seek-evidence",
+            "reasons": {
+              "exposure": "dependent"
+            },
+            "recognized": 3500000,
+            "ceiling": 3500000,
+            "earlier": null
+          },
+          "draft": "not-fully-corroborated",
+          "evidenceChangesFromParent": 0,
+          "additional": 6,
+          "match": true
+        },
+        {
+          "test": "laterRecord",
+          "before": {
+            "route": "seek-evidence",
+            "reasons": {
+              "exposure": "changed-link",
+              "priority": "changed-link",
+              "assignment": "changed-link",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "aligned": {
+            "route": "seek-evidence",
+            "reasons": {
+              "priority": "other-scope",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "draft": "review-availability",
+          "evidenceChangesFromParent": 0,
+          "additional": 6,
+          "match": true
+        },
+        {
+          "test": "privateRecord",
+          "before": {
+            "route": "seek-evidence",
+            "reasons": {
+              "exposure": "changed-link",
+              "priority": "changed-link",
+              "assignment": "changed-link",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "aligned": {
+            "route": "seek-evidence",
+            "reasons": {
+              "assignment": "other-scope",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "draft": "review-availability",
+          "evidenceChangesFromParent": 0,
+          "additional": 6,
+          "match": true
+        },
+        {
+          "test": "oldObjection",
+          "before": {
+            "route": "seek-evidence",
+            "reasons": {
+              "exposure": "changed-link",
+              "priority": "changed-link",
+              "assignment": "changed-link",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "aligned": {
+            "route": "human-review",
+            "reasons": {},
+            "recognized": 3500000,
+            "ceiling": 3500000,
+            "earlier": null
+          },
+          "draft": "review-objections",
+          "evidenceChangesFromParent": 1,
+          "additional": 6,
+          "match": true
+        },
+        {
+          "test": "currentObjection",
+          "before": {
+            "route": "hold-proposal",
+            "reasons": {
+              "exposure": "changed-link",
+              "priority": "opposed",
+              "assignment": "changed-link",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "aligned": {
+            "route": "hold-proposal",
+            "reasons": {
+              "priority": "opposed",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "draft": "review-objections",
+          "evidenceChangesFromParent": 0,
+          "additional": 6,
+          "match": true
+        },
+        {
+          "test": "buyerAlias",
+          "before": {
+            "route": "seek-evidence",
+            "reasons": {
+              "identity": "changed-link",
+              "ownership": "changed-link",
+              "contract": "changed-link",
+              "mandate": "changed-link",
+              "screening": "changed-link",
+              "invoice": "changed-link",
+              "collection": "changed-link",
+              "account": "changed-link",
+              "exposure": "changed-link",
+              "solvency": "changed-link",
+              "priority": "changed-link",
+              "assignment": "changed-link",
+              "beneficiary-right": "collection-open",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "aligned": {
+            "route": "seek-evidence",
+            "reasons": {
+              "identity": "changed-link",
+              "ownership": "changed-link",
+              "contract": "changed-link",
+              "mandate": "changed-link",
+              "screening": "changed-link",
+              "invoice": "changed-link",
+              "collection": "changed-link",
+              "account": "changed-link",
+              "exposure": "other-scope",
+              "solvency": "changed-link",
+              "priority": "changed-link",
+              "assignment": "other-scope",
+              "beneficiary-right": "collection-open",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "draft": "recheck-context",
+          "evidenceChangesFromParent": 0,
+          "additional": 6,
+          "match": true
+        },
+        {
+          "test": "siblingSupplement",
+          "before": {
+            "route": "seek-evidence",
+            "reasons": {
+              "exposure": "changed-link",
+              "priority": "changed-link",
+              "assignment": "changed-link",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "aligned": {
+            "route": "seek-evidence",
+            "reasons": {
+              "priority": "other-scope",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "draft": "not-fully-corroborated",
+          "evidenceChangesFromParent": 0,
+          "additional": 6,
+          "match": true
+        },
+        {
+          "test": "laterKnowledge",
+          "before": {
+            "route": "reassess",
+            "reasons": {
+              "exposure": "changed-link",
+              "priority": "changed-link",
+              "assignment": "changed-link",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": "seek-evidence"
+          },
+          "aligned": {
+            "route": "reassess",
+            "reasons": {},
+            "recognized": 3500000,
+            "ceiling": 3500000,
+            "earlier": "human-review"
+          },
+          "draft": "recheck-context",
+          "evidenceChangesFromParent": 0,
+          "additional": 6,
+          "match": true
+        }
+      ]
+    },
+    "W06": {
+      "inputSha256": "4754f0eb3a90c9571de2a29dd95564af6a4b21bed6a639e714068dd64b4b5e8a",
+      "originalRoute": "human-review",
+      "conditionalResidualCents": 4250000,
+      "factoredControls": [
+        "W01",
+        "W02",
+        "W03",
+        "W06",
+        "W07",
+        "W08"
+      ],
+      "legacyScopedObservations": {
+        "exposure": [],
+        "priority": [],
+        "assignment": []
+      },
+      "originalImplementation": "98c32406899e88bcabefe80984e80a4290812eaea9c4d47c1ad98c891fe02c8e",
+      "scopes": {
+        "law": {
+          "priorKeys": [],
+          "current": [
+            "priority",
+            "assignment"
+          ]
+        },
+        "contract": {
+          "priorKeys": [
+            "contract",
+            "mandate",
+            "invoice",
+            "collection",
+            "account",
+            "solvency"
+          ],
+          "current": [
+            "contract",
+            "mandate",
+            "invoice",
+            "collection",
+            "account",
+            "exposure",
+            "solvency",
+            "assignment"
+          ]
+        },
+        "buyer": {
+          "priorKeys": [
+            "identity",
+            "ownership",
+            "contract",
+            "mandate",
+            "screening",
+            "invoice",
+            "collection",
+            "account",
+            "solvency",
+            "priority"
+          ],
+          "current": [
+            "identity",
+            "ownership",
+            "contract",
+            "mandate",
+            "screening",
+            "invoice",
+            "collection",
+            "account",
+            "exposure",
+            "solvency",
+            "priority",
+            "assignment"
+          ]
+        },
+        "invoice": {
+          "priorKeys": [
+            "invoice",
+            "collection",
+            "account",
+            "priority",
+            "assignment"
+          ],
+          "current": [
+            "invoice",
+            "collection",
+            "account",
+            "exposure",
+            "priority",
+            "assignment"
+          ]
+        }
+      },
+      "experiments": [
+        {
+          "test": "untouched",
+          "before": {
+            "route": "seek-evidence",
+            "reasons": {
+              "exposure": "changed-link",
+              "priority": "changed-link",
+              "assignment": "changed-link",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "aligned": {
+            "route": "seek-evidence",
+            "reasons": {
+              "exposure": "other-scope",
+              "priority": "other-scope",
+              "assignment": "other-scope",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "draft": "not-fully-corroborated",
+          "evidenceChangesFromParent": 0,
+          "additional": 0,
+          "match": true
+        },
+        {
+          "test": "lawOnly",
+          "before": {
+            "route": "seek-evidence",
+            "reasons": {
+              "exposure": "changed-link",
+              "priority": "changed-link",
+              "assignment": "changed-link",
+              "competing-claims": "law-requires-opinion",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "aligned": {
+            "route": "seek-evidence",
+            "reasons": {
+              "exposure": "other-scope",
+              "priority": "other-scope",
+              "assignment": "other-scope",
+              "competing-claims": "law-requires-opinion",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "draft": "recheck-context",
+          "evidenceChangesFromParent": 0,
+          "additional": 0,
+          "match": true
+        },
+        {
+          "test": "invalidRewrite",
+          "before": {
+            "route": "human-review",
+            "reasons": {},
+            "recognized": 4250000,
+            "ceiling": 3500000,
+            "earlier": null
+          },
+          "aligned": {
+            "route": "human-review",
+            "reasons": {},
+            "recognized": 4250000,
+            "ceiling": 3500000,
+            "earlier": null
+          },
+          "draft": "not-legacy-attachment",
+          "evidenceChangesFromParent": 6,
+          "additional": 0,
+          "match": true
+        },
+        {
+          "test": "alreadyComplete",
+          "before": {
+            "route": "human-review",
+            "reasons": {},
+            "recognized": 4250000,
+            "ceiling": 3500000,
+            "earlier": null
+          },
+          "aligned": {
+            "route": "human-review",
+            "reasons": {},
+            "recognized": 4250000,
+            "ceiling": 3500000,
+            "earlier": null
+          },
+          "draft": "not-legacy-attachment",
+          "evidenceChangesFromParent": 0,
+          "additional": 6,
+          "match": true
+        },
+        {
+          "test": "staleOnly",
+          "before": {
+            "route": "seek-evidence",
+            "reasons": {
+              "exposure": "changed-link",
+              "priority": "changed-link",
+              "assignment": "changed-link",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "aligned": {
+            "route": "human-review",
+            "reasons": {},
+            "recognized": 4250000,
+            "ceiling": 3500000,
+            "earlier": null
+          },
+          "draft": "holder-may-review-draft",
+          "evidenceChangesFromParent": 0,
+          "additional": 6,
+          "match": true
+        },
+        {
+          "test": "noExposureVerification",
+          "before": {
+            "route": "seek-evidence",
+            "reasons": {
+              "exposure": "changed-link",
+              "priority": "changed-link",
+              "assignment": "changed-link",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "aligned": {
+            "route": "seek-evidence",
+            "reasons": {
+              "exposure": "other-scope"
+            },
+            "recognized": 4250000,
+            "ceiling": 3500000,
+            "earlier": null
+          },
+          "draft": "not-fully-corroborated",
+          "evidenceChangesFromParent": 0,
+          "additional": 5,
+          "match": true
+        },
+        {
+          "test": "linkedSource",
+          "before": {
+            "route": "seek-evidence",
+            "reasons": {
+              "exposure": "changed-link",
+              "priority": "changed-link",
+              "assignment": "changed-link",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "aligned": {
+            "route": "seek-evidence",
+            "reasons": {
+              "exposure": "dependent"
+            },
+            "recognized": 4250000,
+            "ceiling": 3500000,
+            "earlier": null
+          },
+          "draft": "not-fully-corroborated",
+          "evidenceChangesFromParent": 0,
+          "additional": 6,
+          "match": true
+        },
+        {
+          "test": "laterRecord",
+          "before": {
+            "route": "seek-evidence",
+            "reasons": {
+              "exposure": "changed-link",
+              "priority": "changed-link",
+              "assignment": "changed-link",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "aligned": {
+            "route": "seek-evidence",
+            "reasons": {
+              "priority": "other-scope",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "draft": "review-availability",
+          "evidenceChangesFromParent": 0,
+          "additional": 6,
+          "match": true
+        },
+        {
+          "test": "privateRecord",
+          "before": {
+            "route": "seek-evidence",
+            "reasons": {
+              "exposure": "changed-link",
+              "priority": "changed-link",
+              "assignment": "changed-link",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "aligned": {
+            "route": "seek-evidence",
+            "reasons": {
+              "assignment": "other-scope",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "draft": "review-availability",
+          "evidenceChangesFromParent": 0,
+          "additional": 6,
+          "match": true
+        },
+        {
+          "test": "oldObjection",
+          "before": {
+            "route": "seek-evidence",
+            "reasons": {
+              "exposure": "changed-link",
+              "priority": "changed-link",
+              "assignment": "changed-link",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "aligned": {
+            "route": "human-review",
+            "reasons": {},
+            "recognized": 4250000,
+            "ceiling": 3500000,
+            "earlier": null
+          },
+          "draft": "review-objections",
+          "evidenceChangesFromParent": 1,
+          "additional": 6,
+          "match": true
+        },
+        {
+          "test": "currentObjection",
+          "before": {
+            "route": "hold-proposal",
+            "reasons": {
+              "exposure": "changed-link",
+              "priority": "opposed",
+              "assignment": "changed-link",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "aligned": {
+            "route": "hold-proposal",
+            "reasons": {
+              "priority": "opposed",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "draft": "review-objections",
+          "evidenceChangesFromParent": 0,
+          "additional": 6,
+          "match": true
+        },
+        {
+          "test": "buyerAlias",
+          "before": {
+            "route": "seek-evidence",
+            "reasons": {
+              "identity": "changed-link",
+              "ownership": "changed-link",
+              "contract": "changed-link",
+              "mandate": "changed-link",
+              "screening": "changed-link",
+              "invoice": "changed-link",
+              "collection": "changed-link",
+              "account": "changed-link",
+              "exposure": "changed-link",
+              "solvency": "changed-link",
+              "priority": "changed-link",
+              "assignment": "changed-link",
+              "beneficiary-right": "collection-open",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "aligned": {
+            "route": "seek-evidence",
+            "reasons": {
+              "identity": "changed-link",
+              "ownership": "changed-link",
+              "contract": "changed-link",
+              "mandate": "changed-link",
+              "screening": "changed-link",
+              "invoice": "changed-link",
+              "collection": "changed-link",
+              "account": "changed-link",
+              "exposure": "other-scope",
+              "solvency": "changed-link",
+              "priority": "changed-link",
+              "assignment": "other-scope",
+              "beneficiary-right": "collection-open",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "draft": "recheck-context",
+          "evidenceChangesFromParent": 0,
+          "additional": 6,
+          "match": true
+        },
+        {
+          "test": "siblingSupplement",
+          "before": {
+            "route": "seek-evidence",
+            "reasons": {
+              "exposure": "changed-link",
+              "priority": "changed-link",
+              "assignment": "changed-link",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "aligned": {
+            "route": "seek-evidence",
+            "reasons": {
+              "priority": "other-scope",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": null
+          },
+          "draft": "not-fully-corroborated",
+          "evidenceChangesFromParent": 0,
+          "additional": 6,
+          "match": true
+        },
+        {
+          "test": "laterKnowledge",
+          "before": {
+            "route": "hold-proposal",
+            "reasons": {
+              "collection": "changed-link",
+              "exposure": "changed-link",
+              "priority": "changed-link",
+              "assignment": "changed-link",
+              "beneficiary-right": "invoice-claim",
+              "competing-claims": "duplicate-request",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": "seek-evidence"
+          },
+          "aligned": {
+            "route": "hold-proposal",
+            "reasons": {
+              "collection": "changed-link",
+              "priority": "changed-link",
+              "beneficiary-right": "invoice-claim",
+              "competing-claims": "duplicate-request",
+              "security-limit": "coverage-open"
+            },
+            "recognized": null,
+            "ceiling": null,
+            "earlier": "human-review"
+          },
+          "draft": "recheck-context",
+          "evidenceChangesFromParent": 0,
+          "additional": 6,
+          "match": true
+        }
+      ]
+    }
+  },
+  "kernelPin": "6296082a8e6a5eda04d53057de6316da4d49bccd36b29bc1eddb9dda0849567d",
+  "sourceDigest": "8f4c9c4c87b334fa69fe4651a2b3cc15973d004f3ab9d10fd6e2b9536c28ab8b"
+}

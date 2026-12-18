@@ -1,0 +1,118 @@
+{
+  "examinedModuleSHA256": "b9970e522a7d82e67cd99934a2a7841ad1f96b9ca221dbf0a2b418792e114c94",
+  "authority": [
+    "91 FR 74973, 74977–78",
+    "15 CFR 744.23(a)(3)(i)(A), 744.24(a)(1)",
+    "BIS Remote Access Rule FAQ 2026-12-01 p1 Q1 A1"
+  ],
+  "omittedFactsForIndependentReview": [
+    {
+      "directOrIndirectD5Purchaser": false,
+      "primaryRemoteUserPct": 40
+    },
+    {
+      "directOrIndirectD5Purchaser": false,
+      "primaryRemoteUserPct": 60
+    },
+    {
+      "directOrIndirectD5Purchaser": true,
+      "primaryRemoteUserPct": 40
+    }
+  ],
+  "commonAC8ProfileInput": {
+    "origin": "US",
+    "destination": "JP",
+    "leg": "export",
+    "subjectEAR": true,
+    "eccn": "3A090.a",
+    "userHQ": "JP",
+    "parentHQ": "JP",
+    "consigneeHQ": "JP",
+    "consigneeParentHQ": "JP",
+    "consigneeVerified": true,
+    "endUserVerified": true,
+    "endUseVerified": true,
+    "partiesScreened": true,
+    "flagsResolved": true,
+    "listedRestriction": false,
+    "knownViolation": false,
+    "licenseMatches": false,
+    "licenseConditions": null,
+    "licenseFrom": null,
+    "licenseThrough": null,
+    "licenseDenied": false,
+    "exceptionClaimed": false,
+    "savingsClaimed": false,
+    "reportPlan": false,
+    "dataCenter": true,
+    "groupAccess": true,
+    "aggregateTPP": 12000000,
+    "kycVerified": true,
+    "noticeGiven": true,
+    "recommenderClaimed": false,
+    "ofacNexus": true,
+    "ofacScreened": true,
+    "ofacDirect": false,
+    "ofacControl": false,
+    "ofacAuthorization": false,
+    "ownership": {
+      "target": "customer",
+      "complete": true,
+      "blocked": [],
+      "stakes": [
+        {
+          "owner": "owner",
+          "entity": "customer",
+          "bps": 10000
+        }
+      ]
+    }
+  },
+  "unchangedOutputPerDay": {
+    "2026-11-19": {
+      "overall": "supported",
+      "ear.rs": "outside",
+      "ear.hq": "outside",
+      "ear.cloud": "outside",
+      "ear.notice": "supported"
+    },
+    "2026-12-01": {
+      "overall": "supported",
+      "ear.rs": "outside",
+      "ear.hq": "outside",
+      "ear.cloud": "outside",
+      "ear.notice": "supported"
+    },
+    "2026-12-15": {
+      "overall": "supported",
+      "ear.rs": "outside",
+      "ear.hq": "outside",
+      "ear.cloud": "outside",
+      "ear.notice": "supported"
+    }
+  },
+  "controlsOnDecember15": {
+    "moreTPP": {
+      "overall": "block",
+      "ear.rs": "outside",
+      "ear.hq": "outside",
+      "ear.cloud": "block",
+      "ear.notice": "outside"
+    },
+    "changedUltimateParentHQ": {
+      "overall": "block",
+      "ear.rs": "outside",
+      "ear.hq": "block",
+      "ear.cloud": "outside",
+      "ear.notice": "outside"
+    },
+    "withheldEndUserSignoff": {
+      "overall": "open",
+      "ear.rs": "outside",
+      "ear.hq": "outside",
+      "ear.cloud": "outside",
+      "ear.notice": "supported"
+    }
+  },
+  "interpretation": "The preamble covers acting for entities beyond named physical users. Require a separate purchaser and beneficiary check at any TPP. Withhold end-user signoff if unresolved. Neither 40% nor 50% confers permission."
+}

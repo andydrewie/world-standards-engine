@@ -1,0 +1,31 @@
+flowchart TB
+    accTitle: Can we advance $40,000?
+    %% title: Can we advance<br/>$40,000?
+    accDescr: The $40,000 request fits the gross limit but leaves cash $5,000 below the reserve. At $35,000, recovery must take ten days or less. One extra cent breaches the reserve. An eleventh day breaks the supply limit.
+    %% topic: Supplier advance
+    cash["Cash<br/>$150,000"]
+    committed["Committed<br/>$40,000"]
+    stress["Stress<br/>$45,000"]
+    reserve["Reserve<br/>$30,000"]
+    room["Available<br/>$35,000"]
+    gross["Gross limit<br/>$100,000"]
+    prior["Outstanding<br/>$60,000"]
+    request["Request<br/>$40,000"]
+    short["Hold<br/>$5,000 short"]
+    cover["8 days’ stock<br/>+ 2 days allowed"]
+    %% amount: Advance in USD
+    %% days: Recovery
+    %% decision: Capital checks
+    fit["$35,000<br/>10 days<br/>Within limits"]
+    cent["$35,000.01<br/>10 days<br/>Reserve breached"]
+    delay["$35,000<br/>11 days<br/>3 days uncovered"]
+    action["Check both cash and recovery.<br/>Payment still needs authorization."]
+    cash --- committed & stress & reserve & room
+    gross --- prior & request
+    room & request --> short
+    short & cover -->|Advance and recovery| fit & cent & delay
+    fit --> action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class room ink
+    classDef risk fill:#ffead4,color:#792e11,stroke:#923f1c
+    class short,cent,delay risk

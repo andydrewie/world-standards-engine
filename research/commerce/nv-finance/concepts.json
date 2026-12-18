@@ -1,0 +1,92 @@
+{
+  "cash": [
+    "us-gaap:CashAndCashEquivalentsAtCarryingValue"
+  ],
+  "marketable": [
+    "nvda:MarketableSecuritiesAndEquitySecuritiesFVNI",
+    "us-gaap:MarketableSecuritiesCurrent"
+  ],
+  "ar": [
+    "us-gaap:AccountsReceivableNetCurrent"
+  ],
+  "inventory": [
+    "us-gaap:InventoryNet"
+  ],
+  "raw": [
+    "us-gaap:InventoryRawMaterials",
+    "us-gaap:InventoryRawMaterialsNetOfReserves"
+  ],
+  "wip": [
+    "us-gaap:InventoryWorkInProcess",
+    "us-gaap:InventoryWorkInProcessNetOfReserves"
+  ],
+  "finished": [
+    "us-gaap:InventoryFinishedGoods",
+    "us-gaap:InventoryFinishedGoodsNetOfReserves"
+  ],
+  "currentAssets": [
+    "us-gaap:AssetsCurrent"
+  ],
+  "currentLiabilities": [
+    "us-gaap:LiabilitiesCurrent"
+  ],
+  "ap": [
+    "us-gaap:AccountsPayableCurrent"
+  ],
+  "excessPurchaseAccrual": [
+    "nvda:ExcessInventoryPurchaseObligationsCurrent"
+  ],
+  "debtCarrying": [
+    "us-gaap:LongTermDebt"
+  ],
+  "allPurchaseObligations": [
+    "us-gaap:PurchaseObligation"
+  ],
+  "prepaidSupplyNoncurrent": [
+    "nvda:PrepaidSupplyAgreementsNoncurrent",
+    "nvda:PrepaidSupplyAndCapacityAgreementsNoncurrent"
+  ],
+  "revenue": [
+    "us-gaap:Revenues"
+  ],
+  "cost": [
+    "us-gaap:CostOfRevenue"
+  ],
+  "grossProfit": [
+    "us-gaap:GrossProfit"
+  ],
+  "operatingIncome": [
+    "us-gaap:OperatingIncomeLoss"
+  ],
+  "operatingCashYTD": [
+    "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+  ],
+  "debtProceedsYTD": [
+    "us-gaap:ProceedsFromDebtNetOfIssuanceCosts"
+  ],
+  "debtRepaidYTD": [
+    "us-gaap:RepaymentsOfDebt"
+  ],
+  "geography": [
+    "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+    "us-gaap:Revenues"
+  ],
+  "shares": [
+    "us-gaap:ConcentrationRiskPercentage1"
+  ],
+  "writeDown": [
+    "us-gaap:InventoryWriteDown"
+  ],
+  "customerAdvanceAddsYTD": [
+    "nvda:ContractWithCustomerLiabilityAdditionsCustomerAdvances"
+  ],
+  "customerAdvanceRevenueYTD": [
+    "nvda:ContractWithCustomerLiabilityRevenueRecognizedFromCustomerAdvances"
+  ],
+  "marketDebt": [
+    "us-gaap:DebtSecuritiesCurrent"
+  ],
+  "marketEquity": [
+    "us-gaap:EquitySecuritiesFvNi"
+  ]
+}

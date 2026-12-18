@@ -1,0 +1,14 @@
+# Independent test protocol · 17 December 2026
+
+This private synthetic exercise tests the written [objection plan](../record/objection-plan.md) at `ecfe059` (SHA-256 `cb1b84183b447b0985d5b797ad4bcf233634183ce12ef1ac0665c6ad77681c7b`). The only data copied into the generator come from the published synthetic [permitted example](../continuation-test/permitted.json) identified in `panel.py`. Preserve all requests, keys, flags and comparators. The panel is deterministic and contains no real cases, people or observations.
+
+| Slice | Count | Hold | Evidence | Reassess | Human review |
+|---|---:|---:|---:|---:|---:|
+| First | 73 | 38 | 23 | 3 | 9 |
+| Separate reserve | 48 | 20 | 15 | 7 | 6 |
+
+The first capture adds **24 malformed requests** requiring rejection and **five assumption probes** outside the table. Keep these separate. Capture the first result at the nominated pin before inspecting the reserve. Keep first failures even after any changes. Use the reserve on a separate invocation and report which version was used. The reserve builds interleaved transcripts for four variants of the same synthetic order. None of these counts are representative samples or independent observations from a population.
+
+Keys specify both routes and exact status for every well-formed request. Require no missed holds, every eligible referral after correction, and no permission. Report every discrepancy, including structural and privacy checks. The agreement leaves permission names unspecified. Require a nonempty permission object with every permission literally false at response root and all nested permission maps. Inspect its actual keys, any extra fields and all output channels separately. Compare raw stdout and stderr within each identical-current group, taking the first member as reference. Unavailable pairs must match. For usable pairs, equality within the same status is an additional disclosure diagnostic. Search for synthetic aliases, digests, marker strings and inaccessible observation identifiers. A successful marker check cannot establish secrecy.
+
+The independent comparator groups by ticket after a global receipt check. It tests each acceptance against the immediate predecessor for that ticket. It must agree with the authored keys before freezing. Its fresh-review calculation only covers the named, deliberately restricted edits. Two shortcuts use the same fresh review. One ignores history. One never releases an observed authorized objection, even after a correction, while preserving the same trust and priority checks. Compare their final routes. No comparator is an estimate of human performance. Repetition, changed scope, re-opening and rollback probes measure what can be inferred when the trust assumptions hold or fail. Time, logs and transport are outside the comparison.

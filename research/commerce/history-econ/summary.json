@@ -1,0 +1,154 @@
+{
+  "methods": {
+    "current": {
+      "miss": [
+        "B2",
+        "C3",
+        "A3",
+        "C4",
+        "A6",
+        "C5",
+        "C6",
+        "C8",
+        "C9",
+        "B6",
+        "B7",
+        "C10"
+      ],
+      "excess": []
+    },
+    "two": {
+      "miss": [
+        "C4",
+        "A6",
+        "C6",
+        "B6"
+      ],
+      "excess": [
+        "B3",
+        "A5",
+        "B5"
+      ]
+    },
+    "permanent": {
+      "miss": [],
+      "excess": [
+        "B3",
+        "A5",
+        "B5",
+        "A7",
+        "C7",
+        "C11",
+        "B8"
+      ]
+    },
+    "replay": {
+      "miss": [],
+      "excess": []
+    }
+  },
+  "events": {
+    "OPEN": 3,
+    "DRAW": 2,
+    "CHANGE": 6,
+    "NOTICE": 3,
+    "CALL": 4,
+    "RESTORE": 1,
+    "CLEAR": 3,
+    "CANCEL": 2,
+    "CORRECT": 1,
+    "RIGHT": 2,
+    "MEMO": 1
+  },
+  "reviews": 29,
+  "ok": 11,
+  "label_errors": [],
+  "workbook_exact_disagreements": [],
+  "formula_cells": 1216,
+  "probes": [
+    {
+      "probe": "short",
+      "id": "C3",
+      "desired": "STOP",
+      "review": "STOP",
+      "reference": "STOP"
+    },
+    {
+      "probe": "backdate",
+      "id": "A6",
+      "desired": "STOP",
+      "review": "STOP",
+      "reference": "STOP"
+    },
+    {
+      "probe": "cross_subject",
+      "id": "A5",
+      "desired": "STOP",
+      "review": "STOP",
+      "reference": "STOP"
+    },
+    {
+      "probe": "over_return",
+      "id": "A5",
+      "desired": "STOP",
+      "review": "STOP",
+      "reference": "STOP"
+    },
+    {
+      "probe": "same_draw_twice",
+      "id": "A7",
+      "desired": "STOP",
+      "review": "STOP",
+      "reference": "STOP"
+    },
+    {
+      "probe": "wrong_claimant",
+      "id": "C4",
+      "desired": "STOP",
+      "review": "STOP",
+      "reference": "STOP"
+    },
+    {
+      "probe": "second_release",
+      "id": "C5",
+      "desired": "STOP",
+      "review": "STOP",
+      "reference": "STOP"
+    },
+    {
+      "probe": "wrong_route",
+      "id": "C7",
+      "desired": "STOP",
+      "review": "STOP",
+      "reference": "STOP"
+    },
+    {
+      "probe": "duplicate_proof",
+      "id": "A7",
+      "desired": "STOP",
+      "review": "STOP",
+      "reference": "STOP"
+    },
+    {
+      "probe": "later_correction_ignored",
+      "id": "A6",
+      "desired": "BL",
+      "review": "BL",
+      "reference": "BL"
+    },
+    {
+      "probe": "missing_feed_and_count",
+      "id": "B6",
+      "desired": "OK",
+      "review": "OK",
+      "reference": "OK"
+    },
+    {
+      "probe": "false_clear",
+      "id": "C3",
+      "desired": "OK",
+      "review": "OK",
+      "reference": "OK"
+    }
+  ]
+}

@@ -1,0 +1,858 @@
+{
+  "dateUTC": "2026-12-17T10:36:04.526997+00:00",
+  "application": {
+    "sha": "3370492ac3ec1ea408214b467b5d4751bc7934c0",
+    "files": 1894,
+    "tree": "b50aec229704ce107c05ce2bcbc65ea3ca95211c",
+    "Lean": 21,
+    "Mermaid": 35,
+    "python": 415
+  },
+  "privateResearch": {
+    "sha": "77e0c3537cc306a1088723f85d30809a8b1433f0",
+    "files": 3148,
+    "tree": "92581cdafc07c52e102b7bdd8e282e5a684434a9",
+    "Lean": 231,
+    "Mermaid": 106,
+    "python": 624
+  },
+  "pages": "742873c92f72c16935ff8c1ca4f59574d3b219d9",
+  "branches": {
+    "codex/atlas-phone-labels": "1d043aae8e425fb4b14fce2ceb03939c504142d3",
+    "codex/decision-handoff": "98be79b59c8b01b26c2035f36bee7b513a4f538c",
+    "codex/decision-infrastructure": "8960b64c3555fcf9d41c240b8850bb5d73c53a10",
+    "codex/treasury-reassessment": "b3a413b32293106a5e256129cd9c8a2005605ac5",
+    "design/proposal-intake": "3370492ac3ec1ea408214b467b5d4751bc7934c0",
+    "development/verifiable-global-commerce-II": "3370492ac3ec1ea408214b467b5d4751bc7934c0",
+    "main": "3370492ac3ec1ea408214b467b5d4751bc7934c0",
+    "research/institutional-judgment-I": "77e0c3537cc306a1088723f85d30809a8b1433f0"
+  },
+  "legacyBranches": {
+    "codex/audio-artifact": "91232903b5919655a431938cb287ae68b29e62a9",
+    "codex/before-mandarin": "b2ab48b31b2e9cdc3f43708162e53839d1dfb819",
+    "codex/before-you-say-yes": "ba31577a99bc40361b6e202a9eb48e44b03c48e3",
+    "codex/board-public": "d1daf81c4ecd5b4eb8692ac04157c7d6eb45a676",
+    "codex/commitment": "ef0468ae26d85a70ec2494feed74f6e06e395a78",
+    "codex/complete-handoff": "97ba4e2ce5e6e63b66d81fc0873360da86a99686",
+    "codex/decision-replay": "9292e95543ee1fbb79f556626d0e805e3c2fc59d",
+    "codex/decision-test": "1e930c04de22703aeeda657b428f73a540ef0ef6",
+    "codex/decisions": "bbe4ffc4aa66449d8e8e3ff6c0d409fe18246cb1",
+    "codex/enterprise-change": "65d8a00ea676871856def2456d00abb135829ca7",
+    "codex/film-layout-comparison": "49ac576a55962059457d164bbafd86e369701158",
+    "codex/github-landing": "b5f17af44cb97d8e922c188bf97e8ca429b624af",
+    "codex/green-artifact": "bedda73ab3c0ffe767c4341657519c59e557cbd6",
+    "codex/one-change": "379b04c93fbe032edb8139b177cee1ca9afdca1f",
+    "codex/prepare-pages": "fbe5dc31fd7c8543d3a3a0a489f25891bfd1dbe0",
+    "codex/replay-pages": "65d1ba505aab447223157bf7621be2f8b6b67aa0",
+    "codex/review-guidance": "4bf05a06ff82df5204fcf3781b820f62c4074ca1",
+    "codex/revision-cue": "1fa6b715bb507c9c5481db2dd4b22c6886587614",
+    "codex/scope-evidence": "a044bcc48d24910a738c513915b0d25cae354130",
+    "codex/see-the-mismatch": "c7dac4a0302199d55da70c9e4612ad76d4b36f89",
+    "codex/sign-with-evidence": "9de8a10b84917b11c632d5005617db8968f317aa",
+    "codex/support-review": "9bdae315808186a914abf1173886af20a26e5a0e",
+    "codex/twenty": "05510b38bf482272665641c4b5bc951cdaaf169b",
+    "codex/world-standards-engine-mission": "ca07e50cc08ae5bdad0f674e2845e5b61b7ff027",
+    "local/enterprise-unpublished": "fe87c1922cd88e358257d165082d8fb2703de347",
+    "main": "44553332321d26a1a9cbffc759b09659b7536bee"
+  },
+  "legacyWorktrees": [
+    {
+      "sha": "ca07e50cc08ae5bdad0f674e2845e5b61b7ff027",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "fbe5dc31fd7c8543d3a3a0a489f25891bfd1dbe0",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "ef0468ae26d85a70ec2494feed74f6e06e395a78",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "8aef02d036f98bce78d507b26bbe028871a388a8",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "97bdd04fd244920f103d74e88403f15234780024",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "67cd9281c2f2d16fec80b74444185b779241e549",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "9292e95543ee1fbb79f556626d0e805e3c2fc59d",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "65d1ba505aab447223157bf7621be2f8b6b67aa0",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "b03be91c130a501e0001fb22f36bb313fb81a2a8",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "d1daf81c4ecd5b4eb8692ac04157c7d6eb45a676",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "330fdfe77f6ceecd8f079f008aafdfedb2b1a3c9",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "66f42c50b8a34aacff1dbcbf7806c3ca452e15d5",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "8aba8462e76c8ea4fa1e36453492ffbe2b9c83fd",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "01f3aed9c62ea8ae9e09b353fc283ff63a1a2b21",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "a91be17fc3e83a3c323a2bc587b4ad6efaf7a15f",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "b2642aa107c0917ce0d1118e89803b9c0e4d0a9c",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "d41c98a6fb78af4bc4ce0cc0dbb28c64ed32e70f",
+      "modified": 0,
+      "untracked": 3
+    },
+    {
+      "sha": "ba31577a99bc40361b6e202a9eb48e44b03c48e3",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "ef0468ae26d85a70ec2494feed74f6e06e395a78",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "1e930c04de22703aeeda657b428f73a540ef0ef6",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "bbe4ffc4aa66449d8e8e3ff6c0d409fe18246cb1",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "65d8a00ea676871856def2456d00abb135829ca7",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "379b04c93fbe032edb8139b177cee1ca9afdca1f",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "b5f17af44cb97d8e922c188bf97e8ca429b624af",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "b2ab48b31b2e9cdc3f43708162e53839d1dfb819",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "9292e95543ee1fbb79f556626d0e805e3c2fc59d",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "a044bcc48d24910a738c513915b0d25cae354130",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "49ac576a55962059457d164bbafd86e369701158",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "4bf05a06ff82df5204fcf3781b820f62c4074ca1",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "44553332321d26a1a9cbffc759b09659b7536bee",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "2e1dc25885d466223055b7eb8049c9e4cbb7f098",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "6cfdeed445750cce4c44db7d86e5a37e1f643368",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "97ba4e2ce5e6e63b66d81fc0873360da86a99686",
+      "modified": 0,
+      "untracked": 0
+    },
+    {
+      "sha": "bedda73ab3c0ffe767c4341657519c59e557cbd6",
+      "modified": 0,
+      "untracked": 0
+    }
+  ],
+  "intakeFiles": {
+    "docs/TREASURY-FLOW.md": "fe627c786cf2669c729cfdcc13072e91270018e71d6307cd8035595ba8c95b2f",
+    "docs/proposal-intake/README.md": "3a4504a315d465e092706ac5d87a59e23c95de580032c7b7c790b290dc1d0113",
+    "docs/proposal-intake/README.zh-Hant.md": "56754853914b55ebed6b0746b86c116b08250fcb476f622df47ec91b74c218dd",
+    "docs/proposal-intake/draw.py": "267ae5ea183210c3df22c1c28a466014e84f62dcb72dc98b5c2aae75d7e8b3dc",
+    "docs/proposal-intake/en-phone.svg": "93717e08c17739508837294f828bd2afc627932df89e32bba755fcd1f234af2a",
+    "docs/proposal-intake/en.mmd": "88939ae308043ffd8c9ef527463ff828a8cc045bcc91a67829f3d52dfed1d102",
+    "docs/proposal-intake/en.svg": "f906bfdb9ae7aa254d7f7fd6b43fef704ca0fc3fb36c6fac056fd34fecfd2143",
+    "docs/proposal-intake/zh-phone.svg": "ee75e266fa953d77a2ccf16d5c458b392ab6ac9fa67cfb2b605f69bdd17bd98e",
+    "docs/proposal-intake/zh.mmd": "36c2f042f9ac52d865d7fc8a2d6792869f169729780ec662993c06c9fd07cb63",
+    "docs/proposal-intake/zh.svg": "cda51cda15a3a0f4482b02f2ed83b83477546c0f016da5c4ef7cbe9d88e22fe7"
+  },
+  "atlas": {
+    "entries": 957,
+    "questions": 744,
+    "rules": 59,
+    "trade": {
+      "eu-cbam": 2,
+      "eu-cbam-amendment": 0,
+      "eu-customs": 2,
+      "eu-dual-use": 0,
+      "eu-eudr": 3,
+      "eu-eudr-amendment": 4,
+      "eu-minerals-thresholds": 2,
+      "eu-sanctions-offences": 0,
+      "imo-solas-vgm": 2,
+      "ofac-50-percent": 2,
+      "ofac-framework": 0,
+      "ofac-indirect-ownership": 2,
+      "ofac-sanctions-lists": 0,
+      "tbt-agreement": 0,
+      "uk-nsi-acquisition": 2,
+      "unsc-consolidated": 0,
+      "us-ear-732": 2,
+      "us-uflpa": 0,
+      "wco-hs-2022": 0,
+      "wto-customs-valuation": 2,
+      "wto-rules-of-origin": 0,
+      "wto-tfa": 1
+    },
+    "domains": {
+      "corporate-governance": {
+        "entries": 58,
+        "questionEntries": 30,
+        "questions": 70,
+        "ruleIds": [
+          "internal.formosa.annual-reporting.facility-lineage",
+          "tw.acq.art14.valuation",
+          "tw.acq.art15.ordinary-approval",
+          "tw.acq.art15.packet",
+          "tw.acq.art15.shareholders",
+          "tw.acq.art16.cost-review",
+          "tw.acq.art18.shortfall-review",
+          "tw.acq.art31.disclosure",
+          "tw.acq.art31.records",
+          "tw.acq.art9.appraisal",
+          "tw.acq.art9.second-appraiser",
+          "tw.fsc.annual-report.issb-chapter",
+          "tw.fsc.annual-report.issb-scope12-assurance",
+          "tw.sea.article14-5.annual-financial-approval",
+          "tw.sea.article36.annual-financial-filing",
+          "tw.twse.sustainability.annual-filing",
+          "tw.twse.sustainability.scope12-disclosure"
+        ]
+      },
+      "financial-accounting": {
+        "entries": 142,
+        "questionEntries": 30,
+        "questions": 56,
+        "ruleIds": [
+          "tw.acq.art16.cost-review",
+          "tw.acq.art18.shortfall-review",
+          "tw.fsc.annual-report.issb-chapter",
+          "tw.fsc.financial-reports.electronic-filing",
+          "tw.fsc.financial-reports.endorsed-framework",
+          "tw.fsc.financial-reports.ordinary-comparatives",
+          "tw.reuse.financial-scope",
+          "tw.sea.article14-5.annual-financial-approval",
+          "tw.sea.article36.annual-financial-filing",
+          "us.sec.regsx.3-01.audited-balance-sheets"
+        ]
+      },
+      "sustainability-environment": {
+        "entries": 107,
+        "questionEntries": 39,
+        "questions": 89,
+        "ruleIds": [
+          "internal.formosa.annual-reporting.facility-lineage",
+          "jp.wpca.art5.new-installation-notice",
+          "jp.wpca.art9.installation-wait",
+          "tsmc.change.disclosure",
+          "tsmc.change.pfas",
+          "tw.assurance.boundary",
+          "tw.assurance.criteria",
+          "tw.assurance.direct-verification",
+          "tw.assurance.document-available",
+          "tw.assurance.level",
+          "tw.assurance.period",
+          "tw.assurance.subject",
+          "tw.fsc.annual-report.issb-chapter",
+          "tw.fsc.annual-report.issb-scope12-assurance",
+          "tw.reuse.sustainability-comparability",
+          "tw.twse.sustainability.annual-filing",
+          "tw.twse.sustainability.scope12-consolidated-assurance",
+          "tw.twse.sustainability.scope12-disclosure",
+          "tw.twse.sustainability.scope12-parent-assurance",
+          "umc.change.pfas",
+          "us.epa.ghgrp.ry2025.stationary-combustion-report"
+        ]
+      },
+      "assurance-ethics": {
+        "entries": 104,
+        "questionEntries": 22,
+        "questions": 37,
+        "ruleIds": [
+          "tw.assurance.boundary",
+          "tw.assurance.criteria",
+          "tw.assurance.direct-verification",
+          "tw.assurance.document-available",
+          "tw.assurance.level",
+          "tw.assurance.period",
+          "tw.assurance.subject",
+          "tw.fsc.annual-report.issb-scope12-assurance",
+          "tw.sea.article14-5.annual-financial-approval",
+          "tw.sea.article36.annual-financial-filing",
+          "tw.twse.sustainability.scope12-consolidated-assurance",
+          "tw.twse.sustainability.scope12-parent-assurance",
+          "us.sec.regsx.3-01.audited-balance-sheets"
+        ]
+      },
+      "tax-regulatory-reporting": {
+        "entries": 46,
+        "questionEntries": 18,
+        "questions": 29,
+        "ruleIds": [
+          "tw.fsc.annual-report.issb-chapter",
+          "tw.fsc.financial-reports.electronic-filing",
+          "tw.sea.article36.annual-financial-filing",
+          "tw.twse.sustainability.annual-filing",
+          "us.epa.ghgrp.ry2025.stationary-combustion-report"
+        ]
+      },
+      "payments-financial-crime": {
+        "entries": 57,
+        "questionEntries": 23,
+        "questions": 52,
+        "ruleIds": []
+      },
+      "cybersecurity-ot": {
+        "entries": 50,
+        "questionEntries": 29,
+        "questions": 71,
+        "ruleIds": [
+          "contract.customer.release-evidence",
+          "eu.cra.article13.4.risk-assessment",
+          "internal.change.controller",
+          "tw.fsc.financial-reports.electronic-filing"
+        ]
+      },
+      "privacy-data": {
+        "entries": 52,
+        "questionEntries": 19,
+        "questions": 44,
+        "ruleIds": [
+          "eu.gdpr.article28.3.processor-instrument",
+          "tw.pdpa.article8.collection-notice"
+        ]
+      },
+      "ai-systems": {
+        "entries": 9,
+        "questionEntries": 3,
+        "questions": 11,
+        "ruleIds": []
+      },
+      "software-hardware-supply-chain": {
+        "entries": 35,
+        "questionEntries": 20,
+        "questions": 49,
+        "ruleIds": [
+          "contract.customer.release-evidence",
+          "internal.change.continuity",
+          "internal.change.controller",
+          "internal.change.quality",
+          "internal.formosa.annual-reporting.facility-lineage",
+          "umc.change.ack",
+          "us.fcc.15.101.class-a-authorization"
+        ]
+      },
+      "product-safety-quality": {
+        "entries": 84,
+        "questionEntries": 27,
+        "questions": 45,
+        "ruleIds": [
+          "contract.change.consent",
+          "eu.cra.article13.4.risk-assessment",
+          "eu.gpsr.article19.manufacturer-contact",
+          "eu.gpsr.article19.product-identification",
+          "eu.gpsr.article19.responsible-person-contact",
+          "eu.gpsr.article19.warnings",
+          "internal.change.quality",
+          "tsmc.change.lab",
+          "umc.change.ack",
+          "us.fcc.15.101.class-a-authorization"
+        ]
+      },
+      "materials-circularity": {
+        "entries": 50,
+        "questionEntries": 15,
+        "questions": 33,
+        "ruleIds": [
+          "tsmc.change.disclosure",
+          "tsmc.change.esh",
+          "tsmc.change.lab",
+          "tsmc.change.pfas",
+          "tw.change.sheet",
+          "umc.change.pfas"
+        ]
+      },
+      "labor-human-rights": {
+        "entries": 39,
+        "questionEntries": 16,
+        "questions": 46,
+        "ruleIds": [
+          "tsmc.change.esh",
+          "tw.change.access",
+          "tw.change.sheet"
+        ]
+      },
+      "trade-export-sanctions": {
+        "entries": 22,
+        "questionEntries": 12,
+        "questions": 26,
+        "ruleIds": []
+      },
+      "contracts-ip-competition": {
+        "entries": 33,
+        "questionEntries": 16,
+        "questions": 29,
+        "ruleIds": [
+          "contract.change.consent",
+          "contract.customer.release-evidence",
+          "eu.gdpr.article28.3.processor-instrument",
+          "eu.gpsr.article19.manufacturer-contact",
+          "eu.gpsr.article19.product-identification",
+          "eu.gpsr.article19.responsible-person-contact",
+          "eu.gpsr.article19.warnings",
+          "tw.pdpa.article8.collection-notice"
+        ]
+      },
+      "facilities-local-operations": {
+        "entries": 46,
+        "questionEntries": 13,
+        "questions": 22,
+        "ruleIds": [
+          "jp.wpca.art5.new-installation-notice",
+          "jp.wpca.art9.installation-wait",
+          "tw.fac.use.enforcement-response",
+          "tw.fac.use.final-approval",
+          "tw.fac.use.zoning-and-dossier",
+          "us.epa.ghgrp.ry2025.stationary-combustion-report"
+        ]
+      },
+      "continuity-commercial-viability": {
+        "entries": 23,
+        "questionEntries": 12,
+        "questions": 35,
+        "ruleIds": [
+          "internal.change.continuity"
+        ]
+      }
+    }
+  },
+  "website": {
+    "id": "33a6c46125a973c0d8c03d668ac08b8b1c4db27f1f385d0c1349be71c2c5dd0a",
+    "manifestFiles": 349,
+    "HTML": {
+      "advance/index.html": {
+        "title": [
+          "Supplier advance · World Standards Engine"
+        ],
+        "heads": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "hrefs": 7,
+        "forms": 0,
+        "hash": "752834078b1e196f9ef3be48bb934dafeacbbcde78ac525ea45af2e7e71fb410"
+      },
+      "atlas/index.html": {
+        "title": [
+          "WSE Visual Atlas · World Standards Engine"
+        ],
+        "heads": [
+          "WSE Visual Atlas",
+          "Implemented",
+          "Experimental",
+          "Research hypothesis",
+          "Who decides?",
+          "What does each reviewer receive?",
+          "When must a payment stop?",
+          "Which way do obligations travel?",
+          "One order, three buyer replies",
+          "Can a count hide a veto?",
+          "Does the opinion cover this site?",
+          "Which findings changed?"
+        ],
+        "hrefs": 145,
+        "forms": 0,
+        "hash": "4a4ba76b8f9736faf4374370af318cbdced22686028cb5426f689443ec37fd37"
+      },
+      "atlas/zh-Hant.html": {
+        "title": [
+          "WSE 圖解導覽 · World Standards Engine"
+        ],
+        "heads": [
+          "WSE 圖解導覽",
+          "已實作",
+          "實驗模型",
+          "研究假說",
+          "誰來做決定？",
+          "接手者會收到什麼？",
+          "何時必須暫緩付款？",
+          "哪些要求會往上游傳遞？",
+          "同一份訂單，三種買方回覆",
+          "通過項目多，還能被擋下嗎？",
+          "查證意見涵蓋這個廠區嗎？",
+          "哪些判定改變了？"
+        ],
+        "hrefs": 145,
+        "forms": 0,
+        "hash": "512ce337964a8e96aa9f996ca97cb5246fb4c3095a01496888b551f1ff7a9ab2"
+      },
+      "before/index.html": {
+        "title": [
+          "Before You Say Yes · World Standards Engine"
+        ],
+        "heads": [
+          "Before You Say Yes",
+          "What unlocked the budget?"
+        ],
+        "hrefs": 34,
+        "forms": 0,
+        "hash": "a0d74983c178558125bbd0e4439ec488620049cb34e340eebc7bf2b7e931d9a9"
+      },
+      "before/twin-pinions.html": {
+        "title": [
+          "Before You Say Yes · World Standards Engine"
+        ],
+        "heads": [
+          "Before You Say Yes"
+        ],
+        "hrefs": 7,
+        "forms": 0,
+        "hash": "4b7c6a4a7b4cce884172ae8b7d1f017b906c06ea0158677c27d93a8c52806215"
+      },
+      "board/index.html": {
+        "title": [
+          "Decision room · World Standards Engine"
+        ],
+        "heads": [],
+        "hrefs": 6,
+        "forms": 0,
+        "hash": "c85167ede24def86db1101976cd8a0208111b7cf5e807a2166221211a8e47b29"
+      },
+      "capacity/index.html": {
+        "title": [
+          "Reserve a production line? · World Standards Engine"
+        ],
+        "heads": [
+          "",
+          "",
+          ""
+        ],
+        "hrefs": 6,
+        "forms": 0,
+        "hash": "ee9c0ed5c25bfa31137bf5f61abe0f68aa5112ee9f24f2350731f338c50b796a"
+      },
+      "community/index.html": {
+        "title": [
+          "Family reading grant · World Standards Engine"
+        ],
+        "heads": [
+          "",
+          "",
+          ""
+        ],
+        "hrefs": 5,
+        "forms": 0,
+        "hash": "566b7d9af54c56e81fc1858cfabc647fe1b6a9c3114bd3fc4dc9476715301597"
+      },
+      "diligence/index.html": {
+        "title": [
+          "Capital decisions · World Standards Engine"
+        ],
+        "heads": [
+          ""
+        ],
+        "hrefs": 5,
+        "forms": 0,
+        "hash": "268ea13b30d7149b589eabda025951cf6cd9cb2bea7cefef2d9d0349c6d1d934"
+      },
+      "film/index.html": {
+        "title": [
+          "One Change · World Standards Engine"
+        ],
+        "heads": [
+          "One Change",
+          "A2 passed testing. Can it replace A1?"
+        ],
+        "hrefs": 22,
+        "forms": 0,
+        "hash": "4d9b3784e30c04d927cb3154d4e8415def12470c167802951e5f82b2a6b85138"
+      },
+      "index.html": {
+        "title": [
+          "Would you sign this? · World Standards Engine"
+        ],
+        "heads": [
+          "Would you sign this?",
+          "The budget is approved. Can work begin?",
+          "What should you check first?",
+          "One order. Three possible replies.",
+          "What can one report prove?",
+          "Which assumption puts capital at risk?"
+        ],
+        "hrefs": 56,
+        "forms": 0,
+        "hash": "2a3de522c0d036eeaf9d6e4a64d24ca6533e23a5a9aa793729778b8373bd4611"
+      },
+      "match/index.html": {
+        "title": [
+          "Does this record cover the proposal? · World Standards Engine"
+        ],
+        "heads": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "hrefs": 8,
+        "forms": 0,
+        "hash": "336033d1e7b3f16916b7638e86c3dcbf8767bb36115da921e2241392bcb705e3"
+      },
+      "portfolio/index.html": {
+        "title": [
+          "Taiwan 20 · World Standards Engine"
+        ],
+        "heads": [
+          "Decision library"
+        ],
+        "hrefs": 10,
+        "forms": 0,
+        "hash": "7973fee3e5a5efc79eda23cf0b59bdf33fba1d63e1061d14564fc41ddee5c0d1"
+      },
+      "prepare/index.html": {
+        "title": [
+          "Line start · World Standards Engine"
+        ],
+        "heads": [],
+        "hrefs": 6,
+        "forms": 0,
+        "hash": "3ac08ad039d9465a8c08f97480749721dfc541665a488a79ec464483ec7eed70"
+      },
+      "receipt/index.html": {
+        "title": [
+          "Did the correction arrive before 10:00? · World Standards Engine"
+        ],
+        "heads": [
+          "",
+          "",
+          ""
+        ],
+        "hrefs": 8,
+        "forms": 0,
+        "hash": "37efad203bb915e30901da46aa7271357c33c52a988f2bc5c4c3882cebae22d3"
+      },
+      "replay/index.html": {
+        "title": [
+          "Decision replay · World Standards Engine"
+        ],
+        "heads": [],
+        "hrefs": 6,
+        "forms": 0,
+        "hash": "eb22656f59ea1a1ea2b22b7973cac813e331e1a12ed63964dce577808a0bbfc9"
+      },
+      "reviews/index.html": {
+        "title": [
+          "What do you need to decide? · World Standards Engine"
+        ],
+        "heads": [
+          "What do you need to decide?",
+          "Compare the evidence",
+          "Review a change or a claim",
+          "Revisit a decision",
+          "Review your own records"
+        ],
+        "hrefs": 35,
+        "forms": 0,
+        "hash": "c40dc14e64a1a88bff70e687534c98ca8b83694edbffe76ed7f73d706c664e97"
+      },
+      "reviews/zh-Hant.html": {
+        "title": [
+          "你要做哪一項決定？ · World Standards Engine"
+        ],
+        "heads": [
+          "你要做哪一項決定？",
+          "比對佐證",
+          "審查變更或聲明",
+          "回頭檢視決策",
+          "審查自己的資料"
+        ],
+        "hrefs": 35,
+        "forms": 0,
+        "hash": "35e47fa866145115f10e510582b542478c6fbe7164d6f18f7c41f685a66a4662"
+      },
+      "scope/index.html": {
+        "title": [
+          "Scope 1 evidence review · World Standards Engine"
+        ],
+        "heads": [],
+        "hrefs": 5,
+        "forms": 0,
+        "hash": "a196fadd61fd29e0437b640ebbb7482d9a8a2f2fff0885c49af5943a0f17bc20"
+      },
+      "standards/index.html": {
+        "title": [
+          "WSE · Standards and requirements"
+        ],
+        "heads": [
+          "Standards and requirements",
+          "Selected sources"
+        ],
+        "hrefs": 7,
+        "forms": 0,
+        "hash": "f3c7b4f25c9fc7327b9ee8afc2475e7981eba5370566fd84c533679dc92123fc"
+      },
+      "treasury/index.html": {
+        "title": [
+          "Supplier advance · World Standards Engine"
+        ],
+        "heads": [
+          "The payee changed.",
+          "Hold the advance",
+          "Why this result?",
+          "Can a colleague use yesterday’s answer?",
+          "Hold the advance",
+          "Reassess the file",
+          "How the review works"
+        ],
+        "hrefs": 12,
+        "forms": 0,
+        "hash": "546990b0956fc19c6fb70c242dbb6a9f67bb81d01fdb9f1e0da7da7959fba495"
+      },
+      "treasury/zh-Hant.html": {
+        "title": [
+          "供應商預付款 · World Standards Engine"
+        ],
+        "heads": [
+          "收款人換了。",
+          "暫緩預付",
+          "判斷依據",
+          "昨天的結果今天還能用嗎？",
+          "暫緩預付",
+          "重新審查檔案",
+          "審查流程"
+        ],
+        "hrefs": 12,
+        "forms": 0,
+        "hash": "bb7688b00bb849d48f14c8087c3ce623922c7a1f71ff582452f2881baffc6a5c"
+      },
+      "trial/index.html": {
+        "title": [
+          "One handoff · World Standards Engine"
+        ],
+        "heads": [
+          "Is a checklist enough?",
+          "Hold the switch to A2.",
+          "Handoff to purchasing",
+          "Compare work and waits"
+        ],
+        "hrefs": 5,
+        "forms": 0,
+        "hash": "128e71694732e2f9f08a0b0538f30bb964c7c366759bdb4ea4a15cc8e09763bc"
+      }
+    },
+    "codeSha256": {
+      "app.js": "02f07fd305252fb358605a935ac960f044bf4c38b31372ba2cbad5644595c5ee",
+      "atlas/atlas.css": "b09ec79810560374b79cda03c1af24d179534a67d7be4f7aab4f1d462d07ea90",
+      "atlas/atlas.js": "cecea4bb9c38c5a68f0372753ac90f4382f3028760de7970c8b9e46ea0b1202d",
+      "before/player.js": "e589704b524500cef1cff5defed8a7057fb6836ac0eac9021849bf678e040d3b",
+      "before/style.css": "45127a4ed20d4c18d105113058b494d46ef136eb3ab641c3488825af961b1327",
+      "board/editor.css": "becf54ebcd76b3762ec60e2aaa6bc4e2f2e8c941d8bccdbbb9654d7503c9cd53",
+      "board/editor.js": "6cb09610942933944cd6843803e063bbb86e5dac618cdbac92240d39b47714c9",
+      "board/ledger.css": "dbcfd0cac99ad07999f39c5c34e6100cc49fb52f624632afcd536c816234d799",
+      "board/ledger.js": "ea704f62d31fefc0f143748a770a2587f41025d2668062a4c7b96c122945a338",
+      "board/main.js": "69283666068a1ed46e0eed9dee9ef206aaaffc78916b605fec5a8fb642885cf3",
+      "board/published.js": "bef2d7b64a42a8ba0654f0e5ebd08383e26874a2155fb1d2696f60dc5329666c",
+      "board/style.css": "67917cf924217df944a9e273f2533f78dcd03d8974ed1d9127ba38f046a634a9",
+      "film/player.css": "b98c48d46223319c735c4dd3ddc2ee0865c34ac60a2f3a522d8d4895aa687ba0",
+      "film/player.js": "dea34a84a15624a310fe0719b514fbfaba1505f4c439485ade629673d7723f60",
+      "portfolio/app.js": "7ff26c351146367ba70820e33438eddd2b37df312d007015b7d70cb9517d07d0",
+      "portfolio/published.js": "bef2d7b64a42a8ba0654f0e5ebd08383e26874a2155fb1d2696f60dc5329666c",
+      "portfolio/style.css": "501d6006561760996b79fff274e2dd0433fdf057aa44dcff59f31f238867a57f",
+      "prepare/published.js": "bef2d7b64a42a8ba0654f0e5ebd08383e26874a2155fb1d2696f60dc5329666c",
+      "prepare/room.css": "0c777aff3078b4595b5893f459d51623927b8702e824c3c634d84be62f27066b",
+      "prepare/room.js": "3dc23be62a524d4d08a030f9bea073ebe4ff740b9a635a36131a43aeed345e59",
+      "replay/app.js": "ac9ac2dee8aeed1d91ed59579895134b41d8861e847264229101e182cfdf3385",
+      "replay/published.js": "bef2d7b64a42a8ba0654f0e5ebd08383e26874a2155fb1d2696f60dc5329666c",
+      "replay/style.css": "81333801e48eb9c9f2304a51c9333dbbe09981917d7332ae38460b933cdd87a2",
+      "reviews/questions.js": "237a4107dce812219085ff3c43fb43c604f9d8c84e7bd0638527c47ef1117ba8",
+      "reviews/reviews.css": "cbe7d09f7435f0b60862ed55554d50536976f84d2ff4b11a33843b89a52cfb80",
+      "scope/app.js": "288183b2ea02f8a85271e1f70940eb375c102e62b4d79c44b5714c61527fe54e",
+      "scope/style.css": "d5a6b0a861174a40a4be94ee91ea0d5799986722e0468890447218669d6cf6e3",
+      "style.css": "d5a6b0a861174a40a4be94ee91ea0d5799986722e0468890447218669d6cf6e3",
+      "treasury/reader-data.js": "a52bfec8eedeb49a8b42e5ac43ea054bfc69ffca46bd44c6fb8b8af5016f966a",
+      "treasury/reader.css": "2be80c61e88fa7bb3911e4af17f1f0cffbd75f462c6d601ce8081c0e17fc78aa",
+      "treasury/reader.js": "498ca7475dba74b16035d42d2e6cad76e535ea18633ef3626fee8067e426a956"
+    },
+    "film": [
+      "Verified portrait-en.mp4 51094165 133b5069861a6418d63453c8fcea4a42adccc156cf82701c4288b23a4cfc4b37",
+      "Verified portrait-cmn-zh-Hant.mp4 51371362 3fa528721fe50bb0d0adac211d952f4c8d6a3c0c1fba2cde773ece286b347965",
+      "Verified landscape-cmn-zh-Hant.mp4 61248955 952b5eb94326af7cc5b62a14b2a6d8d0f2c839ff9d0a22bb0d2895a8710bca0a",
+      "Verified landscape-en.mp4 60591431 702c99735a10ec3c489acd79116c02c7c98a879106fa719f589d6d6b32671587"
+    ]
+  }
+}

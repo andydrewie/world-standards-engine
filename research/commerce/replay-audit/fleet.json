@@ -1,0 +1,48 @@
+{
+  "acquisition": "2026-12-17. HTTPS GET of each language edition explicitly linked by NVIDIA's English article (CT-NPROD). Both returned 200 twice. First and second bodies matched. No login. Times are article metadata. The later stamp dates the edition used for wording.",
+  "rights": "NVIDIA developer articles. Public reading only. This register includes locators, derived hashes and paraphrases. No redistribution of the original pages.",
+  "projection": "Decode UTF-8. Number all HTML p elements in document order from 1. Join each element's descendant text fragments with single spaces, collapse Unicode whitespace and trim. SHA-256 of UTF-8 paragraphs. Neither navigation nor the timestamp of the enclosing page is itself an assurance record.",
+  "paragraphs": {
+    "4": "Opening description of agent-based monitoring and general availability.",
+    "20": "Attributed Lambda comment on visibility across Blackwell and Hopper. A quote in the vendor's article supplies no independent fleet audit.",
+    "23": "Closing access paragraph. Free use for data center GPU owners, operators and cloud tenants. Support lists Vera Rubin, Blackwell and Hopper. Attestation limited to Vera Rubin and Blackwell."
+  },
+  "sources": [
+    {
+      "id": "RA-KR",
+      "issuer": "NVIDIA Technical Blog",
+      "title": "실시간 GPU 플릿 가시성과 최적화를 위한 NVIDIA Fleet Intelligence 소개",
+      "url": "https://developer.nvidia.com/ko-kr/blog/introducing-nvidia-fleet-intelligence-for-real-time-gpu-fleet-visibility-and-optimization/",
+      "published": "2026-05-19T05:42:08+00:00",
+      "modified": "2026-05-22T04:41:09+00:00",
+      "known": "2026-05-22",
+      "firstRead": "2026-12-17T13:41:06.987269Z",
+      "checked": "2026-12-17T13:41:40.539394Z",
+      "bytes": 224607,
+      "sha256": "1cc0dd064f35bb34d5b9844852ae47fa40d4ec62872cbbaf1946228acbe268fa",
+      "p": {
+        "4": "db7d3c7367d00629bf104d902d0b9df887fbdbaa1e1341cbce76493236ddcfa5",
+        "20": "6afc20c1ad836c3aa196fd61a870b0bdc3d12765474669e3636eb93f3c8817ee",
+        "23": "238f5fe984b844386f24f285555c9c54e87ba2a9076f31b3b1d8c0f10c4223ed"
+      }
+    },
+    {
+      "id": "RA-CN",
+      "issuer": "NVIDIA 技术博客",
+      "title": "隆重推出 NVIDIA Fleet Intelligence，实现实时 GPU 车队可视化和优化",
+      "url": "https://developer.nvidia.cn/blog/introducing-nvidia-fleet-intelligence-for-real-time-gpu-fleet-visibility-and-optimization/",
+      "published": "2026-05-11T12:44:27+00:00",
+      "modified": "2026-06-04T05:34:42+00:00",
+      "known": "2026-06-04",
+      "firstRead": "2026-12-17T13:41:10.585528Z",
+      "checked": "2026-12-17T13:41:41.587080Z",
+      "bytes": 149976,
+      "sha256": "4f08fee4d90eed1ab98c3505b95fa199fb3d3688bd49c581228138d8b1b93afc",
+      "p": {
+        "4": "ad08ff0278a3e3910d7f0e89f5f9507eeda10290510799437150c27cfb68f061",
+        "20": "6ae26d85feb2edf1dae85ded4a69248b06c31e8d00fb321772ad359c5d4d9a4e",
+        "23": "1cf6278a65915fa7a25aa4fca2ee305bf392d5ff10d0452ea47b9140bab97ce6"
+      }
+    }
+  ]
+}

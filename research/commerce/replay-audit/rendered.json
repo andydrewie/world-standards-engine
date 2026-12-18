@@ -1,0 +1,99 @@
+{
+  "first": {
+    "revision": "e0a6c6dbb558d0ea28b8c0a62f37415a2dab49ca",
+    "chromium": "156.0.8078.79",
+    "captures": 56,
+    "normalizedSha256": {
+      "en": "e5875711e1040f4d57ae870157c9c91aac3b543afcc02f9bb3ff2f9ab1efe55b",
+      "zh": "d7edbd3bb3e98959e1648f6379460a9614a57c390390e50f797c73dc4073430b"
+    },
+    "findings": {
+      "future-count": {
+        "en": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "zh": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "future-comparison": {
+        "en": [
+          2,
+          9
+        ],
+        "zh": [
+          2,
+          9
+        ]
+      },
+      "mixed-units": {
+        "en": [
+          9
+        ]
+      },
+      "relative-date": {
+        "en": [
+          11,
+          12
+        ],
+        "zh": [
+          11,
+          12
+        ]
+      },
+      "issuer-as-recipient": {
+        "zh": [
+          7
+        ]
+      },
+      "untranslated-unit": {
+        "zh": [
+          9
+        ]
+      }
+    }
+  },
+  "second": {
+    "revision": "c486a8ef3fda762cb765d35325410d5973387d6c",
+    "chromium": "156.0.8078.79",
+    "captures": 56,
+    "normalizedSha256": {
+      "en": "0fa097c3320a8263b2d7add87a5d8e8e73c483cdfe39094980916b14bfed66b0",
+      "zh": "2b5a1f9441730ce06b4d92d31f199b688eae4f16ea9c8c19525aa0894011c8f0"
+    },
+    "findings": {
+      "issuer-as-recipient": {
+        "zh": [
+          7
+        ]
+      },
+      "untranslated-unit": {
+        "zh": [
+          9
+        ]
+      }
+    }
+  },
+  "integrated": {
+    "revision": "d54757a28d6c9746e0cb46a71be182105934143a",
+    "chromium": "156.0.8078.79",
+    "captures": 100,
+    "normalizedSha256": {
+      "en": "e03eba841f10b96c71cee08d1b2be47e922f936a27140169e8d73d41bc8780c2",
+      "en-time": "53e23c37b95cf6c339be45a2259c10709b892f8dff8e0b1348d83da449c228b9",
+      "zh": "f292903049258998442b3dbfcb0185c3c1a0aa40895b0d1507fe99dc3d24bdae",
+      "zh-time": "694f2ddba6441f00910a2f0d157ac5c7b81370dc513bc96efe12336e5a911474"
+    },
+    "findings": {}
+  }
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "runnerSha256": "8f759a3e9f4045896ea929503192d72b4818c780bba0216c83f07d795e8d58b0",
+    "targetCommit": "be3813ad444de0483f3066a72d39d33235e258f0",
+    "evaluations": 0,
+    "error": "FileNotFoundError at package import, missing schemas/records-v1.json",
+    "correction": "Extract both frozen schema JSON files in the temporary tree as well as the frozen Python package. No change to cases, policy, candidate or answers."
+  },
+  {
+    "runnerSha256": "d61745421760ff4a83af2ce97acc4c7179cdad9cdab3149a03125456f63c848d",
+    "targetCommit": "be3813ad444de0483f3066a72d39d33235e258f0",
+    "evaluations": 0,
+    "error": "ModuleNotFoundError at package import, missing adapters",
+    "correction": "Extract frozen adapter package as a dependency. No change to cases, policy, candidate or answers."
+  }
+]

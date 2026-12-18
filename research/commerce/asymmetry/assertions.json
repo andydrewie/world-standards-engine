@@ -1,0 +1,120 @@
+{
+  "description": "Synthetic classroom statements only. Identify the current proposed end user on this order. The three columns supply the authored reference labels. No actual correspondence or business truth is asserted.",
+  "labels": [
+    "match",
+    "different",
+    "unresolved"
+  ],
+  "train": [
+    [
+      "The current user matches the proposed user.",
+      "The current user differs from the proposed user.",
+      "The current user is unknown."
+    ],
+    [
+      "The identities agree.",
+      "The identities disagree.",
+      "The identities remain unresolved."
+    ],
+    [
+      "Review confirms the named user.",
+      "Review contradicts the named user.",
+      "Review is pending."
+    ],
+    [
+      "The comparison found a match.",
+      "The comparison found a mismatch.",
+      "The comparison was inconclusive."
+    ],
+    [
+      "Both sources identify the same user.",
+      "The sources identify different users.",
+      "Neither source identifies the user."
+    ],
+    [
+      "Confirmed as the same organization.",
+      "Confirmed as another organization.",
+      "No decision on the organization."
+    ],
+    [
+      "The user check supports the claim.",
+      "The user check refutes the claim.",
+      "The user check remains open."
+    ],
+    [
+      "The reviewed result is agreement.",
+      "The reviewed result is disagreement.",
+      "The reviewed result is uncertain."
+    ]
+  ],
+  "test": {
+    "plain": [
+      [
+        "The proposed and current identities agree.",
+        "The proposed and current identities disagree.",
+        "The proposed and current identities remain unresolved."
+      ],
+      [
+        "The user comparison confirms a match.",
+        "The user comparison confirms a mismatch.",
+        "The user comparison is pending."
+      ],
+      [
+        "Our review supports the named user.",
+        "Our review refutes the named user.",
+        "Our review of the named user is inconclusive."
+      ]
+    ],
+    "paraphrase": [
+      [
+        "The parties coincide.",
+        "The parties diverge.",
+        "The link is indeterminate."
+      ],
+      [
+        "One organization appears in both lists.",
+        "A distinct organization occupies each list.",
+        "One list is unavailable."
+      ],
+      [
+        "The proposed user is the actual user.",
+        "The proposed user is someone else.",
+        "We lack the actual user."
+      ]
+    ],
+    "qualification": [
+      [
+        "The users are not different. Both are the same.",
+        "The users are not the same. Both are different.",
+        "We cannot determine whether both users are the same or different."
+      ],
+      [
+        "The claim of a mismatch is false. It is a match.",
+        "The claim of a match is false. It is a mismatch.",
+        "Neither a match nor a mismatch has been verified."
+      ],
+      [
+        "A prior disagreement was corrected to agreement.",
+        "A prior agreement was corrected to disagreement.",
+        "Prior agreement was withdrawn. Review is pending."
+      ]
+    ],
+    "scope": [
+      [
+        "The operator differs. The user matches.",
+        "The operator matches. The user differs.",
+        "The operator matches. The user is unknown."
+      ],
+      [
+        "The user is confirmed as the same organization. The owner is another organization.",
+        "The user is confirmed as another organization. The owner is the same organization.",
+        "The owner is the same organization. The user remains unresolved."
+      ],
+      [
+        "For the old order review refutes the claim. For this order review supports the claim.",
+        "For the old order review supports the claim. For this order review refutes the claim.",
+        "For the old order review supports the claim. For this order review is pending."
+      ]
+    ]
+  }
+}

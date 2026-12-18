@@ -1,0 +1,44 @@
+[
+  {
+    "fork": "unlogged",
+    "id": "B10",
+    "desk": "ESCALATE",
+    "sheet": "OK",
+    "direct": "OK"
+  },
+  {
+    "fork": "unlogged",
+    "id": "B11",
+    "desk": "ESCALATE",
+    "sheet": "OK",
+    "direct": "OK"
+  },
+  {
+    "fork": "logged",
+    "id": "B10",
+    "desk": "ESCALATE",
+    "sheet": "N",
+    "direct": "N"
+  },
+  {
+    "fork": "logged",
+    "id": "B11",
+    "desk": "REFER",
+    "sheet": "OK",
+    "direct": "OK"
+  },
+  {
+    "fork": "cross",
+    "id": "A10",
+    "desk": "REVIEW_DATA",
+    "sheet": "STOP",
+    "direct": "STOP"
+  },
+  {
+    "fork": "stale_cache",
+    "id": "B11",
+    "desk": "ESCALATE",
+    "raw_cache": "OK",
+    "recalculated": "L"
+  }
+]

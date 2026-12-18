@@ -1,0 +1,10 @@
+id,document_mwh,assigned_here,assigned_elsewhere,unique_rate,retired_for_claimant,period_match,market_match,permission,expected,design
+I01,100,100,0,yes,yes,yes,yes,yes,passes-screen,Complete toy claim
+I02,100,100,100,yes,yes,yes,yes,yes,conflict,Same entitlement fully claimed by two parties
+I03,100,100,0,yes,no,yes,yes,yes,conflict,Issued but not retired for this claimant
+I04,100,100,0,yes,yes,no,yes,yes,conflict,Vintage outside the stipulated period
+I05,100,100,0,yes,yes,yes,no,yes,conflict,Outside the stipulated market
+I06,100,100,,yes,yes,yes,yes,yes,open,No view of competing allocation
+I07,100,100,0,yes,yes,yes,yes,no,open,No access to underlying claim
+I08,100,100,0,no,yes,yes,yes,yes,conflict,Same attribute transferred twice
+I09,100,60,40,yes,yes,yes,yes,yes,passes-screen,Disjoint portions of a divisible instrument

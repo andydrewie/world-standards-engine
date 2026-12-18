@@ -1,0 +1,570 @@
+{
+  "additional": {
+    "alternativeDelivery": {
+      "A": {
+        "changedIssues": [],
+        "changedRoutes": [],
+        "identicalIncludingVisible": 81,
+        "transitions": {
+          "hold-proposal => hold-proposal": 27,
+          "human-review => human-review": 26,
+          "seek-evidence => seek-evidence": 28
+        }
+      },
+      "C": {
+        "changedIssues": [],
+        "changedRoutes": [],
+        "identicalIncludingVisible": 81,
+        "transitions": {
+          "hold-proposal => hold-proposal": 27,
+          "human-review => human-review": 26,
+          "seek-evidence => seek-evidence": 28
+        }
+      }
+    },
+    "groupsWithModifiedChannel": {
+      "A-input": 43,
+      "A-visible": 33,
+      "C-input": 34,
+      "C-visible": 20
+    },
+    "networkDelay": [
+      {
+        "calendarDays": 0,
+        "changedIssuesVsC": [
+          7,
+          15,
+          52,
+          55,
+          56,
+          60,
+          61,
+          62,
+          70,
+          74,
+          76,
+          81
+        ],
+        "changedRoutesVsC": [
+          7,
+          15,
+          52,
+          55,
+          60,
+          61,
+          62,
+          70,
+          76,
+          81
+        ],
+        "changedRoutesVsD": [],
+        "firstJuneDayOfHold": 4,
+        "marginDays": 4
+      },
+      {
+        "calendarDays": 1,
+        "changedIssuesVsC": [
+          7,
+          15,
+          52,
+          56,
+          61,
+          62,
+          70,
+          74,
+          76
+        ],
+        "changedRoutesVsC": [
+          7,
+          15,
+          52,
+          61,
+          62,
+          70,
+          76
+        ],
+        "changedRoutesVsD": [
+          55,
+          60,
+          81
+        ],
+        "firstJuneDayOfHold": 5,
+        "marginDays": 3
+      },
+      {
+        "calendarDays": 2,
+        "changedIssuesVsC": [
+          7,
+          15,
+          52,
+          56,
+          62,
+          70,
+          74,
+          76
+        ],
+        "changedRoutesVsC": [
+          7,
+          15,
+          52,
+          62,
+          70,
+          76
+        ],
+        "changedRoutesVsD": [
+          55,
+          60,
+          61,
+          81
+        ],
+        "firstJuneDayOfHold": 6,
+        "marginDays": 2
+      },
+      {
+        "calendarDays": 3,
+        "changedIssuesVsC": [
+          7,
+          15,
+          52,
+          56,
+          70,
+          74,
+          76
+        ],
+        "changedRoutesVsC": [
+          7,
+          15,
+          52,
+          70,
+          76
+        ],
+        "changedRoutesVsD": [
+          55,
+          60,
+          61,
+          62,
+          81
+        ],
+        "firstJuneDayOfHold": 7,
+        "marginDays": 1
+      },
+      {
+        "calendarDays": 4,
+        "changedIssuesVsC": [
+          7,
+          15,
+          52,
+          56,
+          70,
+          74,
+          76
+        ],
+        "changedRoutesVsC": [
+          7,
+          15,
+          52,
+          70,
+          76
+        ],
+        "changedRoutesVsD": [
+          55,
+          60,
+          61,
+          62,
+          81
+        ],
+        "firstJuneDayOfHold": 7,
+        "marginDays": 1
+      },
+      {
+        "calendarDays": 5,
+        "changedIssuesVsC": [
+          7,
+          15,
+          52,
+          56,
+          70,
+          74,
+          76
+        ],
+        "changedRoutesVsC": [
+          7,
+          15,
+          52,
+          70,
+          76
+        ],
+        "changedRoutesVsD": [
+          55,
+          60,
+          61,
+          62,
+          81
+        ],
+        "firstJuneDayOfHold": 7,
+        "marginDays": 1
+      },
+      {
+        "calendarDays": 7,
+        "changedIssuesVsC": [],
+        "changedRoutesVsC": [],
+        "changedRoutesVsD": [
+          7,
+          15,
+          52,
+          55,
+          60,
+          61,
+          62,
+          70,
+          76,
+          81
+        ],
+        "firstJuneDayOfHold": 7,
+        "marginDays": 1
+      }
+    ],
+    "representation": {
+      "hidden-original": {
+        "blocking": [],
+        "handoff": "human-review",
+        "inputSha256": "64b50df6cd646aa4db1ffb1bad252a6dfe821949877ac07368c9696483c3bf6f",
+        "open": []
+      },
+      "request-as-prohibition": {
+        "blocking": [
+          "restriction"
+        ],
+        "handoff": "hold-proposal",
+        "inputSha256": "f91e188854a262ac58900d3bb3986685f5ee6cb747b9d879d1f4e3b01a9de2ac",
+        "open": []
+      },
+      "request-flag": {
+        "blocking": [],
+        "handoff": "seek-evidence",
+        "inputSha256": "e3fb0d734f567f8abe1808537fca54fb2cf7949f1d4c7a5a12b2019a9c6def4e",
+        "open": [
+          "alert"
+        ]
+      },
+      "reviews-known-on-second": {
+        "blocking": [],
+        "handoff": "seek-evidence",
+        "inputSha256": "b47d323275a951c7c7b7f82347fad34a7c791ad505beddd5364acecc32926d4f",
+        "open": [
+          "permission",
+          "restriction"
+        ]
+      },
+      "reviews-received-on-seventh": {
+        "blocking": [],
+        "handoff": "human-review",
+        "inputSha256": "79ee2f99bfe1daf3fbf0cf4dba85d14ec358923b9fe7e26418dc5d78513073bc",
+        "open": []
+      },
+      "reviews-same-day": {
+        "blocking": [],
+        "handoff": "human-review",
+        "inputSha256": "0db4176864a6a39db95e7f595f599827ecb07c6cd76a7956a0c8cd0bee68060e",
+        "open": []
+      },
+      "shared-original": {
+        "blocking": [],
+        "handoff": "seek-evidence",
+        "inputSha256": "49e0f39ee5ef85f94e52f0cbc90b728ba6fe93b15c70594ecb27a674c8590d4d",
+        "open": [
+          "site"
+        ]
+      }
+    }
+  },
+  "base": {
+    "deck.py": "fc2b99f5bb0531dae1b277a5891a9d5d1fc7a0b527389f8e64e18a88c113c441",
+    "design.md": "6a77c64fbf665f84f849b6db7d09bedb9c963c8933d09b2347e99adbb85cf4aa",
+    "first.json.xz": "736394b3b7d5ea85624fa3f97600b35021957c097bba8a6538c3f77999122897",
+    "key.tsv": "16657c8c91a79bae84b21574bee74d9dd32411523e90a179fcabcf233b12ef1e",
+    "study-lock.json": "38a72dec631782b66f3d7bba9c3330fb9b6191e5962614417ca700d9d1fd8c0e",
+    "worksheet.json.xz": "b5567a5330f96a2905ce176324cead6e34f6af9315a826171af7975476ac2fa3",
+    "worksheet.py": "a3b5fe2aaa3b9419edfa70b8a492aa58e698b894a27d99ecbce36e3d16986d66"
+  },
+  "edition": "nvidia-critique-pairs/1",
+  "methodAtTest": "0ac8547b8afd23f59b7bf3b311ff2cde1cb0b7b7cdf74b07d6ac26cf6757d7c7",
+  "original": {
+    "AC": {
+      "changedIssues": [
+        3,
+        13,
+        21,
+        24,
+        42,
+        49,
+        50,
+        56,
+        63,
+        64,
+        71,
+        72,
+        75,
+        76,
+        79,
+        80,
+        81
+      ],
+      "changedRoutes": [
+        3,
+        13,
+        21,
+        24,
+        49,
+        50,
+        63,
+        64,
+        71,
+        72
+      ],
+      "identicalIncludingVisible": 58,
+      "issueChanges": 17,
+      "routeChanges": 10,
+      "transitions": {
+        "hold-proposal => hold-proposal": 16,
+        "human-review => hold-proposal": 3,
+        "human-review => human-review": 21,
+        "seek-evidence => hold-proposal": 3,
+        "seek-evidence => human-review": 4,
+        "seek-evidence => seek-evidence": 34
+      }
+    },
+    "AD": {
+      "changedIssues": [
+        3,
+        7,
+        13,
+        15,
+        21,
+        24,
+        42,
+        49,
+        50,
+        52,
+        55,
+        56,
+        60,
+        61,
+        62,
+        63,
+        64,
+        70,
+        71,
+        72,
+        74,
+        75,
+        76,
+        79,
+        80,
+        81
+      ],
+      "changedRoutes": [
+        3,
+        7,
+        13,
+        15,
+        21,
+        24,
+        49,
+        50,
+        52,
+        55,
+        60,
+        61,
+        62,
+        63,
+        64,
+        70,
+        71,
+        72,
+        76,
+        81
+      ],
+      "identicalIncludingVisible": 48,
+      "issueChanges": 26,
+      "routeChanges": 20,
+      "transitions": {
+        "hold-proposal => hold-proposal": 16,
+        "human-review => hold-proposal": 7,
+        "human-review => human-review": 17,
+        "seek-evidence => hold-proposal": 4,
+        "seek-evidence => human-review": 9,
+        "seek-evidence => seek-evidence": 28
+      }
+    },
+    "BA": {
+      "changedIssues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81
+      ],
+      "changedRoutes": [
+        1,
+        2,
+        5,
+        7,
+        9,
+        10,
+        11,
+        22,
+        24,
+        25,
+        27,
+        29,
+        31,
+        33,
+        38,
+        40,
+        42,
+        43,
+        46,
+        47,
+        48,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        77
+      ],
+      "identicalIncludingVisible": 2,
+      "issueChanges": 79,
+      "routeChanges": 34,
+      "transitions": {
+        "hold-proposal => hold-proposal": 6,
+        "seek-evidence => hold-proposal": 10,
+        "seek-evidence => human-review": 24,
+        "seek-evidence => seek-evidence": 41
+      }
+    },
+    "CD": {
+      "changedIssues": [
+        7,
+        15,
+        52,
+        55,
+        56,
+        60,
+        61,
+        62,
+        70,
+        74,
+        76,
+        81
+      ],
+      "changedRoutes": [
+        7,
+        15,
+        52,
+        55,
+        60,
+        61,
+        62,
+        70,
+        76,
+        81
+      ],
+      "identicalIncludingVisible": 61,
+      "issueChanges": 12,
+      "routeChanges": 10,
+      "transitions": {
+        "hold-proposal => hold-proposal": 22,
+        "human-review => hold-proposal": 4,
+        "human-review => human-review": 21,
+        "seek-evidence => hold-proposal": 1,
+        "seek-evidence => human-review": 5,
+        "seek-evidence => seek-evidence": 28
+      }
+    }
+  },
+  "validComparisons": 324,
+  "validGroups": 81
+}

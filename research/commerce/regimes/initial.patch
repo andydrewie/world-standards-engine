@@ -1,0 +1,34 @@
+--- regulation.py
++++ regulation.py
+@@ -19 +18,0 @@
+-_EDITIONS = (_START, _REMOTE, "2026-11-20", "2026-12-10", _END)
+@@ -40 +38,0 @@
+-    "For a physical U.S. export requiring a license application check EEI filing under 15 CFR §758.1(b)(2) regardless of value.",
+@@ -103,2 +101,2 @@
+-    if target in seeds or len(seeds) != len(blocked):
+-        raise ValueError("blocked owners must be distinct from each other and from the target")
++    if len(seeds) != len(blocked):
++        raise ValueError("duplicate blocked owner")
+@@ -221 +219 @@
+-    profile = max((d for d in _EDITIONS if d <= min(action, knowledge)), default=None)
++    profile = max((d for d in (_START, _REMOTE, _END) if d <= min(action, knowledge)), default=None)
+@@ -256,12 +254,4 @@
+-    flags = "supported" if f["flagsResolved"] is True else "open"
+-    flag_reason = ("No unresolved general red flags were reported." if flags == "supported" else
+-                   "Resolve the reported or unverified red flags before relying on the file.")
+-    center_review = scoped and post and f["dataCenter"] is True
+-    if center_review and f["kycVerified"] is not True:
+-        # The special presumption and our firm's documentation rule are distinct
+-        # from the separate question whether the underlying use has a license.
+-        flags = "block" if f["kycVerified"] is False else "open"
+-        flag_reason = ("The buyer stops on unresolved foreign data-center refusal or insufficient diligence."
+-                       if flags == "block" else "Obtain the foreign data center's diligence record.")
+-    add("ear.flags", flags, "ear732 ear772" + (" ear74424" if center_review else ""),
+-        (*_ITEM_FIELDS, "flagsResolved", "dataCenter", "kycVerified"), flag_reason,
++    flags = f["flagsResolved"] is True
++    add("ear.flags", "supported" if flags else "open", "ear732 ear772", ("flagsResolved",),
++        "No unresolved general red flags were reported." if flags else
++        "Resolve the reported or unverified red flags before relying on the file.",
+@@ -371,2 +360,0 @@
+-        if not dated:
+-            return "open"

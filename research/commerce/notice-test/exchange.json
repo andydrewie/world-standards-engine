@@ -1,0 +1,127 @@
+{
+  "original": {
+    "cases": 21,
+    "commit": "568502e49b9fcd309229352c80106e9091b6f427",
+    "crossScopeDeadline": {
+      "accepted": 10,
+      "attempts": 32,
+      "pairs": [
+        [
+          "asserted",
+          "merchant-hold"
+        ],
+        [
+          "complete",
+          "merchant-hold"
+        ],
+        [
+          "hidden",
+          "merchant-hold"
+        ],
+        [
+          "hidden-withdrawal",
+          "merchant-hold"
+        ],
+        [
+          "merchant-hold",
+          "asserted"
+        ],
+        [
+          "merchant-hold",
+          "complete"
+        ],
+        [
+          "merchant-hold",
+          "hidden"
+        ],
+        [
+          "merchant-hold",
+          "hidden-withdrawal"
+        ],
+        [
+          "merchant-hold",
+          "withdrawn"
+        ],
+        [
+          "withdrawn",
+          "merchant-hold"
+        ]
+      ]
+    },
+    "distinctScopes": 2,
+    "matrix": [
+      {
+        "accepted": 13,
+        "attempts": 13,
+        "fromCase": "complete",
+        "priorAccepted": null,
+        "toCase": "complete"
+      },
+      {
+        "accepted": 13,
+        "attempts": 13,
+        "fromCase": "complete",
+        "priorAccepted": null,
+        "toCase": "merchant-hold"
+      },
+      {
+        "accepted": 13,
+        "attempts": 13,
+        "fromCase": "merchant-hold",
+        "priorAccepted": null,
+        "toCase": "complete"
+      },
+      {
+        "accepted": 13,
+        "attempts": 13,
+        "fromCase": "merchant-hold",
+        "priorAccepted": null,
+        "toCase": "merchant-hold"
+      }
+    ],
+    "rebuiltPublicFieldsAccepted": true,
+    "repeatedAcrossScopes": 1
+  },
+  "repaired": {
+    "cases": 21,
+    "commit": "ab28b266e1ac9a08bee7b8fa5c4e33e8e6d9d881",
+    "crossScopeDeadline": {
+      "accepted": 0,
+      "attempts": 32,
+      "pairs": []
+    },
+    "distinctScopes": 2,
+    "matrix": [
+      {
+        "accepted": 13,
+        "attempts": 13,
+        "fromCase": "complete",
+        "priorAccepted": 0,
+        "toCase": "complete"
+      },
+      {
+        "accepted": 0,
+        "attempts": 13,
+        "fromCase": "complete",
+        "priorAccepted": 0,
+        "toCase": "merchant-hold"
+      },
+      {
+        "accepted": 0,
+        "attempts": 13,
+        "fromCase": "merchant-hold",
+        "priorAccepted": 0,
+        "toCase": "complete"
+      },
+      {
+        "accepted": 13,
+        "attempts": 13,
+        "fromCase": "merchant-hold",
+        "priorAccepted": 0,
+        "toCase": "merchant-hold"
+      }
+    ],
+    "rebuiltPublicFieldsAccepted": true,
+    "repeatedAcrossScopes": 0
+  }
+}

@@ -1,0 +1,1148 @@
+{
+  "version": "public-inspection/1",
+  "method": "Federal Register public inspection API special filing and PDF update stamps converted to UTC, US Eastern and Taipei. Review day is the Eastern filing date. Verify document and timestamps against the inspection PDF and official text footer, the print edition against its filing footer and the selected words against all three. Publication and commencement use printed terms. Agency and title describe inspection metadata. The print title uses the study citation.",
+  "limits": "These are early review signals only. Later retrieval cannot prove original bytes, earliest availability, access, receipt, knowledge or permission. Inspection copies can change and contain date placeholders. Advertised PDF size differs from retrieved size. Each body is preserved by its own digest. Empty complianceDates means no separate schedule selected. Recheck all changes, savings, transition rules, orders, relief and enforcement. The windows measure calendar dates in the filing jurisdiction, with no inference about time to act.",
+  "normalization": "Raw bodies by SHA-256. Metadata stableSha256 excludes page_views and uses sorted compact UTF-8 JSON. PDFs use pdftotext -raw, NFKC and collapsed whitespace separately by one-based page. Official plain text uses NFKC and collapsed whitespace for the whole document. Starts are zero-based Unicode characters. Date excerpts may cross onto the following normalized page joined by one space. Selected shared fragments only. Last-Modified headers add no proof of first availability.",
+  "records": [
+    {
+      "id": "oct22-rule",
+      "source": "FR22",
+      "documentNumber": "2022-21658",
+      "title": "Additional Export Controls: Certain Advanced Computing and Semiconductor Manufacturing Items; Supercomputer and Semiconductor End Use; Entity List Modification",
+      "publishedTitle": "Implementation of Additional Export Controls: Certain Advanced Computing and Semiconductor Manufacturing Items, Supercomputer and Semiconductor End Use; Entity List Modification",
+      "agency": [
+        "Industry and Security Bureau"
+      ],
+      "filingType": "special",
+      "filedAt": {
+        "utc": "2022-10-07T15:15:00Z",
+        "eastern": "2022-10-07T11:15:00-04:00",
+        "taipei": "2022-10-07T23:15:00+08:00"
+      },
+      "pdfUpdatedAt": {
+        "utc": "2022-10-07T15:15:16Z",
+        "eastern": "2022-10-07T11:15:16-04:00",
+        "taipei": "2022-10-07T23:15:16+08:00"
+      },
+      "initialReviewDay": "2022-10-07",
+      "publicationDate": "2022-10-13",
+      "effectiveDates": [
+        {
+          "date": "2022-10-07",
+          "scope": "Instructions 7, 9, 11, 17 and 25",
+          "scopeZh": "修訂指示第 7、9、11、17、25 項"
+        },
+        {
+          "date": "2022-10-12",
+          "scope": "Instruction 15",
+          "scopeZh": "修訂指示第 15 項"
+        },
+        {
+          "date": "2022-10-21",
+          "scope": "Instructions 2, 3, 5, 8, 12, 14, 16, 18, 19, 21, 23 and 26",
+          "scopeZh": "修訂指示第 2、3、5、8、12、14、16、18、19、21、23、26 項"
+        }
+      ],
+      "complianceDates": [],
+      "calendarDaysToPrint": 6,
+      "earlySignal": "Identify the affected chips, systems and equipment and separate the instructions by date.",
+      "earlySignalZh": "辨別受影響的晶片、系統和設備，逐項核對日期。",
+      "limit": "A filing is a possible review signal. Establish actual access, applicable text and timing independently.",
+      "limitZh": "送交公開檢閱只提示可啟動審查，仍須另查實際取得時間、適用條文及生效時點。",
+      "metadata": {
+        "url": "https://www.federalregister.gov/api/v1/public-inspection-documents/2022-21658.json",
+        "bytes": 1690,
+        "sha256": "514e61d9d25150ba6f3b20cf8bf1ec22389c68d5bbe40251526c1437e14465ff",
+        "retrievedUtc": "2026-12-17T17:08:57.665011Z",
+        "lastModified": null,
+        "stableSha256": "cee7b6f1d772e65151af33bde3464abcf627868542d8b9e4bbb9b176171061d9"
+      },
+      "inspection": {
+        "url": "https://public-inspection.federalregister.gov/2022-21658.pdf",
+        "bytes": 543822,
+        "sha256": "3cd4f3f355f26a45b131c4d91209799d204f120c2394b17777b40196596a948c",
+        "retrievedUtc": "2026-12-17T17:10:10.196599Z",
+        "lastModified": "Fri, 07 Oct 2022 15:15:18 GMT",
+        "advertisedBytes": 395309,
+        "sameAdvertisedLength": false,
+        "pages": 139
+      },
+      "rawText": {
+        "url": "https://www.federalregister.gov/public-inspection/raw_text/202/221/658.txt",
+        "bytes": 194453,
+        "sha256": "de8c971c28da3f9354c6c4653550eaac314e101d2604ec66809be1fed487b667",
+        "retrievedUtc": "2026-12-17T17:10:10.555356Z",
+        "lastModified": "Fri, 07 Oct 2022 15:15:16 GMT"
+      },
+      "published": {
+        "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/pdf/2022-21658.pdf",
+        "sha256": "a4d622d8c5578b38b8e2bedbcb9442d6f22385f91cdeeb373d46a299a8b8c52b",
+        "bytes": 579311,
+        "pages": 30,
+        "registerAcquiredUtc": "2026-12-17T10:30:56Z"
+      },
+      "comparison": {
+        "locator": "87 FR 62186–87, summary and DATES (a)–(c)",
+        "stampMatches": true,
+        "commonFragments": [
+          {
+            "inspectionPage": 1,
+            "inspectionStart": 601,
+            "publishedPage": 1,
+            "publishedStart": 672,
+            "rawTextStart": 601,
+            "chars": 110,
+            "sha256": "8b44f8f51c0024b5ff2608574c4852a403768a4a195cb0334476fff887810389"
+          },
+          {
+            "inspectionPage": 2,
+            "inspectionStart": 311,
+            "publishedPage": 1,
+            "publishedStart": 1883,
+            "rawTextStart": 1805,
+            "chars": 59,
+            "sha256": "cf20387b5013f4c567a6d361195aec8c9e666c59f2e6e17ea24ee288c5e71a61"
+          }
+        ],
+        "inspectionDates": {
+          "page": 2,
+          "start": 141,
+          "chars": 564,
+          "sha256": "9628835eba21b48229355c108e32538cc41d7dbf42593f6f6f07d59df0bc33ac",
+          "datePlaceholder": false
+        },
+        "publishedDates": {
+          "page": 1,
+          "start": 1713,
+          "chars": 564,
+          "sha256": "9628835eba21b48229355c108e32538cc41d7dbf42593f6f6f07d59df0bc33ac",
+          "datePlaceholder": false
+        }
+      }
+    },
+    {
+      "id": "oct23-rule",
+      "source": "FR23",
+      "documentNumber": "2023-23055",
+      "title": "Implementation of Additional Export Controls: Certain Advanced Computing Items; Supercomputer and Semiconductor End Use; Updates and Corrections",
+      "publishedTitle": "Implementation of Additional Export Controls: Certain Advanced Computing Items; Supercomputer and Semiconductor End Use; Updates and Corrections",
+      "agency": [
+        "Industry and Security Bureau"
+      ],
+      "filingType": "special",
+      "filedAt": {
+        "utc": "2023-10-18T12:45:00Z",
+        "eastern": "2023-10-18T08:45:00-04:00",
+        "taipei": "2023-10-18T20:45:00+08:00"
+      },
+      "pdfUpdatedAt": {
+        "utc": "2023-10-18T12:46:18Z",
+        "eastern": "2023-10-18T08:46:18-04:00",
+        "taipei": "2023-10-18T20:46:18+08:00"
+      },
+      "initialReviewDay": "2023-10-18",
+      "publicationDate": "2023-10-25",
+      "effectiveDates": [
+        {
+          "date": "2023-11-17",
+          "scope": "General date. Instruction 11 specifies a period from this date to 1 January 2026.",
+          "scopeZh": "一般生效日。第 11 項指示另載適用期間至 2026 年 1 月 1 日。",
+          "statedEnd": "2026-01-01"
+        }
+      ],
+      "complianceDates": [],
+      "calendarDaysToPrint": 7,
+      "earlySignal": "Check the intended entity, ultimate parent and overseas cloud or server use.",
+      "earlySignalZh": "查明貨物是為哪個實體供應，並核實最終母公司和境外雲端或伺服器用途。",
+      "limit": "Separate the general rule, any individual notices and cloud use. A broad rationale does not supply an unprinted numerical test.",
+      "limitZh": "分別核對一般規則、個別通知及雲端用途，不宜從概括理由推導條文未載明的數字門檻。",
+      "metadata": {
+        "url": "https://www.federalregister.gov/api/v1/public-inspection-documents/2023-23055.json",
+        "bytes": 1648,
+        "sha256": "7580ddbe0685547080372f9f84ae127034f1528f61c1f5495bcf150ba218ca70",
+        "retrievedUtc": "2026-12-17T17:08:57.326929Z",
+        "lastModified": null,
+        "stableSha256": "d77b5c6bd4875f40992780ce028c94603d3bdc8f573fd7d460bf7c5fdb06134d"
+      },
+      "inspection": {
+        "url": "https://public-inspection.federalregister.gov/2023-23055.pdf",
+        "bytes": 827413,
+        "sha256": "470714f4efdb7e907cb87b027aa4b6d53b4b073689ce8605c47ad87cdd3e03a1",
+        "retrievedUtc": "2026-12-17T17:10:11.022328Z",
+        "lastModified": "Wed, 18 Oct 2023 12:46:19 GMT",
+        "advertisedBytes": 672343,
+        "sameAdvertisedLength": false,
+        "pages": 287
+      },
+      "rawText": {
+        "url": "https://www.federalregister.gov/public-inspection/raw_text/202/323/055.txt",
+        "bytes": 440930,
+        "sha256": "b48d578c81eaec801a0369b1a6bf51cd1c0632720fcdeee86d36fe2382b008f4",
+        "retrievedUtc": "2026-12-17T17:10:11.393383Z",
+        "lastModified": "Wed, 18 Oct 2023 12:46:18 GMT"
+      },
+      "published": {
+        "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf",
+        "sha256": "7ae382cb1812b0b3052ad66a4f1bacbc6c93f45e0aab72912cac9807475309a1",
+        "bytes": 949336,
+        "pages": 60,
+        "registerAcquiredUtc": "2026-12-17T10:30:58Z"
+      },
+      "comparison": {
+        "locator": "88 FR 73458 DATES, 73482 purpose, 73495 §744.23(a)(3)(i)",
+        "stampMatches": true,
+        "commonFragments": [
+          {
+            "inspectionPage": 89,
+            "inspectionStart": 1903,
+            "publishedPage": 25,
+            "publishedStart": 6019,
+            "rawTextStart": 180585,
+            "chars": 78,
+            "sha256": "4f60895c3d84fffd35df1c0251bc95645b24d97133a90b706bec4e676d3dfc15"
+          },
+          {
+            "inspectionPage": 141,
+            "inspectionStart": 836,
+            "publishedPage": 38,
+            "publishedStart": 2904,
+            "rawTextStart": 271889,
+            "chars": 106,
+            "sha256": "2acb65eb6be36ddf9a12753f442805b4850008d0202112ee145b4b37b7e9be1c"
+          },
+          {
+            "inspectionPage": 2,
+            "inspectionStart": 618,
+            "publishedPage": 1,
+            "publishedStart": 2234,
+            "rawTextStart": 2156,
+            "chars": 78,
+            "sha256": "9836db28ad9845e43573fff89fdccbb0123b46edfe3ab053ad2c3d45b5cf355a"
+          }
+        ],
+        "inspectionDates": {
+          "page": 2,
+          "start": 611,
+          "chars": 198,
+          "sha256": "986976af11a17eafdef6d4ebc9b56e006b570531dcab40021f23b2bfd30e904b",
+          "datePlaceholder": false
+        },
+        "publishedDates": {
+          "page": 1,
+          "start": 2227,
+          "chars": 198,
+          "sha256": "986976af11a17eafdef6d4ebc9b56e006b570531dcab40021f23b2bfd30e904b",
+          "datePlaceholder": false
+        }
+      }
+    },
+    {
+      "id": "apr24-fix",
+      "source": "FR24",
+      "documentNumber": "2024-07004",
+      "title": "Implementation of Additional Export Controls: Certain Advanced Computing Items; Supercomputer and Semiconductor End Use; Updates and Corrections; and Export Controls on Semiconductor Manufacturing Items; Corrections and Clarifications",
+      "publishedTitle": "Implementation of Additional Export Controls: Certain Advanced Computing Items; Supercomputer and Semiconductor End Use; Updates and Corrections; and Export Controls on Semiconductor Manufacturing Items; Corrections and Clarifications",
+      "agency": [
+        "Industry and Security Bureau"
+      ],
+      "filingType": "special",
+      "filedAt": {
+        "utc": "2024-03-29T20:15:00Z",
+        "eastern": "2024-03-29T16:15:00-04:00",
+        "taipei": "2024-03-30T04:15:00+08:00"
+      },
+      "pdfUpdatedAt": {
+        "utc": "2024-03-29T20:21:09Z",
+        "eastern": "2024-03-29T16:21:09-04:00",
+        "taipei": "2024-03-30T04:21:09+08:00"
+      },
+      "initialReviewDay": "2024-03-29",
+      "publicationDate": "2024-04-04",
+      "effectiveDates": [
+        {
+          "date": "2024-04-04",
+          "scope": "Rule as published",
+          "scopeZh": "依刊登原文"
+        }
+      ],
+      "complianceDates": [],
+      "calendarDaysToPrint": 6,
+      "earlySignal": "Recheck corrections to both earlier semiconductor rules.",
+      "earlySignalZh": "重新核對兩項既有半導體規則的修正。",
+      "limit": "A filing is a possible review signal. Establish actual access, applicable text and timing independently.",
+      "limitZh": "送交公開檢閱只提示可啟動審查，仍須另查實際取得時間、適用條文及生效時點。",
+      "metadata": {
+        "url": "https://www.federalregister.gov/api/v1/public-inspection-documents/2024-07004.json",
+        "bytes": 1918,
+        "sha256": "c805d7ad423ac9fb1ab186ab1bbc99f6a15107734419d86fcf8e1cb8d29b6d48",
+        "retrievedUtc": "2026-12-17T17:08:57.878654Z",
+        "lastModified": null,
+        "stableSha256": "8bc9f6d9699431d46c74ec8eb4d6611003da06070df74a6033521ed8a3405f78"
+      },
+      "inspection": {
+        "url": "https://public-inspection.federalregister.gov/2024-07004.pdf",
+        "bytes": 622385,
+        "sha256": "e1e7649e494dd6f4d3b359fbdf3fce8b8827937e10f8f19dec9bf156c7679714",
+        "retrievedUtc": "2026-12-17T17:10:11.726977Z",
+        "lastModified": "Fri, 29 Mar 2024 20:21:10 GMT",
+        "advertisedBytes": 437601,
+        "sameAdvertisedLength": false,
+        "pages": 166
+      },
+      "rawText": {
+        "url": "https://www.federalregister.gov/public-inspection/raw_text/202/407/004.txt",
+        "bytes": 221612,
+        "sha256": "b0a6ca362f8424eb9ee7961753e9cc5831b05785bfd6710d76b0739e89cb4a6d",
+        "retrievedUtc": "2026-12-17T17:10:11.969549Z",
+        "lastModified": "Fri, 29 Mar 2024 20:21:09 GMT"
+      },
+      "published": {
+        "url": "https://www.govinfo.gov/content/pkg/FR-2024-04-04/pdf/2024-07004.pdf",
+        "sha256": "a62d0cd0a5e826e852f9a1e320fe190c678559eb3bd0ae0eb100d9232cc24f97",
+        "bytes": 664467,
+        "pages": 30,
+        "registerAcquiredUtc": "2026-12-17T10:30:59Z"
+      },
+      "comparison": {
+        "locator": "89 FR 23876, summary and DATES",
+        "stampMatches": true,
+        "commonFragments": [
+          {
+            "inspectionPage": 1,
+            "inspectionStart": 932,
+            "publishedPage": 1,
+            "publishedStart": 1003,
+            "rawTextStart": 932,
+            "chars": 106,
+            "sha256": "cd2b7e3fa74f99ec50be92fda1aa8572e078daff3f8d7bf5f12d01f073689d5b"
+          },
+          {
+            "inspectionPage": 1,
+            "inspectionStart": 1063,
+            "publishedPage": 1,
+            "publishedStart": 1134,
+            "rawTextStart": 1063,
+            "chars": 36,
+            "sha256": "a5a61e0e37b026c707eea2b182372f21c5d10f98deef871421e2accabb355be8"
+          }
+        ],
+        "inspectionDates": {
+          "page": 1,
+          "start": 1040,
+          "chars": 60,
+          "sha256": "04082ab3552255e66151f3c7c79022981c2d71d3b8efdccfed4839a3d4fa2780",
+          "datePlaceholder": false
+        },
+        "publishedDates": {
+          "page": 1,
+          "start": 1111,
+          "chars": 60,
+          "sha256": "04082ab3552255e66151f3c7c79022981c2d71d3b8efdccfed4839a3d4fa2780",
+          "datePlaceholder": false
+        }
+      }
+    },
+    {
+      "id": "dec24-hbm",
+      "source": "HBM",
+      "documentNumber": "2024-28270",
+      "title": "Foreign-Produced Direct Product Rule Additions, and Refinements to Controls for Advanced Computing and Semiconductor Manufacturing Items",
+      "publishedTitle": "Foreign-Produced Direct Product Rule Additions, and Refinements to Controls for Advanced Computing and Semiconductor Manufacturing Items",
+      "agency": [
+        "Industry and Security Bureau"
+      ],
+      "filingType": "special",
+      "filedAt": {
+        "utc": "2024-12-02T13:45:00Z",
+        "eastern": "2024-12-02T08:45:00-05:00",
+        "taipei": "2024-12-02T21:45:00+08:00"
+      },
+      "pdfUpdatedAt": {
+        "utc": "2024-12-02T13:45:25Z",
+        "eastern": "2024-12-02T08:45:25-05:00",
+        "taipei": "2024-12-02T21:45:25+08:00"
+      },
+      "initialReviewDay": "2024-12-02",
+      "publicationDate": "2024-12-05",
+      "effectiveDates": [
+        {
+          "date": "2024-12-02",
+          "scope": "Rule as published",
+          "scopeZh": "依刊登原文"
+        }
+      ],
+      "complianceDates": [
+        {
+          "date": "2024-12-02",
+          "scope": "Instructions 2 and 6 and changes without a later compliance date",
+          "scopeZh": "第 2、6 項及未另訂較晚遵循日的修訂"
+        },
+        {
+          "date": "2024-12-31",
+          "scope": "Specified changes in instructions 4, 5, 15, 16, 17, 19, 20, 21, 23, 25, 29 and 31. See item limits in DATES.",
+          "scopeZh": "第 4、5、15、16、17、19、20、21、23、25、29、31 項的特定修訂，須核對 DATES 所列範圍。"
+        }
+      ],
+      "calendarDaysToPrint": 3,
+      "earlySignal": "Identify covered high-bandwidth memory and the applicable compliance date.",
+      "earlySignalZh": "辨別適用品項中的高頻寬記憶體及遵循日期。",
+      "limit": "A filing is a possible review signal. Establish actual access, applicable text and timing independently.",
+      "limitZh": "送交公開檢閱只提示可啟動審查，仍須另查實際取得時間、適用條文及生效時點。",
+      "metadata": {
+        "url": "https://www.federalregister.gov/api/v1/public-inspection-documents/2024-28270.json",
+        "bytes": 1628,
+        "sha256": "db51f76bd2a5c8e282128bcdd1d9b7064394b3a86acad89f07d4f3918c59570b",
+        "retrievedUtc": "2026-12-17T17:08:57.954201Z",
+        "lastModified": null,
+        "stableSha256": "f22cae783746492717d87de9c7a6a6154d2a0838731d1de00052c1264dc5b0f9"
+      },
+      "inspection": {
+        "url": "https://public-inspection.federalregister.gov/2024-28270.pdf",
+        "bytes": 622279,
+        "sha256": "05cd409262f9d0a8a31610613d4e321f0219312c76265be051e5bc70bed476a4",
+        "retrievedUtc": "2026-12-17T17:10:12.330922Z",
+        "lastModified": "Mon, 02 Dec 2024 13:45:27 GMT",
+        "advertisedBytes": 438628,
+        "sameAdvertisedLength": false,
+        "pages": 152
+      },
+      "rawText": {
+        "url": "https://www.federalregister.gov/public-inspection/raw_text/202/428/270.txt",
+        "bytes": 291536,
+        "sha256": "ab4b562e83b53c36a1bc186ee016bd812d98d9d051b2ff69c1fde5bb3b73ea53",
+        "retrievedUtc": "2026-12-17T17:10:12.583335Z",
+        "lastModified": "Mon, 02 Dec 2024 13:45:25 GMT"
+      },
+      "published": {
+        "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf",
+        "sha256": "9c9ea7f0655e32b76647b83ca64432792a83f43e74eb917017466b806c3f4c84",
+        "bytes": 530065,
+        "pages": 41,
+        "registerAcquiredUtc": "2026-12-17T10:33:31Z"
+      },
+      "comparison": {
+        "locator": "89 FR 96790, summary and DATES",
+        "stampMatches": true,
+        "commonFragments": [
+          {
+            "inspectionPage": 1,
+            "inspectionStart": 979,
+            "publishedPage": 1,
+            "publishedStart": 1057,
+            "rawTextStart": 979,
+            "chars": 79,
+            "sha256": "6496c74d1c8721f7f42ad930be6a20c2f45c0ae3bad969c4dce68f0272ca3143"
+          },
+          {
+            "inspectionPage": 2,
+            "inspectionStart": 769,
+            "publishedPage": 1,
+            "publishedStart": 2643,
+            "rawTextStart": 2563,
+            "chars": 43,
+            "sha256": "48c98390fe71588202d6c299efa31c8885ca1b3925a76c5f0063e281102e5c7a"
+          }
+        ],
+        "inspectionDates": {
+          "page": 1,
+          "start": 1545,
+          "chars": 1236,
+          "sha256": "3fbea23a8905664283b9190ad824dbe164c56a7975d57d353aa911ecdc21e1d4",
+          "datePlaceholder": false
+        },
+        "publishedDates": {
+          "page": 1,
+          "start": 1625,
+          "chars": 1062,
+          "sha256": "7c5d9206054ba4c8e897d0389641e3b162cc0d5ade6c704af041294f0c938078",
+          "datePlaceholder": false
+        }
+      }
+    },
+    {
+      "id": "diffusion-rule",
+      "source": "DIFF",
+      "documentNumber": "2025-00636",
+      "title": "Framework for Artificial Intelligence Diffusion",
+      "publishedTitle": "Framework for Artificial Intelligence Diffusion",
+      "agency": [
+        "Industry and Security Bureau"
+      ],
+      "filingType": "special",
+      "filedAt": {
+        "utc": "2025-01-13T13:45:00Z",
+        "eastern": "2025-01-13T08:45:00-05:00",
+        "taipei": "2025-01-13T21:45:00+08:00"
+      },
+      "pdfUpdatedAt": {
+        "utc": "2025-01-13T13:45:33Z",
+        "eastern": "2025-01-13T08:45:33-05:00",
+        "taipei": "2025-01-13T21:45:33+08:00"
+      },
+      "initialReviewDay": "2025-01-13",
+      "publicationDate": "2025-01-15",
+      "effectiveDates": [
+        {
+          "date": "2025-01-13",
+          "scope": "Rule as published",
+          "scopeZh": "依刊登原文"
+        }
+      ],
+      "complianceDates": [
+        {
+          "date": "2025-05-15",
+          "scope": "Original general schedule only",
+          "scopeZh": "原訂一般遵循日"
+        },
+        {
+          "date": "2026-01-15",
+          "scope": "Original schedule for Part 748 Supplement 10 paragraphs 14, 15 and 18 only",
+          "scopeZh": "原訂第 748 部分補編 10 第 14、15、18 段遵循日"
+        }
+      ],
+      "calendarDaysToPrint": 2,
+      "earlySignal": "Review the planned framework and separate the different compliance intervals.",
+      "earlySignalZh": "查核擬議架構的適用範圍及各項遵循期間。",
+      "limit": "Separate the initial schedule, enforcement position and any subsequent action before reliance.",
+      "limitZh": "採信前須分別核對原訂時程、執法立場及後續措施。",
+      "metadata": {
+        "url": "https://www.federalregister.gov/api/v1/public-inspection-documents/2025-00636.json",
+        "bytes": 1314,
+        "sha256": "15a692a89b89c9b9fc7cc8bc8771f4a6bab34f96fe832ce7b5c7f27acd30ffe7",
+        "retrievedUtc": "2026-12-17T17:08:57.591460Z",
+        "lastModified": null,
+        "stableSha256": "2d58745aaf030695ce2c3739642e6dc0e7c3a8a70912f882102d7d529d3bbde0"
+      },
+      "inspection": {
+        "url": "https://public-inspection.federalregister.gov/2025-00636.pdf",
+        "bytes": 668796,
+        "sha256": "f99f1c7413bbd718661c54ff89caa0fc933aa6bfd1393a23c41f0749e9a0250e",
+        "retrievedUtc": "2026-12-17T17:10:12.840776Z",
+        "lastModified": "Mon, 13 Jan 2025 13:45:35 GMT",
+        "advertisedBytes": 483398,
+        "sameAdvertisedLength": false,
+        "pages": 168
+      },
+      "rawText": {
+        "url": "https://www.federalregister.gov/public-inspection/raw_text/202/500/636.txt",
+        "bytes": 302362,
+        "sha256": "8ab1ec41af685b79037191a0b280a34753a2f1166afedc5280db94d62ce02da8",
+        "retrievedUtc": "2026-12-17T17:10:13.082112Z",
+        "lastModified": "Mon, 13 Jan 2025 13:45:33 GMT"
+      },
+      "published": {
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-15/pdf/2025-00636.pdf",
+        "sha256": "0ec0f7fc1016b9654ea0559819e821d1baee1814efe1e0048a10d5df9230f86c",
+        "bytes": 737117,
+        "pages": 41,
+        "registerAcquiredUtc": "2026-12-17T10:31:00Z"
+      },
+      "comparison": {
+        "locator": "90 FR 4544, summary and DATES",
+        "stampMatches": true,
+        "commonFragments": [
+          {
+            "inspectionPage": 1,
+            "inspectionStart": 586,
+            "publishedPage": 1,
+            "publishedStart": 655,
+            "rawTextStart": 586,
+            "chars": 63,
+            "sha256": "afaacab9165b495b872f55460ab673421d387bee4f540104d73f4686dae24c33"
+          },
+          {
+            "inspectionPage": 1,
+            "inspectionStart": 1581,
+            "publishedPage": 1,
+            "publishedStart": 1591,
+            "rawTextStart": 1579,
+            "chars": 58,
+            "sha256": "acf2a235efe9b5203d86b503565e53074d428e63c04da4f60c41a9d4e55e98b5"
+          }
+        ],
+        "inspectionDates": {
+          "page": 1,
+          "start": 1252,
+          "chars": 668,
+          "sha256": "7aab42ad0eaa76a66a9fdab85f0bcad6e4b09a7c3e0f1586b3feb36e751c0edb",
+          "datePlaceholder": true
+        },
+        "publishedDates": {
+          "page": 1,
+          "start": 1321,
+          "chars": 380,
+          "sha256": "cdebbff30009e575634a9bee1c1e4dc4b7a04a255cf989a78674cffc3251fdea",
+          "datePlaceholder": false
+        }
+      }
+    },
+    {
+      "id": "jan25-fabs",
+      "source": "FABS",
+      "documentNumber": "2025-00711",
+      "title": "Due Diligence Measures for Advanced Computing Integrated Circuits",
+      "publishedTitle": "Implementation of Additional Due Diligence Measures for Advanced Computing Integrated Circuits; Amendments and Clarifications; and Extension of Comment Period",
+      "agency": [
+        "Industry and Security Bureau"
+      ],
+      "filingType": "special",
+      "filedAt": {
+        "utc": "2025-01-15T13:45:00Z",
+        "eastern": "2025-01-15T08:45:00-05:00",
+        "taipei": "2025-01-15T21:45:00+08:00"
+      },
+      "pdfUpdatedAt": {
+        "utc": "2025-01-15T13:45:27Z",
+        "eastern": "2025-01-15T08:45:27-05:00",
+        "taipei": "2025-01-15T21:45:27+08:00"
+      },
+      "initialReviewDay": "2025-01-15",
+      "publicationDate": "2025-01-16",
+      "effectiveDates": [
+        {
+          "date": "2025-01-16",
+          "scope": "Rule as published",
+          "scopeZh": "依刊登原文"
+        }
+      ],
+      "complianceDates": [
+        {
+          "date": "2025-01-31",
+          "scope": "New requirements under this rule, limited to the revised EAR text",
+          "scopeZh": "僅本次修訂 EAR 條文所增的要求"
+        }
+      ],
+      "calendarDaysToPrint": 1,
+      "earlySignal": "Ask which foundry and outsourced assembly and testing checks need revision.",
+      "earlySignalZh": "查明晶圓代工及委外封裝測試的哪些查核須調整。",
+      "limit": "A filing is a possible review signal. Establish actual access, applicable text and timing independently.",
+      "limitZh": "送交公開檢閱只提示可啟動審查，仍須另查實際取得時間、適用條文及生效時點。",
+      "metadata": {
+        "url": "https://www.federalregister.gov/api/v1/public-inspection-documents/2025-00711.json",
+        "bytes": 1385,
+        "sha256": "2bb2dd7cb71875ff6b89adf85415c32f2f0f05197ea3f527f796a307bf9493b3",
+        "retrievedUtc": "2026-12-17T17:08:58.045869Z",
+        "lastModified": null,
+        "stableSha256": "941a26271daea058b2c5ccc7507fc4bac2778f15601d06f89432299ad5296a73"
+      },
+      "inspection": {
+        "url": "https://public-inspection.federalregister.gov/2025-00711.pdf",
+        "bytes": 521102,
+        "sha256": "6df65679631e4b71fbe005e4b5db2621c5c090165d4f236f8f3c437b9eb7a4c9",
+        "retrievedUtc": "2026-12-17T17:10:13.292840Z",
+        "lastModified": "Wed, 15 Jan 2025 13:45:29 GMT",
+        "advertisedBytes": 334424,
+        "sameAdvertisedLength": false,
+        "pages": 94
+      },
+      "rawText": {
+        "url": "https://www.federalregister.gov/public-inspection/raw_text/202/500/711.txt",
+        "bytes": 171115,
+        "sha256": "6fe14ad39b411465a00df018ea41a62dc75ac2d1c43bbcf890ae421047e92e05",
+        "retrievedUtc": "2026-12-17T17:10:13.375272Z",
+        "lastModified": "Wed, 15 Jan 2025 13:45:27 GMT"
+      },
+      "published": {
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-16/pdf/2025-00711.pdf",
+        "sha256": "e1f7ddd6e4fd08d1ee1470bd001d38ca16adb28bb42444640775a63c7bef1026",
+        "bytes": 743495,
+        "pages": 24,
+        "registerAcquiredUtc": "2026-12-17T10:33:06Z"
+      },
+      "comparison": {
+        "locator": "90 FR 5298, summary and DATES",
+        "stampMatches": true,
+        "commonFragments": [
+          {
+            "inspectionPage": 1,
+            "inspectionStart": 571,
+            "publishedPage": 1,
+            "publishedStart": 643,
+            "rawTextStart": 571,
+            "chars": 92,
+            "sha256": "472134a45245c4f4ad3f4c25e38ba7afe98f7efb3ad22a89742bb995633843eb"
+          },
+          {
+            "inspectionPage": 1,
+            "inspectionStart": 761,
+            "publishedPage": 1,
+            "publishedStart": 833,
+            "rawTextStart": 761,
+            "chars": 63,
+            "sha256": "6d8332112f862125de075bf48a012227467b1a2229d5406b7d287cef0ca68130"
+          }
+        ],
+        "inspectionDates": {
+          "page": 1,
+          "start": 1337,
+          "chars": 826,
+          "sha256": "4518fefa4be369177e5d788442310d94e148d0243f6c9a3dbd28ea3d31658f39",
+          "datePlaceholder": true
+        },
+        "publishedDates": {
+          "page": 1,
+          "start": 1413,
+          "chars": 489,
+          "sha256": "534c1c35e17738b3b12bb927fd4bd48828e27fc6b67b9e0f2fbb3c39e63a6594",
+          "datePlaceholder": false
+        }
+      }
+    },
+    {
+      "id": "h200-policy",
+      "source": "POLICY",
+      "documentNumber": "2026-00789",
+      "title": "Revision to License Review Policy for Advanced Computing Commodities",
+      "publishedTitle": "Revision to License Review Policy for Advanced Computing Commodities",
+      "agency": [
+        "Industry and Security Bureau"
+      ],
+      "filingType": "special",
+      "filedAt": {
+        "utc": "2026-01-13T21:15:00Z",
+        "eastern": "2026-01-13T16:15:00-05:00",
+        "taipei": "2026-01-14T05:15:00+08:00"
+      },
+      "pdfUpdatedAt": {
+        "utc": "2026-01-13T21:15:07Z",
+        "eastern": "2026-01-13T16:15:07-05:00",
+        "taipei": "2026-01-14T05:15:07+08:00"
+      },
+      "initialReviewDay": "2026-01-13",
+      "publicationDate": "2026-01-15",
+      "effectiveDates": [
+        {
+          "date": "2026-01-15",
+          "scope": "Rule as published",
+          "scopeZh": "依刊登原文"
+        }
+      ],
+      "complianceDates": [],
+      "calendarDaysToPrint": 2,
+      "earlySignal": "Test which H200 applications could qualify for conditional case-by-case review. An application still needs a decision.",
+      "earlySignalZh": "查明哪些 H200 申請可能符合附條件的逐案審查標準，申請仍須另獲決定。",
+      "limit": "A filing is a possible review signal. Establish actual access, applicable text and timing independently.",
+      "limitZh": "送交公開檢閱只提示可啟動審查，仍須另查實際取得時間、適用條文及生效時點。",
+      "metadata": {
+        "url": "https://www.federalregister.gov/api/v1/public-inspection-documents/2026-00789.json",
+        "bytes": 1397,
+        "sha256": "1aaf40d52f959222d99c46d154c054e5387af8084bc0eb00f5dc6f468dd52def",
+        "retrievedUtc": "2026-12-17T17:08:57.526455Z",
+        "lastModified": null,
+        "stableSha256": "e3eb30d2f932b05209a8438cbdafed0f18e7f4751d40bcb1d19003b0c92f1a97"
+      },
+      "inspection": {
+        "url": "https://public-inspection.federalregister.gov/2026-00789.pdf",
+        "bytes": 325315,
+        "sha256": "6fd3ae8cef243fabad0f430b1c09d81aa10f9f49d358227f5bd15bd8ac4e9337",
+        "retrievedUtc": "2026-12-17T17:10:13.608889Z",
+        "lastModified": "Tue, 13 Jan 2026 21:15:08 GMT",
+        "advertisedBytes": 159873,
+        "sameAdvertisedLength": false,
+        "pages": 18
+      },
+      "rawText": {
+        "url": "https://www.federalregister.gov/public-inspection/raw_text/202/600/789.txt",
+        "bytes": 30995,
+        "sha256": "1c07e0026cd5d5d4e68c64ff885615e7cc648d06f773bd933815932629745a1a",
+        "retrievedUtc": "2026-12-17T17:10:13.778846Z",
+        "lastModified": "Tue, 13 Jan 2026 21:15:07 GMT"
+      },
+      "published": {
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/pdf/2026-00789.pdf",
+        "sha256": "7fb7dae40d9b277a61ac64df1e1ba09a7bdab98dc6c2ed720aacdfd87edf8125",
+        "bytes": 252319,
+        "pages": 6,
+        "registerAcquiredUtc": "2026-12-17T10:31:27Z"
+      },
+      "comparison": {
+        "locator": "91 FR 1684–85, especially 1685 summary and DATES",
+        "stampMatches": true,
+        "commonFragments": [
+          {
+            "inspectionPage": 1,
+            "inspectionStart": 457,
+            "publishedPage": 2,
+            "publishedStart": 252,
+            "rawTextStart": 457,
+            "chars": 53,
+            "sha256": "b97d3ab87226cfc174b78de9dd7378893c465ce0854d114957eb2b61761f4225"
+          },
+          {
+            "inspectionPage": 1,
+            "inspectionStart": 512,
+            "publishedPage": 2,
+            "publishedStart": 307,
+            "rawTextStart": 512,
+            "chars": 79,
+            "sha256": "b1bee7042e1d7e656fe4a20c32141e57a2240376e54e98fc18077159c7e12b3a"
+          },
+          {
+            "inspectionPage": 1,
+            "inspectionStart": 1013,
+            "publishedPage": 2,
+            "publishedStart": 808,
+            "rawTextStart": 1013,
+            "chars": 61,
+            "sha256": "22bf1475e0d3edc41214596bf79fde85bab166ec2aab901313783519e84df9d6"
+          }
+        ],
+        "inspectionDates": {
+          "page": 1,
+          "start": 1195,
+          "chars": 111,
+          "sha256": "904f70faeeaf759e14b3ed9d1d73c8279a6c59034d308b436df499ec2e151143",
+          "datePlaceholder": true
+        },
+        "publishedDates": {
+          "page": 2,
+          "start": 990,
+          "chars": 75,
+          "sha256": "114153ff404e6a4fc77062121f9518c8125b6639442f65615e1bcf99901617cc",
+          "datePlaceholder": false
+        }
+      }
+    },
+    {
+      "id": "import-duty",
+      "source": "DUTY",
+      "documentNumber": "2026-01052",
+      "title": "Semiconductors, Semiconductor Manufacturing Equipment, and Derivative Products, Imports Into U.S.; Adjustment (Proc. 11002)",
+      "publishedTitle": "Adjusting Imports of Semiconductors, Semiconductor Manufacturing Equipment, and Their Derivative Products Into the United States",
+      "agency": [
+        "Executive Office of the President"
+      ],
+      "filingType": "special",
+      "filedAt": {
+        "utc": "2026-01-16T16:15:00Z",
+        "eastern": "2026-01-16T11:15:00-05:00",
+        "taipei": "2026-01-17T00:15:00+08:00"
+      },
+      "pdfUpdatedAt": {
+        "utc": "2026-01-16T16:15:08Z",
+        "eastern": "2026-01-16T11:15:08-05:00",
+        "taipei": "2026-01-17T00:15:08+08:00"
+      },
+      "initialReviewDay": "2026-01-16",
+      "publicationDate": "2026-01-20",
+      "effectiveDates": [
+        {
+          "date": "2026-01-15",
+          "scope": "Covered entries or withdrawals for consumption, clause (3) and Annex, subject to exceptions.",
+          "scopeZh": "第 3 條及附件所指供消費之報關進口或自倉庫提領，另有例外。",
+          "at": {
+            "utc": "2026-01-15T05:01:00Z",
+            "eastern": "2026-01-15T00:01:00-05:00",
+            "taipei": "2026-01-15T13:01:00+08:00"
+          }
+        }
+      ],
+      "complianceDates": [],
+      "calendarDaysToPrint": 4,
+      "earlySignal": "Check the covered product, entry time and exceptions to the import duty.",
+      "earlySignalZh": "核對貨品、報關時間和進口關稅的例外條件。",
+      "limit": "A different public channel can precede the Federal Register process. Check the presidential publication separately.",
+      "limitZh": "另有公開管道可能早於聯邦公報程序，須另查總統公告。",
+      "metadata": {
+        "url": "https://www.federalregister.gov/api/v1/public-inspection-documents/2026-01052.json",
+        "bytes": 1618,
+        "sha256": "327eb47d58b0538ed4a8af40e80ce874fa925f3cce8d31a976e9ed299d47ba0e",
+        "retrievedUtc": "2026-12-17T17:08:58.153764Z",
+        "lastModified": null,
+        "stableSha256": "a87a5d3816232b44b6d9734672533507c898e57ba5e1bad7833f04bda5534678"
+      },
+      "inspection": {
+        "url": "https://public-inspection.federalregister.gov/2026-01052.pdf",
+        "bytes": 258715,
+        "sha256": "dd1efa7e577ac56ee36947b97650b697cf4b99f7161edf8f5bdaf66f5d607921",
+        "retrievedUtc": "2026-12-17T17:10:14.006885Z",
+        "lastModified": "Fri, 16 Jan 2026 16:15:09 GMT",
+        "advertisedBytes": 151982,
+        "sameAdvertisedLength": false,
+        "pages": 17
+      },
+      "rawText": {
+        "url": "https://www.federalregister.gov/public-inspection/raw_text/202/601/052.txt",
+        "bytes": 36286,
+        "sha256": "98d69935ba61676a240368da8168b5ecc8005953c62023cdc5c7746d0990adcf",
+        "retrievedUtc": "2026-12-17T17:10:14.141853Z",
+        "lastModified": "Fri, 16 Jan 2026 16:15:08 GMT"
+      },
+      "published": {
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-20/pdf/2026-01052.pdf",
+        "sha256": "e8b02e973cfeefeab28b831f3723f01a32dface11675d1c3cf68e8834c4782bc",
+        "bytes": 1126454,
+        "pages": 14,
+        "registerAcquiredUtc": "2026-12-17T10:32:23Z"
+      },
+      "comparison": {
+        "locator": "91 FR 2446, Proclamation 11002 clause (3), and 2449 Annex",
+        "stampMatches": true,
+        "commonFragments": [
+          {
+            "inspectionPage": 8,
+            "inspectionStart": 423,
+            "publishedPage": 4,
+            "publishedStart": 1218,
+            "rawTextStart": 12948,
+            "chars": 80,
+            "sha256": "2bb8421f55ab7dda4640a41c10caf3ec5d5603e9227b1e42ede553b30d5f089c"
+          },
+          {
+            "inspectionPage": 8,
+            "inspectionStart": 628,
+            "publishedPage": 4,
+            "publishedStart": 1425,
+            "rawTextStart": 13153,
+            "chars": 64,
+            "sha256": "fcd7aee5486150da50fda398a41055ded5d7d992c4910a6692cc039e121383e3"
+          }
+        ],
+        "inspectionDates": {
+          "page": 8,
+          "start": 423,
+          "chars": 301,
+          "sha256": "464eff6cb83c39aba9b076995c562667d51619d8c35169a856bd82b99a738b28",
+          "datePlaceholder": false
+        },
+        "publishedDates": {
+          "page": 4,
+          "start": 1218,
+          "chars": 303,
+          "sha256": "d3dedd294d323c64642a9e4890f443544189e2ac0c8338a614d91526fee5c106",
+          "datePlaceholder": false
+        }
+      }
+    },
+    {
+      "id": "remote-rule",
+      "source": "REMOTE",
+      "documentNumber": "2026-23529",
+      "title": "Addressing Remote Access to Advanced Semiconductors",
+      "publishedTitle": "Addressing Remote Access to Advanced Semiconductors",
+      "agency": [
+        "Industry and Security Bureau"
+      ],
+      "filingType": "special",
+      "filedAt": {
+        "utc": "2026-11-16T21:15:00Z",
+        "eastern": "2026-11-16T16:15:00-05:00",
+        "taipei": "2026-11-17T05:15:00+08:00"
+      },
+      "pdfUpdatedAt": {
+        "utc": "2026-11-16T21:15:11Z",
+        "eastern": "2026-11-16T16:15:11-05:00",
+        "taipei": "2026-11-17T05:15:11+08:00"
+      },
+      "initialReviewDay": "2026-11-16",
+      "publicationDate": "2026-11-19",
+      "effectiveDates": [
+        {
+          "date": "2026-11-19",
+          "scope": "Rule as published",
+          "scopeZh": "依刊登原文"
+        }
+      ],
+      "complianceDates": [],
+      "calendarDaysToPrint": 3,
+      "earlySignal": "Review covered purchasers and remote beneficiaries separately from aggregate access. Check the rule’s commencement before relying on it.",
+      "earlySignalZh": "分別查核受管制的採購人、遠端受益人及存取總量，採信新規前須核對生效時點。",
+      "limit": "The on-behalf examples explain BIS’s interpretation. Neither percentage nor aggregate TPP determines coverage or permission by itself.",
+      "limitZh": "受託關係的例子屬該局解釋，使用比例或總 TPP 均無法單獨判定適用性或許可狀態。",
+      "metadata": {
+        "url": "https://www.federalregister.gov/api/v1/public-inspection-documents/2026-23529.json",
+        "bytes": 1330,
+        "sha256": "f866ddd6d51b8922a3cf1024fde8040066de3e26c297eb8eef67599d28fe7068",
+        "retrievedUtc": "2026-12-17T17:08:07.814551Z",
+        "lastModified": null,
+        "stableSha256": "b506b7b6a4c7f9c050cba44925cc3ada2c6ec2d3a94b593d5fb68faee96e7937"
+      },
+      "inspection": {
+        "url": "https://public-inspection.federalregister.gov/2026-23529.pdf",
+        "bytes": 527146,
+        "sha256": "348ecda38fde4610caa348bda6a16688d95549f1dabac37d05f3c3ca91d29a14",
+        "retrievedUtc": "2026-12-17T17:08:07.533856Z",
+        "lastModified": "Mon, 16 Nov 2026 21:15:12 GMT",
+        "advertisedBytes": 378597,
+        "sameAdvertisedLength": false,
+        "pages": 117
+      },
+      "rawText": {
+        "url": "https://www.federalregister.gov/public-inspection/raw_text/202/623/529.txt",
+        "bytes": 203562,
+        "sha256": "864daf2550de95757bdeace1af0e8b190672374799294cd4e18292903217d2c4",
+        "retrievedUtc": "2026-12-17T17:08:57.172039Z",
+        "lastModified": "Mon, 16 Nov 2026 21:15:11 GMT"
+      },
+      "published": {
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf",
+        "sha256": "ae455160b91d3fb24e6aee93aeeae766a5ad5fb78e0b3514762aa44640b694e4",
+        "bytes": 433941,
+        "pages": 30,
+        "registerAcquiredUtc": "2026-12-17T10:32:20Z"
+      },
+      "comparison": {
+        "locator": "91 FR 74970 DATES, 74973 preamble, 74977 §744.23(a)(3)(i)(A), 74978 §744.24(a)(1)",
+        "stampMatches": true,
+        "commonFragments": [
+          {
+            "inspectionPage": 12,
+            "inspectionStart": 111,
+            "publishedPage": 4,
+            "publishedStart": 2369,
+            "rawTextStart": 24053,
+            "chars": 186,
+            "sha256": "64e021a275f63f9274d93762c80edf5cf82f3cc18c0330af16bd54cfe5ed4571"
+          },
+          {
+            "inspectionPage": 12,
+            "inspectionStart": 357,
+            "publishedPage": 4,
+            "publishedStart": 2615,
+            "rawTextStart": 24299,
+            "chars": 67,
+            "sha256": "3c3694784f2429eb00d6b06695f58f526361f82a2900f54f4ac77015286dd6e6"
+          },
+          {
+            "inspectionPage": 28,
+            "inspectionStart": 1314,
+            "publishedPage": 8,
+            "publishedStart": 6085,
+            "rawTextStart": 55509,
+            "chars": 106,
+            "sha256": "2acb65eb6be36ddf9a12753f442805b4850008d0202112ee145b4b37b7e9be1c"
+          },
+          {
+            "inspectionPage": 30,
+            "inspectionStart": 3,
+            "publishedPage": 9,
+            "publishedStart": 1869,
+            "rawTextStart": 58155,
+            "chars": 117,
+            "sha256": "ee5e583ea15e8439ff364d13cfd07caeb3b2633aec4e06347aa929c49225af95"
+          }
+        ],
+        "inspectionDates": {
+          "page": 2,
+          "start": 1541,
+          "chars": 99,
+          "sha256": "192d6c0fffb9e19e86430c1f32fc94a9fa4ca9303dc7735dff6c3e8a56c57be4",
+          "datePlaceholder": true
+        },
+        "publishedDates": {
+          "page": 1,
+          "start": 3714,
+          "chars": 64,
+          "sha256": "eba03152a2c35a07251ce658d62c0083a52d791592f0e2293843626a09cb06ea",
+          "datePlaceholder": false
+        }
+      }
+    },
+    {
+      "id": "dec26-technology",
+      "source": "TECH",
+      "documentNumber": "2026-25447",
+      "title": "Implementation of Certain Controls on Critical Quantum and Semiconductor Technologies",
+      "publishedTitle": "Implementation of Certain Controls on Critical Quantum and Semiconductor Technologies",
+      "agency": [
+        "Industry and Security Bureau"
+      ],
+      "filingType": "special",
+      "filedAt": {
+        "utc": "2026-12-11T19:00:00Z",
+        "eastern": "2026-12-11T14:00:00-05:00",
+        "taipei": "2026-12-12T03:00:00+08:00"
+      },
+      "pdfUpdatedAt": {
+        "utc": "2026-12-11T19:00:11Z",
+        "eastern": "2026-12-11T14:00:11-05:00",
+        "taipei": "2026-12-12T03:00:11+08:00"
+      },
+      "initialReviewDay": "2026-12-11",
+      "publicationDate": "2026-12-15",
+      "effectiveDates": [
+        {
+          "date": "2026-12-15",
+          "scope": "Rule as published",
+          "scopeZh": "依刊登原文"
+        }
+      ],
+      "complianceDates": [],
+      "calendarDaysToPrint": 4,
+      "earlySignal": "Recheck the classification of specified quantum and semiconductor items.",
+      "earlySignalZh": "重新核對特定量子及半導體品項的分類。",
+      "limit": "A filing is a possible review signal. Establish actual access, applicable text and timing independently.",
+      "limitZh": "送交公開檢閱只提示可啟動審查，仍須另查實際取得時間、適用條文及生效時點。",
+      "metadata": {
+        "url": "https://www.federalregister.gov/api/v1/public-inspection-documents/2026-25447.json",
+        "bytes": 1465,
+        "sha256": "4d389e9cd29e7b1cfb7431deb93a50321f6b2841488864a6e8789d1e7d96b8e3",
+        "retrievedUtc": "2026-12-17T17:08:58.661218Z",
+        "lastModified": null,
+        "stableSha256": "8a7a32e1923fcf30ef0e994dd1db6b38b56f60bf28a63befb4f26685aa40e143"
+      },
+      "inspection": {
+        "url": "https://public-inspection.federalregister.gov/2026-25447.pdf",
+        "bytes": 430308,
+        "sha256": "d52e9933113605edb361be951afab929fff57f1065660a9281eee6348a470eac",
+        "retrievedUtc": "2026-12-17T17:10:14.376808Z",
+        "lastModified": "Fri, 11 Dec 2026 19:00:13 GMT",
+        "advertisedBytes": 249230,
+        "sameAdvertisedLength": false,
+        "pages": 50
+      },
+      "rawText": {
+        "url": "https://www.federalregister.gov/public-inspection/raw_text/202/625/447.txt",
+        "bytes": 84159,
+        "sha256": "f22666b5e650719efa03cea318c8a28e5cdbb0e1b1e2974919e83a0bfa987106",
+        "retrievedUtc": "2026-12-17T17:10:14.473305Z",
+        "lastModified": "Fri, 11 Dec 2026 19:00:11 GMT"
+      },
+      "published": {
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-15/pdf/2026-25447.pdf",
+        "sha256": "6ac62592ae040242c13c4142a572d699cd7f53c32c4b156907cfb4cc51f9748a",
+        "bytes": 341240,
+        "pages": 12,
+        "registerAcquiredUtc": "2026-12-17T10:32:22Z"
+      },
+      "comparison": {
+        "locator": "91 FR 82664, summary and DATES",
+        "stampMatches": true,
+        "commonFragments": [
+          {
+            "inspectionPage": 1,
+            "inspectionStart": 404,
+            "publishedPage": 1,
+            "publishedStart": 1312,
+            "rawTextStart": 404,
+            "chars": 91,
+            "sha256": "a56d6f206eb48821d58d11abd24fcc92676b995ddeed7c7a45724ea81ea2c98b"
+          },
+          {
+            "inspectionPage": 1,
+            "inspectionStart": 728,
+            "publishedPage": 1,
+            "publishedStart": 1635,
+            "rawTextStart": 728,
+            "chars": 54,
+            "sha256": "1f230ed1605a0648afe0d173113a349ada16d4a2be279151421511241775d9a3"
+          }
+        ],
+        "inspectionDates": {
+          "page": 1,
+          "start": 1251,
+          "chars": 83,
+          "sha256": "87c48c1c4732da09b536bdc4dfa83a3fc5d201eb1efa62736af60c3acee0ca85",
+          "datePlaceholder": true
+        },
+        "publishedDates": {
+          "page": 1,
+          "start": 2158,
+          "chars": 48,
+          "sha256": "1b59029498a6225b2b5b2ad2642c65135a41c0c0d6d47da0a432c7742685b60a",
+          "datePlaceholder": false
+        }
+      }
+    }
+  ]
+}

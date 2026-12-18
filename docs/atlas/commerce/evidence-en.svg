@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="727" viewBox="0 0 1060 727" lang="en" role="img" aria-labelledby="title" aria-describedby="description" font-family="Liberation Sans,Arial,Noto Sans CJK TC,PingFang TC,Microsoft JhengHei,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title id="title">Does a second record help?</title>
+<desc id="description">For the same invoice, a copied confirmation leaves the check open. Independent agreement supports the invoice match. A conflicting verification stops the proposal until the records are reconciled.</desc>
+<!-- Mermaid SHA-256 d75428085fe75442493c7882edb74bc9d9c4ade07db6a9b0d42490b51dbc46d1 -->
+<rect x="1" y="1" width="1058" height="725" rx="14" fill="#fbf8ef" stroke="#d5dbcf" stroke-width="1.5"/>
+<g id="masthead">
+<text x="40" y="45" fill="#913d19" font-size="21" font-weight="700" text-anchor="start">05</text>
+<path d="M74.65 28.2L74.65 45" fill="none" stroke="#913d19" stroke-width="2"/>
+<text x="88.3" y="45" fill="#913d19" font-size="21" font-weight="700" text-anchor="start">INVOICE MATCH</text>
+<text x="40" y="101" fill="#0c3436" font-size="47" font-weight="700" text-anchor="start" font-family="Liberation Serif,Times New Roman,Noto Serif CJK TC,Songti TC,serif">Does a second record help?</text>
+<path d="M40 126L1020 126" fill="none" stroke="#a4bcb3" stroke-width="1.5"/>
+</g>
+<g id="fixed-claim">
+<rect x="40" y="148" width="980" height="66" rx="7" fill="#dcefe3" stroke="none" stroke-width="2"/>
+<text x="67" y="190" fill="#345757" font-size="22" font-weight="400" text-anchor="start">Claim</text>
+<text x="206" y="191" fill="#0c3436" font-size="28" font-weight="700" text-anchor="start">INV-8 matches PO-800</text>
+</g>
+<g id="sources-copy">
+<text x="204" y="391" fill="#345757" font-size="23" font-weight="400" text-anchor="middle">Same source</text>
+<text x="204" y="427" fill="#0c3436" font-size="25" font-weight="700" text-anchor="middle">Agrees</text>
+<path d="M204 449L204 479" fill="none" stroke="#345757" stroke-width="2.5"/>
+<path d="M0 0L-10 -5.5V5.5Z" fill="#345757" transform="translate(204 479) rotate(90.0) scale(1.3)"/>
+<text x="204" y="532" fill="#345757" font-size="37" font-weight="700" text-anchor="middle" font-family="Liberation Serif,Times New Roman,Noto Serif CJK TC,Songti TC,serif">Open</text>
+<text x="204" y="572" fill="#0c3436" font-size="23" font-weight="400" text-anchor="middle">Seek another source.</text>
+<path d="M204 250v14h-28v22M204 264h28v22" fill="none" stroke="#345757" stroke-width="2.5"/>
+<circle cx="204" cy="250" r="6" fill="#345757" stroke="none" stroke-width="2"/>
+<g id="claim-copy" transform="translate(156 286) scale(1.14)">
+<path d="M0 0H23L35 12V43H0Z" fill="#fffefa" stroke="#0c3436" stroke-width="2.4"/>
+<path d="M23 0V12H35" fill="#ffce8a" stroke="#0c3436" stroke-width="2"/>
+<path d="M7 12H15M7 20H28M7 27H28M7 34H21" fill="none" stroke="#527670" stroke-width="2.3"/>
+</g>
+<g id="check-copy" transform="translate(212 286) scale(1.14)">
+<path d="M0 0H23L35 12V43H0Z" fill="#dcefe3" stroke="#0c3436" stroke-width="2.4"/>
+<path d="M23 0V12H35" fill="#ffce8a" stroke="#0c3436" stroke-width="2"/>
+<path d="M7 12H15M7 20H28M7 27H28M7 34H21" fill="none" stroke="#527670" stroke-width="2.3"/>
+</g>
+</g>
+<g id="sources-verify">
+<path d="M367 244L367 574" fill="none" stroke="#a4bcb3" stroke-width="1.5"/>
+<text x="530" y="391" fill="#345757" font-size="23" font-weight="400" text-anchor="middle">Separate check</text>
+<text x="530" y="427" fill="#0c3436" font-size="25" font-weight="700" text-anchor="middle">Agrees</text>
+<path d="M530 449L530 479" fill="none" stroke="#09685d" stroke-width="2.5"/>
+<path d="M0 0L-10 -5.5V5.5Z" fill="#09685d" transform="translate(530 479) rotate(90.0) scale(1.3)"/>
+<text x="530" y="532" fill="#09685d" font-size="37" font-weight="700" text-anchor="middle" font-family="Liberation Serif,Times New Roman,Noto Serif CJK TC,Songti TC,serif">Supported</text>
+<text x="530" y="572" fill="#0c3436" font-size="23" font-weight="400" text-anchor="middle">Keep both records.</text>
+<path d="M502 250L502 286" fill="none" stroke="#09685d" stroke-width="2.5"/>
+<circle cx="502" cy="250" r="6" fill="#09685d" stroke="none" stroke-width="2"/>
+<path d="M558 250L558 286" fill="none" stroke="#09685d" stroke-width="2.5"/>
+<circle cx="558" cy="250" r="6" fill="#09685d" stroke="none" stroke-width="2"/>
+<g id="claim-verify" transform="translate(482 286) scale(1.14)">
+<path d="M0 0H23L35 12V43H0Z" fill="#fffefa" stroke="#0c3436" stroke-width="2.4"/>
+<path d="M23 0V12H35" fill="#ffce8a" stroke="#0c3436" stroke-width="2"/>
+<path d="M7 12H15M7 20H28M7 27H28M7 34H21" fill="none" stroke="#527670" stroke-width="2.3"/>
+</g>
+<g id="check-verify" transform="translate(538 286) scale(1.14)">
+<path d="M0 0H23L35 12V43H0Z" fill="#dcefe3" stroke="#0c3436" stroke-width="2.4"/>
+<path d="M23 0V12H35" fill="#ffce8a" stroke="#0c3436" stroke-width="2"/>
+<path d="M7 12H15M7 20H28M7 27H28M7 34H21" fill="none" stroke="#527670" stroke-width="2.3"/>
+</g>
+</g>
+<g id="sources-deny">
+<path d="M693 244L693 574" fill="none" stroke="#a4bcb3" stroke-width="1.5"/>
+<text x="856" y="391" fill="#345757" font-size="23" font-weight="400" text-anchor="middle">Separate check</text>
+<text x="856" y="427" fill="#0c3436" font-size="25" font-weight="700" text-anchor="middle">Disagrees</text>
+<path d="M856 449L856 479" fill="none" stroke="#913d19" stroke-width="2.5"/>
+<path d="M0 0L-10 -5.5V5.5Z" fill="#913d19" transform="translate(856 479) rotate(90.0) scale(1.3)"/>
+<text x="856" y="532" fill="#913d19" font-size="37" font-weight="700" text-anchor="middle" font-family="Liberation Serif,Times New Roman,Noto Serif CJK TC,Songti TC,serif">Conflict</text>
+<text x="856" y="572" fill="#0c3436" font-size="23" font-weight="400" text-anchor="middle">Hold and reconcile.</text>
+<path d="M828 250L828 286" fill="none" stroke="#913d19" stroke-width="2.5"/>
+<circle cx="828" cy="250" r="6" fill="#913d19" stroke="none" stroke-width="2"/>
+<path d="M884 250L884 286" fill="none" stroke="#913d19" stroke-width="2.5"/>
+<circle cx="884" cy="250" r="6" fill="#913d19" stroke="none" stroke-width="2"/>
+<g id="claim-deny" transform="translate(808 286) scale(1.14)">
+<path d="M0 0H23L35 12V43H0Z" fill="#fffefa" stroke="#0c3436" stroke-width="2.4"/>
+<path d="M23 0V12H35" fill="#ffce8a" stroke="#0c3436" stroke-width="2"/>
+<path d="M7 12H15M7 20H28M7 27H28M7 34H21" fill="none" stroke="#527670" stroke-width="2.3"/>
+</g>
+<g id="check-deny" transform="translate(864 286) scale(1.14)">
+<path d="M0 0H23L35 12V43H0Z" fill="#ffead4" stroke="#0c3436" stroke-width="2.4"/>
+<path d="M23 0V12H35" fill="#ffce8a" stroke="#0c3436" stroke-width="2"/>
+<path d="M7 12H15M7 20H28M7 27H28M7 34H21" fill="none" stroke="#527670" stroke-width="2.3"/>
+</g>
+</g>
+<g id="takeaway">
+<path d="M1 619H1059V712Q1059 726 1045 726H15Q1 726 1 712Z" fill="#0c3436" stroke="none" stroke-width="0"/>
+<path d="M39 672L76 672" fill="none" stroke="#ffce8a" stroke-width="3.5"/>
+<path d="M0 0L-10 -5.5V5.5Z" fill="#ffce8a" transform="translate(76 672) rotate(0.0) scale(1.3)"/>
+<text x="100" y="662" fill="#ffce8a" font-size="25" font-weight="700" text-anchor="start">Trace each file to its source.</text>
+<text x="100" y="696" fill="#fffefa" font-size="23" font-weight="400" text-anchor="start">A match gives no authority to pay.</text>
+<text x="1020" y="662" fill="#dcefe3" font-size="21" font-weight="700" text-anchor="end">Implemented</text>
+<text x="1020" y="694" fill="#fffefa" font-size="21" font-weight="400" text-anchor="end">Fictional case</text>
+</g>
+</svg>

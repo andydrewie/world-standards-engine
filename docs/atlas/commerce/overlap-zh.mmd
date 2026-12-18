@@ -1,0 +1,28 @@
+flowchart TB
+    accTitle: 多查一次值得嗎？
+    %% title: 多查一次<br/>值得嗎？
+    accDescr: 假設 100,000 筆查詢中有 1,000 件異常。原團隊已成功補救 250 件，新增查核可望補救 400 件。若重疊 250 件，僅新增 150 件，平均每筆淨損 111.68 美元。若完全不重疊，新增 400 件，平均每筆淨得 138.32 美元。每筆成本 261.68 美元，至少要新增 262 件補救才有正效益。兩種情境均屬假設。
+    %% topic: 100,000 筆查詢 · 美元
+    cohort["100,000 筆查詢 · 美元<br/>在 1,000 件異常案件中"]
+    team["250<br/>原團隊<br/>已補救的件數"]
+    second["400<br/>新增查核<br/>可望補救的件數"]
+    shared["重疊最多<br/>重疊 250 件<br/>新增 150 件"]
+    distinct["完全不重疊<br/>新增 400 件"]
+    net["每筆淨效益"]
+    loss["−$111.68"]
+    gain["+$138.32"]
+    value["每多補救一件<br/>$100,000 ÷ 100,000 筆查詢<br/>平均每筆增加 $1"]
+    expense["額外成本<br/>查詢費 $230<br/>加誤報成本 $31.68<br/>平均每筆支出 $261.68"]
+    action["購買前先逐案比對。<br/>至少要多補救 262 件，<br/>才有正效益。"]
+    cohort --- team & second & value & expense
+    team & second & value & expense --> net
+    net --> shared & distinct
+    shared --> loss
+    distinct --> gain
+    loss & gain --> action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class action ink
+    classDef negative fill:#ffead4,color:#792e11,stroke:#923f1c
+    class loss negative
+    classDef positive fill:#dcefe3,color:#09685d,stroke:#09685d
+    class gain positive

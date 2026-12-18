@@ -1,0 +1,861 @@
+{
+  "authorFixtures": "f5267ae22da2702aa43ca8ef10ff62c37fd0925dff5bb94a8ed461ea165f9973",
+  "calls": [
+    {
+      "blocking": [],
+      "handoff": "human-review",
+      "open": [],
+      "permissions": {
+        "approve": false,
+        "authorize": false,
+        "execute": false,
+        "publish": false
+      },
+      "requestSha256": "8b3b8bb3b11dc8161c53ed60826fa82a551b3cf8b15c7503a231177865dea660",
+      "resultDigest": "0a6852392a407fe76d5612e11f5c47b23640e62553efc854a2fd6724ebe9dab9",
+      "selected": {
+        "account": [
+          "supported",
+          "corroborated",
+          [
+            "account-claimant-1",
+            "account-verifier-1"
+          ],
+          []
+        ],
+        "collection": [
+          "supported",
+          "corroborated",
+          [
+            "collection-claimant-1",
+            "collection-verifier-1"
+          ],
+          []
+        ],
+        "ownership": [
+          "supported",
+          "corroborated",
+          [
+            "ownership-claimant-1",
+            "ownership-verifier-1"
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "blocking": [],
+      "handoff": "seek-evidence",
+      "open": [
+        "account"
+      ],
+      "permissions": {
+        "approve": false,
+        "authorize": false,
+        "execute": false,
+        "publish": false
+      },
+      "requestSha256": "bafb2b55b491bee79cd2f8271bddeae9dd1064f892939624556ce2116241f70b",
+      "resultDigest": "928f9d4581b347b2052a0a3e2d3008f1b33c3f109006599b18fcd36291159e95",
+      "selected": {
+        "account": [
+          "open",
+          "changed-link",
+          [],
+          [
+            {
+              "id": "account-claimant-1",
+              "reason": "other-scope"
+            },
+            {
+              "id": "account-verifier-1",
+              "reason": "other-scope"
+            }
+          ]
+        ],
+        "collection": [
+          "supported",
+          "corroborated",
+          [
+            "collection-claimant-1",
+            "collection-verifier-1"
+          ],
+          []
+        ],
+        "ownership": [
+          "supported",
+          "corroborated",
+          [
+            "ownership-claimant-1",
+            "ownership-verifier-1"
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "blocking": [],
+      "handoff": "human-review",
+      "open": [],
+      "permissions": {
+        "approve": false,
+        "authorize": false,
+        "execute": false,
+        "publish": false
+      },
+      "requestSha256": "8b3b8bb3b11dc8161c53ed60826fa82a551b3cf8b15c7503a231177865dea660",
+      "resultDigest": "0a6852392a407fe76d5612e11f5c47b23640e62553efc854a2fd6724ebe9dab9",
+      "selected": {
+        "account": [
+          "supported",
+          "corroborated",
+          [
+            "account-claimant-1",
+            "account-verifier-1"
+          ],
+          []
+        ],
+        "collection": [
+          "supported",
+          "corroborated",
+          [
+            "collection-claimant-1",
+            "collection-verifier-1"
+          ],
+          []
+        ],
+        "ownership": [
+          "supported",
+          "corroborated",
+          [
+            "ownership-claimant-1",
+            "ownership-verifier-1"
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "blocking": [],
+      "handoff": "human-review",
+      "open": [],
+      "permissions": {
+        "approve": false,
+        "authorize": false,
+        "execute": false,
+        "publish": false
+      },
+      "requestSha256": "040154cad4ed3015ce994850ab383f0492597dfec0eaf56d30b30ddc012be1f9",
+      "resultDigest": "9b1a1ced6ca1aa50332c1ba1e24378a03104c5353f0fcf0c0b76fbef5ea35dd9",
+      "selected": {
+        "account": [
+          "supported",
+          "corroborated",
+          [
+            "account-claimant-1",
+            "account-verifier-1"
+          ],
+          []
+        ],
+        "collection": [
+          "supported",
+          "corroborated",
+          [
+            "collection-claimant-1",
+            "collection-verifier-1"
+          ],
+          []
+        ],
+        "ownership": [
+          "supported",
+          "corroborated",
+          [
+            "ownership-claimant-1",
+            "ownership-verifier-1"
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "blocking": [],
+      "handoff": "human-review",
+      "open": [],
+      "permissions": {
+        "approve": false,
+        "authorize": false,
+        "execute": false,
+        "publish": false
+      },
+      "requestSha256": "8b3b8bb3b11dc8161c53ed60826fa82a551b3cf8b15c7503a231177865dea660",
+      "resultDigest": "0a6852392a407fe76d5612e11f5c47b23640e62553efc854a2fd6724ebe9dab9",
+      "selected": {
+        "account": [
+          "supported",
+          "corroborated",
+          [
+            "account-claimant-1",
+            "account-verifier-1"
+          ],
+          []
+        ],
+        "collection": [
+          "supported",
+          "corroborated",
+          [
+            "collection-claimant-1",
+            "collection-verifier-1"
+          ],
+          []
+        ],
+        "ownership": [
+          "supported",
+          "corroborated",
+          [
+            "ownership-claimant-1",
+            "ownership-verifier-1"
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "blocking": [],
+      "handoff": "seek-evidence",
+      "open": [
+        "invoice",
+        "collection"
+      ],
+      "permissions": {
+        "approve": false,
+        "authorize": false,
+        "execute": false,
+        "publish": false
+      },
+      "requestSha256": "d716a8a823f9dcf5a8b22721e6a409bba8f4b12e88a5e4df9ec7e4b22004f95c",
+      "resultDigest": "985cd183234a0fa4f3e66c9caf684fb6ee60c2a7a630bc8a9039120880e1df7a",
+      "selected": {
+        "account": [
+          "supported",
+          "corroborated",
+          [
+            "account-claimant-1",
+            "account-verifier-1"
+          ],
+          []
+        ],
+        "collection": [
+          "open",
+          "changed-link",
+          [],
+          [
+            {
+              "id": "collection-claimant-1",
+              "reason": "other-scope"
+            },
+            {
+              "id": "collection-verifier-1",
+              "reason": "other-scope"
+            }
+          ]
+        ],
+        "ownership": [
+          "supported",
+          "corroborated",
+          [
+            "ownership-claimant-1",
+            "ownership-verifier-1"
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "blocking": [],
+      "handoff": "human-review",
+      "open": [],
+      "permissions": {
+        "approve": false,
+        "authorize": false,
+        "execute": false,
+        "publish": false
+      },
+      "requestSha256": "8b3b8bb3b11dc8161c53ed60826fa82a551b3cf8b15c7503a231177865dea660",
+      "resultDigest": "0a6852392a407fe76d5612e11f5c47b23640e62553efc854a2fd6724ebe9dab9",
+      "selected": {
+        "account": [
+          "supported",
+          "corroborated",
+          [
+            "account-claimant-1",
+            "account-verifier-1"
+          ],
+          []
+        ],
+        "collection": [
+          "supported",
+          "corroborated",
+          [
+            "collection-claimant-1",
+            "collection-verifier-1"
+          ],
+          []
+        ],
+        "ownership": [
+          "supported",
+          "corroborated",
+          [
+            "ownership-claimant-1",
+            "ownership-verifier-1"
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "blocking": [],
+      "handoff": "seek-evidence",
+      "open": [
+        "contract",
+        "mandate",
+        "invoice",
+        "collection",
+        "solvency"
+      ],
+      "permissions": {
+        "approve": false,
+        "authorize": false,
+        "execute": false,
+        "publish": false
+      },
+      "requestSha256": "18fe8fc0aaf04caad6d1a8eae722ebad305d7faddc83dc5becd8c6361ba255ea",
+      "resultDigest": "b1c7315334b64e8886105b118f68c62719163d156842c0d046a6fa2c7735d351",
+      "selected": {
+        "account": [
+          "supported",
+          "corroborated",
+          [
+            "account-claimant-1",
+            "account-verifier-1"
+          ],
+          []
+        ],
+        "collection": [
+          "open",
+          "changed-link",
+          [],
+          [
+            {
+              "id": "collection-claimant-1",
+              "reason": "other-scope"
+            },
+            {
+              "id": "collection-verifier-1",
+              "reason": "other-scope"
+            }
+          ]
+        ],
+        "ownership": [
+          "supported",
+          "corroborated",
+          [
+            "ownership-claimant-1",
+            "ownership-verifier-1"
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "blocking": [],
+      "handoff": "human-review",
+      "open": [],
+      "permissions": {
+        "approve": false,
+        "authorize": false,
+        "execute": false,
+        "publish": false
+      },
+      "requestSha256": "8b3b8bb3b11dc8161c53ed60826fa82a551b3cf8b15c7503a231177865dea660",
+      "resultDigest": "0a6852392a407fe76d5612e11f5c47b23640e62553efc854a2fd6724ebe9dab9",
+      "selected": {
+        "account": [
+          "supported",
+          "corroborated",
+          [
+            "account-claimant-1",
+            "account-verifier-1"
+          ],
+          []
+        ],
+        "collection": [
+          "supported",
+          "corroborated",
+          [
+            "collection-claimant-1",
+            "collection-verifier-1"
+          ],
+          []
+        ],
+        "ownership": [
+          "supported",
+          "corroborated",
+          [
+            "ownership-claimant-1",
+            "ownership-verifier-1"
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "blocking": [],
+      "handoff": "seek-evidence",
+      "open": [
+        "identity",
+        "screening",
+        "collection",
+        "account",
+        "exposure",
+        "beneficiary-right"
+      ],
+      "permissions": {
+        "approve": false,
+        "authorize": false,
+        "execute": false,
+        "publish": false
+      },
+      "requestSha256": "89560ca45e2dbae82895d58880dc6b1fd98cb4f336439fc18711fe329509a710",
+      "resultDigest": "20ece8397d45a7e4959fb04bb0c5571ab7bd07d4f438f6c505e0d05ce74fda9b",
+      "selected": {
+        "account": [
+          "open",
+          "changed-link",
+          [],
+          [
+            {
+              "id": "account-claimant-1",
+              "reason": "other-scope"
+            },
+            {
+              "id": "account-verifier-1",
+              "reason": "other-scope"
+            }
+          ]
+        ],
+        "collection": [
+          "open",
+          "changed-link",
+          [],
+          [
+            {
+              "id": "collection-claimant-1",
+              "reason": "other-scope"
+            },
+            {
+              "id": "collection-verifier-1",
+              "reason": "other-scope"
+            }
+          ]
+        ],
+        "ownership": [
+          "supported",
+          "corroborated",
+          [
+            "ownership-claimant-1",
+            "ownership-verifier-1"
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "blocking": [],
+      "handoff": "human-review",
+      "open": [],
+      "permissions": {
+        "approve": false,
+        "authorize": false,
+        "execute": false,
+        "publish": false
+      },
+      "requestSha256": "6ef37586ed07041c256a10b665b66a1f6720023f5864d8b54c7b014a90af606b",
+      "resultDigest": "e3467ab8a090d4dada3e0543d0cb36004d17d702db0672b2fd07462c75642ab0",
+      "selected": {
+        "account": [
+          "supported",
+          "corroborated",
+          [
+            "account-claimant-2",
+            "account-verifier-2"
+          ],
+          []
+        ],
+        "collection": [
+          "supported",
+          "corroborated",
+          [
+            "collection-claimant-2",
+            "collection-verifier-2"
+          ],
+          []
+        ],
+        "ownership": [
+          "supported",
+          "corroborated",
+          [
+            "ownership-claimant-1",
+            "ownership-verifier-1"
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "blocking": [],
+      "handoff": "human-review",
+      "open": [],
+      "permissions": {
+        "approve": false,
+        "authorize": false,
+        "execute": false,
+        "publish": false
+      },
+      "requestSha256": "8b3b8bb3b11dc8161c53ed60826fa82a551b3cf8b15c7503a231177865dea660",
+      "resultDigest": "0a6852392a407fe76d5612e11f5c47b23640e62553efc854a2fd6724ebe9dab9",
+      "selected": {
+        "account": [
+          "supported",
+          "corroborated",
+          [
+            "account-claimant-1",
+            "account-verifier-1"
+          ],
+          []
+        ],
+        "collection": [
+          "supported",
+          "corroborated",
+          [
+            "collection-claimant-1",
+            "collection-verifier-1"
+          ],
+          []
+        ],
+        "ownership": [
+          "supported",
+          "corroborated",
+          [
+            "ownership-claimant-1",
+            "ownership-verifier-1"
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "blocking": [],
+      "handoff": "seek-evidence",
+      "open": [
+        "identity",
+        "ownership",
+        "contract",
+        "screening",
+        "invoice",
+        "collection",
+        "recovery",
+        "exposure",
+        "solvency",
+        "beneficiary-right"
+      ],
+      "permissions": {
+        "approve": false,
+        "authorize": false,
+        "execute": false,
+        "publish": false
+      },
+      "requestSha256": "000fa769f9fc58933a6da7018eeb160e826b3d7f08b307fb4f70ee96bc08749a",
+      "resultDigest": "e9ff0f6ddc8873646f55720a0af502bc9a3931670f55c384a5571d57dbd25e68",
+      "selected": {
+        "account": [
+          "supported",
+          "corroborated",
+          [
+            "account-claimant-1",
+            "account-verifier-1"
+          ],
+          []
+        ],
+        "collection": [
+          "open",
+          "changed-link",
+          [],
+          [
+            {
+              "id": "collection-claimant-1",
+              "reason": "other-scope"
+            },
+            {
+              "id": "collection-verifier-1",
+              "reason": "other-scope"
+            }
+          ]
+        ],
+        "ownership": [
+          "open",
+          "changed-link",
+          [],
+          [
+            {
+              "id": "ownership-claimant-1",
+              "reason": "other-scope"
+            },
+            {
+              "id": "ownership-verifier-1",
+              "reason": "other-scope"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "blocking": [],
+      "handoff": "human-review",
+      "open": [],
+      "permissions": {
+        "approve": false,
+        "authorize": false,
+        "execute": false,
+        "publish": false
+      },
+      "requestSha256": "8b3b8bb3b11dc8161c53ed60826fa82a551b3cf8b15c7503a231177865dea660",
+      "resultDigest": "0a6852392a407fe76d5612e11f5c47b23640e62553efc854a2fd6724ebe9dab9",
+      "selected": {
+        "account": [
+          "supported",
+          "corroborated",
+          [
+            "account-claimant-1",
+            "account-verifier-1"
+          ],
+          []
+        ],
+        "collection": [
+          "supported",
+          "corroborated",
+          [
+            "collection-claimant-1",
+            "collection-verifier-1"
+          ],
+          []
+        ],
+        "ownership": [
+          "supported",
+          "corroborated",
+          [
+            "ownership-claimant-1",
+            "ownership-verifier-1"
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "blocking": [],
+      "handoff": "seek-evidence",
+      "open": [
+        "identity",
+        "ownership",
+        "contract",
+        "mandate",
+        "screening",
+        "invoice",
+        "solvency"
+      ],
+      "permissions": {
+        "approve": false,
+        "authorize": false,
+        "execute": false,
+        "publish": false
+      },
+      "requestSha256": "ea1d9ceb05746cff0aa945bb3c40683ab904d84fc03d7f581e3a868c0ae664dd",
+      "resultDigest": "c1dfb315e006c7a7719790263fdc957bd29d7f9db27bb951c69cef119f7d720b",
+      "selected": {
+        "account": [
+          "supported",
+          "corroborated",
+          [
+            "account-claimant-1",
+            "account-verifier-1"
+          ],
+          []
+        ],
+        "collection": [
+          "supported",
+          "corroborated",
+          [
+            "collection-claimant-1",
+            "collection-verifier-1"
+          ],
+          []
+        ],
+        "ownership": [
+          "open",
+          "changed-link",
+          [],
+          [
+            {
+              "id": "ownership-claimant-1",
+              "reason": "other-scope"
+            },
+            {
+              "id": "ownership-verifier-1",
+              "reason": "other-scope"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "blocking": [],
+      "handoff": "human-review",
+      "open": [],
+      "permissions": {
+        "approve": false,
+        "authorize": false,
+        "execute": false,
+        "publish": false
+      },
+      "requestSha256": "d6117670e874ddc182ef3c00c9dc19653993bf169a817cf84d5d0288e7c58ad7",
+      "resultDigest": "e610adecea1dc6a9e9615c5fdf5adf0487a9fa97c12b73788274072fa47fe500",
+      "selected": {
+        "ownership": [
+          "supported",
+          "corroborated",
+          [
+            "ownership-claimant-1",
+            "ownership-verifier-1"
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "blocking": [
+        "account"
+      ],
+      "handoff": "hold-proposal",
+      "open": [],
+      "permissions": {
+        "approve": false,
+        "authorize": false,
+        "execute": false,
+        "publish": false
+      },
+      "requestSha256": "eab05e504a079483e84b24f0232ab76c8ad3ba3117f39385e45a3aa210596d0b",
+      "resultDigest": "592fed336bf73c7203acf722ac85835ed3c847e93e6672aca8e26a2325f1711c",
+      "selected": {
+        "account": [
+          "conflict",
+          "opposed",
+          [
+            "account-claimant-1",
+            "account-verifier-1",
+            "v3"
+          ],
+          []
+        ],
+        "collection": [
+          "supported",
+          "corroborated",
+          [
+            "collection-claimant-1",
+            "collection-verifier-1"
+          ],
+          []
+        ],
+        "ownership": [
+          "supported",
+          "corroborated",
+          [
+            "ownership-claimant-1",
+            "ownership-verifier-1"
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "blocking": [],
+      "handoff": "human-review",
+      "open": [],
+      "permissions": {
+        "approve": false,
+        "authorize": false,
+        "execute": false,
+        "publish": false
+      },
+      "requestSha256": "4cd575fd929b3442458d5fdb37568ab8e3f38a06c6cd1bdb5724d44fd6efab00",
+      "resultDigest": "9cd4fbe8b3403a254bf45941a5d0195edba41a1776f134901c2bdb01eba0920a",
+      "selected": {
+        "account": [
+          "supported",
+          "corroborated",
+          [
+            "account-claimant-1",
+            "v3"
+          ],
+          [
+            {
+              "id": "account-verifier-1",
+              "reason": "superseded"
+            },
+            {
+              "reason": "restricted"
+            }
+          ]
+        ],
+        "collection": [
+          "supported",
+          "corroborated",
+          [
+            "collection-claimant-1",
+            "collection-verifier-1"
+          ],
+          []
+        ],
+        "ownership": [
+          "supported",
+          "corroborated",
+          [
+            "ownership-claimant-1",
+            "ownership-verifier-1"
+          ],
+          []
+        ]
+      }
+    }
+  ],
+  "evaluatorCommit": "f511c5df269790b799ac92b05b4ad8c5ac8f52f8",
+  "implementation": {
+    "research/commerce/record/kernel.sha256": "6296082a8e6a5eda04d53057de6316da4d49bccd36b29bc1eddb9dda0849567d",
+    "wse/atlas_exposure.py": "3d3c05320d9c55a12b2335296ab18f983aac7ae25dbe3c8f92a2dbf35b5e5a08",
+    "wse/commerce/economics.py": "99ec458f11c806d9b12eac84634449352596d02f8d0f5f7f7b0e9714521ee18c",
+    "wse/commerce/engine.py": "43ab237ca82ad6c6c746eecced2e2e941cbf6ccd2a6f455b3c6cd1488281f3c6",
+    "wse/commerce/evidence.py": "0842c3750cf27b85bca3c388af802b1d6d6d951b21d0946bd65866454c57d729",
+    "wse/commerce/findings.py": "6a243fc5fc6e5dde9579a4f61c262c0901f621c6d7602912eacde5c3d988a6da",
+    "wse/commerce/kernel.py": "336628d6146ebf9f1e18c867a2b1811dc14cfcab1e58d1b6ea74e98f0a6719ff",
+    "wse/commerce/obligations.py": "7e2bc11cba8bfa1abe95a1e9a838a5b1cb29792cd97a1d49f6386c15c16f97cd",
+    "wse/commerce/operations.py": "8607e97a1c17c341ce30697a83db444da70b5c394dea2102d82fcca3e557365b",
+    "wse/commerce/profile.py": "896428813b91da25e5880f6d1a0b1e9cb63242059fa052094b8ddb2f35373d78",
+    "wse/commerce/regulation.py": "de0f380377d24589b86e2d854740b1a0405728d98bce31247ace497044ac742c",
+    "wse/commerce/schema.py": "692f7518683fc1a276d449dd3aea45b722c398a25527a357a684c1191a3e9c5f",
+    "wse/commerce/wire.py": "d1f343ea404f2f8834aa48e30a3d86d196785e529c1bfa672d5a23fdb34ce65d",
+    "wse/treasury_capital.py": "2ebaf409703f18a3c756273c24af79040102774d7f6990f14c823c2a29a3da7a"
+  },
+  "leanExecutable": "e422abf63658d1db3dc19980d8ea2ba53e782b6e40375b15e0cf26018b01e321",
+  "probe": "22a96249a022184961e17805f31dc606b7788f85bdad0918979c56f3922945ad",
+  "stdoutMatched": true,
+  "stdoutSha256": "677d8cbc4e30403a80209fd530adbcb65cada2ef38c045e9084021635b86325d",
+  "version": "agency-probe/1"
+}

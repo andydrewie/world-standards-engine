@@ -1,0 +1,383 @@
+case	line	check	asOf	gates	purchases	supportedPrice	possiblePrice	request	handoff	supportedMinor	possibleMinor	id	rawDue	dueOn	state	deliveredOn	knownOn	knownAfterDue
+A01	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+A01	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+A02	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	91	seek-evidence	90	180							
+A02	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	91	seek-evidence	90	180							
+A03	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	180	seek-evidence	90	180							
+A03	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	180	seek-evidence	90	180							
+A04	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate?	A=101+ B=72? C=27?	101	200	181	hold-proposal	90	180							
+A04	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate?	A=101+ B=72? C=27?	101	200	181	hold-proposal	90	180							
+A05	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72- C=27-	101	101	90	human-review	90	90							
+A05	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72- C=27-	101	101	90	human-review	90	90							
+A06	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72- C=27-	101	101	91	hold-proposal	90	90							
+A06	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72- C=27-	101	101	91	hold-proposal	90	90							
+A07	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72+ C=27-	173	173	155	human-review	155	155							
+A07	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72+ C=27-	173	173	155	human-review	155	155							
+A08	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72+ C=27?	173	200	156	seek-evidence	155	180							
+A08	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72+ C=27?	173	200	156	seek-evidence	155	180							
+A09	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72! C=27?	101	200	90	hold-proposal	90	180							
+A09	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72! C=27?	101	200	90	hold-proposal	90	180							
+A10	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101! B=72- C=27-	0	101	90	hold-proposal	0	90							
+A10	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101! B=72- C=27-	0	101	90	hold-proposal	0	90							
+A11	original		2026-06-04	title? insurance-file? installation-certificate? testing-certificate?	A=101? B=72? C=27?	0	200	90	seek-evidence	0	180							
+A11	reconstructed		2026-08-31	title? insurance-file? installation-certificate? testing-certificate?	A=101? B=72? C=27?	0	200	90	seek-evidence	0	180							
+A12	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101- B=72- C=27-	0	0	1	hold-proposal	0	0							
+A12	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101- B=72- C=27-	0	0	1	hold-proposal	0	0							
+A13	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101? B=72+ C=27+	99	200	90	seek-evidence	89	180							
+A13	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101? B=72+ C=27+	99	200	90	seek-evidence	89	180							
+A14	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101? B=72+ C=27+	99	200	89	human-review	89	180							
+A14	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101? B=72+ C=27+	99	200	89	human-review	89	180							
+A15	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101- B=72+ C=27+	99	99	90	hold-proposal	89	89							
+A15	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101- B=72+ C=27+	99	99	90	hold-proposal	89	89							
+A16	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	91	seek-evidence	90	180							
+A16	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	91	seek-evidence	90	180							
+A17	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=1+	1	1	1	hold-proposal	0	0							
+A17	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=1+	1	1	1	hold-proposal	0	0							
+A18	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=1+ B=1+	2	2	1	human-review	1	1							
+A18	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=1+ B=1+	2	2	1	human-review	1	1							
+A19	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=1000000000000+	1000000000000	1000000000000	1000000000000	hold-proposal	900000000000	900000000000							
+A19	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=1000000000000+	1000000000000	1000000000000	1000000000000	hold-proposal	900000000000	900000000000							
+A20	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=1000000000000+ N0000000000000000001=1000000000000+ N0000000000000000002=1000000000000+ N0000000000000000003=1000000000000+ N0000000000000000004=1000000000000+ N0000000000000000005=1000000000000+ N0000000000000000006=1000000000000+ N0000000000000000007=1000000000000+ N0000000000000000008=1000000000000+ N0000000000000000009=1000000000000+ N0000000000000000010=1000000000000+ N0000000000000000011=1000000000000+	12000000000000	12000000000000	1000000000000	human-review	10800000000000	10800000000000							
+A20	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=1000000000000+ N0000000000000000001=1000000000000+ N0000000000000000002=1000000000000+ N0000000000000000003=1000000000000+ N0000000000000000004=1000000000000+ N0000000000000000005=1000000000000+ N0000000000000000006=1000000000000+ N0000000000000000007=1000000000000+ N0000000000000000008=1000000000000+ N0000000000000000009=1000000000000+ N0000000000000000010=1000000000000+ N0000000000000000011=1000000000000+	12000000000000	12000000000000	1000000000000	human-review	10800000000000	10800000000000							
+A21	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=999999999999+	999999999999	999999999999	899999999999	human-review	899999999999	899999999999							
+A21	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=999999999999+	999999999999	999999999999	899999999999	human-review	899999999999	899999999999							
+A22	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+A22	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+A23	original		2026-06-04	title+ insurance-file! installation-certificate+ testing-certificate+	A=101+ B=72+ C=27+	200	200	90	hold-proposal	180	180							
+A23	reconstructed		2026-08-31	title+ insurance-file! installation-certificate+ testing-certificate+	A=101+ B=72+ C=27+	200	200	90	hold-proposal	180	180							
+A24	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72- C=27?	101	128	90	human-review	90	115							
+A24	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72- C=27?	101	128	90	human-review	90	115							
+G01	original		2026-06-04	title+ insurance-file+ installation-certificate+ delivery+ power+ power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	human-review	180	180							
+G01	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ delivery+ power+ power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	human-review	180	180							
+G02	original		2026-06-04	title+ insurance-file+ installation-certificate+ delivery+ power+ power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	181	hold-proposal	180	180							
+G02	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ delivery+ power+ power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	181	hold-proposal	180	180							
+G03	original		2026-06-04	title+ insurance-file+ installation-certificate+ delivery+ power+ power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	human-review	180	180							
+G03	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ delivery+ power+ power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	human-review	180	180							
+G04	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+G04	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+G05	original		2026-06-04	title+ insurance-file+ installation-certificate+ lien? testing-certificate+	A=101+ B=72? C=27?	101	200	90	seek-evidence	90	180							
+G05	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ lien? testing-certificate+	A=101+ B=72? C=27?	101	200	90	seek-evidence	90	180							
+G06	original		2026-06-04	title+ insurance-file+ installation-certificate+ lien+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+G06	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ lien+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+G07	original		2026-06-04	title+ insurance-file+ installation-certificate+ lien! delivery+ power+ power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	hold-proposal	180	180							
+G07	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ lien! delivery+ power+ power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	hold-proposal	180	180							
+G08	original		2026-06-04	title+ insurance-file+ installation-certificate+ lien? delivery+ power+ power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	seek-evidence	180	180							
+G08	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ lien? delivery+ power+ power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	seek-evidence	180	180							
+G09	original		2026-06-04	title? insurance-file+ installation-certificate+ delivery+ power+ power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	seek-evidence	180	180							
+G09	reconstructed		2026-08-31	title? insurance-file+ installation-certificate+ delivery+ power+ power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	seek-evidence	180	180							
+G10	original		2026-06-04	title- insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	hold-proposal	90	180							
+G10	reconstructed		2026-08-31	title- insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	hold-proposal	90	180							
+G11	original		2026-06-04	title+ insurance-file? installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	seek-evidence	90	180							
+G11	reconstructed		2026-08-31	title+ insurance-file? installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	seek-evidence	90	180							
+G12	original		2026-06-04	title+ insurance-file+ installation-certificate! delivery? power+ power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	hold-proposal	180	180							
+G12	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate! delivery? power+ power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	hold-proposal	180	180							
+G13	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate?	A=101+ B=72? C=27?	101	200	90	seek-evidence	90	180							
+G13	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate?	A=101+ B=72? C=27?	101	200	90	seek-evidence	90	180							
+G14	original		2026-06-04	title+ insurance-file? installation-certificate+ testing-certificate-	A=101+ B=72? C=27?	101	200	90	hold-proposal	90	180							
+G14	reconstructed		2026-08-31	title+ insurance-file? installation-certificate+ testing-certificate-	A=101+ B=72? C=27?	101	200	90	hold-proposal	90	180							
+G15	original		2026-06-04	title+ insurance-file+ installation-certificate? testing-certificate+	A=101+ B=72? C=27?	101	200	90	seek-evidence	90	180							
+G15	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate? testing-certificate+	A=101+ B=72? C=27?	101	200	90	seek-evidence	90	180							
+G16	original		2026-06-04	title+ insurance-file+ installation-certificate+ delivery? power+ power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	seek-evidence	180	180							
+G16	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ delivery? power+ power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	seek-evidence	180	180							
+G17	original		2026-06-04	title+ insurance-file+ installation-certificate+ delivery+ power? power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	seek-evidence	180	180							
+G17	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ delivery+ power? power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	seek-evidence	180	180							
+G18	original		2026-06-04	title+ insurance-file+ installation-certificate+ delivery+ power+ power-contract? coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	seek-evidence	180	180							
+G18	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ delivery+ power+ power-contract? coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	seek-evidence	180	180							
+G19	original		2026-06-04	title+ insurance-file+ installation-certificate+ delivery+ power+ power-contract+ coverage? independent-d+	A=101+ B=72+ C=27+	200	200	180	seek-evidence	180	180							
+G19	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ delivery+ power+ power-contract+ coverage? independent-d+	A=101+ B=72+ C=27+	200	200	180	seek-evidence	180	180							
+G20	original		2026-06-04	title+ insurance-file+ installation-certificate+ delivery+ power+ power-contract+ coverage+ independent-d?	A=101+ B=72+ C=27+	200	200	180	seek-evidence	180	180							
+G20	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ delivery+ power+ power-contract+ coverage+ independent-d?	A=101+ B=72+ C=27+	200	200	180	seek-evidence	180	180							
+G21	original		2026-06-04	title+ insurance-file+ installation-certificate+ delivery+ power? power-contract+ coverage+ independent-d-	A=101+ B=72+ C=27+	200	200	180	hold-proposal	180	180							
+G21	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ delivery+ power? power-contract+ coverage+ independent-d-	A=101+ B=72+ C=27+	200	200	180	hold-proposal	180	180							
+G22	original		2026-06-04	title? insurance-file? installation-certificate? delivery? power? power-contract? coverage? independent-d?	A=101+ B=72+ C=27+	200	200	180	seek-evidence	180	180							
+G22	reconstructed		2026-08-31	title? insurance-file? installation-certificate? delivery? power? power-contract? coverage? independent-d?	A=101+ B=72+ C=27+	200	200	180	seek-evidence	180	180							
+G23	original		2026-06-04	title+ insurance-file? installation-certificate+ delivery+ power+ power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	seek-evidence	180	180							
+G23	reconstructed		2026-08-31	title+ insurance-file? installation-certificate+ delivery+ power+ power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	seek-evidence	180	180							
+G24	original		2026-06-04	title+ insurance-file+ installation-certificate+ delivery+ power+ power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	human-review	180	180							
+G24	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ delivery+ power+ power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	human-review	180	180							
+T01	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101? B=72? C=27?	0	200	90	seek-evidence	0	180							
+T01	reconstructed		2026-06-05	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+T02	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101? B=72? C=27?	0	200	90	seek-evidence	0	180							
+T02	reconstructed		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101? B=72? C=27?	0	200	90	seek-evidence	0	180							
+T03	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101? B=72? C=27?	0	200	90	seek-evidence	0	180							
+T03	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101? B=72? C=27?	0	200	90	seek-evidence	0	180							
+T04	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+T04	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101! B=72? C=27?	0	200	90	hold-proposal	0	180							
+T05	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	91	seek-evidence	90	180							
+T05	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72- C=27-	101	101	91	hold-proposal	90	90							
+T06	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101- B=72- C=27-	0	0	1	hold-proposal	0	0							
+T06	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101! B=72- C=27-	0	101	1	hold-proposal	0	90							
+T07	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+T07	reconstructed		2026-08-31	title! insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	hold-proposal	90	180							
+T08	original		2026-06-04	title+ insurance-file+ installation-certificate+ delivery+ power+ power-contract+ coverage? independent-d+	A=101+ B=72+ C=27+	200	200	180	seek-evidence	180	180							
+T08	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ delivery+ power+ power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	human-review	180	180							
+T09	original		2026-06-04	title+ insurance-file+ installation-certificate+ lien? testing-certificate+	A=101+ B=72? C=27?	101	200	90	seek-evidence	90	180							
+T09	reconstructed		2026-06-05	title+ insurance-file+ installation-certificate+ lien- testing-certificate+	A=101+ B=72? C=27?	101	200	90	hold-proposal	90	180							
+T10	original		2026-06-04	title+ insurance-file+ installation-certificate+ delivery+ power+ power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	human-review	180	180							
+T10	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ delivery+ power+ power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	human-review	180	180							
+T11	original		2026-06-04	title+ insurance-file? installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	seek-evidence	90	180							
+T11	reconstructed		2026-08-31	title+ insurance-file? installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	seek-evidence	90	180							
+T12	original		2026-06-04	title+ insurance-file? installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	seek-evidence	90	180							
+T12	reconstructed		2026-08-31	title+ insurance-file? installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	seek-evidence	90	180							
+T13	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101? B=72? C=27?	0	200	90	seek-evidence	0	180							
+T13	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101? B=72? C=27?	0	200	90	seek-evidence	0	180							
+T14	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101? B=72? C=27?	0	200	90	seek-evidence	0	180							
+T14	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101? B=72? C=27?	0	200	90	seek-evidence	0	180							
+T15	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+T15	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+T16	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate!	A=101+ B=72? C=27?	101	200	90	hold-proposal	90	180							
+T16	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate!	A=101+ B=72? C=27?	101	200	90	hold-proposal	90	180							
+T17	original		2026-06-04	title+ insurance-file+ installation-certificate+ delivery+ power+ power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	human-review	180	180							
+T17	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ delivery+ power! power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	hold-proposal	180	180							
+T18	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72- C=27?	101	128	115	seek-evidence	90	115							
+T18	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate! testing-certificate+	A=101+ B=72- C=27+	128	128	115	hold-proposal	115	115							
+T19	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72- C=27?	101	128	115	seek-evidence	90	115							
+T19	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate! testing-certificate+	A=101+ B=72- C=27+	128	128	115	hold-proposal	115	115							
+F01	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F01	reconstructed		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F01	calendar		2026-06-04									report	2026-07-04	2026-07-06	pending			
+F01	calendar		2026-06-04									completion	2026-07-04	2026-07-06	pending			
+F01	calendar		2026-06-04									rack	2026-08-03	2026-08-03	pending			
+F02	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F02	reconstructed		2026-07-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F02	calendar		2026-07-04									report	2026-07-04	2026-07-06	pending			
+F02	calendar		2026-07-04									completion	2026-07-04	2026-07-06	pending			
+F02	calendar		2026-07-04									rack	2026-08-03	2026-08-03	pending			
+F03	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F03	reconstructed		2026-07-05	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F03	calendar		2026-07-05									report	2026-07-04	2026-07-06	pending			
+F03	calendar		2026-07-05									completion	2026-07-04	2026-07-06	pending			
+F03	calendar		2026-07-05									rack	2026-08-03	2026-08-03	pending			
+F04	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F04	reconstructed		2026-07-06	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F04	calendar		2026-07-06									report	2026-07-04	2026-07-06	due			
+F04	calendar		2026-07-06									completion	2026-07-04	2026-07-06	due			
+F04	calendar		2026-07-06									rack	2026-08-03	2026-08-03	pending			
+F05	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F05	reconstructed		2026-07-07	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F05	calendar		2026-07-07									report	2026-07-04	2026-07-06	overdue			
+F05	calendar		2026-07-07									completion	2026-07-04	2026-07-06	overdue			
+F05	calendar		2026-07-07									rack	2026-08-03	2026-08-03	pending			
+F06	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F06	reconstructed		2026-08-02	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F06	calendar		2026-08-02									report	2026-07-04	2026-07-06	overdue			
+F06	calendar		2026-08-02									completion	2026-07-04	2026-07-06	overdue			
+F06	calendar		2026-08-02									rack	2026-08-03	2026-08-03	pending			
+F07	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F07	reconstructed		2026-08-03	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F07	calendar		2026-08-03									report	2026-07-04	2026-07-06	overdue			
+F07	calendar		2026-08-03									completion	2026-07-04	2026-07-06	overdue			
+F07	calendar		2026-08-03									rack	2026-08-03	2026-08-03	due			
+F08	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F08	reconstructed		2026-08-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F08	calendar		2026-08-04									report	2026-07-04	2026-07-06	overdue			
+F08	calendar		2026-08-04									completion	2026-07-04	2026-07-06	overdue			
+F08	calendar		2026-08-04									rack	2026-08-03	2026-08-03	overdue			
+F09	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F09	reconstructed		2026-07-06	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F09	calendar		2026-07-06									report	2026-07-04	2026-07-06	timely	2026-07-06	2026-07-06	False
+F09	calendar		2026-07-06									completion	2026-07-04	2026-07-06	timely	2026-07-06	2026-07-06	False
+F09	calendar		2026-07-06									rack	2026-08-03	2026-08-03	timely	2026-06-04	2026-06-04	False
+F10	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F10	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F10	calendar		2026-08-31									report	2026-07-04	2026-07-06	timely	2026-07-04	2026-07-07	True
+F10	calendar		2026-08-31									completion	2026-07-04	2026-07-06	timely	2026-07-05	2026-07-06	False
+F10	calendar		2026-08-31									rack	2026-08-03	2026-08-03	timely	2026-08-03	2026-08-04	True
+F11	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F11	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F11	calendar		2026-08-31									report	2026-07-04	2026-07-06	late	2026-07-07	2026-07-07	True
+F11	calendar		2026-08-31									completion	2026-07-04	2026-07-06	late	2026-08-03	2026-08-31	True
+F11	calendar		2026-08-31									rack	2026-08-03	2026-08-03	late	2026-08-04	2026-08-04	True
+F12	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F12	reconstructed		2026-07-06	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F12	calendar		2026-07-06									report	2026-07-04	2026-07-06	due			
+F12	calendar		2026-07-06									completion	2026-07-04	2026-07-06	due			
+F12	calendar		2026-07-06									rack	2026-08-03	2026-08-03	pending			
+F13	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F13	reconstructed		2026-08-03	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F13	calendar		2026-08-03									report	2026-07-04	2026-07-06	overdue			
+F13	calendar		2026-08-03									completion	2026-07-04	2026-07-06	overdue			
+F13	calendar		2026-08-03									rack	2026-08-03	2026-08-03	due			
+F14	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F14	reconstructed		2026-08-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F14	calendar		2026-08-04									report	2026-07-04	2026-07-06	timely	2026-07-06	2026-07-06	False
+F14	calendar		2026-08-04									completion	2026-07-04	2026-07-06	late	2026-07-07	2026-07-07	True
+F14	calendar		2026-08-04									rack	2026-08-03	2026-08-03	timely	2026-08-03	2026-08-03	False
+F15	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F15	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F15	calendar		2026-08-31									report	2026-07-04	2026-07-06	conflict			
+F15	calendar		2026-08-31									completion	2026-07-04	2026-07-06	conflict			
+F15	calendar		2026-08-31									rack	2026-08-03	2026-08-03	conflict			
+F16	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F16	reconstructed		2026-07-06	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F16	calendar		2026-07-06									report	2026-07-04	2026-07-06	timely	2026-07-06	2026-07-06	False
+F16	calendar		2026-07-06									completion	2026-07-04	2026-07-06	due			
+F16	calendar		2026-07-06									rack	2026-08-03	2026-08-03	pending			
+F17	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F17	reconstructed		2026-07-07	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F17	calendar		2026-07-07									report	2026-07-04	2026-07-06	conflict			
+F17	calendar		2026-07-07									completion	2026-07-04	2026-07-06	overdue			
+F17	calendar		2026-07-07									rack	2026-08-03	2026-08-03	pending			
+F18	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F18	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F18	calendar		2026-08-31									report	2026-07-04	2026-07-06	timely	2026-07-05	2026-08-03	True
+F18	calendar		2026-08-31									completion	2026-07-04	2026-07-06	timely	2026-07-06	2026-07-06	False
+F18	calendar		2026-08-31									rack	2026-08-03	2026-08-03	timely	2026-08-02	2026-08-31	True
+F19	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F19	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F19	calendar		2026-08-31									report	2026-07-04	2026-07-06	timely	2026-07-05	2026-08-03	True
+F19	calendar		2026-08-31									completion	2026-07-04	2026-07-06	timely	2026-07-06	2026-07-06	False
+F19	calendar		2026-08-31									rack	2026-08-03	2026-08-03	timely	2026-08-02	2026-08-31	True
+F20	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F20	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F20	calendar		2026-08-31									report	2026-07-04	2026-07-06	overdue			
+F20	calendar		2026-08-31									completion	2026-07-04	2026-07-06	timely	2026-07-06	2026-07-06	False
+F20	calendar		2026-08-31									rack	2026-08-03	2026-08-03	overdue			
+F21	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F21	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F21	calendar		2026-08-31									report	2026-07-04	2026-07-06	overdue			
+F21	calendar		2026-08-31									completion	2026-07-04	2026-07-06	timely	2026-07-06	2026-07-06	False
+F21	calendar		2026-08-31									rack	2026-08-03	2026-08-03	overdue			
+F22	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F22	reconstructed		2026-08-03	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F22	calendar		2026-08-03									report	2026-07-04	2026-07-06	overdue			
+F22	calendar		2026-08-03									completion	2026-07-04	2026-07-06	overdue			
+F22	calendar		2026-08-03									rack	2026-08-03	2026-08-03	due			
+F23	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F23	reconstructed		2026-08-03	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F23	calendar		2026-08-03									report	2026-07-04	2026-07-06	overdue			
+F23	calendar		2026-08-03									completion	2026-07-04	2026-07-06	overdue			
+F23	calendar		2026-08-03									rack	2026-08-03	2026-08-03	due			
+F24	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate!	A=101+ B=72? C=27?	101	200	90	hold-proposal	90	180							
+F24	reconstructed		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate!	A=101+ B=72? C=27?	101	200	90	hold-proposal	90	180							
+F24	calendar		2026-06-04									report	2026-07-04	2026-07-06	timely	2026-06-04	2026-06-04	False
+F24	calendar		2026-06-04									completion	2026-07-04	2026-07-06	pending			
+F24	calendar		2026-06-04									rack	2026-08-03	2026-08-03	conflict			
+F25	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate?	A=101+ B=72? C=27?	101	200	90	seek-evidence	90	180							
+F25	reconstructed		2026-07-07	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F25	calendar		2026-07-07									report	2026-07-04	2026-07-06	overdue			
+F25	calendar		2026-07-07									completion	2026-07-04	2026-07-06	late	2026-07-07	2026-07-07	True
+F25	calendar		2026-07-07									rack	2026-08-03	2026-08-03	pending			
+F26	original		2026-06-04	title+ insurance-file+ installation-certificate+ delivery+ power+ power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	human-review	180	180							
+F26	reconstructed		2026-08-03	title+ insurance-file+ installation-certificate+ delivery+ power+ power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	human-review	180	180							
+F26	calendar		2026-08-03									rack	2026-08-03	2026-08-03	due			
+F27	original		2026-06-04	title+ insurance-file! installation-certificate+ delivery+ power+ power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	hold-proposal	180	180							
+F27	reconstructed		2026-08-04	title+ insurance-file! installation-certificate+ delivery+ power+ power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	hold-proposal	180	180							
+F27	calendar		2026-08-04									rack	2026-08-03	2026-08-03	late	2026-08-04	2026-08-04	True
+F28	original		2026-06-04	title+ insurance-file+ installation-certificate+ delivery+ power+ power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	human-review	180	180							
+F28	reconstructed		2026-08-03	title+ insurance-file+ installation-certificate+ delivery+ power+ power-contract+ coverage+ independent-d+	A=101+ B=72+ C=27+	200	200	180	human-review	180	180							
+F28	calendar		2026-08-03									rack	2026-08-03	2026-08-03	timely	2026-08-01	2026-08-03	False
+F29	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F29	reconstructed		2026-08-31	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F30	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F30	reconstructed		2026-07-06	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F30	calendar		2026-07-06									report	2026-07-04	2026-07-06	timely	2026-06-04	2026-07-06	False
+F30	calendar		2026-07-06									completion	2026-07-04	2026-07-06	timely	2026-07-05	2026-07-06	False
+F30	calendar		2026-07-06									rack	2026-08-03	2026-08-03	timely	2026-06-04	2026-07-06	False
+F31	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F31	reconstructed		2026-08-03	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F31	calendar		2026-08-03									report	2026-07-04	2026-07-06	conflict			
+F31	calendar		2026-08-03									completion	2026-07-04	2026-07-06	late	2026-07-07	2026-07-07	True
+F31	calendar		2026-08-03									rack	2026-08-03	2026-08-03	due			
+F32	original		2026-06-04	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F32	reconstructed		2026-08-03	title+ insurance-file+ installation-certificate+ testing-certificate+	A=101+ B=72? C=27?	101	200	90	human-review	90	180							
+F32	calendar		2026-08-03									report	2026-07-04	2026-07-06	overdue			
+F32	calendar		2026-08-03									completion	2026-07-04	2026-07-06	overdue			
+F32	calendar		2026-08-03									rack	2026-08-03	2026-08-03	timely	2026-08-03	2026-08-03	False
+M01	rejected	version																
+M02	rejected	date range																
+M03	rejected	date range																
+M04	rejected	ISO day																
+M05	rejected	JSON or calendar syntax																
+M06	rejected	ISO day																
+M07	rejected	vocabulary																
+M08	rejected	vocabulary																
+M09	rejected	draw occurrence																
+M10	rejected	draw occurrence																
+M11	rejected	draw occurrence																
+M12	rejected	positive integer minor units																
+M13	rejected	positive integer minor units																
+M14	rejected	positive integer minor units																
+M15	rejected	positive integer minor units																
+M16	rejected	positive integer minor units																
+M17	rejected	positive integer minor units																
+M18	rejected	group limit																
+M19	rejected	group limit																
+M20	rejected	record limit																
+M21	rejected	object fields																
+M22	rejected	vocabulary																
+M23	rejected	vocabulary																
+M24	rejected	version																
+M25	rejected	object fields																
+M26	rejected	object fields																
+M27	rejected	object fields																
+M28	rejected	object fields																
+M29	rejected	object fields																
+M30	rejected	object fields																
+M31	rejected	object fields																
+M32	rejected	object fields																
+M33	rejected	unique ID																
+M34	rejected	unique ID																
+M35	rejected	unique ID																
+M36	rejected	unique ID																
+M37	rejected	unique ID																
+M38	rejected	unique ID																
+M39	rejected	unique ID																
+M40	rejected	unique ID																
+M41	rejected	unique ID																
+M42	rejected	positive integer minor units																
+M43	rejected	positive integer minor units																
+M44	rejected	positive integer minor units																
+M45	rejected	positive integer minor units																
+M46	rejected	positive integer minor units																
+M47	rejected	object fields																
+M48	rejected	object fields																
+M49	rejected	object fields																
+M50	rejected	group limit																
+M51	rejected	record limit																
+M52	rejected	unique ID																
+M53	rejected	unique ID																
+M54	rejected	unique ID																
+M55	rejected	unique ID																
+M56	rejected	unique ID																
+M57	rejected	unique ID																
+M58	rejected	vocabulary																
+M59	rejected	vocabulary																
+M60	rejected	vocabulary																
+M61	rejected	vocabulary																
+M62	rejected	vocabulary																
+M63	rejected	vocabulary																
+M64	rejected	vocabulary																
+M65	rejected	date range																
+M66	rejected	date range																
+M67	rejected	JSON or calendar syntax																
+M68	rejected	ISO day																
+M69	rejected	ISO day																
+M70	rejected	date range																
+M71	rejected	JSON or calendar syntax																
+M72	rejected	ISO day																
+M73	rejected	vocabulary																
+M74	rejected	vocabulary																
+M75	rejected	vocabulary																
+M76	rejected	object fields																
+M77	rejected	object fields																
+M78	rejected	object fields																
+M79	rejected	object fields																
+M80	rejected	object fields																
+M81	rejected	object fields																
+M82	rejected	object fields																
+M83	rejected	object fields																
+M84	rejected	date range																
+M85	rejected	date range																
+M86	rejected	date range																
+X01	rejected	vocabulary																
+X02	rejected	vocabulary																
+X03	rejected	duplicate key																
+X04	rejected	duplicate key																
+X05	rejected	duplicate key																
+X06	rejected	nonfinite number																
+X07	rejected	positive integer minor units																
+X08	rejected	object fields																
+X09	rejected	object fields																
+X10	rejected	JSON or calendar syntax																
+X11	rejected	JSON or calendar syntax																

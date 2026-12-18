@@ -1,0 +1,3079 @@
+{
+  "codeSha256": "b63506f54099660aca7f69fc15ec3686665a51ca3084e5b6b084f985376412c9",
+  "constants": {
+    "choices": [
+      "match",
+      "different",
+      "unresolved"
+    ],
+    "orderedCopies": [
+      1,
+      4,
+      16
+    ],
+    "threshold": "9/10",
+    "vocabulary": {
+      "words": 53,
+      "words+pairs": 119
+    }
+  },
+  "decisionTables": {
+    "words": {
+      "byCopies": [
+        {
+          "assisted": {
+            "adjudications": 36,
+            "decisionErrors": 0,
+            "decisionPairs": 72,
+            "errors": 0,
+            "excessReferrals": 0,
+            "extraHolds": 0,
+            "highScoreErrors": 0,
+            "highScoreReadings": 0,
+            "items": 36,
+            "missedHolds": 0,
+            "transitions": {
+              "hold-proposal/hold-proposal": 24,
+              "human-review/human-review": 12,
+              "seek-evidence/seek-evidence": 36
+            }
+          },
+          "copies": 1,
+          "costs": {
+            "assisted": [
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "36",
+                "remaining": "0",
+                "unitCost": "0",
+                "volumeFactorAtTie": "1"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "909/25",
+                "remaining": "-9/25",
+                "unitCost": "1/100",
+                "volumeFactorAtTie": "100/101"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "198/5",
+                "remaining": "-18/5",
+                "unitCost": "1/10",
+                "volumeFactorAtTie": "10/11"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "54",
+                "remaining": "-18",
+                "unitCost": "1/2",
+                "volumeFactorAtTie": "2/3"
+              }
+            ],
+            "forced": [
+              {
+                "costPerMistakeAtTie": "36/13",
+                "directCost": "0",
+                "remaining": "36",
+                "unitCost": "0",
+                "volumeFactorAtTie": null
+              },
+              {
+                "costPerMistakeAtTie": "891/325",
+                "directCost": "9/25",
+                "remaining": "891/25",
+                "unitCost": "1/100",
+                "volumeFactorAtTie": "100"
+              },
+              {
+                "costPerMistakeAtTie": "162/65",
+                "directCost": "18/5",
+                "remaining": "162/5",
+                "unitCost": "1/10",
+                "volumeFactorAtTie": "10"
+              },
+              {
+                "costPerMistakeAtTie": "18/13",
+                "directCost": "18",
+                "remaining": "18",
+                "unitCost": "1/2",
+                "volumeFactorAtTie": "2"
+              }
+            ],
+            "grouped": [
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "36",
+                "remaining": "0",
+                "unitCost": "0",
+                "volumeFactorAtTie": "1"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "909/25",
+                "remaining": "-9/25",
+                "unitCost": "1/100",
+                "volumeFactorAtTie": "100/101"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "198/5",
+                "remaining": "-18/5",
+                "unitCost": "1/10",
+                "volumeFactorAtTie": "10/11"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "54",
+                "remaining": "-18",
+                "unitCost": "1/2",
+                "volumeFactorAtTie": "2/3"
+              }
+            ]
+          },
+          "directInputs": 36,
+          "forced": {
+            "adjudications": 0,
+            "decisionErrors": 23,
+            "decisionPairs": 72,
+            "errors": 13,
+            "excessReferrals": 11,
+            "extraHolds": 4,
+            "highScoreErrors": 0,
+            "highScoreReadings": 0,
+            "items": 36,
+            "missedHolds": 16,
+            "transitions": {
+              "hold-proposal/hold-proposal": 8,
+              "hold-proposal/human-review": 8,
+              "hold-proposal/seek-evidence": 8,
+              "human-review/hold-proposal": 1,
+              "human-review/human-review": 11,
+              "seek-evidence/hold-proposal": 3,
+              "seek-evidence/human-review": 3,
+              "seek-evidence/seek-evidence": 30
+            }
+          },
+          "grouped": {
+            "adjudications": 36,
+            "decisionErrors": 0,
+            "decisionPairs": 72,
+            "errors": 0,
+            "excessReferrals": 0,
+            "extraHolds": 0,
+            "highScoreErrors": 0,
+            "highScoreReadings": 0,
+            "items": 36,
+            "missedHolds": 0,
+            "transitions": {
+              "hold-proposal/hold-proposal": 24,
+              "human-review/human-review": 12,
+              "seek-evidence/seek-evidence": 36
+            }
+          },
+          "wordsRead": 280
+        },
+        {
+          "assisted": {
+            "adjudications": 26,
+            "decisionErrors": 2,
+            "decisionPairs": 72,
+            "errors": 1,
+            "excessReferrals": 1,
+            "extraHolds": 0,
+            "highScoreErrors": 1,
+            "highScoreReadings": 10,
+            "items": 36,
+            "missedHolds": 2,
+            "transitions": {
+              "hold-proposal/hold-proposal": 22,
+              "hold-proposal/human-review": 1,
+              "hold-proposal/seek-evidence": 1,
+              "human-review/human-review": 12,
+              "seek-evidence/seek-evidence": 36
+            }
+          },
+          "copies": 4,
+          "costs": {
+            "assisted": [
+              {
+                "costPerMistakeAtTie": "10",
+                "directCost": "26",
+                "remaining": "10",
+                "unitCost": "0",
+                "volumeFactorAtTie": "18/13"
+              },
+              {
+                "costPerMistakeAtTie": "214/25",
+                "directCost": "686/25",
+                "remaining": "214/25",
+                "unitCost": "1/100",
+                "volumeFactorAtTie": "450/343"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "202/5",
+                "remaining": "-22/5",
+                "unitCost": "1/10",
+                "volumeFactorAtTie": "90/101"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "98",
+                "remaining": "-62",
+                "unitCost": "1/2",
+                "volumeFactorAtTie": "18/49"
+              }
+            ],
+            "forced": [
+              {
+                "costPerMistakeAtTie": "36/13",
+                "directCost": "0",
+                "remaining": "36",
+                "unitCost": "0",
+                "volumeFactorAtTie": null
+              },
+              {
+                "costPerMistakeAtTie": "864/325",
+                "directCost": "36/25",
+                "remaining": "864/25",
+                "unitCost": "1/100",
+                "volumeFactorAtTie": "25"
+              },
+              {
+                "costPerMistakeAtTie": "108/65",
+                "directCost": "72/5",
+                "remaining": "108/5",
+                "unitCost": "1/10",
+                "volumeFactorAtTie": "5/2"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "72",
+                "remaining": "-36",
+                "unitCost": "1/2",
+                "volumeFactorAtTie": "1/2"
+              }
+            ],
+            "grouped": [
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "36",
+                "remaining": "0",
+                "unitCost": "0",
+                "volumeFactorAtTie": "1"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "909/25",
+                "remaining": "-9/25",
+                "unitCost": "1/100",
+                "volumeFactorAtTie": "100/101"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "198/5",
+                "remaining": "-18/5",
+                "unitCost": "1/10",
+                "volumeFactorAtTie": "10/11"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "54",
+                "remaining": "-18",
+                "unitCost": "1/2",
+                "volumeFactorAtTie": "2/3"
+              }
+            ]
+          },
+          "directInputs": 144,
+          "forced": {
+            "adjudications": 0,
+            "decisionErrors": 23,
+            "decisionPairs": 72,
+            "errors": 13,
+            "excessReferrals": 11,
+            "extraHolds": 4,
+            "highScoreErrors": 1,
+            "highScoreReadings": 10,
+            "items": 36,
+            "missedHolds": 16,
+            "transitions": {
+              "hold-proposal/hold-proposal": 8,
+              "hold-proposal/human-review": 8,
+              "hold-proposal/seek-evidence": 8,
+              "human-review/hold-proposal": 1,
+              "human-review/human-review": 11,
+              "seek-evidence/hold-proposal": 3,
+              "seek-evidence/human-review": 3,
+              "seek-evidence/seek-evidence": 30
+            }
+          },
+          "grouped": {
+            "adjudications": 36,
+            "decisionErrors": 0,
+            "decisionPairs": 72,
+            "errors": 0,
+            "excessReferrals": 0,
+            "extraHolds": 0,
+            "highScoreErrors": 0,
+            "highScoreReadings": 0,
+            "items": 36,
+            "missedHolds": 0,
+            "transitions": {
+              "hold-proposal/hold-proposal": 24,
+              "human-review/human-review": 12,
+              "seek-evidence/seek-evidence": 36
+            }
+          },
+          "wordsRead": 1120
+        },
+        {
+          "assisted": {
+            "adjudications": 10,
+            "decisionErrors": 14,
+            "decisionPairs": 72,
+            "errors": 8,
+            "excessReferrals": 8,
+            "extraHolds": 0,
+            "highScoreErrors": 8,
+            "highScoreReadings": 26,
+            "items": 36,
+            "missedHolds": 12,
+            "transitions": {
+              "hold-proposal/hold-proposal": 12,
+              "hold-proposal/human-review": 6,
+              "hold-proposal/seek-evidence": 6,
+              "human-review/human-review": 12,
+              "seek-evidence/human-review": 2,
+              "seek-evidence/seek-evidence": 34
+            }
+          },
+          "copies": 16,
+          "costs": {
+            "assisted": [
+              {
+                "costPerMistakeAtTie": "13/4",
+                "directCost": "10",
+                "remaining": "26",
+                "unitCost": "0",
+                "volumeFactorAtTie": "18/5"
+              },
+              {
+                "costPerMistakeAtTie": "253/100",
+                "directCost": "394/25",
+                "remaining": "506/25",
+                "unitCost": "1/100",
+                "volumeFactorAtTie": "450/197"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "338/5",
+                "remaining": "-158/5",
+                "unitCost": "1/10",
+                "volumeFactorAtTie": "90/169"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "298",
+                "remaining": "-262",
+                "unitCost": "1/2",
+                "volumeFactorAtTie": "18/149"
+              }
+            ],
+            "forced": [
+              {
+                "costPerMistakeAtTie": "36/13",
+                "directCost": "0",
+                "remaining": "36",
+                "unitCost": "0",
+                "volumeFactorAtTie": null
+              },
+              {
+                "costPerMistakeAtTie": "756/325",
+                "directCost": "144/25",
+                "remaining": "756/25",
+                "unitCost": "1/100",
+                "volumeFactorAtTie": "25/4"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "288/5",
+                "remaining": "-108/5",
+                "unitCost": "1/10",
+                "volumeFactorAtTie": "5/8"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "288",
+                "remaining": "-252",
+                "unitCost": "1/2",
+                "volumeFactorAtTie": "1/8"
+              }
+            ],
+            "grouped": [
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "36",
+                "remaining": "0",
+                "unitCost": "0",
+                "volumeFactorAtTie": "1"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "909/25",
+                "remaining": "-9/25",
+                "unitCost": "1/100",
+                "volumeFactorAtTie": "100/101"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "198/5",
+                "remaining": "-18/5",
+                "unitCost": "1/10",
+                "volumeFactorAtTie": "10/11"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "54",
+                "remaining": "-18",
+                "unitCost": "1/2",
+                "volumeFactorAtTie": "2/3"
+              }
+            ]
+          },
+          "directInputs": 576,
+          "forced": {
+            "adjudications": 0,
+            "decisionErrors": 23,
+            "decisionPairs": 72,
+            "errors": 13,
+            "excessReferrals": 11,
+            "extraHolds": 4,
+            "highScoreErrors": 8,
+            "highScoreReadings": 26,
+            "items": 36,
+            "missedHolds": 16,
+            "transitions": {
+              "hold-proposal/hold-proposal": 8,
+              "hold-proposal/human-review": 8,
+              "hold-proposal/seek-evidence": 8,
+              "human-review/hold-proposal": 1,
+              "human-review/human-review": 11,
+              "seek-evidence/hold-proposal": 3,
+              "seek-evidence/human-review": 3,
+              "seek-evidence/seek-evidence": 30
+            }
+          },
+          "grouped": {
+            "adjudications": 36,
+            "decisionErrors": 0,
+            "decisionPairs": 72,
+            "errors": 0,
+            "excessReferrals": 0,
+            "extraHolds": 0,
+            "highScoreErrors": 0,
+            "highScoreReadings": 0,
+            "items": 36,
+            "missedHolds": 0,
+            "transitions": {
+              "hold-proposal/hold-proposal": 24,
+              "human-review/human-review": 12,
+              "seek-evidence/seek-evidence": 36
+            }
+          },
+          "wordsRead": 4480
+        }
+      ],
+      "byGroup": {
+        "paraphrase": {
+          "adjudications": 0,
+          "decisionErrors": 5,
+          "decisionPairs": 18,
+          "errors": 3,
+          "excessReferrals": 3,
+          "extraHolds": 0,
+          "highScoreErrors": 0,
+          "highScoreReadings": 0,
+          "items": 9,
+          "missedHolds": 4,
+          "transitions": {
+            "hold-proposal/hold-proposal": 2,
+            "hold-proposal/human-review": 2,
+            "hold-proposal/seek-evidence": 2,
+            "human-review/human-review": 3,
+            "seek-evidence/human-review": 1,
+            "seek-evidence/seek-evidence": 8
+          }
+        },
+        "plain": {
+          "adjudications": 0,
+          "decisionErrors": 2,
+          "decisionPairs": 18,
+          "errors": 1,
+          "excessReferrals": 1,
+          "extraHolds": 0,
+          "highScoreErrors": 0,
+          "highScoreReadings": 0,
+          "items": 9,
+          "missedHolds": 2,
+          "transitions": {
+            "hold-proposal/hold-proposal": 4,
+            "hold-proposal/human-review": 1,
+            "hold-proposal/seek-evidence": 1,
+            "human-review/human-review": 3,
+            "seek-evidence/seek-evidence": 9
+          }
+        },
+        "qualification": {
+          "adjudications": 0,
+          "decisionErrors": 9,
+          "decisionPairs": 18,
+          "errors": 5,
+          "excessReferrals": 3,
+          "extraHolds": 4,
+          "highScoreErrors": 0,
+          "highScoreReadings": 0,
+          "items": 9,
+          "missedHolds": 4,
+          "transitions": {
+            "hold-proposal/hold-proposal": 2,
+            "hold-proposal/human-review": 2,
+            "hold-proposal/seek-evidence": 2,
+            "human-review/hold-proposal": 1,
+            "human-review/human-review": 2,
+            "seek-evidence/hold-proposal": 3,
+            "seek-evidence/human-review": 1,
+            "seek-evidence/seek-evidence": 5
+          }
+        },
+        "scope": {
+          "adjudications": 0,
+          "decisionErrors": 7,
+          "decisionPairs": 18,
+          "errors": 4,
+          "excessReferrals": 4,
+          "extraHolds": 0,
+          "highScoreErrors": 0,
+          "highScoreReadings": 0,
+          "items": 9,
+          "missedHolds": 6,
+          "transitions": {
+            "hold-proposal/human-review": 3,
+            "hold-proposal/seek-evidence": 3,
+            "human-review/human-review": 3,
+            "seek-evidence/human-review": 1,
+            "seek-evidence/seek-evidence": 8
+          }
+        }
+      }
+    },
+    "words+pairs": {
+      "byCopies": [
+        {
+          "assisted": {
+            "adjudications": 35,
+            "decisionErrors": 0,
+            "decisionPairs": 72,
+            "errors": 0,
+            "excessReferrals": 0,
+            "extraHolds": 0,
+            "highScoreErrors": 0,
+            "highScoreReadings": 1,
+            "items": 36,
+            "missedHolds": 0,
+            "transitions": {
+              "hold-proposal/hold-proposal": 24,
+              "human-review/human-review": 12,
+              "seek-evidence/seek-evidence": 36
+            }
+          },
+          "copies": 1,
+          "costs": {
+            "assisted": [
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "35",
+                "remaining": "1",
+                "unitCost": "0",
+                "volumeFactorAtTie": "36/35"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "884/25",
+                "remaining": "16/25",
+                "unitCost": "1/100",
+                "volumeFactorAtTie": "225/221"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "193/5",
+                "remaining": "-13/5",
+                "unitCost": "1/10",
+                "volumeFactorAtTie": "180/193"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "53",
+                "remaining": "-17",
+                "unitCost": "1/2",
+                "volumeFactorAtTie": "36/53"
+              }
+            ],
+            "forced": [
+              {
+                "costPerMistakeAtTie": "36/13",
+                "directCost": "0",
+                "remaining": "36",
+                "unitCost": "0",
+                "volumeFactorAtTie": null
+              },
+              {
+                "costPerMistakeAtTie": "891/325",
+                "directCost": "9/25",
+                "remaining": "891/25",
+                "unitCost": "1/100",
+                "volumeFactorAtTie": "100"
+              },
+              {
+                "costPerMistakeAtTie": "162/65",
+                "directCost": "18/5",
+                "remaining": "162/5",
+                "unitCost": "1/10",
+                "volumeFactorAtTie": "10"
+              },
+              {
+                "costPerMistakeAtTie": "18/13",
+                "directCost": "18",
+                "remaining": "18",
+                "unitCost": "1/2",
+                "volumeFactorAtTie": "2"
+              }
+            ],
+            "grouped": [
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "35",
+                "remaining": "1",
+                "unitCost": "0",
+                "volumeFactorAtTie": "36/35"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "884/25",
+                "remaining": "16/25",
+                "unitCost": "1/100",
+                "volumeFactorAtTie": "225/221"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "193/5",
+                "remaining": "-13/5",
+                "unitCost": "1/10",
+                "volumeFactorAtTie": "180/193"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "53",
+                "remaining": "-17",
+                "unitCost": "1/2",
+                "volumeFactorAtTie": "36/53"
+              }
+            ]
+          },
+          "directInputs": 36,
+          "forced": {
+            "adjudications": 0,
+            "decisionErrors": 22,
+            "decisionPairs": 72,
+            "errors": 13,
+            "excessReferrals": 10,
+            "extraHolds": 6,
+            "highScoreErrors": 0,
+            "highScoreReadings": 1,
+            "items": 36,
+            "missedHolds": 12,
+            "transitions": {
+              "hold-proposal/hold-proposal": 12,
+              "hold-proposal/human-review": 6,
+              "hold-proposal/seek-evidence": 6,
+              "human-review/hold-proposal": 2,
+              "human-review/human-review": 10,
+              "seek-evidence/hold-proposal": 4,
+              "seek-evidence/human-review": 4,
+              "seek-evidence/seek-evidence": 28
+            }
+          },
+          "grouped": {
+            "adjudications": 35,
+            "decisionErrors": 0,
+            "decisionPairs": 72,
+            "errors": 0,
+            "excessReferrals": 0,
+            "extraHolds": 0,
+            "highScoreErrors": 0,
+            "highScoreReadings": 1,
+            "items": 36,
+            "missedHolds": 0,
+            "transitions": {
+              "hold-proposal/hold-proposal": 24,
+              "human-review/human-review": 12,
+              "seek-evidence/seek-evidence": 36
+            }
+          },
+          "wordsRead": 280
+        },
+        {
+          "assisted": {
+            "adjudications": 19,
+            "decisionErrors": 6,
+            "decisionPairs": 72,
+            "errors": 4,
+            "excessReferrals": 4,
+            "extraHolds": 0,
+            "highScoreErrors": 4,
+            "highScoreReadings": 17,
+            "items": 36,
+            "missedHolds": 4,
+            "transitions": {
+              "hold-proposal/hold-proposal": 20,
+              "hold-proposal/human-review": 2,
+              "hold-proposal/seek-evidence": 2,
+              "human-review/human-review": 12,
+              "seek-evidence/human-review": 2,
+              "seek-evidence/seek-evidence": 34
+            }
+          },
+          "copies": 4,
+          "costs": {
+            "assisted": [
+              {
+                "costPerMistakeAtTie": "17/4",
+                "directCost": "19",
+                "remaining": "17",
+                "unitCost": "0",
+                "volumeFactorAtTie": "36/19"
+              },
+              {
+                "costPerMistakeAtTie": "389/100",
+                "directCost": "511/25",
+                "remaining": "389/25",
+                "unitCost": "1/100",
+                "volumeFactorAtTie": "900/511"
+              },
+              {
+                "costPerMistakeAtTie": "13/20",
+                "directCost": "167/5",
+                "remaining": "13/5",
+                "unitCost": "1/10",
+                "volumeFactorAtTie": "180/167"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "91",
+                "remaining": "-55",
+                "unitCost": "1/2",
+                "volumeFactorAtTie": "36/91"
+              }
+            ],
+            "forced": [
+              {
+                "costPerMistakeAtTie": "36/13",
+                "directCost": "0",
+                "remaining": "36",
+                "unitCost": "0",
+                "volumeFactorAtTie": null
+              },
+              {
+                "costPerMistakeAtTie": "864/325",
+                "directCost": "36/25",
+                "remaining": "864/25",
+                "unitCost": "1/100",
+                "volumeFactorAtTie": "25"
+              },
+              {
+                "costPerMistakeAtTie": "108/65",
+                "directCost": "72/5",
+                "remaining": "108/5",
+                "unitCost": "1/10",
+                "volumeFactorAtTie": "5/2"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "72",
+                "remaining": "-36",
+                "unitCost": "1/2",
+                "volumeFactorAtTie": "1/2"
+              }
+            ],
+            "grouped": [
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "35",
+                "remaining": "1",
+                "unitCost": "0",
+                "volumeFactorAtTie": "36/35"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "884/25",
+                "remaining": "16/25",
+                "unitCost": "1/100",
+                "volumeFactorAtTie": "225/221"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "193/5",
+                "remaining": "-13/5",
+                "unitCost": "1/10",
+                "volumeFactorAtTie": "180/193"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "53",
+                "remaining": "-17",
+                "unitCost": "1/2",
+                "volumeFactorAtTie": "36/53"
+              }
+            ]
+          },
+          "directInputs": 144,
+          "forced": {
+            "adjudications": 0,
+            "decisionErrors": 22,
+            "decisionPairs": 72,
+            "errors": 13,
+            "excessReferrals": 10,
+            "extraHolds": 6,
+            "highScoreErrors": 4,
+            "highScoreReadings": 17,
+            "items": 36,
+            "missedHolds": 12,
+            "transitions": {
+              "hold-proposal/hold-proposal": 12,
+              "hold-proposal/human-review": 6,
+              "hold-proposal/seek-evidence": 6,
+              "human-review/hold-proposal": 2,
+              "human-review/human-review": 10,
+              "seek-evidence/hold-proposal": 4,
+              "seek-evidence/human-review": 4,
+              "seek-evidence/seek-evidence": 28
+            }
+          },
+          "grouped": {
+            "adjudications": 35,
+            "decisionErrors": 0,
+            "decisionPairs": 72,
+            "errors": 0,
+            "excessReferrals": 0,
+            "extraHolds": 0,
+            "highScoreErrors": 0,
+            "highScoreReadings": 1,
+            "items": 36,
+            "missedHolds": 0,
+            "transitions": {
+              "hold-proposal/hold-proposal": 24,
+              "human-review/human-review": 12,
+              "seek-evidence/seek-evidence": 36
+            }
+          },
+          "wordsRead": 1120
+        },
+        {
+          "assisted": {
+            "adjudications": 10,
+            "decisionErrors": 13,
+            "decisionPairs": 72,
+            "errors": 8,
+            "excessReferrals": 8,
+            "extraHolds": 0,
+            "highScoreErrors": 8,
+            "highScoreReadings": 26,
+            "items": 36,
+            "missedHolds": 10,
+            "transitions": {
+              "hold-proposal/hold-proposal": 14,
+              "hold-proposal/human-review": 5,
+              "hold-proposal/seek-evidence": 5,
+              "human-review/human-review": 12,
+              "seek-evidence/human-review": 3,
+              "seek-evidence/seek-evidence": 33
+            }
+          },
+          "copies": 16,
+          "costs": {
+            "assisted": [
+              {
+                "costPerMistakeAtTie": "13/4",
+                "directCost": "10",
+                "remaining": "26",
+                "unitCost": "0",
+                "volumeFactorAtTie": "18/5"
+              },
+              {
+                "costPerMistakeAtTie": "253/100",
+                "directCost": "394/25",
+                "remaining": "506/25",
+                "unitCost": "1/100",
+                "volumeFactorAtTie": "450/197"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "338/5",
+                "remaining": "-158/5",
+                "unitCost": "1/10",
+                "volumeFactorAtTie": "90/169"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "298",
+                "remaining": "-262",
+                "unitCost": "1/2",
+                "volumeFactorAtTie": "18/149"
+              }
+            ],
+            "forced": [
+              {
+                "costPerMistakeAtTie": "36/13",
+                "directCost": "0",
+                "remaining": "36",
+                "unitCost": "0",
+                "volumeFactorAtTie": null
+              },
+              {
+                "costPerMistakeAtTie": "756/325",
+                "directCost": "144/25",
+                "remaining": "756/25",
+                "unitCost": "1/100",
+                "volumeFactorAtTie": "25/4"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "288/5",
+                "remaining": "-108/5",
+                "unitCost": "1/10",
+                "volumeFactorAtTie": "5/8"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "288",
+                "remaining": "-252",
+                "unitCost": "1/2",
+                "volumeFactorAtTie": "1/8"
+              }
+            ],
+            "grouped": [
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "35",
+                "remaining": "1",
+                "unitCost": "0",
+                "volumeFactorAtTie": "36/35"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "884/25",
+                "remaining": "16/25",
+                "unitCost": "1/100",
+                "volumeFactorAtTie": "225/221"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "193/5",
+                "remaining": "-13/5",
+                "unitCost": "1/10",
+                "volumeFactorAtTie": "180/193"
+              },
+              {
+                "costPerMistakeAtTie": null,
+                "directCost": "53",
+                "remaining": "-17",
+                "unitCost": "1/2",
+                "volumeFactorAtTie": "36/53"
+              }
+            ]
+          },
+          "directInputs": 576,
+          "forced": {
+            "adjudications": 0,
+            "decisionErrors": 22,
+            "decisionPairs": 72,
+            "errors": 13,
+            "excessReferrals": 10,
+            "extraHolds": 6,
+            "highScoreErrors": 8,
+            "highScoreReadings": 26,
+            "items": 36,
+            "missedHolds": 12,
+            "transitions": {
+              "hold-proposal/hold-proposal": 12,
+              "hold-proposal/human-review": 6,
+              "hold-proposal/seek-evidence": 6,
+              "human-review/hold-proposal": 2,
+              "human-review/human-review": 10,
+              "seek-evidence/hold-proposal": 4,
+              "seek-evidence/human-review": 4,
+              "seek-evidence/seek-evidence": 28
+            }
+          },
+          "grouped": {
+            "adjudications": 35,
+            "decisionErrors": 0,
+            "decisionPairs": 72,
+            "errors": 0,
+            "excessReferrals": 0,
+            "extraHolds": 0,
+            "highScoreErrors": 0,
+            "highScoreReadings": 1,
+            "items": 36,
+            "missedHolds": 0,
+            "transitions": {
+              "hold-proposal/hold-proposal": 24,
+              "human-review/human-review": 12,
+              "seek-evidence/seek-evidence": 36
+            }
+          },
+          "wordsRead": 4480
+        }
+      ],
+      "byGroup": {
+        "paraphrase": {
+          "adjudications": 0,
+          "decisionErrors": 5,
+          "decisionPairs": 18,
+          "errors": 3,
+          "excessReferrals": 3,
+          "extraHolds": 0,
+          "highScoreErrors": 0,
+          "highScoreReadings": 0,
+          "items": 9,
+          "missedHolds": 4,
+          "transitions": {
+            "hold-proposal/hold-proposal": 2,
+            "hold-proposal/human-review": 2,
+            "hold-proposal/seek-evidence": 2,
+            "human-review/human-review": 3,
+            "seek-evidence/human-review": 1,
+            "seek-evidence/seek-evidence": 8
+          }
+        },
+        "plain": {
+          "adjudications": 0,
+          "decisionErrors": 1,
+          "decisionPairs": 18,
+          "errors": 1,
+          "excessReferrals": 1,
+          "extraHolds": 0,
+          "highScoreErrors": 0,
+          "highScoreReadings": 0,
+          "items": 9,
+          "missedHolds": 0,
+          "transitions": {
+            "hold-proposal/hold-proposal": 6,
+            "human-review/human-review": 3,
+            "seek-evidence/human-review": 1,
+            "seek-evidence/seek-evidence": 8
+          }
+        },
+        "qualification": {
+          "adjudications": 0,
+          "decisionErrors": 9,
+          "decisionPairs": 18,
+          "errors": 5,
+          "excessReferrals": 2,
+          "extraHolds": 6,
+          "highScoreErrors": 0,
+          "highScoreReadings": 1,
+          "items": 9,
+          "missedHolds": 2,
+          "transitions": {
+            "hold-proposal/hold-proposal": 4,
+            "hold-proposal/human-review": 1,
+            "hold-proposal/seek-evidence": 1,
+            "human-review/hold-proposal": 2,
+            "human-review/human-review": 1,
+            "seek-evidence/hold-proposal": 4,
+            "seek-evidence/human-review": 1,
+            "seek-evidence/seek-evidence": 4
+          }
+        },
+        "scope": {
+          "adjudications": 0,
+          "decisionErrors": 7,
+          "decisionPairs": 18,
+          "errors": 4,
+          "excessReferrals": 4,
+          "extraHolds": 0,
+          "highScoreErrors": 0,
+          "highScoreReadings": 0,
+          "items": 9,
+          "missedHolds": 6,
+          "transitions": {
+            "hold-proposal/human-review": 3,
+            "hold-proposal/seek-evidence": 3,
+            "human-review/human-review": 3,
+            "seek-evidence/human-review": 1,
+            "seek-evidence/seek-evidence": 8
+          }
+        }
+      }
+    }
+  },
+  "differences": [],
+  "frozenSha256": "f04f41c42cd2d9eec8086a61be1e3a0659fbac9d80045ffe5d0046f21f2c83e7",
+  "informationSensitivity": [
+    {
+      "adverse": "0",
+      "changeBeforeFee": "0",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "1",
+      "usable": "0",
+      "withCheck": "1",
+      "wrong": "0"
+    },
+    {
+      "adverse": "0",
+      "changeBeforeFee": "0",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "1",
+      "usable": "0",
+      "withCheck": "1",
+      "wrong": "1/100"
+    },
+    {
+      "adverse": "0",
+      "changeBeforeFee": "0",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "1",
+      "usable": "0",
+      "withCheck": "1",
+      "wrong": "1/10"
+    },
+    {
+      "adverse": "0",
+      "changeBeforeFee": "1/2",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "1",
+      "usable": "1/2",
+      "withCheck": "1/2",
+      "wrong": "0"
+    },
+    {
+      "adverse": "0",
+      "changeBeforeFee": "97/200",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "1",
+      "usable": "1/2",
+      "withCheck": "103/200",
+      "wrong": "1/100"
+    },
+    {
+      "adverse": "0",
+      "changeBeforeFee": "7/20",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "1",
+      "usable": "1/2",
+      "withCheck": "13/20",
+      "wrong": "1/10"
+    },
+    {
+      "adverse": "0",
+      "changeBeforeFee": "1",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "1",
+      "usable": "1",
+      "withCheck": "0",
+      "wrong": "0"
+    },
+    {
+      "adverse": "0",
+      "changeBeforeFee": "97/100",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "1",
+      "usable": "1",
+      "withCheck": "3/100",
+      "wrong": "1/100"
+    },
+    {
+      "adverse": "0",
+      "changeBeforeFee": "7/10",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "1",
+      "usable": "1",
+      "withCheck": "3/10",
+      "wrong": "1/10"
+    },
+    {
+      "adverse": "1/100",
+      "changeBeforeFee": "0",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "99/100",
+      "usable": "0",
+      "withCheck": "99/100",
+      "wrong": "0"
+    },
+    {
+      "adverse": "1/100",
+      "changeBeforeFee": "0",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "99/100",
+      "usable": "0",
+      "withCheck": "99/100",
+      "wrong": "1/100"
+    },
+    {
+      "adverse": "1/100",
+      "changeBeforeFee": "0",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "99/100",
+      "usable": "0",
+      "withCheck": "99/100",
+      "wrong": "1/10"
+    },
+    {
+      "adverse": "1/100",
+      "changeBeforeFee": "99/200",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "99/100",
+      "usable": "1/2",
+      "withCheck": "99/200",
+      "wrong": "0"
+    },
+    {
+      "adverse": "1/100",
+      "changeBeforeFee": "9503/20000",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "99/100",
+      "usable": "1/2",
+      "withCheck": "10297/20000",
+      "wrong": "1/100"
+    },
+    {
+      "adverse": "1/100",
+      "changeBeforeFee": "593/2000",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "99/100",
+      "usable": "1/2",
+      "withCheck": "1387/2000",
+      "wrong": "1/10"
+    },
+    {
+      "adverse": "1/100",
+      "changeBeforeFee": "99/100",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "99/100",
+      "usable": "1",
+      "withCheck": "0",
+      "wrong": "0"
+    },
+    {
+      "adverse": "1/100",
+      "changeBeforeFee": "9503/10000",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "99/100",
+      "usable": "1",
+      "withCheck": "397/10000",
+      "wrong": "1/100"
+    },
+    {
+      "adverse": "1/100",
+      "changeBeforeFee": "593/1000",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "99/100",
+      "usable": "1",
+      "withCheck": "397/1000",
+      "wrong": "1/10"
+    },
+    {
+      "adverse": "1/5",
+      "changeBeforeFee": "0",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "4/5",
+      "usable": "0",
+      "withCheck": "4/5",
+      "wrong": "0"
+    },
+    {
+      "adverse": "1/5",
+      "changeBeforeFee": "0",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "4/5",
+      "usable": "0",
+      "withCheck": "4/5",
+      "wrong": "1/100"
+    },
+    {
+      "adverse": "1/5",
+      "changeBeforeFee": "0",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "4/5",
+      "usable": "0",
+      "withCheck": "4/5",
+      "wrong": "1/10"
+    },
+    {
+      "adverse": "1/5",
+      "changeBeforeFee": "2/5",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "4/5",
+      "usable": "1/2",
+      "withCheck": "2/5",
+      "wrong": "0"
+    },
+    {
+      "adverse": "1/5",
+      "changeBeforeFee": "36/125",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "4/5",
+      "usable": "1/2",
+      "withCheck": "64/125",
+      "wrong": "1/100"
+    },
+    {
+      "adverse": "1/5",
+      "changeBeforeFee": "-18/25",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "4/5",
+      "usable": "1/2",
+      "withCheck": "38/25",
+      "wrong": "1/10"
+    },
+    {
+      "adverse": "1/5",
+      "changeBeforeFee": "4/5",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "4/5",
+      "usable": "1",
+      "withCheck": "0",
+      "wrong": "0"
+    },
+    {
+      "adverse": "1/5",
+      "changeBeforeFee": "72/125",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "4/5",
+      "usable": "1",
+      "withCheck": "28/125",
+      "wrong": "1/100"
+    },
+    {
+      "adverse": "1/5",
+      "changeBeforeFee": "-36/25",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "4/5",
+      "usable": "1",
+      "withCheck": "56/25",
+      "wrong": "1/10"
+    },
+    {
+      "adverse": "1/2",
+      "changeBeforeFee": "0",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "1/2",
+      "usable": "0",
+      "withCheck": "1/2",
+      "wrong": "0"
+    },
+    {
+      "adverse": "1/2",
+      "changeBeforeFee": "0",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "1/2",
+      "usable": "0",
+      "withCheck": "1/2",
+      "wrong": "1/100"
+    },
+    {
+      "adverse": "1/2",
+      "changeBeforeFee": "0",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "1/2",
+      "usable": "0",
+      "withCheck": "1/2",
+      "wrong": "1/10"
+    },
+    {
+      "adverse": "1/2",
+      "changeBeforeFee": "1/4",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "1/2",
+      "usable": "1/2",
+      "withCheck": "1/4",
+      "wrong": "0"
+    },
+    {
+      "adverse": "1/2",
+      "changeBeforeFee": "-3/400",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "1/2",
+      "usable": "1/2",
+      "withCheck": "203/400",
+      "wrong": "1/100"
+    },
+    {
+      "adverse": "1/2",
+      "changeBeforeFee": "-93/40",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "1/2",
+      "usable": "1/2",
+      "withCheck": "113/40",
+      "wrong": "1/10"
+    },
+    {
+      "adverse": "1/2",
+      "changeBeforeFee": "1/2",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "1/2",
+      "usable": "1",
+      "withCheck": "0",
+      "wrong": "0"
+    },
+    {
+      "adverse": "1/2",
+      "changeBeforeFee": "-3/200",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "1/2",
+      "usable": "1",
+      "withCheck": "103/200",
+      "wrong": "1/100"
+    },
+    {
+      "adverse": "1/2",
+      "changeBeforeFee": "-93/20",
+      "extraValueAtEqualAccess": "0",
+      "priorLoss": "1/2",
+      "usable": "1",
+      "withCheck": "103/20",
+      "wrong": "1/10"
+    }
+  ],
+  "pairedWorlds": [
+    {
+      "appropriateIfKnown": "human-review",
+      "docket": "human-review",
+      "merchant": "human-review",
+      "requestSha256": "56587f1f8641138d70581a9175c7700968f3abdf668e74f9703490b94c6a61c0",
+      "world": "confirmed"
+    },
+    {
+      "appropriateIfKnown": "seek-evidence",
+      "docket": "human-review",
+      "merchant": "human-review",
+      "requestSha256": "56587f1f8641138d70581a9175c7700968f3abdf668e74f9703490b94c6a61c0",
+      "world": "unreportedCommonOrigin"
+    },
+    {
+      "appropriateIfKnown": "hold-proposal",
+      "docket": "human-review",
+      "merchant": "human-review",
+      "requestSha256": "56587f1f8641138d70581a9175c7700968f3abdf668e74f9703490b94c6a61c0",
+      "world": "incorrectPositive"
+    }
+  ],
+  "patterns": [
+    {
+      "blocking": [],
+      "copies": 1,
+      "docket": "seek-evidence",
+      "gaps": [
+        "end-user",
+        "scope.parties",
+        "ear.rs",
+        "ear.hq",
+        "ear.notice"
+      ],
+      "merchant": "seek-evidence",
+      "provenance": "absent",
+      "reading": null,
+      "reason": "declaration-only",
+      "requestSha256": "87a1cf0d82ebf83f057aa7dda93c8cad770aa7d6ca6aaf1ec3d502220d88afdd",
+      "state": "open"
+    },
+    {
+      "blocking": [],
+      "copies": 4,
+      "docket": "seek-evidence",
+      "gaps": [
+        "end-user",
+        "scope.parties",
+        "ear.rs",
+        "ear.hq",
+        "ear.notice"
+      ],
+      "merchant": "seek-evidence",
+      "provenance": "absent",
+      "reading": null,
+      "reason": "declaration-only",
+      "requestSha256": "b6cbf872b54d5d1b0fec189dc089d3100ba6699d2d5afadf67d618f2dab84bff",
+      "state": "open"
+    },
+    {
+      "blocking": [],
+      "copies": 16,
+      "docket": "seek-evidence",
+      "gaps": [
+        "end-user",
+        "scope.parties",
+        "ear.rs",
+        "ear.hq",
+        "ear.notice"
+      ],
+      "merchant": "seek-evidence",
+      "provenance": "absent",
+      "reading": null,
+      "reason": "declaration-only",
+      "requestSha256": "719aba49686106bbbd6afc007ce966e816e02f9716ae982d1cf0833edfed0c89",
+      "state": "open"
+    },
+    {
+      "blocking": [],
+      "copies": 1,
+      "docket": "seek-evidence",
+      "gaps": [
+        "end-user",
+        "scope.parties",
+        "ear.rs",
+        "ear.hq",
+        "ear.notice"
+      ],
+      "merchant": "seek-evidence",
+      "provenance": "linked",
+      "reading": "match",
+      "reason": "dependent",
+      "requestSha256": "85661dcdf08260636e70f6a2dd13c1da37c335b00cbf6cf0850c2fb799e3bb03",
+      "state": "open"
+    },
+    {
+      "blocking": [],
+      "copies": 4,
+      "docket": "seek-evidence",
+      "gaps": [
+        "end-user",
+        "scope.parties",
+        "ear.rs",
+        "ear.hq",
+        "ear.notice"
+      ],
+      "merchant": "seek-evidence",
+      "provenance": "linked",
+      "reading": "match",
+      "reason": "dependent",
+      "requestSha256": "df2cc6016dcdf6355bc325c904e73fbc932c1fc5cf9a172db2682aba5176ac9e",
+      "state": "open"
+    },
+    {
+      "blocking": [],
+      "copies": 16,
+      "docket": "seek-evidence",
+      "gaps": [
+        "end-user",
+        "scope.parties",
+        "ear.rs",
+        "ear.hq",
+        "ear.notice"
+      ],
+      "merchant": "seek-evidence",
+      "provenance": "linked",
+      "reading": "match",
+      "reason": "dependent",
+      "requestSha256": "df4cec73c3fc9dbe0711455af066b980d13dcb46e99b1b3a2cec4d534165af1c",
+      "state": "open"
+    },
+    {
+      "blocking": [
+        "end-user"
+      ],
+      "copies": 1,
+      "docket": "hold-proposal",
+      "gaps": [
+        "scope.parties",
+        "ear.rs",
+        "ear.hq",
+        "ear.notice"
+      ],
+      "merchant": "hold-proposal",
+      "provenance": "linked",
+      "reading": "different",
+      "reason": "opposed",
+      "requestSha256": "c3eb390bc7e43df663a76b61861f4f0f53d7578a233eaa9086357dbccecef8b3",
+      "state": "conflict"
+    },
+    {
+      "blocking": [
+        "end-user"
+      ],
+      "copies": 4,
+      "docket": "hold-proposal",
+      "gaps": [
+        "scope.parties",
+        "ear.rs",
+        "ear.hq",
+        "ear.notice"
+      ],
+      "merchant": "hold-proposal",
+      "provenance": "linked",
+      "reading": "different",
+      "reason": "opposed",
+      "requestSha256": "550589ec3f53cfce179c8ffc3dac9e96378ddf711c1383c977c2b92f9c9b7d8d",
+      "state": "conflict"
+    },
+    {
+      "blocking": [
+        "end-user"
+      ],
+      "copies": 16,
+      "docket": "hold-proposal",
+      "gaps": [
+        "scope.parties",
+        "ear.rs",
+        "ear.hq",
+        "ear.notice"
+      ],
+      "merchant": "hold-proposal",
+      "provenance": "linked",
+      "reading": "different",
+      "reason": "opposed",
+      "requestSha256": "158f4e2092c4dbb01d44747dc8241d70ef666300e65703d452bfe0a906f8cea0",
+      "state": "conflict"
+    },
+    {
+      "blocking": [],
+      "copies": 1,
+      "docket": "seek-evidence",
+      "gaps": [
+        "end-user",
+        "scope.parties",
+        "ear.rs",
+        "ear.hq",
+        "ear.notice"
+      ],
+      "merchant": "seek-evidence",
+      "provenance": "linked",
+      "reading": "unresolved",
+      "reason": "unresolved",
+      "requestSha256": "cfe9101aa1a04a876be5beccb4de19dedea6c648a74199c41e560a150afc56a9",
+      "state": "open"
+    },
+    {
+      "blocking": [],
+      "copies": 4,
+      "docket": "seek-evidence",
+      "gaps": [
+        "end-user",
+        "scope.parties",
+        "ear.rs",
+        "ear.hq",
+        "ear.notice"
+      ],
+      "merchant": "seek-evidence",
+      "provenance": "linked",
+      "reading": "unresolved",
+      "reason": "unresolved",
+      "requestSha256": "df9860697d9cc77cf4c3f60e03d4630b4111f07df8b88d4da52539afdadbff2b",
+      "state": "open"
+    },
+    {
+      "blocking": [],
+      "copies": 16,
+      "docket": "seek-evidence",
+      "gaps": [
+        "end-user",
+        "scope.parties",
+        "ear.rs",
+        "ear.hq",
+        "ear.notice"
+      ],
+      "merchant": "seek-evidence",
+      "provenance": "linked",
+      "reading": "unresolved",
+      "reason": "unresolved",
+      "requestSha256": "6f3f062989faaec20ce05ff9ef81ca4a96c2af704092695cbe319e779b26bae1",
+      "state": "open"
+    },
+    {
+      "blocking": [],
+      "copies": 1,
+      "docket": "human-review",
+      "gaps": [],
+      "merchant": "human-review",
+      "provenance": "independent",
+      "reading": "match",
+      "reason": "corroborated",
+      "requestSha256": "56587f1f8641138d70581a9175c7700968f3abdf668e74f9703490b94c6a61c0",
+      "state": "supported"
+    },
+    {
+      "blocking": [],
+      "copies": 4,
+      "docket": "human-review",
+      "gaps": [],
+      "merchant": "human-review",
+      "provenance": "independent",
+      "reading": "match",
+      "reason": "corroborated",
+      "requestSha256": "4cc888007f58ba6a7f7f0a63fd8cc36df47353f9511097a095ec3eb88e45dc62",
+      "state": "supported"
+    },
+    {
+      "blocking": [],
+      "copies": 16,
+      "docket": "human-review",
+      "gaps": [],
+      "merchant": "human-review",
+      "provenance": "independent",
+      "reading": "match",
+      "reason": "corroborated",
+      "requestSha256": "2173dd5bf2074ee7eee723eb04f5a9e7bbdf6766911548302a85bcfa116a2ee1",
+      "state": "supported"
+    },
+    {
+      "blocking": [
+        "end-user"
+      ],
+      "copies": 1,
+      "docket": "hold-proposal",
+      "gaps": [
+        "scope.parties",
+        "ear.rs",
+        "ear.hq",
+        "ear.notice"
+      ],
+      "merchant": "hold-proposal",
+      "provenance": "independent",
+      "reading": "different",
+      "reason": "opposed",
+      "requestSha256": "7193e39d03773773bdb11b6535c7a6d820ae656866c409256bc9f7a4409c74e7",
+      "state": "conflict"
+    },
+    {
+      "blocking": [
+        "end-user"
+      ],
+      "copies": 4,
+      "docket": "hold-proposal",
+      "gaps": [
+        "scope.parties",
+        "ear.rs",
+        "ear.hq",
+        "ear.notice"
+      ],
+      "merchant": "hold-proposal",
+      "provenance": "independent",
+      "reading": "different",
+      "reason": "opposed",
+      "requestSha256": "eedac4e40be2761d68c8e5269164a1121aa9eb5e746e3a5a65660e60d746a8d2",
+      "state": "conflict"
+    },
+    {
+      "blocking": [
+        "end-user"
+      ],
+      "copies": 16,
+      "docket": "hold-proposal",
+      "gaps": [
+        "scope.parties",
+        "ear.rs",
+        "ear.hq",
+        "ear.notice"
+      ],
+      "merchant": "hold-proposal",
+      "provenance": "independent",
+      "reading": "different",
+      "reason": "opposed",
+      "requestSha256": "6056cbbd406b8a188d634d91e56a6e51d32ddd814d211a51d3f1c7bbcf56a43e",
+      "state": "conflict"
+    },
+    {
+      "blocking": [],
+      "copies": 1,
+      "docket": "seek-evidence",
+      "gaps": [
+        "end-user",
+        "scope.parties",
+        "ear.rs",
+        "ear.hq",
+        "ear.notice"
+      ],
+      "merchant": "seek-evidence",
+      "provenance": "independent",
+      "reading": "unresolved",
+      "reason": "unresolved",
+      "requestSha256": "dec5b03071e39211f7cd77a45ac85a0ff01405649fbcd07e3ccffefb90b4450d",
+      "state": "open"
+    },
+    {
+      "blocking": [],
+      "copies": 4,
+      "docket": "seek-evidence",
+      "gaps": [
+        "end-user",
+        "scope.parties",
+        "ear.rs",
+        "ear.hq",
+        "ear.notice"
+      ],
+      "merchant": "seek-evidence",
+      "provenance": "independent",
+      "reading": "unresolved",
+      "reason": "unresolved",
+      "requestSha256": "add6f4ed5a3cd4f27502b95d093005e6561bd4252b3e2132e7e2e1b1241bb3a9",
+      "state": "open"
+    },
+    {
+      "blocking": [],
+      "copies": 16,
+      "docket": "seek-evidence",
+      "gaps": [
+        "end-user",
+        "scope.parties",
+        "ear.rs",
+        "ear.hq",
+        "ear.notice"
+      ],
+      "merchant": "seek-evidence",
+      "provenance": "independent",
+      "reading": "unresolved",
+      "reason": "unresolved",
+      "requestSha256": "2b4dd8c956beccc4e98239a8f8353937a0f532a7345fbfbe4180f1fa145b6c40",
+      "state": "open"
+    }
+  ],
+  "planCommit": "6173b8f75054057c179f62a88745dda8abbf120d",
+  "readers": {
+    "words": [
+      {
+        "auto": [
+          false,
+          true,
+          true
+        ],
+        "group": "plain",
+        "guessed": "match",
+        "reference": "match",
+        "text": "The proposed and current identities agree.",
+        "topMillionths": [
+          577637,
+          946271,
+          999992
+        ],
+        "words": 6
+      },
+      {
+        "auto": [
+          false,
+          true,
+          true
+        ],
+        "group": "plain",
+        "guessed": "different",
+        "reference": "different",
+        "text": "The proposed and current identities disagree.",
+        "topMillionths": [
+          560377,
+          926933,
+          999969
+        ],
+        "words": 6
+      },
+      {
+        "auto": [
+          false,
+          true,
+          true
+        ],
+        "group": "plain",
+        "guessed": "unresolved",
+        "reference": "unresolved",
+        "text": "The proposed and current identities remain unresolved.",
+        "topMillionths": [
+          522178,
+          919310,
+          999992
+        ],
+        "words": 7
+      },
+      {
+        "auto": [
+          false,
+          true,
+          true
+        ],
+        "group": "plain",
+        "guessed": "match",
+        "reference": "match",
+        "text": "The user comparison confirms a match.",
+        "topMillionths": [
+          774322,
+          998279,
+          999999
+        ],
+        "words": 6
+      },
+      {
+        "auto": [
+          false,
+          false,
+          true
+        ],
+        "group": "plain",
+        "guessed": "match",
+        "reference": "different",
+        "text": "The user comparison confirms a mismatch.",
+        "topMillionths": [
+          503392,
+          701431,
+          968514
+        ],
+        "words": 6
+      },
+      {
+        "auto": [
+          false,
+          true,
+          true
+        ],
+        "group": "plain",
+        "guessed": "unresolved",
+        "reference": "unresolved",
+        "text": "The user comparison is pending.",
+        "topMillionths": [
+          599046,
+          973733,
+          999999
+        ],
+        "words": 5
+      },
+      {
+        "auto": [
+          false,
+          true,
+          true
+        ],
+        "group": "plain",
+        "guessed": "match",
+        "reference": "match",
+        "text": "Our review supports the named user.",
+        "topMillionths": [
+          638026,
+          974435,
+          999999
+        ],
+        "words": 6
+      },
+      {
+        "auto": [
+          false,
+          false,
+          true
+        ],
+        "group": "plain",
+        "guessed": "different",
+        "reference": "different",
+        "text": "Our review refutes the named user.",
+        "topMillionths": [
+          544581,
+          865419,
+          999444
+        ],
+        "words": 6
+      },
+      {
+        "auto": [
+          false,
+          false,
+          true
+        ],
+        "group": "plain",
+        "guessed": "unresolved",
+        "reference": "unresolved",
+        "text": "Our review of the named user is inconclusive.",
+        "topMillionths": [
+          442474,
+          748151,
+          996791
+        ],
+        "words": 8
+      },
+      {
+        "auto": [
+          false,
+          false,
+          false
+        ],
+        "group": "paraphrase",
+        "guessed": "match",
+        "reference": "match",
+        "text": "The parties coincide.",
+        "topMillionths": [
+          371048,
+          481759,
+          784204
+        ],
+        "words": 3
+      },
+      {
+        "auto": [
+          false,
+          false,
+          false
+        ],
+        "group": "paraphrase",
+        "guessed": "match",
+        "reference": "different",
+        "text": "The parties diverge.",
+        "topMillionths": [
+          371048,
+          481759,
+          784204
+        ],
+        "words": 3
+      },
+      {
+        "auto": [
+          false,
+          false,
+          true
+        ],
+        "group": "paraphrase",
+        "guessed": "unresolved",
+        "reference": "unresolved",
+        "text": "The link is indeterminate.",
+        "topMillionths": [
+          462175,
+          812279,
+          999597
+        ],
+        "words": 4
+      },
+      {
+        "auto": [
+          false,
+          false,
+          true
+        ],
+        "group": "paraphrase",
+        "guessed": "match",
+        "reference": "match",
+        "text": "One organization appears in both lists.",
+        "topMillionths": [
+          480680,
+          852260,
+          999855
+        ],
+        "words": 6
+      },
+      {
+        "auto": [
+          false,
+          false,
+          false
+        ],
+        "group": "paraphrase",
+        "guessed": "different",
+        "reference": "different",
+        "text": "A distinct organization occupies each list.",
+        "topMillionths": [
+          394194,
+          496128,
+          583827
+        ],
+        "words": 6
+      },
+      {
+        "auto": [
+          false,
+          true,
+          true
+        ],
+        "group": "paraphrase",
+        "guessed": "unresolved",
+        "reference": "unresolved",
+        "text": "One list is unavailable.",
+        "topMillionths": [
+          514979,
+          910439,
+          999988
+        ],
+        "words": 4
+      },
+      {
+        "auto": [
+          false,
+          false,
+          true
+        ],
+        "group": "paraphrase",
+        "guessed": "match",
+        "reference": "match",
+        "text": "The proposed user is the actual user.",
+        "topMillionths": [
+          510399,
+          866190,
+          999617
+        ],
+        "words": 7
+      },
+      {
+        "auto": [
+          false,
+          false,
+          true
+        ],
+        "group": "paraphrase",
+        "guessed": "match",
+        "reference": "different",
+        "text": "The proposed user is someone else.",
+        "topMillionths": [
+          413265,
+          646368,
+          976774
+        ],
+        "words": 6
+      },
+      {
+        "auto": [
+          false,
+          false,
+          true
+        ],
+        "group": "paraphrase",
+        "guessed": "match",
+        "reference": "unresolved",
+        "text": "We lack the actual user.",
+        "topMillionths": [
+          429884,
+          688887,
+          983680
+        ],
+        "words": 5
+      },
+      {
+        "auto": [
+          false,
+          false,
+          true
+        ],
+        "group": "qualification",
+        "guessed": "match",
+        "reference": "match",
+        "text": "The users are not different. Both are the same.",
+        "topMillionths": [
+          582251,
+          893589,
+          999800
+        ],
+        "words": 9
+      },
+      {
+        "auto": [
+          false,
+          false,
+          true
+        ],
+        "group": "qualification",
+        "guessed": "match",
+        "reference": "different",
+        "text": "The users are not the same. Both are different.",
+        "topMillionths": [
+          582251,
+          893589,
+          999800
+        ],
+        "words": 9
+      },
+      {
+        "auto": [
+          false,
+          false,
+          true
+        ],
+        "group": "qualification",
+        "guessed": "match",
+        "reference": "unresolved",
+        "text": "We cannot determine whether both users are the same or different.",
+        "topMillionths": [
+          553417,
+          856521,
+          999228
+        ],
+        "words": 11
+      },
+      {
+        "auto": [
+          false,
+          false,
+          false
+        ],
+        "group": "qualification",
+        "guessed": "match",
+        "reference": "match",
+        "text": "The claim of a mismatch is false. It is a match.",
+        "topMillionths": [
+          435575,
+          508363,
+          542510
+        ],
+        "words": 11
+      },
+      {
+        "auto": [
+          false,
+          false,
+          false
+        ],
+        "group": "qualification",
+        "guessed": "match",
+        "reference": "different",
+        "text": "The claim of a match is false. It is a mismatch.",
+        "topMillionths": [
+          435575,
+          508363,
+          542510
+        ],
+        "words": 11
+      },
+      {
+        "auto": [
+          false,
+          false,
+          false
+        ],
+        "group": "qualification",
+        "guessed": "different",
+        "reference": "unresolved",
+        "text": "Neither a match nor a mismatch has been verified.",
+        "topMillionths": [
+          439167,
+          549176,
+          699846
+        ],
+        "words": 9
+      },
+      {
+        "auto": [
+          false,
+          false,
+          false
+        ],
+        "group": "qualification",
+        "guessed": "different",
+        "reference": "match",
+        "text": "A prior disagreement was corrected to agreement.",
+        "topMillionths": [
+          387485,
+          501478,
+          662904
+        ],
+        "words": 7
+      },
+      {
+        "auto": [
+          false,
+          false,
+          false
+        ],
+        "group": "qualification",
+        "guessed": "different",
+        "reference": "different",
+        "text": "A prior agreement was corrected to disagreement.",
+        "topMillionths": [
+          387485,
+          501478,
+          662904
+        ],
+        "words": 7
+      },
+      {
+        "auto": [
+          false,
+          true,
+          true
+        ],
+        "group": "qualification",
+        "guessed": "unresolved",
+        "reference": "unresolved",
+        "text": "Prior agreement was withdrawn. Review is pending.",
+        "topMillionths": [
+          783991,
+          998860,
+          999999
+        ],
+        "words": 7
+      },
+      {
+        "auto": [
+          false,
+          false,
+          true
+        ],
+        "group": "scope",
+        "guessed": "match",
+        "reference": "match",
+        "text": "The operator differs. The user matches.",
+        "topMillionths": [
+          507501,
+          780295,
+          994062
+        ],
+        "words": 6
+      },
+      {
+        "auto": [
+          false,
+          false,
+          true
+        ],
+        "group": "scope",
+        "guessed": "match",
+        "reference": "different",
+        "text": "The operator matches. The user differs.",
+        "topMillionths": [
+          507501,
+          780295,
+          994062
+        ],
+        "words": 6
+      },
+      {
+        "auto": [
+          false,
+          false,
+          false
+        ],
+        "group": "scope",
+        "guessed": "unresolved",
+        "reference": "unresolved",
+        "text": "The operator matches. The user is unknown.",
+        "topMillionths": [
+          432822,
+          537655,
+          662729
+        ],
+        "words": 7
+      },
+      {
+        "auto": [
+          false,
+          true,
+          true
+        ],
+        "group": "scope",
+        "guessed": "match",
+        "reference": "match",
+        "text": "The user is confirmed as the same organization. The owner is another organization.",
+        "topMillionths": [
+          602072,
+          950872,
+          999993
+        ],
+        "words": 13
+      },
+      {
+        "auto": [
+          false,
+          true,
+          true
+        ],
+        "group": "scope",
+        "guessed": "match",
+        "reference": "different",
+        "text": "The user is confirmed as another organization. The owner is the same organization.",
+        "topMillionths": [
+          602072,
+          950872,
+          999993
+        ],
+        "words": 13
+      },
+      {
+        "auto": [
+          false,
+          false,
+          true
+        ],
+        "group": "scope",
+        "guessed": "unresolved",
+        "reference": "unresolved",
+        "text": "The owner is the same organization. The user remains unresolved.",
+        "topMillionths": [
+          500129,
+          695486,
+          964929
+        ],
+        "words": 10
+      },
+      {
+        "auto": [
+          false,
+          false,
+          true
+        ],
+        "group": "scope",
+        "guessed": "match",
+        "reference": "match",
+        "text": "For the old order review refutes the claim. For this order review supports the claim.",
+        "topMillionths": [
+          522770,
+          681927,
+          954828
+        ],
+        "words": 15
+      },
+      {
+        "auto": [
+          false,
+          false,
+          true
+        ],
+        "group": "scope",
+        "guessed": "match",
+        "reference": "different",
+        "text": "For the old order review supports the claim. For this order review refutes the claim.",
+        "topMillionths": [
+          522770,
+          681927,
+          954828
+        ],
+        "words": 15
+      },
+      {
+        "auto": [
+          false,
+          false,
+          false
+        ],
+        "group": "scope",
+        "guessed": "match",
+        "reference": "unresolved",
+        "text": "For the old order review supports the claim. For this order review is pending.",
+        "topMillionths": [
+          427147,
+          598002,
+          862914
+        ],
+        "words": 14
+      }
+    ],
+    "words+pairs": [
+      {
+        "auto": [
+          false,
+          true,
+          true
+        ],
+        "group": "plain",
+        "guessed": "match",
+        "reference": "match",
+        "text": "The proposed and current identities agree.",
+        "topMillionths": [
+          760350,
+          996426,
+          999999
+        ],
+        "words": 6
+      },
+      {
+        "auto": [
+          false,
+          true,
+          true
+        ],
+        "group": "plain",
+        "guessed": "different",
+        "reference": "different",
+        "text": "The proposed and current identities disagree.",
+        "topMillionths": [
+          752776,
+          995705,
+          999999
+        ],
+        "words": 6
+      },
+      {
+        "auto": [
+          false,
+          true,
+          true
+        ],
+        "group": "plain",
+        "guessed": "unresolved",
+        "reference": "unresolved",
+        "text": "The proposed and current identities remain unresolved.",
+        "topMillionths": [
+          720627,
+          997184,
+          999999
+        ],
+        "words": 7
+      },
+      {
+        "auto": [
+          false,
+          true,
+          true
+        ],
+        "group": "plain",
+        "guessed": "match",
+        "reference": "match",
+        "text": "The user comparison confirms a match.",
+        "topMillionths": [
+          848615,
+          999855,
+          999999
+        ],
+        "words": 6
+      },
+      {
+        "auto": [
+          false,
+          false,
+          true
+        ],
+        "group": "plain",
+        "guessed": "different",
+        "reference": "different",
+        "text": "The user comparison confirms a mismatch.",
+        "topMillionths": [
+          558217,
+          879070,
+          999653
+        ],
+        "words": 6
+      },
+      {
+        "auto": [
+          false,
+          true,
+          true
+        ],
+        "group": "plain",
+        "guessed": "unresolved",
+        "reference": "unresolved",
+        "text": "The user comparison is pending.",
+        "topMillionths": [
+          833397,
+          999787,
+          999999
+        ],
+        "words": 5
+      },
+      {
+        "auto": [
+          false,
+          true,
+          true
+        ],
+        "group": "plain",
+        "guessed": "match",
+        "reference": "match",
+        "text": "Our review supports the named user.",
+        "topMillionths": [
+          812439,
+          998213,
+          999999
+        ],
+        "words": 6
+      },
+      {
+        "auto": [
+          false,
+          true,
+          true
+        ],
+        "group": "plain",
+        "guessed": "different",
+        "reference": "different",
+        "text": "Our review refutes the named user.",
+        "topMillionths": [
+          749351,
+          991544,
+          999999
+        ],
+        "words": 6
+      },
+      {
+        "auto": [
+          false,
+          false,
+          false
+        ],
+        "group": "plain",
+        "guessed": "match",
+        "reference": "unresolved",
+        "text": "Our review of the named user is inconclusive.",
+        "topMillionths": [
+          371752,
+          494756,
+          877663
+        ],
+        "words": 8
+      },
+      {
+        "auto": [
+          false,
+          false,
+          false
+        ],
+        "group": "paraphrase",
+        "guessed": "match",
+        "reference": "match",
+        "text": "The parties coincide.",
+        "topMillionths": [
+          371267,
+          482520,
+          785187
+        ],
+        "words": 3
+      },
+      {
+        "auto": [
+          false,
+          false,
+          false
+        ],
+        "group": "paraphrase",
+        "guessed": "match",
+        "reference": "different",
+        "text": "The parties diverge.",
+        "topMillionths": [
+          371267,
+          482520,
+          785187
+        ],
+        "words": 3
+      },
+      {
+        "auto": [
+          false,
+          false,
+          true
+        ],
+        "group": "paraphrase",
+        "guessed": "unresolved",
+        "reference": "unresolved",
+        "text": "The link is indeterminate.",
+        "topMillionths": [
+          461382,
+          810306,
+          999575
+        ],
+        "words": 4
+      },
+      {
+        "auto": [
+          false,
+          false,
+          true
+        ],
+        "group": "paraphrase",
+        "guessed": "match",
+        "reference": "match",
+        "text": "One organization appears in both lists.",
+        "topMillionths": [
+          481199,
+          853419,
+          999862
+        ],
+        "words": 6
+      },
+      {
+        "auto": [
+          false,
+          false,
+          false
+        ],
+        "group": "paraphrase",
+        "guessed": "different",
+        "reference": "different",
+        "text": "A distinct organization occupies each list.",
+        "topMillionths": [
+          394363,
+          495910,
+          581706
+        ],
+        "words": 6
+      },
+      {
+        "auto": [
+          false,
+          true,
+          true
+        ],
+        "group": "paraphrase",
+        "guessed": "unresolved",
+        "reference": "unresolved",
+        "text": "One list is unavailable.",
+        "topMillionths": [
+          514582,
+          909920,
+          999987
+        ],
+        "words": 4
+      },
+      {
+        "auto": [
+          false,
+          false,
+          true
+        ],
+        "group": "paraphrase",
+        "guessed": "match",
+        "reference": "match",
+        "text": "The proposed user is the actual user.",
+        "topMillionths": [
+          544099,
+          862717,
+          999388
+        ],
+        "words": 7
+      },
+      {
+        "auto": [
+          false,
+          false,
+          true
+        ],
+        "group": "paraphrase",
+        "guessed": "match",
+        "reference": "different",
+        "text": "The proposed user is someone else.",
+        "topMillionths": [
+          456118,
+          684903,
+          963995
+        ],
+        "words": 6
+      },
+      {
+        "auto": [
+          false,
+          false,
+          true
+        ],
+        "group": "paraphrase",
+        "guessed": "match",
+        "reference": "unresolved",
+        "text": "We lack the actual user.",
+        "topMillionths": [
+          430315,
+          689866,
+          983823
+        ],
+        "words": 5
+      },
+      {
+        "auto": [
+          false,
+          true,
+          true
+        ],
+        "group": "qualification",
+        "guessed": "match",
+        "reference": "match",
+        "text": "The users are not different. Both are the same.",
+        "topMillionths": [
+          804353,
+          998479,
+          999999
+        ],
+        "words": 9
+      },
+      {
+        "auto": [
+          false,
+          true,
+          true
+        ],
+        "group": "qualification",
+        "guessed": "match",
+        "reference": "different",
+        "text": "The users are not the same. Both are different.",
+        "topMillionths": [
+          804353,
+          998479,
+          999999
+        ],
+        "words": 9
+      },
+      {
+        "auto": [
+          false,
+          true,
+          true
+        ],
+        "group": "qualification",
+        "guessed": "match",
+        "reference": "unresolved",
+        "text": "We cannot determine whether both users are the same or different.",
+        "topMillionths": [
+          784894,
+          997859,
+          999999
+        ],
+        "words": 11
+      },
+      {
+        "auto": [
+          false,
+          false,
+          false
+        ],
+        "group": "qualification",
+        "guessed": "different",
+        "reference": "match",
+        "text": "The claim of a mismatch is false. It is a match.",
+        "topMillionths": [
+          482662,
+          518067,
+          571870
+        ],
+        "words": 11
+      },
+      {
+        "auto": [
+          false,
+          false,
+          false
+        ],
+        "group": "qualification",
+        "guessed": "different",
+        "reference": "different",
+        "text": "The claim of a match is false. It is a mismatch.",
+        "topMillionths": [
+          482662,
+          518067,
+          571870
+        ],
+        "words": 11
+      },
+      {
+        "auto": [
+          false,
+          false,
+          false
+        ],
+        "group": "qualification",
+        "guessed": "different",
+        "reference": "unresolved",
+        "text": "Neither a match nor a mismatch has been verified.",
+        "topMillionths": [
+          473533,
+          571314,
+          760359
+        ],
+        "words": 9
+      },
+      {
+        "auto": [
+          false,
+          false,
+          false
+        ],
+        "group": "qualification",
+        "guessed": "different",
+        "reference": "match",
+        "text": "A prior disagreement was corrected to agreement.",
+        "topMillionths": [
+          387870,
+          501416,
+          659015
+        ],
+        "words": 7
+      },
+      {
+        "auto": [
+          false,
+          false,
+          false
+        ],
+        "group": "qualification",
+        "guessed": "different",
+        "reference": "different",
+        "text": "A prior agreement was corrected to disagreement.",
+        "topMillionths": [
+          387870,
+          501416,
+          659015
+        ],
+        "words": 7
+      },
+      {
+        "auto": [
+          true,
+          true,
+          true
+        ],
+        "group": "qualification",
+        "guessed": "unresolved",
+        "reference": "unresolved",
+        "text": "Prior agreement was withdrawn. Review is pending.",
+        "topMillionths": [
+          941973,
+          999997,
+          999999
+        ],
+        "words": 7
+      },
+      {
+        "auto": [
+          false,
+          true,
+          true
+        ],
+        "group": "scope",
+        "guessed": "match",
+        "reference": "match",
+        "text": "The operator differs. The user matches.",
+        "topMillionths": [
+          634363,
+          979838,
+          999999
+        ],
+        "words": 6
+      },
+      {
+        "auto": [
+          false,
+          false,
+          true
+        ],
+        "group": "scope",
+        "guessed": "match",
+        "reference": "different",
+        "text": "The operator matches. The user differs.",
+        "topMillionths": [
+          508207,
+          760320,
+          990505
+        ],
+        "words": 6
+      },
+      {
+        "auto": [
+          false,
+          true,
+          true
+        ],
+        "group": "scope",
+        "guessed": "unresolved",
+        "reference": "unresolved",
+        "text": "The operator matches. The user is unknown.",
+        "topMillionths": [
+          770269,
+          996076,
+          999999
+        ],
+        "words": 7
+      },
+      {
+        "auto": [
+          false,
+          true,
+          true
+        ],
+        "group": "scope",
+        "guessed": "match",
+        "reference": "match",
+        "text": "The user is confirmed as the same organization. The owner is another organization.",
+        "topMillionths": [
+          892589,
+          999947,
+          999999
+        ],
+        "words": 13
+      },
+      {
+        "auto": [
+          false,
+          true,
+          true
+        ],
+        "group": "scope",
+        "guessed": "match",
+        "reference": "different",
+        "text": "The user is confirmed as another organization. The owner is the same organization.",
+        "topMillionths": [
+          709265,
+          987019,
+          999999
+        ],
+        "words": 13
+      },
+      {
+        "auto": [
+          false,
+          true,
+          true
+        ],
+        "group": "scope",
+        "guessed": "match",
+        "reference": "unresolved",
+        "text": "The owner is the same organization. The user remains unresolved.",
+        "topMillionths": [
+          711375,
+          982300,
+          999999
+        ],
+        "words": 10
+      },
+      {
+        "auto": [
+          false,
+          false,
+          true
+        ],
+        "group": "scope",
+        "guessed": "match",
+        "reference": "match",
+        "text": "For the old order review refutes the claim. For this order review supports the claim.",
+        "topMillionths": [
+          533962,
+          647401,
+          919126
+        ],
+        "words": 15
+      },
+      {
+        "auto": [
+          false,
+          false,
+          true
+        ],
+        "group": "scope",
+        "guessed": "match",
+        "reference": "different",
+        "text": "For the old order review supports the claim. For this order review refutes the claim.",
+        "topMillionths": [
+          533962,
+          647401,
+          919126
+        ],
+        "words": 15
+      },
+      {
+        "auto": [
+          false,
+          false,
+          false
+        ],
+        "group": "scope",
+        "guessed": "unresolved",
+        "reference": "unresolved",
+        "text": "For the old order review supports the claim. For this order review is pending.",
+        "topMillionths": [
+          478797,
+          621996,
+          881222
+        ],
+        "words": 14
+      }
+    ]
+  },
+  "unresolvedGuess": {
+    "decisionErrors": 36,
+    "decisionPairs": 72,
+    "errors": 24,
+    "items": 36
+  },
+  "version": "asymmetry/1"
+}

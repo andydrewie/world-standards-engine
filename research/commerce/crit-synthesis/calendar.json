@@ -1,0 +1,263 @@
+{
+  "allPathsSha256": "edf87f0393f1020a423a7028fc0a5f225b8de0b52db909d97501a0cbbbac52e5",
+  "classification": "post-hoc synthetic sensitivity only",
+  "datedExporterGroups": 74,
+  "delays": [
+    {
+      "afterCommonReferral": {
+        "RH": 1
+      },
+      "beforeDeadline": 5,
+      "everDifferent": 5,
+      "extraNetworkDays": 0,
+      "firstDifference": {
+        "QR": 3,
+        "RH": 2
+      },
+      "onDeadline": 4
+    },
+    {
+      "afterCommonReferral": {
+        "RH": 2
+      },
+      "beforeDeadline": 5,
+      "everDifferent": 5,
+      "extraNetworkDays": 1,
+      "firstDifference": {
+        "QR": 3,
+        "RH": 2
+      },
+      "onDeadline": 4
+    },
+    {
+      "afterCommonReferral": {
+        "RH": 2
+      },
+      "beforeDeadline": 5,
+      "everDifferent": 5,
+      "extraNetworkDays": 2,
+      "firstDifference": {
+        "QR": 3,
+        "RH": 2
+      },
+      "onDeadline": 4
+    },
+    {
+      "afterCommonReferral": {
+        "RH": 1
+      },
+      "beforeDeadline": 4,
+      "everDifferent": 4,
+      "extraNetworkDays": 3,
+      "firstDifference": {
+        "QR": 3,
+        "RH": 1
+      },
+      "onDeadline": 4
+    },
+    {
+      "afterCommonReferral": {
+        "RH": 1
+      },
+      "beforeDeadline": 4,
+      "everDifferent": 4,
+      "extraNetworkDays": 4,
+      "firstDifference": {
+        "QR": 3,
+        "RH": 1
+      },
+      "onDeadline": 4
+    },
+    {
+      "afterCommonReferral": {
+        "RH": 1
+      },
+      "beforeDeadline": 4,
+      "everDifferent": 4,
+      "extraNetworkDays": 5,
+      "firstDifference": {
+        "QR": 3,
+        "RH": 1
+      },
+      "onDeadline": 4
+    },
+    {
+      "afterCommonReferral": {
+        "RH": 1
+      },
+      "beforeDeadline": 0,
+      "everDifferent": 4,
+      "extraNetworkDays": 6,
+      "firstDifference": {
+        "QR": 3,
+        "RH": 1
+      },
+      "onDeadline": 4
+    },
+    {
+      "afterCommonReferral": {},
+      "beforeDeadline": 0,
+      "everDifferent": 0,
+      "extraNetworkDays": 7,
+      "firstDifference": {},
+      "onDeadline": 0
+    }
+  ],
+  "distinctPackets": 59,
+  "excluded": {
+    "noDeadline": 2,
+    "otherActor": 5
+  },
+  "originalLock": "38a72dec631782b66f3d7bba9c3330fb9b6191e5962614417ca700d9d1fd8c0e",
+  "packetDays": 471,
+  "scheduledBeforeDeadline": 1,
+  "scheduledChanges": 7,
+  "selected": [
+    {
+      "cases": [
+        "K007"
+      ],
+      "dailyCD": [
+        "QQ",
+        "RH",
+        "RH",
+        "RH",
+        "RH",
+        "RH",
+        "RH",
+        "RH"
+      ],
+      "daysRemaining": 6,
+      "deadline": "2025-06-08",
+      "earliestChange": "2025-06-02",
+      "eligibleFrom": "2025-06-01",
+      "packetSha256": "e6fa2156577b0e75498cca142b8d71c00dd46d86f85a76d219cca8f5b82ca459",
+      "scheduledChanges": [
+        [
+          "K007",
+          "2025-06-08"
+        ]
+      ]
+    },
+    {
+      "cases": [
+        "K015"
+      ],
+      "dailyCD": [
+        "QQ",
+        "QR",
+        "QR",
+        "QR",
+        "QR",
+        "QR",
+        "QR",
+        "QR"
+      ],
+      "daysRemaining": 6,
+      "deadline": "2025-06-08",
+      "earliestChange": "2025-06-02",
+      "eligibleFrom": "2025-06-01",
+      "packetSha256": "7ca1b476832e2c2b331f94ca62b7490453f03c4ebbd0629d1e58aa1b021ff258",
+      "scheduledChanges": [
+        [
+          "K015",
+          "2025-06-08"
+        ]
+      ]
+    },
+    {
+      "cases": [
+        "K058",
+        "K059",
+        "K060",
+        "K061",
+        "K062",
+        "K063",
+        "K064",
+        "K065",
+        "K066"
+      ],
+      "dailyCD": [
+        "QQ",
+        "RR",
+        "RR",
+        "RH",
+        "RH",
+        "RH",
+        "HH",
+        "HH"
+      ],
+      "daysRemaining": 4,
+      "deadline": "2025-06-08",
+      "earliestChange": "2025-06-04",
+      "eligibleFrom": "2025-06-01",
+      "packetSha256": "0d843c2586adca3f529a91d52bc803871f01d1232958bdce803068710851198a",
+      "scheduledChanges": [
+        [
+          "K060",
+          "2025-06-04"
+        ],
+        [
+          "K061",
+          "2025-06-05"
+        ],
+        [
+          "K062",
+          "2025-06-06"
+        ]
+      ]
+    },
+    {
+      "cases": [
+        "K070"
+      ],
+      "dailyCD": [
+        "QQ",
+        "QR",
+        "QR",
+        "QR",
+        "QR",
+        "QR",
+        "QR",
+        "QR"
+      ],
+      "daysRemaining": 6,
+      "deadline": "2025-06-08",
+      "earliestChange": "2025-06-02",
+      "eligibleFrom": "2025-06-01",
+      "packetSha256": "b3b9e762b9abb5fbc2310939464461eea3874ba414b5257b594b328c40ed3368",
+      "scheduledChanges": [
+        [
+          "K070",
+          "2025-06-08"
+        ]
+      ]
+    },
+    {
+      "cases": [
+        "K076"
+      ],
+      "dailyCD": [
+        "QQ",
+        "QR",
+        "QR",
+        "QR",
+        "QR",
+        "QR",
+        "QR",
+        "QR"
+      ],
+      "daysRemaining": 6,
+      "deadline": "2025-06-08",
+      "earliestChange": "2025-06-02",
+      "eligibleFrom": "2025-06-01",
+      "packetSha256": "bceefc15ad7bd4a455d3c50d9ea0973b88e46c901f0672f4777d1648640e982d",
+      "scheduledChanges": [
+        [
+          "K076",
+          "2025-06-08"
+        ]
+      ]
+    }
+  ]
+}

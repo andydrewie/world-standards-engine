@@ -1,0 +1,561 @@
+{
+  "first": {
+    "counts": {
+      "corroboratedAbsences": 3,
+      "differsFromNoJoin.principal": 0,
+      "differsFromNoJoin.role": 0,
+      "differsFromNoJoin.slot": 0,
+      "explicitlyNamedAbsences": 0,
+      "failed.principal": 38,
+      "failed.principal-match": 47,
+      "failed.role": 39,
+      "failed.role-match": 47,
+      "failed.slot": 50,
+      "failed.stop-list": 43,
+      "favorableSentenceWithOpenPremise": 7,
+      "malformed": 9,
+      "matchPackets": 47,
+      "matchRecords": 57,
+      "omittedProofs": 9,
+      "permissionVectors": 324,
+      "principal.correctMatchDetails": 0,
+      "role.correctMatchDetails": 0,
+      "roleReceiptDifferences": 6,
+      "slotsWithInquiries": 24,
+      "slotsWithInquiryAndHold": 10,
+      "technicalConditionsInOrder": 0,
+      "technicalConditionsInPrincipal": 0,
+      "timingOrAccessPairs": 8,
+      "valid": 108,
+      "wrongSlotPackets": 43
+    },
+    "design": "96b07ca5124b6495301fbe4bb583005de5bf7967899d974beef788962618d79d",
+    "discrepancies": {
+      "alias-conflict": [
+        "role-match",
+        "principal-match"
+      ],
+      "buyer-conflict": [
+        "role-match",
+        "principal-match"
+      ],
+      "check-expired-hit": [
+        "role H>Q",
+        "principal H>Q",
+        "stop-list",
+        "slot F H>Q",
+        "role-match",
+        "principal-match"
+      ],
+      "check-later-hit": [
+        "role H>Q",
+        "principal H>Q",
+        "stop-list",
+        "slot F H>Q",
+        "role-match",
+        "principal-match"
+      ],
+      "check-no-review-hit": [
+        "role H>Q",
+        "principal H>Q",
+        "stop-list",
+        "slot F H>Q",
+        "role-match",
+        "principal-match"
+      ],
+      "check-premature-hit": [
+        "role H>Q",
+        "principal H>Q",
+        "stop-list",
+        "slot F H>Q",
+        "role-match",
+        "principal-match"
+      ],
+      "check-question-hit": [
+        "role H>Q",
+        "principal H>Q",
+        "stop-list",
+        "slot F H>Q",
+        "role-match",
+        "principal-match"
+      ],
+      "check-same-origin-hit": [
+        "role H>Q",
+        "principal H>Q",
+        "stop-list",
+        "slot F H>Q",
+        "role-match",
+        "principal-match"
+      ],
+      "check-stale-hit": [
+        "role H>Q",
+        "principal H>Q",
+        "stop-list",
+        "slot F H>Q",
+        "role-match",
+        "principal-match"
+      ],
+      "covered-and-hit": [
+        "role H>R",
+        "stop-list",
+        "slot F H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "custody-receives": [
+        "role H>Q",
+        "principal H>Q",
+        "stop-list",
+        "slot E H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "direct-B": [
+        "role H>R",
+        "principal H>R",
+        "stop-list",
+        "slot B H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "direct-E": [
+        "role H>R",
+        "principal H>R",
+        "stop-list",
+        "slot E H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "direct-F": [
+        "role H>R",
+        "principal H>R",
+        "stop-list",
+        "slot F H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "direct-J": [
+        "role H>R",
+        "principal H>R",
+        "stop-list",
+        "slot J H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "endpoints": [
+        "role H>R",
+        "principal H>R",
+        "stop-list",
+        "slot F H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "gap-classification-hit": [
+        "role H>Q",
+        "principal H>Q",
+        "stop-list",
+        "slot F H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "gap-license-hit": [
+        "role H>Q",
+        "principal H>Q",
+        "stop-list",
+        "slot F H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "gap-ownership-hit": [
+        "role H>Q",
+        "principal H>Q",
+        "stop-list",
+        "slot F H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "gap-screening-hit": [
+        "role H>Q",
+        "principal H>Q",
+        "stop-list",
+        "slot F H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "jp-no-license-hit": [
+        "role H>R",
+        "principal H>R",
+        "stop-list",
+        "slot B H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "late-known": [
+        "role H>T",
+        "principal H>T",
+        "stop-list",
+        "slot F H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "license-denied-hit": [
+        "stop-list",
+        "slot B H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "loop-lower-bound": [
+        "role H>Q",
+        "principal H>Q",
+        "stop-list",
+        "slot F H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "many": [
+        "role H>R",
+        "principal H>R",
+        "stop-list",
+        "slot B H>R",
+        "slot E H>R",
+        "slot F H>R",
+        "slot J H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "mixed-proof": [
+        "role H>Q",
+        "principal H>Q",
+        "stop-list",
+        "slot F H>Q",
+        "role-match",
+        "principal-match"
+      ],
+      "negative-nexus": [
+        "role H>R",
+        "principal H>R",
+        "stop-list",
+        "slot J H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "order-overlap": [
+        "stop-list",
+        "slot A H>R",
+        "slot C H>R",
+        "slot D H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "order-reversed": [
+        "role H>R",
+        "principal H>R",
+        "stop-list",
+        "slot F H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "parallel": [
+        "role H>R",
+        "principal H>R",
+        "stop-list",
+        "slot E H>R",
+        "slot F H>R",
+        "slot J H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "partial": [
+        "role H>Q",
+        "principal H>Q",
+        "stop-list",
+        "slot B H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "plant-overlap": [
+        "stop-list",
+        "slot H H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "repeat": [
+        "role H>R",
+        "principal H>R",
+        "stop-list",
+        "slot F H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "short-with-direct": [
+        "role H>R",
+        "principal H>R",
+        "stop-list",
+        "slot B H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "single-point": [
+        "role H>R",
+        "principal H>R",
+        "stop-list",
+        "slot J H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "target-and-process": [
+        "role H>R",
+        "principal H>R",
+        "stop-list",
+        "slot B H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "target-and-tier": [
+        "role H>R",
+        "principal H>R",
+        "stop-list",
+        "slot F H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "target-and-tier-open": [
+        "role H>Q",
+        "principal H>Q",
+        "stop-list",
+        "slot F H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "third-B": [
+        "role H>R",
+        "principal H>R",
+        "stop-list",
+        "slot B H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "third-E": [
+        "role H>R",
+        "principal H>R",
+        "stop-list",
+        "slot E H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "third-F": [
+        "role H>R",
+        "principal H>R",
+        "stop-list",
+        "slot F H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "third-J": [
+        "role H>R",
+        "principal H>R",
+        "stop-list",
+        "slot J H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "tier-negative-nexus": [
+        "role H>R",
+        "principal H>R",
+        "stop-list",
+        "slot E H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "title-overlap": [
+        "stop-list",
+        "slot G H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "two-stops": [
+        "role-match",
+        "principal-match"
+      ],
+      "unknown-nexus": [
+        "role H>Q",
+        "principal H>Q",
+        "stop-list",
+        "slot F H>R",
+        "role-match",
+        "principal-match"
+      ],
+      "user-conflict": [
+        "role-match",
+        "principal-match"
+      ]
+    },
+    "expectedToObserved": {
+      "merchant": {
+        "H>H": 9,
+        "Q>Q": 19,
+        "R>R": 78,
+        "T>T": 2
+      },
+      "noJoin.principal": {
+        "H>H": 20,
+        "H>Q": 17,
+        "H>R": 20,
+        "H>T": 1,
+        "Q>Q": 27,
+        "R>R": 22,
+        "T>T": 1,
+        "X>X": 9
+      },
+      "noJoin.role": {
+        "H>H": 18,
+        "H>Q": 17,
+        "H>R": 21,
+        "H>T": 1,
+        "Q>Q": 26,
+        "R>R": 24,
+        "T>T": 1,
+        "X>X": 9
+      },
+      "noJoin.slot": {
+        "H>H": 9,
+        "H>Q": 8,
+        "H>R": 42,
+        "Q>Q": 14,
+        "R>R": 1007
+      },
+      "principal": {
+        "H>H": 20,
+        "H>Q": 17,
+        "H>R": 20,
+        "H>T": 1,
+        "Q>Q": 27,
+        "R>R": 22,
+        "T>T": 1,
+        "X>X": 9
+      },
+      "role": {
+        "H>H": 18,
+        "H>Q": 17,
+        "H>R": 21,
+        "H>T": 1,
+        "Q>Q": 26,
+        "R>R": 24,
+        "T>T": 1,
+        "X>X": 9
+      },
+      "slot": {
+        "H>H": 9,
+        "H>Q": 8,
+        "H>R": 42,
+        "Q>Q": 14,
+        "R>R": 1007
+      }
+    },
+    "incorrectSlots": {
+      "A": 1,
+      "B": 8,
+      "C": 1,
+      "D": 1,
+      "E": 6,
+      "F": 25,
+      "G": 1,
+      "H": 1,
+      "J": 6
+    },
+    "requiredMatchesByTier": {
+      "0": 38,
+      "1": 8,
+      "2": 4,
+      "3": 7
+    },
+    "revision": "993c717a216c93a583f769314bebd241be8a1ce9"
+  },
+  "revised": {
+    "counts": {
+      "corroboratedAbsences": 3,
+      "differsFromNoJoin.principal": 38,
+      "differsFromNoJoin.role": 39,
+      "differsFromNoJoin.slot": 50,
+      "explicitlyNamedAbsences": 3,
+      "malformed": 9,
+      "matchPackets": 47,
+      "matchRecords": 57,
+      "omittedProofs": 9,
+      "permissionVectors": 324,
+      "principal.correctMatchDetails": 57,
+      "role.correctMatchDetails": 57,
+      "roleReceiptDifferences": 6,
+      "slotsWithInquiries": 24,
+      "slotsWithInquiryAndHold": 10,
+      "technicalConditionsInOrder": 108,
+      "technicalConditionsInPrincipal": 108,
+      "timingOrAccessPairs": 8,
+      "valid": 108
+    },
+    "design": "96b07ca5124b6495301fbe4bb583005de5bf7967899d974beef788962618d79d",
+    "discrepancies": {},
+    "expectedToObserved": {
+      "merchant": {
+        "H>H": 9,
+        "Q>Q": 19,
+        "R>R": 78,
+        "T>T": 2
+      },
+      "noJoin.principal": {
+        "H>H": 20,
+        "H>Q": 17,
+        "H>R": 20,
+        "H>T": 1,
+        "Q>Q": 27,
+        "R>R": 22,
+        "T>T": 1,
+        "X>X": 9
+      },
+      "noJoin.role": {
+        "H>H": 18,
+        "H>Q": 17,
+        "H>R": 21,
+        "H>T": 1,
+        "Q>Q": 26,
+        "R>R": 24,
+        "T>T": 1,
+        "X>X": 9
+      },
+      "noJoin.slot": {
+        "H>H": 9,
+        "H>Q": 8,
+        "H>R": 42,
+        "Q>Q": 14,
+        "R>R": 1007
+      },
+      "principal": {
+        "H>H": 58,
+        "Q>Q": 27,
+        "R>R": 22,
+        "T>T": 1,
+        "X>X": 9
+      },
+      "role": {
+        "H>H": 57,
+        "Q>Q": 26,
+        "R>R": 24,
+        "T>T": 1,
+        "X>X": 9
+      },
+      "slot": {
+        "H>H": 59,
+        "Q>Q": 14,
+        "R>R": 1007
+      }
+    },
+    "incorrectSlots": {},
+    "requiredMatchesByTier": {
+      "0": 38,
+      "1": 8,
+      "2": 4,
+      "3": 7
+    },
+    "revision": "fee4df6ce9b1c227059a78bfd77d450611ee3abd"
+  }
+}

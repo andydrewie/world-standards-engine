@@ -1,0 +1,481 @@
+{
+  "version": "wse-commerce-regimes/3",
+  "scope": "Synthetic single physical action only. No authorization, certification, clearance or service.",
+  "authorityRegister": "sources.json",
+  "profileCheckpoints": [
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-12-01",
+    "2026-12-10",
+    "2026-12-15"
+  ],
+  "policyDate": "2026-12-17",
+  "method": "Interpretation by the research agent. No counsel, regulator, customs, bank or independent professional has approved these interpretations. Fields here cover all branches. Runtime returns narrower citations for the evaluated branch.",
+  "commonLicenseTest": {
+    "appliesTo": [
+      "ear.list",
+      "ear.rs",
+      "ear.hq",
+      "ear.cloud",
+      "ear.notice"
+    ],
+    "interpretation": "A reviewed current license must match every triggered basis, item, party, territory, quantity, use and action, with an inclusive normalized validity interval, no refusal and satisfied conditions. Explicit denial or contrary conditions stop. Unknown coverage or stale records require review. For confirmed absence apply the rule-specific limits. Unresolved eligible exception or transitional claims are never grants.",
+    "evidence": "Preserve the issued instrument, scope match, conditions, use and shipment log, issuer standing, authorization dates, denials, revocations and outstanding obligations.",
+    "authority": [
+      "ear7362",
+      "ear7402",
+      "ear7507",
+      "ear7508"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "scope.date",
+      "sourceIds": [
+        "bisNotice",
+        "frAID",
+        "frEntity",
+        "frQuantum",
+        "frRemote",
+        "frSyria"
+      ],
+      "authority": "coverage-policy",
+      "owner": "Trade compliance",
+      "review": "pending-independent-specialist",
+      "applies": "One action and a public-information cutoff in ISO calendar dates.",
+      "interpretation": "Select the latest profile checkpoint no later than either date. An action on or after 19 November requires at least that publication. Hold an unsupported date.",
+      "exceptionsAndLimits": "The date window is a study boundary. It does not establish intraday availability, actual receipt or completeness of amendments. Authorizations have separate dates.",
+      "evidence": "Establish the actor, time zone, legally relevant act, observation cutoff and gazette, editorial and notice history.",
+      "inputs": [
+        "action",
+        "knowledge"
+      ]
+    },
+    {
+      "id": "scope.item",
+      "sourceIds": [
+        "ear73413",
+        "ear73414",
+        "ear73416",
+        "ear73418",
+        "ear7343",
+        "ear7344",
+        "ear7349",
+        "ear7382",
+        "ear7384",
+        "ear7483",
+        "ear774s4"
+      ],
+      "authority": "law-and-coverage-policy",
+      "owner": "Trade compliance",
+      "review": "pending-independent-specialist",
+      "applies": "Physical 3A090.a hardware. From US to SG, JP or TW, between these three destinations, or within one of them.",
+      "interpretation": "Require a reviewed subject-to-EAR finding and exact classification plus a coherent proposed action. For a transfer, require the reviewed change of use or user within one country.",
+      "exceptionsAndLimits": "A negative jurisdiction assessment leaves this profile open. The model cannot classify, calculate content, decide a foreign direct product rule, or infer releases of technology.",
+      "evidence": "Retain revision and specifications, locations, origin history, component and process evidence, classification and jurisdiction analysis and action record.",
+      "inputs": [
+        "action",
+        "knowledge",
+        "origin",
+        "destination",
+        "leg",
+        "subjectEAR",
+        "eccn"
+      ]
+    },
+    {
+      "id": "scope.parties",
+      "sourceIds": [
+        "ear732",
+        "ear74415",
+        "ear74421",
+        "ear7485",
+        "ear7643",
+        "ofacsl",
+        "tradeCSL"
+      ],
+      "authority": "law-informed-policy",
+      "owner": "Trade compliance",
+      "review": "pending-independent-specialist",
+      "applies": "Each party and actual use in this proposed action, including the principal and intermediaries.",
+      "interpretation": "Require separate positive verifications for consignee, end user, end use and party screening. Missing, inconclusive and failed verifications keep this documentation test open.",
+      "exceptionsAndLimits": "A screen completion flag carries no substantive authorization. The rule neither identifies parties nor searches a list.",
+      "evidence": "Role and site graph, independently verified identity and authority, transaction records, ultimate use and customer evidence, current dated searches and adjudications.",
+      "inputs": [
+        "action",
+        "knowledge",
+        "consigneeVerified",
+        "endUserVerified",
+        "endUseVerified",
+        "partiesScreened"
+      ]
+    },
+    {
+      "id": "ear.flags",
+      "sourceIds": [
+        "ear732",
+        "ear74424",
+        "ear772"
+      ],
+      "authority": "regulatory-guidance-and-policy",
+      "owner": "Trade compliance",
+      "review": "pending-independent-specialist",
+      "applies": "General inquiry for every record. For post-change in-scope data centers also apply a special documentation gate.",
+      "interpretation": "Require resolved general flags. Explicit unresolved refusal or insufficient foreign data-center diligence stops by internal policy. Unknown diligence stays open, independently of a matched license.",
+      "exceptionsAndLimits": "The general six-step BIS guidance is distinct from the specific Note 3 presumption. A material discrepancy needs inquiry, not an automatic legal conclusion.",
+      "evidence": "Record anomalies, investigation, source conflicts, reassessment and outcome. For centers retain current client, location, ownership, control and headquarters diligence.",
+      "inputs": [
+        "action",
+        "knowledge",
+        "origin",
+        "destination",
+        "leg",
+        "subjectEAR",
+        "eccn",
+        "flagsResolved",
+        "dataCenter",
+        "kycVerified"
+      ]
+    },
+    {
+      "id": "ear.gp10",
+      "sourceIds": [
+        "ear7362",
+        "ear7642",
+        "ear772"
+      ],
+      "authority": "law",
+      "owner": "Trade compliance",
+      "review": "pending-independent-specialist",
+      "applies": "One activity within §736.2(b)(10) involving an item subject to the EAR and the necessary connection to a violation.",
+      "interpretation": "The reviewed knowledge predicate includes a violation that occurred, is about to occur or is intended. A positive judgment stops this act independently of classification and other screens.",
+      "exceptionsAndLimits": "No part 740 exception to GP10. A separate authorized remedial action needs its own scope. Unknown knowledge or applicability stays open.",
+      "evidence": "Counsel must document the precise activity, item, chain, underlying provision, actor, facts known or disregarded and timing.",
+      "inputs": [
+        "action",
+        "knowledge",
+        "subjectEAR",
+        "knownViolation"
+      ]
+    },
+    {
+      "id": "ear.permission",
+      "sourceIds": [
+        "ear7362",
+        "ear7507",
+        "ear7508"
+      ],
+      "authority": "law-and-policy",
+      "owner": "Trade compliance",
+      "review": "pending-independent-specialist",
+      "applies": "Current authority relied upon for this particular proposal involving an EAR item.",
+      "interpretation": "An express refusal of the route stops the proposal under internal policy. Affirmative noncompliance with conditions of the relied-on license is independently adverse under GP9.",
+      "exceptionsAndLimits": "A refusal does not resolve all alternative legal routes. Suspensions, revocation, expired evidence and alternate permissions require new review.",
+      "evidence": "Authenticated license, conditions, amendments, status with issuing authority, precise proposal and latest adverse decision.",
+      "inputs": [
+        "action",
+        "knowledge",
+        "subjectEAR",
+        "licenseMatches",
+        "licenseFrom",
+        "licenseThrough",
+        "licenseConditions",
+        "licenseDenied"
+      ]
+    },
+    {
+      "id": "ear.list",
+      "sourceIds": [
+        "ear7402",
+        "ear74411",
+        "ear74416",
+        "ear74421",
+        "ear7448",
+        "ear7448prior",
+        "ear7485",
+        "ear7507",
+        "ear7508",
+        "frAff",
+        "frPause",
+        "frStay"
+      ],
+      "authority": "law-with-reviewed-trigger",
+      "owner": "Trade compliance",
+      "review": "pending-independent-specialist",
+      "applies": "An EAR item and a reviewed direct Entity List requirement for the item, role, party or listed high-risk address.",
+      "interpretation": "If the direct trigger applies, require matching authorization under the common license test. Never derive it from the OFAC ownership calculation. The identified BIS affiliate amendments are stayed throughout this study.",
+      "exceptionsAndLimits": "No automatic search, address inference, end-user finding or exception. Read each entry, relevant notes and intervening notices. Other lists have different consequences.",
+      "evidence": "Retain the dated entry and amendment, exact identity and address resolution, role, item scope, exception treatment and license evidence.",
+      "inputs": [
+        "action",
+        "knowledge",
+        "subjectEAR",
+        "listedRestriction",
+        "licenseMatches",
+        "licenseFrom",
+        "licenseThrough",
+        "licenseConditions",
+        "licenseDenied",
+        "exceptionClaimed",
+        "savingsClaimed"
+      ]
+    },
+    {
+      "id": "ear.rs",
+      "sourceIds": [
+        "bisMayFAQ",
+        "bisNotice",
+        "ear7402",
+        "ear7408",
+        "ear740s1",
+        "ear7426",
+        "ear74310",
+        "ear7485",
+        "ear7507",
+        "ear7508",
+        "frAID",
+        "frRemote"
+      ],
+      "authority": "law-and-enforcement-policy",
+      "owner": "Trade compliance",
+      "review": "pending-independent-specialist",
+      "applies": "Selected item and leg. Legacy text compared on 18 November. Singapore is the only modeled newly named destination.",
+      "interpretation": "Legacy worldwide wording with announced non-enforcement requires review if no matched license. Thereafter test Singapore licensing independently. The modeled Note 1 exclusion uses verified US links for both roles and a documented reporting route.",
+      "exceptionsAndLimits": "The actual text uses or. Mixed roles with intended reliance stay open under a deliberately narrower policy. No other named destinations or UAE route are modeled. A negative report plan means no reliance on the exclusion.",
+      "evidence": "Country-group and item record, role and HQ evidence for ultimate consignee and user and each ultimate parent, reporting commitments, dates, filings and license file.",
+      "inputs": [
+        "action",
+        "knowledge",
+        "origin",
+        "destination",
+        "leg",
+        "subjectEAR",
+        "eccn",
+        "userHQ",
+        "parentHQ",
+        "consigneeHQ",
+        "consigneeParentHQ",
+        "reportPlan",
+        "consigneeVerified",
+        "endUserVerified",
+        "endUseVerified",
+        "partiesScreened",
+        "licenseMatches",
+        "licenseFrom",
+        "licenseThrough",
+        "licenseConditions",
+        "licenseDenied",
+        "exceptionClaimed",
+        "savingsClaimed"
+      ]
+    },
+    {
+      "id": "ear.hq",
+      "sourceIds": [
+        "bisMayFAQ",
+        "ear7402",
+        "ear7408",
+        "ear740s1",
+        "ear7426",
+        "ear74423",
+        "ear7507",
+        "ear7508",
+        "frRemote"
+      ],
+      "authority": "law-and-enforcement-policy",
+      "owner": "Trade compliance",
+      "review": "pending-independent-specialist",
+      "applies": "Known shipment or transfer for the modeled entity in the three selected destinations, within §744.23(a)(3)(i)(A).",
+      "interpretation": "The earlier §744.23 paragraph omitted 3A090.a, but the §742.6 enforcement guidance independently requires review. For 18 November seek dated corroboration of any uncovered D:5 or Macau link. From 19 November apply the returned §744.23 trigger for known end-user or ultimate-parent HQ in Macau or China in the finite set. Unknown HQ is unresolved absent an independently positive link.",
+      "exceptionsAndLimits": "The actual rule covers D:5 and Macau. The model has only one D:5 member. Multiple users, a distinct beneficiary, informed notices, other item paragraphs, fabs and different end uses need separate review.",
+      "evidence": "Trace every intended beneficiary, use and ultimate parent to corroborated effective headquarters. Record the knowledge basis and any separate license.",
+      "inputs": [
+        "action",
+        "knowledge",
+        "origin",
+        "destination",
+        "leg",
+        "subjectEAR",
+        "eccn",
+        "userHQ",
+        "parentHQ",
+        "licenseMatches",
+        "licenseFrom",
+        "licenseThrough",
+        "licenseConditions",
+        "licenseDenied",
+        "exceptionClaimed",
+        "savingsClaimed"
+      ]
+    },
+    {
+      "id": "ear.cloud",
+      "sourceIds": [
+        "bisRemoteFAQ",
+        "ear7426",
+        "ear74424",
+        "ear7507",
+        "ear7508",
+        "ear7622",
+        "ear772",
+        "frRemote"
+      ],
+      "authority": "law-and-review-policy",
+      "owner": "Trade compliance",
+      "review": "pending-independent-specialist",
+      "applies": "Post-change covered hardware destined to qualifying data-center use under §744.24(a)(1).",
+      "interpretation": "A reviewed access group and strictly more than 12000000 aggregate TPP at one or linked facilities trigger the license check. An unresolved Note 3 refusal or insufficiency presumptively supplies knowledge. Missing proof stays open.",
+      "exceptionsAndLimits": "No generic exception path. Claimed exclusive commercial recommender use requires separate evidence and BIS submission review. The December FAQ addresses certain continuing access cases only. No automated 90-day relief. Informed notices, scope of linked sites, technical computation and fractional TPP are outside.",
+      "evidence": "Client diligence and resolution, covered group, linked-site inventory and allocation, exact reviewed aggregate for relevant access, use, notice history and license.",
+      "inputs": [
+        "action",
+        "knowledge",
+        "origin",
+        "destination",
+        "leg",
+        "subjectEAR",
+        "eccn",
+        "dataCenter",
+        "groupAccess",
+        "aggregateTPP",
+        "kycVerified",
+        "recommenderClaimed",
+        "licenseMatches",
+        "licenseFrom",
+        "licenseThrough",
+        "licenseConditions",
+        "licenseDenied",
+        "exceptionClaimed",
+        "savingsClaimed"
+      ]
+    },
+    {
+      "id": "ear.notice",
+      "sourceIds": [
+        "bisRemoteFAQ",
+        "ear7362",
+        "ear7426",
+        "ear74310",
+        "ear74411",
+        "ear74423",
+        "ear74424",
+        "ear7507",
+        "ear7508",
+        "ear7622",
+        "ear7626",
+        "ear772",
+        "frRemote"
+      ],
+      "authority": "law-and-policy",
+      "owner": "Trade compliance",
+      "review": "pending-independent-specialist",
+      "applies": "From 19 November 2026, determine why the physical action would proceed without authorization. Examine the recipient notice when neither the selected knowledge predicate nor another EAR license requirement applies.",
+      "interpretation": "A separate modeled license requirement excludes this narrow no-authorization route. Otherwise, current matching authority may remove this notice question only after the full license test. A stale, incomplete or contradicted match reopens review. An independent refusal or contrary condition remains adverse. For confirmed absence on the modeled route, require evidence of notice covering change-of-use approval and diligence. A known omission stops this plan.",
+      "exceptionsAndLimits": "§744.24(e) depends on the actual basis for proceeding. Assume separate confirmation that residual requirements are absent. A §743.10 reporting plan does not give a BIS license or notify the recipient. Unresolved exceptions and savings require review. No delivery, future-use detection or notice scheduling is performed.",
+      "evidence": "Provide the current instrument and standing or confirm the unlicensed basis. Retain the recipient, delivered message, receipt and dates, transferor duties, future-use controls and records.",
+      "inputs": [
+        "action",
+        "knowledge",
+        "origin",
+        "destination",
+        "leg",
+        "subjectEAR",
+        "eccn",
+        "dataCenter",
+        "groupAccess",
+        "aggregateTPP",
+        "kycVerified",
+        "recommenderClaimed",
+        "userHQ",
+        "parentHQ",
+        "consigneeHQ",
+        "consigneeParentHQ",
+        "consigneeVerified",
+        "endUserVerified",
+        "endUseVerified",
+        "partiesScreened",
+        "listedRestriction",
+        "licenseMatches",
+        "licenseFrom",
+        "licenseThrough",
+        "licenseConditions",
+        "licenseDenied",
+        "exceptionClaimed",
+        "savingsClaimed",
+        "reportPlan",
+        "noticeGiven"
+      ]
+    },
+    {
+      "id": "ofac.identity",
+      "sourceIds": [
+        "ofac402",
+        "ofac5",
+        "ofac594",
+        "ofacsl"
+      ],
+      "authority": "program-law-and-guidance",
+      "owner": "Sanctions counsel",
+      "review": "pending-independent-specialist",
+      "applies": "Reviewed US property nexus within a blocking program modeled on 31 CFR part 594.",
+      "interpretation": "Require identity adjudication. A directly blocked interest without applicable authorization stops. A missing program or status determination stays open.",
+      "exceptionsAndLimits": "A name alert is insufficient. This is not a non-SDN, sectoral, territorial, comprehensive program or secondary sanctions screen. Confirm applicable authorizations for every included program.",
+      "evidence": "Program tags, primary legal instruments, person and property evidence, nexus, matched identifiers and dated authorization review.",
+      "inputs": [
+        "action",
+        "knowledge",
+        "ofacNexus",
+        "ofacDirect",
+        "ofacScreened",
+        "ofacAuthorization"
+      ]
+    },
+    {
+      "id": "ofac.ownership",
+      "sourceIds": [
+        "ofac398",
+        "ofac399",
+        "ofac401",
+        "ofac402",
+        "ofac594",
+        "ofacRG"
+      ],
+      "authority": "program-law-and-guidance",
+      "owner": "Sanctions counsel",
+      "review": "pending-independent-specialist",
+      "applies": "Same property nexus and screened customer under the general OFAC blocked-owner rule.",
+      "interpretation": "Aggregate distinct direct interests of blocked persons at each tier. Propagate covered status at 5000 bps or more until stable. Positive lower bounds suffice. A negative requires a complete reconciled acyclic structure.",
+      "exceptionsAndLimits": "No look-through by percentage multiplication. Do not infer blocked status from control. Unresolved aliases, voting instruments or beneficial interests, cross-holdings and program-specific rules require review.",
+      "evidence": "Current register, shareholder and trust records, exact nonoverlapping economic interests, owner identifiers, independent blocking bases and authorization for all applicable programs.",
+      "inputs": [
+        "action",
+        "knowledge",
+        "ofacNexus",
+        "ownership",
+        "ofacAuthorization"
+      ]
+    },
+    {
+      "id": "ofac.control",
+      "sourceIds": [
+        "ofac398",
+        "ofac400",
+        "ofac594"
+      ],
+      "authority": "guidance-and-policy",
+      "owner": "Sanctions counsel",
+      "review": "pending-independent-specialist",
+      "applies": "A covered US transaction in which blocked persons might control, sign, negotiate, act for or benefit from the customer.",
+      "interpretation": "Open a separate inquiry on an actual concern or unknown review. Control alone does not activate the modeled 50 Percent Rule.",
+      "exceptionsAndLimits": "Actual prohibited dealings can arise independently of ownership. Certain programs define covered persons differently. The control flag is an inquiry trigger only.",
+      "evidence": "Mandates, signatures, representative authority, board and control rights, actual payment beneficiaries and program-specific legal review.",
+      "inputs": [
+        "action",
+        "knowledge",
+        "ofacNexus",
+        "ofacControl"
+      ]
+    }
+  ]
+}

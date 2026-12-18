@@ -1,0 +1,22 @@
+flowchart TB
+    accTitle: 哪條路線的排放量是 220 公斤 CO₂e？
+    %% title: 哪條路線的排放量是<br/>220 公斤 CO₂e？
+    accDescr: 一公噸貨物走兩條不同路線，試算結果都是 220 公斤 CO₂e。單靠排放量無法判定實際路線，須調閱承運與交接紀錄。
+    %% topic: 運輸排放
+    basis["一公噸貨物"]
+    factors["每噸公里排放量（克 CO₂e）"]
+    rates["公路 100   /   海運 20"]
+    roadin["公路<br/>150 公里<br/>15 公斤"]
+    sea["海運<br/>10,000 公里<br/>200 公斤"]
+    roadout["公路<br/>50 公里<br/>5 公斤"]
+    road["全程公路<br/>2,200 公里<br/>220 公斤"]
+    total["220<br/>公斤 CO₂e"]
+    %% equal: 兩條路線皆為
+    action["兩條路線的排放總量相同。<br/>須查承運與交接紀錄。"]
+    basis --- factors --- rates
+    rates --> roadin & road
+    roadin --> sea --> roadout --> total
+    road --> total
+    total --> action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class total ink

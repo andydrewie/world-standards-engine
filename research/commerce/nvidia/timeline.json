@@ -1,0 +1,2287 @@
+{
+  "version": "nvidia-history/1",
+  "start": "2022-01-01",
+  "cutoff": "2026-12-17",
+  "visibility": "Inclusive public date of the latest cited record. The event, fiscal period end, scheduled action and effective date are separate. No private access, intraday inference, claim of first availability elsewhere or coverage after cutoff.",
+  "amountConvention": "USDm means millions of nominal U.S. dollars. Charges are positive. Releases are negative. Values follow reported precision, and conversions do not increase accuracy. Rates or ratios use the stated denominator. Distinct measurement bases must stay separate.",
+  "events": [
+    {
+      "id": "aug22-notice",
+      "topic": "chips",
+      "nature": "issuer-notice",
+      "publicOn": "2022-08-31",
+      "eventDate": "2022-08-26",
+      "effectiveOn": "2022-08-26",
+      "disclosure": "NVIDIA reports an immediate licensing requirement for future A100 and forthcoming H100 exports to China including Hong Kong and Russia. It also describes systems, A100X, comparable future circuits and support or development technology. About $400m of potential China sales in the prior Q3 outlook depended on alternatives and licensing.",
+      "review": "Separate the company notice from a general rule. Ask which product, system, activity and dated authorization apply. Track the exposed forecast and require separate evidence of any charge.",
+      "evidence": [
+        {
+          "source": "A22",
+          "locator": "Item 8.01, paragraphs 1–4. Earlier outlook dated 24 August, fiscal Q3.",
+          "passages": [
+            1
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "potential22",
+          "value": "400",
+          "measure": "conditional-sales",
+          "unit": "USDm",
+          "precision": "approximate"
+        }
+      ]
+    },
+    {
+      "id": "aug22-relief",
+      "topic": "chips",
+      "nature": "issuer-authorization",
+      "publicOn": "2022-09-01",
+      "disclosure": "The follow-up describes authorization for H100 development after the filing, exports supporting U.S. A100 customers through 1 March 2023 and Hong Kong facility fulfillment and logistics for A100/H100 through 1 September 2023.",
+      "review": "Keep the three activities and time windows apart. The source does not give each grant timestamp or confer general customer sales permission.",
+      "evidence": [
+        {
+          "source": "B22",
+          "locator": "Item 8.01, only substantive paragraph. The reference date is the 31 August filing.",
+          "passages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oct22-rule",
+      "topic": "policy",
+      "nature": "published-change",
+      "publicOn": "2022-10-13",
+      "disclosure": "BIS published a broader advanced computing and semiconductor package on 13 October. Its instructions have separate October 7, 12 and 21 effective dates.",
+      "review": "Consult each amendatory instruction, including the provisions on U.S. person activities. Neither the printed date nor a company notice dates the entire package.",
+      "evidence": [
+        {
+          "source": "FR22",
+          "locator": "87 FR 62186–87, DATES (a)–(c), summary and effective-date list.",
+          "passages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oct22-results",
+      "topic": "finance",
+      "nature": "reported-result",
+      "publicOn": "2022-11-16",
+      "periodEnd": "2022-10-30",
+      "disclosure": "Management said alternatives largely offset the restrictions’ sales effect. It separately attributed a $702m inventory charge largely to lower Data Center demand in China.",
+      "review": "Demand, substitutions and unsold stock are distinct. The source does not attribute the full charge to export controls or establish the net amount of lost sales.",
+      "evidence": [
+        {
+          "source": "C22",
+          "locator": "Q3 FY2023 CFO commentary, Revenue, Data Center paragraph on restrictions and Gross Margin opening paragraph.",
+          "passages": [
+            1,
+            2
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "q322Charge",
+          "value": "702",
+          "measure": "inventory-charge",
+          "unit": "USDm",
+          "precision": "reported"
+        }
+      ]
+    },
+    {
+      "id": "oct22-split",
+      "topic": "finance",
+      "nature": "reported-result",
+      "publicOn": "2022-11-18",
+      "periodEnd": "2022-10-30",
+      "disclosure": "The filing describes A800 as an alternative under the then requirements. It splits the inventory charge into about $354m for inventory on hand and $348m for orders beyond forecast demand.",
+      "review": "Verify which orders and parts can be changed. These are components of the November 16 total.",
+      "evidence": [
+        {
+          "source": "Q322",
+          "locator": "Part I Item 2 pp. 26–27, A800 alternative and gross margin discussion.",
+          "passages": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "q322Stock",
+          "value": "354",
+          "measure": "inventory-component",
+          "unit": "USDm",
+          "precision": "approximate"
+        },
+        {
+          "id": "q322Orders",
+          "value": "348",
+          "measure": "purchase-component",
+          "unit": "USDm",
+          "precision": "approximate"
+        }
+      ]
+    },
+    {
+      "id": "jul23-scope",
+      "topic": "chips",
+      "nature": "issuer-notice",
+      "publicOn": "2023-08-28",
+      "periodEnd": "2023-07-30",
+      "disclosure": "By the quarter ended 30 July NVIDIA had been told of additional requirements for some A100 and H100 products, customers and regions including parts of the Middle East. It reported A800 and H800 sales as alternatives in China and identified the risk that these too could become restricted.",
+      "review": "A subset warning can change what diligence is proportionate. It does not predict which model will be covered or when.",
+      "evidence": [
+        {
+          "source": "Q223",
+          "locator": "Part I Item 2 p. 26, paragraph beginning with the third quarter of FY2023. Part II Item 1A pp. 43–44, changing export controls.",
+          "passages": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oct23-plan",
+      "topic": "chips",
+      "nature": "issuer-outlook",
+      "publicOn": "2023-10-17",
+      "eventDate": "2023-10-17",
+      "disclosure": "NVIDIA reported a new package affecting products including A800 and H800, systems, certain destinations and headquarters or ultimate-parent links. It described a 30-day interval after publication and expected little near-term financial effect.",
+      "review": "Retain that initial understanding. Verify the printed dates and recipient-specific instructions before relying on an assumed grace period.",
+      "evidence": [
+        {
+          "source": "A23",
+          "locator": "Item 8.01, opening three and closing substantive paragraphs on product, parent and timing.",
+          "passages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oct23-accelerated",
+      "topic": "chips",
+      "nature": "issuer-notice",
+      "publicOn": "2023-10-24",
+      "eventDate": "2023-10-23",
+      "effectiveOn": "2023-10-23",
+      "disclosure": "NVIDIA reported immediate application for a subset of products with total processing performance of at least 4,800 designed or marketed for datacenters. It identified A100, A800, H100, H800 and L40S shipments.",
+      "review": "Revisit work already in progress for the affected subset. Retain the general timetable separately and obtain any applicable notice.",
+      "evidence": [
+        {
+          "source": "B23",
+          "locator": "Item 8.01, first paragraph, total processing performance and datacenter criteria.",
+          "passages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oct23-rule",
+      "topic": "policy",
+      "nature": "published-change",
+      "publicOn": "2023-10-25",
+      "effectiveOn": "2023-11-17",
+      "disclosure": "The October 25 publication gives November 17 as the general effective date. Instruction 11 also has a stated end date of January 1, 2026.",
+      "review": "Use the published schedule for the general change. The earlier issuer notice concerns the stated subset. Neither entry resolves an individual shipment.",
+      "evidence": [
+        {
+          "source": "FR23",
+          "locator": "88 FR 73458, DATES, summary and instruction 11 exception.",
+          "passages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oct23-results",
+      "topic": "finance",
+      "nature": "reported-result",
+      "publicOn": "2023-11-21",
+      "periodEnd": "2023-10-29",
+      "disclosure": "Management described no meaningful Q3 revenue impact, citing late timing and other demand. Sales of affected products to China and other affected destinations had been about 20–25% of Data Center revenue in recent quarters. Management expected a substantial regional fall and offsetting growth elsewhere.",
+      "review": "The historical share includes other destinations. Management forecast a geographic offset. Evidence of preserved orders would need separate verification.",
+      "evidence": [
+        {
+          "source": "C23",
+          "locator": "Q3 FY2024 CFO commentary, Revenue, paragraph on the October 17 announcement.",
+          "passages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jan24-sales",
+      "topic": "finance",
+      "nature": "reported-result",
+      "publicOn": "2024-02-21",
+      "periodEnd": "2024-01-28",
+      "disclosure": "NVIDIA described small-volume alternatives and put China at a mid-single-digit share of Q4 Data Center revenue.",
+      "review": "Do not subtract this from the earlier affected-product share for multiple destinations. Both the territory and product populations differ.",
+      "evidence": [
+        {
+          "source": "K24",
+          "locator": "Item 7 p. 35, China licensing and alternatives. Note 1 pp. 55–56, revenue recognition.",
+          "passages": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apr24-fix",
+      "topic": "policy",
+      "nature": "published-change",
+      "publicOn": "2024-04-04",
+      "effectiveOn": "2024-04-04",
+      "disclosure": "BIS published corrections and clarifications to the advanced computing and semiconductor manufacturing rules.",
+      "review": "Recheck the applicable edition before relying on a classification or exception from the 2023 file.",
+      "evidence": [
+        {
+          "source": "FR24",
+          "locator": "89 FR 23876, SUMMARY and DATES. Section I explains the October 2023 rules being revised.",
+          "passages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nov24-ramp",
+      "topic": "chips",
+      "nature": "reported-result",
+      "publicOn": "2024-11-20",
+      "periodEnd": "2024-10-27",
+      "disclosure": "The company described a ramp of China-specific products then not requiring an export license, with China Data Center revenue rising sequentially but still a smaller share than before the October 2023 controls.",
+      "review": "This is a product-family description. It does not disclose sales by individual model, establish a lot’s destination or promise that the classification will persist.",
+      "evidence": [
+        {
+          "source": "Q324",
+          "locator": "Part I Item 2 p. 25, Data Center products designed specifically for China.",
+          "passages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dec24-hbm",
+      "topic": "policy",
+      "nature": "published-change",
+      "publicOn": "2024-12-05",
+      "effectiveOn": "2024-12-02",
+      "disclosure": "BIS revised foreign-produced direct product rules and advanced computing and equipment controls. Listed changes, including specified high-bandwidth memory provisions, have a December 31 compliance date.",
+      "review": "Review memory, equipment and manufacturing relationships by provision. Do not apply one date or a finished accelerator label to every upstream input.",
+      "evidence": [
+        {
+          "source": "HBM",
+          "locator": "89 FR 96790, SUMMARY and DATES, including the instruction list for 31 December compliance.",
+          "passages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diffusion-rule",
+      "topic": "policy",
+      "nature": "published-change",
+      "publicOn": "2025-01-15",
+      "effectiveOn": "2025-01-13",
+      "disclosure": "The AI Diffusion framework was published January 15 with a January 13 effective date, a general May 15, 2025 compliance date and a January 15, 2026 date for specified paragraphs.",
+      "review": "Preserve the scheduled dates as published. They do not settle later enforcement or amendment.",
+      "evidence": [
+        {
+          "source": "DIFF",
+          "locator": "90 FR 4544, DATES. Supplement No. 10 to Part 748, paragraphs 14, 15 and 18 are excepted from the general compliance timetable.",
+          "passages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jan25-fabs",
+      "topic": "policy",
+      "nature": "published-change",
+      "publicOn": "2025-01-16",
+      "effectiveOn": "2025-01-16",
+      "disclosure": "BIS introduced additional due diligence for advanced computing ICs, relevant to foundries and outsourced assembly and testing. January 31 was the compliance date for the revised text within its stated scope.",
+      "review": "Ask which designer, fabrication order and packaging records support the relevant product. Do not transfer the January 31 date to previously existing requirements.",
+      "evidence": [
+        {
+          "source": "FABS",
+          "locator": "90 FR 5298, SUMMARY, DATES and discussion of front-end fabricators and outsourced semiconductor assembly and test companies.",
+          "passages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jan25-assessment",
+      "topic": "chips",
+      "nature": "issuer-outlook",
+      "publicOn": "2025-01-17",
+      "eventDate": "2025-01-13",
+      "disclosure": "NVIDIA described potential worldwide license exposure after the delay, subject to change and exceptions, including H200 and B200.",
+      "review": "This describes one announced framework. An individual product notice has a separate basis.",
+      "evidence": [
+        {
+          "source": "A25",
+          "locator": "Item 8.01, The AI Diffusion Rule, paragraphs 1–3.",
+          "passages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fy25-base",
+      "topic": "finance",
+      "nature": "reported-balance",
+      "publicOn": "2025-02-26",
+      "periodEnd": "2025-01-26",
+      "disclosure": "Consolidated inventories were $10,080m. Outstanding inventory purchases and long-term supply and capacity obligations were $30.8bn. Other non-inventory obligations included $10.9bn in multi-year cloud agreements. NVIDIA describes long lead times, demand estimates and potential cost to change agreements.",
+      "review": "Separate inventory held from contractual commitments and future cloud purchases. No product-level allocation is given.",
+      "evidence": [
+        {
+          "source": "K25",
+          "locator": "Item 1A p. 16, extended lead times. Item 7 pp. 38–39, inventory provisions. Note 9 p. 69, Inventories. Note 12 p. 72, purchase obligations.",
+          "passages": [
+            2,
+            3,
+            6,
+            7
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "fy25Stock",
+          "value": "10080",
+          "measure": "inventory",
+          "unit": "USDm",
+          "precision": "reported"
+        },
+        {
+          "id": "fy25Supply",
+          "value": "30800",
+          "measure": "supply-commitment",
+          "unit": "USDm",
+          "precision": "rounded"
+        },
+        {
+          "id": "fy25Cloud",
+          "value": "10900",
+          "measure": "cloud-purchase",
+          "unit": "USDm",
+          "precision": "rounded"
+        }
+      ]
+    },
+    {
+      "id": "fy25-chain",
+      "topic": "channel",
+      "nature": "issuer-description",
+      "publicOn": "2025-02-26",
+      "periodEnd": "2025-01-26",
+      "disclosure": "NVIDIA names TSMC and Samsung as wafer foundries, SK hynix, Micron and Samsung for memory, CoWoS packaging technology, and examples of assembly, testing or packaging contractors including Hon Hai, Wistron and Fabrinet. Product revenue follows transfer of control. Hosted subscriptions and usage have separate recognition patterns.",
+      "review": "Obtain the allocation, order, location, build and acceptance evidence for a specific transaction. Neither the supplier list nor the timing of an invoice identifies the user.",
+      "evidence": [
+        {
+          "source": "K25",
+          "locator": "Item 1 p. 9, Manufacturing. Note 1 pp. 57–58, Product Sales Revenue, Cloud Services and Contracts with Multiple Performance Obligations.",
+          "passages": [
+            1,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h20-notice",
+      "topic": "chips",
+      "nature": "issuer-notice",
+      "publicOn": "2025-04-15",
+      "eventDate": "2025-04-09",
+      "disclosure": "NVIDIA says the U.S. government required a license for its H20 and other circuits reaching the specified memory bandwidth, interconnect bandwidth or combination. The company describes China including Hong Kong and Macau, D:5 countries and companies headquartered or with an ultimate parent there. It cites supercomputer use or diversion risk in China.",
+      "review": "A recipient could act on its actual notice. An outside reader obtains this account from the April 15 filing. The underlying notice, exact timestamps and independent legal classification remain unavailable.",
+      "evidence": [
+        {
+          "source": "B25",
+          "locator": "Item 8.01, paragraph 1, opening two sentences.",
+          "passages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h20-duration",
+      "topic": "chips",
+      "nature": "issuer-notice",
+      "publicOn": "2025-04-15",
+      "eventDate": "2025-04-14",
+      "disclosure": "NVIDIA reports that the government said the licensing requirement would be in effect for the indefinite future.",
+      "review": "Do not assign an expiry by analogy to earlier temporary authorizations. Indefinite duration does not equate to universal denial.",
+      "evidence": [
+        {
+          "source": "B25",
+          "locator": "Item 8.01, paragraph 1, final sentence.",
+          "passages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h20-estimate",
+      "topic": "finance",
+      "nature": "estimate",
+      "publicOn": "2025-04-15",
+      "targetDate": "2025-04-27",
+      "disclosure": "The company expected up to approximately $5.5bn of first-quarter FY2026 charges on inventory, purchase commitments and related reserves.",
+      "review": "A stress input for the named period. A controller needs actual inventory and commitments before recognizing a charge.",
+      "evidence": [
+        {
+          "source": "B25",
+          "locator": "Item 8.01, paragraph 2 and forward-looking statement.",
+          "passages": [
+            1
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "h20Indication",
+          "value": "5500",
+          "measure": "expected-charge",
+          "unit": "USDm",
+          "precision": "up-to-approximately"
+        }
+      ]
+    },
+    {
+      "id": "diffusion-hold",
+      "topic": "policy",
+      "nature": "agency-position",
+      "publicOn": "2025-05-13",
+      "eventDate": "2025-05-13",
+      "disclosure": "Commerce announced rescission of the AI Diffusion rule and instructed enforcement officials not to enforce it. The release also describes separate chip-related measures.",
+      "review": "Separate enforcement posture, actual regulatory text and a customer-specific instruction. The announcement does not cancel the H20 notice.",
+      "evidence": [
+        {
+          "source": "HOLD",
+          "locator": "Opening paragraphs and instruction to enforcement officials. See separate measures listed after the quotation.",
+          "passages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fy26-q1-charge",
+      "topic": "finance",
+      "nature": "reported-result",
+      "publicOn": "2025-05-28",
+      "periodEnd": "2025-04-27",
+      "disclosure": "The reported H20 cost-of-revenue charge was $4.5bn, split approximately $1.9bn on inventory and $2.6bn on excess orders. The issuer’s reconciliation gives $4,538m. NVIDIA attributed the lower figure to reuse of some materials. The total inventory and excess-order provisions for all products were $5.3bn.",
+      "review": "The two rounded components and the more precise amount describe the same charge. The issuer identifies no separately priced savings attribution.",
+      "evidence": [
+        {
+          "source": "Q126",
+          "locator": "Note 8 pp. 13–14, Inventories and Accrued and Other Current Liabilities, footnote (1) under each. Item 2 pp. 22 and 26, H20 and gross margin.",
+          "passages": [
+            1,
+            3,
+            6,
+            7
+          ]
+        },
+        {
+          "source": "C126",
+          "locator": "Q1 FY2026 CFO commentary, GAAP and non-GAAP table and final H20 adjustment reconciliation. See Revenue for the materials explanation.",
+          "passages": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "q1Charge",
+          "value": "4538",
+          "measure": "h20-charge",
+          "unit": "USDm",
+          "precision": "reported"
+        },
+        {
+          "id": "q1Inventory",
+          "value": "1900",
+          "measure": "inventory-component",
+          "unit": "USDm",
+          "precision": "rounded"
+        },
+        {
+          "id": "q1Orders",
+          "value": "2600",
+          "measure": "purchase-component",
+          "unit": "USDm",
+          "precision": "rounded"
+        },
+        {
+          "id": "q1All",
+          "value": "5300",
+          "measure": "all-product-provisions",
+          "unit": "USDm",
+          "precision": "rounded"
+        },
+        {
+          "id": "q1Gross",
+          "value": "26668",
+          "measure": "gaap-gross-profit",
+          "unit": "USDm",
+          "precision": "reported"
+        },
+        {
+          "id": "q1Adjustments",
+          "value": "190",
+          "measure": "other-adjustments",
+          "unit": "USDm",
+          "precision": "reported"
+        },
+        {
+          "id": "q1AdjustedGross",
+          "value": "31396",
+          "measure": "adjusted-gross-profit",
+          "unit": "USDm",
+          "precision": "reported"
+        },
+        {
+          "id": "q1GAAP",
+          "value": "60.5",
+          "measure": "gaap-margin",
+          "unit": "%",
+          "precision": "rounded"
+        },
+        {
+          "id": "q1NonGAAP",
+          "value": "61.0",
+          "measure": "non-gaap-margin",
+          "unit": "%",
+          "precision": "rounded"
+        },
+        {
+          "id": "q1Adjusted",
+          "value": "71.3",
+          "measure": "adjusted-non-gaap-margin",
+          "unit": "%",
+          "precision": "rounded"
+        }
+      ]
+    },
+    {
+      "id": "fy26-q1-sales",
+      "topic": "finance",
+      "nature": "reported-result",
+      "publicOn": "2025-05-28",
+      "periodEnd": "2025-04-27",
+      "disclosure": "NVIDIA reported $4.6bn in H20 sales before the requirement and said it was unable to ship an additional $2.5bn in H20 revenue in Q1.",
+      "review": "The latter is unshipped value. Costs avoided, later fulfillment, alternative demand and cash collections are unknown.",
+      "evidence": [
+        {
+          "source": "C126",
+          "locator": "Q1 FY2026 CFO commentary, discussion of April 9 immediately before GAAP margin and Revenue sections.",
+          "passages": [
+            3
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "q1Sold",
+          "value": "4600",
+          "measure": "h20-sales",
+          "unit": "USDm",
+          "precision": "rounded"
+        },
+        {
+          "id": "q1Unshipped",
+          "value": "2500",
+          "measure": "unshipped-value",
+          "unit": "USDm",
+          "precision": "rounded"
+        }
+      ]
+    },
+    {
+      "id": "fy26-q2-guide",
+      "topic": "finance",
+      "nature": "estimate",
+      "publicOn": "2025-05-28",
+      "targetDate": "2025-07-27",
+      "disclosure": "The next-quarter revenue outlook of $45bn plus or minus 2% incorporated an estimated $8bn reduction of H20 revenue.",
+      "review": "This is an assumption inside a company-wide outlook. The counterfactual H20 path is not observed.",
+      "evidence": [
+        {
+          "source": "C126",
+          "locator": "Q2 FY2026 outlook, first bullet on revenue, including the H20 assumption.",
+          "passages": [
+            4
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "q2Outlook",
+          "value": "45000",
+          "measure": "company-guidance",
+          "unit": "USDm",
+          "precision": "rounded"
+        },
+        {
+          "id": "q2Band",
+          "value": "2",
+          "measure": "guidance-band",
+          "unit": "%",
+          "precision": "reported"
+        },
+        {
+          "id": "q2Foregone",
+          "value": "8000",
+          "measure": "counterfactual-revenue",
+          "unit": "USDm",
+          "precision": "approximate"
+        }
+      ]
+    },
+    {
+      "id": "fy26-q1-billing",
+      "topic": "channel",
+      "nature": "reported-result",
+      "publicOn": "2025-05-28",
+      "periodEnd": "2025-04-27",
+      "disclosure": "Q1 billing geography assigned $5,522m to China including Hong Kong and $9,017m to Singapore within $44,062m total. The Singapore note attributes over 99% of controlled Data Center compute revenue billed there to orders from U.S.-based customers.",
+      "review": "The percentage covers a limited product population. It does not establish shipment or ultimate use.",
+      "evidence": [
+        {
+          "source": "Q126",
+          "locator": "Note 13 p. 20, geographic revenue by customer billing location, Singapore footnote (1), direct and indirect customers.",
+          "passages": [
+            5
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "q1Group",
+          "value": "44062",
+          "measure": "worldwide-revenue",
+          "unit": "USDm",
+          "precision": "reported"
+        },
+        {
+          "id": "q1BillingCN",
+          "value": "5522",
+          "measure": "china-hk-billing",
+          "unit": "USDm",
+          "precision": "reported"
+        },
+        {
+          "id": "q1BillingSG",
+          "value": "9017",
+          "measure": "singapore-billing",
+          "unit": "USDm",
+          "precision": "reported"
+        }
+      ]
+    },
+    {
+      "id": "fy26-q1-supply",
+      "topic": "finance",
+      "nature": "reported-balance",
+      "publicOn": "2025-05-28",
+      "periodEnd": "2025-04-27",
+      "disclosure": "Estimated future obligations remained substantial. The excess inventory purchase obligation liability was $4,310m across products, compared with $2,095m at January 26.",
+      "review": "An ending liability, a quarter’s expense and total future commitments have different scopes. Their changes need a roll-forward before attribution.",
+      "evidence": [
+        {
+          "source": "Q126",
+          "locator": "Note 8 pp. 13–14, total inventories and excess inventory purchase obligations. Note 11 p. 16, commitments.",
+          "passages": [
+            1,
+            2,
+            4
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "q1Stock",
+          "value": "11333",
+          "measure": "inventory",
+          "unit": "USDm",
+          "precision": "reported"
+        },
+        {
+          "id": "q1Supply",
+          "value": "29800",
+          "measure": "supply-commitment",
+          "unit": "USDm",
+          "precision": "rounded"
+        },
+        {
+          "id": "q1Cloud",
+          "value": "10600",
+          "measure": "cloud-purchase",
+          "unit": "USDm",
+          "precision": "rounded"
+        },
+        {
+          "id": "q1Excess",
+          "value": "4310",
+          "measure": "excess-order-liability",
+          "unit": "USDm",
+          "precision": "reported"
+        },
+        {
+          "id": "priorExcess",
+          "value": "2095",
+          "measure": "opening-excess-order-liability",
+          "unit": "USDm",
+          "precision": "reported"
+        }
+      ]
+    },
+    {
+      "id": "h20-application",
+      "topic": "chips",
+      "nature": "issuer-outlook",
+      "publicOn": "2025-07-14",
+      "eventDate": "2025-07-14",
+      "disclosure": "NVIDIA said it was filing applications, had received assurances that licenses would be granted and hoped to deliver soon.",
+      "review": "A prospective assurance supports preparation. Before relying on a grant, verify the customer, product, quantity, date and actual terms.",
+      "evidence": [
+        {
+          "source": "JULY",
+          "locator": "Paragraph beginning with the update to customers on H20 applications.",
+          "passages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h20-license",
+      "topic": "chips",
+      "nature": "issuer-authorization",
+      "publicOn": "2025-08-27",
+      "eventMonth": "2025-08",
+      "disclosure": "NVIDIA reported licenses for certain H20 products and certain customers based in China. It had not shipped or generated revenue under those licenses to date. It described officials’ expectation of 15% of revenue from licensed H20 sales and said no regulation then codified it.",
+      "review": "Use a customer-by-customer grant record. The stated expectation supplies neither a payment receipt nor a duty calculation.",
+      "evidence": [
+        {
+          "source": "Q226",
+          "locator": "Part I Item 2 p. 24, H20 paragraph, August licenses, absence of shipments and revenue and officials’ expectation.",
+          "passages": [
+            4
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "licenseRevenueAug",
+          "value": "0",
+          "measure": "cumulative-licensed-h20-revenue",
+          "unit": "USDm",
+          "precision": "reported"
+        },
+        {
+          "id": "expectedShare",
+          "value": "15",
+          "measure": "official-expectation",
+          "unit": "%",
+          "precision": "reported"
+        }
+      ]
+    },
+    {
+      "id": "fy26-q2-sale",
+      "topic": "finance",
+      "nature": "reported-result",
+      "publicOn": "2025-08-27",
+      "periodEnd": "2025-07-27",
+      "disclosure": "NVIDIA reported about $650m of H20 revenue from an unrestricted customer outside China and no H20 sales to China-based customers for the quarter. It described a $4.0bn sequential decline in H20 sales. Total company revenue was $46,743m.",
+      "review": "The sale predates the August grants. The sequential decline is a comparison of periods. It cannot validate or refute the earlier $8bn estimate on its own.",
+      "evidence": [
+        {
+          "source": "Q226",
+          "locator": "Part I Item 2 pp. 24–26, H20 discussion, sequential Data Center compute comparison.",
+          "passages": [
+            3,
+            5,
+            6
+          ]
+        },
+        {
+          "source": "C226",
+          "locator": "Q2 FY2026 CFO commentary, revenue table and H20 discussion after market revenue breakdown.",
+          "passages": [
+            1
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "outsideH20",
+          "value": "650",
+          "measure": "outside-china-sale",
+          "unit": "USDm",
+          "precision": "approximate"
+        },
+        {
+          "id": "chinaH20",
+          "value": "0",
+          "measure": "china-based-sale",
+          "unit": "USDm",
+          "precision": "reported"
+        },
+        {
+          "id": "sequentialH20",
+          "value": "4000",
+          "measure": "sequential-decline",
+          "unit": "USDm",
+          "precision": "rounded"
+        },
+        {
+          "id": "q2Group",
+          "value": "46743",
+          "measure": "worldwide-revenue",
+          "unit": "USDm",
+          "precision": "reported"
+        }
+      ]
+    },
+    {
+      "id": "fy26-h1-net",
+      "topic": "finance",
+      "nature": "reported-result",
+      "publicOn": "2025-08-27",
+      "periodEnd": "2025-07-27",
+      "disclosure": "The H20 release was $180m against previously reserved inventory. The exhibit explicitly reconciles the $4,538m Q1 charge, $180m Q2 release and $4,358m first-half net charge. The wider Q2 provision release across products was $501m.",
+      "review": "Use a signed bridge within the same reserve category. Do not deduct a sale, a broader release or the original forecast from the actual charge.",
+      "evidence": [
+        {
+          "source": "C226",
+          "locator": "GAAP to non-GAAP reconciliation, H20 related charges/(releases), net, Q2, Q1 and six months to July 27 columns.",
+          "passages": [
+            1,
+            4
+          ]
+        },
+        {
+          "source": "Q226",
+          "locator": "Part I Item 2 pp. 24–25 and 28, H20 release and total releases.",
+          "passages": [
+            5,
+            7
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "q2Release",
+          "value": "-180",
+          "measure": "h20-release",
+          "unit": "USDm",
+          "precision": "reported"
+        },
+        {
+          "id": "h1Net",
+          "value": "4358",
+          "measure": "h20-net-first-half",
+          "unit": "USDm",
+          "precision": "reported"
+        },
+        {
+          "id": "q2AllRelease",
+          "value": "-501",
+          "measure": "all-product-release",
+          "unit": "USDm",
+          "precision": "reported"
+        }
+      ]
+    },
+    {
+      "id": "fy26-q2-billing",
+      "topic": "channel",
+      "nature": "reported-result",
+      "publicOn": "2025-08-27",
+      "periodEnd": "2025-07-27",
+      "disclosure": "The original Q2 billing table gave China including Hong Kong $2,769m for the quarter and $8,291m in the first half. Total first-half revenue was $90,805m.",
+      "review": "Archive the original billing basis. Geographic amounts include multiple platforms.",
+      "evidence": [
+        {
+          "source": "Q226",
+          "locator": "Note 13 p. 22, geographic revenue by customer billing location, China, Singapore, total and footnote (1).",
+          "passages": [
+            3
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "q2BillingCN",
+          "value": "2769",
+          "measure": "china-hk-billing",
+          "unit": "USDm",
+          "precision": "reported"
+        },
+        {
+          "id": "h1BillingCN",
+          "value": "8291",
+          "measure": "china-hk-billing-first-half",
+          "unit": "USDm",
+          "precision": "reported"
+        },
+        {
+          "id": "h1Group",
+          "value": "90805",
+          "measure": "worldwide-revenue-first-half",
+          "unit": "USDm",
+          "precision": "reported"
+        }
+      ]
+    },
+    {
+      "id": "fy26-q2-total",
+      "topic": "finance",
+      "nature": "reported-balance",
+      "publicOn": "2025-08-27",
+      "periodEnd": "2025-07-27",
+      "disclosure": "Inventories were $14,962m. The $45,774m total future commitments schedule includes categories beyond manufacturing, including non-inventory commitments.",
+      "review": "Do not splice this broad total into a supply-only time series. Keep the missing breakdown open.",
+      "evidence": [
+        {
+          "source": "Q226",
+          "locator": "Note 8 p. 15, Inventories. Note 11, Commitments, Total future commitments as of July 27, 2025.",
+          "passages": [
+            1,
+            2
+          ]
+        },
+        {
+          "source": "C226",
+          "locator": "Balance Sheet and Cash Flow, total purchase commitments paragraph.",
+          "passages": [
+            2
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "q2Stock",
+          "value": "14962",
+          "measure": "inventory",
+          "unit": "USDm",
+          "precision": "reported"
+        },
+        {
+          "id": "q2Broad",
+          "value": "45774",
+          "measure": "broader-commitments",
+          "unit": "USDm",
+          "precision": "reported"
+        }
+      ]
+    },
+    {
+      "id": "fy26-q3-guide",
+      "topic": "finance",
+      "nature": "estimate",
+      "publicOn": "2025-08-27",
+      "targetDate": "2025-10-26",
+      "disclosure": "The Q3 outlook assumed no H20 shipments to China.",
+      "review": "An outlook assumption is neither a denial of permission nor a realized sales figure.",
+      "evidence": [
+        {
+          "source": "C226",
+          "locator": "Outlook for Q3 FY2026, opening revenue bullet.",
+          "passages": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cw-order",
+      "topic": "cloud",
+      "nature": "issuer-contract",
+      "publicOn": "2025-09-15",
+      "eventDate": "2025-09-09",
+      "disclosure": "CoreWeave reported an order under its NVIDIA master services agreement with an initial value of $6.3bn. NVIDIA would purchase residual unsold capacity through April 13, 2032, subject to delivery, service availability and termination terms. The filing also identifies NVIDIA as GPU supplier and shareholder.",
+      "review": "Identify each separate obligation and who can reduce capacity. The initial value does not measure incurred cash, a GPU shipment, current exposure or universally guaranteed utilization.",
+      "evidence": [
+        {
+          "source": "CW8",
+          "locator": "Item 1.01, order form, residual capacity obligation, conditions, term, termination and commercial relationships.",
+          "passages": [
+            1
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "cwValue",
+          "value": "6300",
+          "measure": "initial-arrangement-value",
+          "unit": "USDm",
+          "precision": "rounded"
+        }
+      ]
+    },
+    {
+      "id": "h20-license-q3",
+      "topic": "chips",
+      "nature": "reported-result",
+      "publicOn": "2025-11-19",
+      "disclosure": "The Q3 filing reported approximately $50m of H20 revenue to date under the licenses. It characterized the officials’ expectation as 15% or more and reported no published regulation codifying it to date.",
+      "review": "This is a running amount under a named licensing program. Sales in other channels require separate evidence.",
+      "evidence": [
+        {
+          "source": "Q326",
+          "locator": "Part I Item 2 p. 26, H20 paragraph. Compare Item 1A p. 40.",
+          "passages": [
+            4,
+            5
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "licenseRevenueNov",
+          "value": "50",
+          "measure": "cumulative-licensed-h20-revenue",
+          "unit": "USDm",
+          "precision": "approximate"
+        },
+        {
+          "id": "laterShare",
+          "value": "15",
+          "measure": "minimum-expectation",
+          "unit": "%",
+          "precision": "or-more"
+        }
+      ]
+    },
+    {
+      "id": "fy26-geo-change",
+      "topic": "channel",
+      "nature": "presentation-change",
+      "publicOn": "2025-11-19",
+      "periodEnd": "2025-10-26",
+      "disclosure": "NVIDIA changed the geographic basis from billing to customer headquarters and recast prior information. For Q3 it estimated that 86% of Data Center revenue from Taiwan-headquartered customers related to end customers based in the U.S. and Europe.",
+      "review": "Retain both bases. Neither headquarters nor an aggregate end-customer estimate gives a serial number, location or legal end user.",
+      "evidence": [
+        {
+          "source": "Q326",
+          "locator": "Note 13 p. 22, geographic revenue by customers’ headquarters, footnotes (1) and (2).",
+          "passages": [
+            3
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "taiwanShare",
+          "value": "86",
+          "measure": "taiwan-dc-us-europe-estimate",
+          "unit": "%",
+          "precision": "estimated"
+        }
+      ]
+    },
+    {
+      "id": "fy26-q3-supply",
+      "topic": "finance",
+      "nature": "reported-balance",
+      "publicOn": "2025-11-19",
+      "periodEnd": "2025-10-26",
+      "disclosure": "NVIDIA presented $50.3bn in manufacturing, long-term supply, capacity and related commitments and $26bn for cloud services.",
+      "review": "Preserve changing captions, horizons and adjustment rights. Group commitments do not measure a particular restricted product.",
+      "evidence": [
+        {
+          "source": "Q326",
+          "locator": "Note 8 p. 15, Inventories. Note 11 p. 18, manufacturing production, long-term supply and capacity, and multi-year cloud commitments.",
+          "passages": [
+            1,
+            2
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "q3Stock",
+          "value": "19784",
+          "measure": "inventory",
+          "unit": "USDm",
+          "precision": "reported"
+        },
+        {
+          "id": "q3Supply",
+          "value": "50300",
+          "measure": "supply-commitment",
+          "unit": "USDm",
+          "precision": "rounded"
+        },
+        {
+          "id": "q3Cloud",
+          "value": "26000",
+          "measure": "cloud-purchase",
+          "unit": "USDm",
+          "precision": "rounded"
+        }
+      ]
+    },
+    {
+      "id": "h200-announcement",
+      "topic": "policy",
+      "nature": "agency-position",
+      "publicOn": "2026-01-13",
+      "eventDate": "2025-12-08",
+      "disclosure": "The January 13 BIS release describes the earlier political announcement and says qualifying H200 and similar applications will be considered case by case upon publication.",
+      "review": "The release confirms the earlier date retrospectively. This timeline does not assume access to the original December announcement.",
+      "evidence": [
+        {
+          "source": "BISH",
+          "locator": "January 13 release, opening two paragraphs and effective-date sentence. It dates the earlier presidential announcement to December 8.",
+          "passages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h200-policy",
+      "topic": "policy",
+      "nature": "published-change",
+      "publicOn": "2026-01-15",
+      "effectiveOn": "2026-01-15",
+      "disclosure": "The final rule establishes conditional case-by-case review for specified exports to end users in China or Macau. Its explanation identifies H200 and similar products. It calls for additional information and certifications and distinguishes other applications.",
+      "review": "An eligible application remains subject to review, other applicable controls and actual conditions. Product shorthand alone cannot establish eligibility.",
+      "evidence": [
+        {
+          "source": "POLICY",
+          "locator": "91 FR 1684–89, especially p. 1685, §742.6(b)(10)(iii)(A)(1), §744.23(d) and supplement 2 to part 748, paragraph (dd).",
+          "passages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "import-duty",
+      "topic": "policy",
+      "nature": "published-change",
+      "publicOn": "2026-01-20",
+      "eventDate": "2026-01-14",
+      "effectiveOn": "2026-01-15",
+      "disclosure": "The January 14 proclamation sets a 25% ad valorem duty for defined covered imports with exceptions, effective for specified entries or withdrawals from 12:01 a.m. Eastern standard time on January 15. The selected Federal Register edition was printed January 20.",
+      "review": "The import base and exclusions require customs records. Never apply the nominal rate mechanically to overseas sales revenue.",
+      "evidence": [
+        {
+          "source": "DUTY",
+          "locator": "Proclamation 11002, 91 FR 2443, operative clause (3), associated exceptions and Annex.",
+          "passages": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "importRate",
+          "value": "25",
+          "measure": "covered-import-duty",
+          "unit": "%",
+          "precision": "reported"
+        }
+      ]
+    },
+    {
+      "id": "h20-license-fy",
+      "topic": "chips",
+      "nature": "reported-result",
+      "publicOn": "2026-02-25",
+      "disclosure": "NVIDIA reported about $60m in H20 revenue under the licenses. It continued to distinguish officials’ expressed revenue-share expectation from a codified requirement.",
+      "review": "The later amount updates the prior running figure. Neither their sum nor a precise quarterly difference is supported.",
+      "evidence": [
+        {
+          "source": "K26",
+          "locator": "Items 1, 1A and 7 pp. 10, 26 and 36, August licenses and H20 revenue.",
+          "passages": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "licenseRevenueFY",
+          "value": "60",
+          "measure": "cumulative-licensed-h20-revenue",
+          "unit": "USDm",
+          "precision": "approximate"
+        }
+      ]
+    },
+    {
+      "id": "fy26-round",
+      "topic": "finance",
+      "nature": "reported-result",
+      "publicOn": "2026-02-25",
+      "periodEnd": "2026-01-25",
+      "disclosure": "Management described Q3 and Q4 FY2026 H20 charges or releases as insignificant, following the named first two quarters.",
+      "review": "Insignificant does not mean exactly zero. The exact first-half net figure must retain its period.",
+      "evidence": [
+        {
+          "source": "C426",
+          "locator": "CFO commentary, reconciliation footnote ** on H20 charges and releases for the four quarters.",
+          "passages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h200-license",
+      "topic": "chips",
+      "nature": "issuer-authorization",
+      "publicOn": "2026-02-25",
+      "eventMonth": "2026-02",
+      "disclosure": "NVIDIA reported a license for small volumes to specific China-based customers. It reported no program revenue to date and uncertainty over import into China. It described required U.S. inspection before shipment and a 25% tariff on U.S. import.",
+      "review": "Keep distinct the U.S. grant, physical inspection, U.S. import valuation, receiving-market permission, delivery and collection. This is a post-year-end development.",
+      "evidence": [
+        {
+          "source": "K26",
+          "locator": "Items 1, 1A and 7 pp. 10, 26 and 36, February H200 license, inspection and tariff.",
+          "passages": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "h200InitialRevenue",
+          "value": "0",
+          "measure": "h200-program-revenue",
+          "unit": "USDm",
+          "precision": "reported"
+        }
+      ]
+    },
+    {
+      "id": "fy26-supply",
+      "topic": "finance",
+      "nature": "reported-balance",
+      "publicOn": "2026-02-25",
+      "periodEnd": "2026-01-25",
+      "disclosure": "The company again named TSMC and Samsung among wafer foundries. It reported $95.2bn in manufacturing, supply and capacity commitments and $27bn in cloud agreements, the latter potentially reduced by allocation to others.",
+      "review": "Obtain horizon, cancellation rights and product mapping for any estimate of stranded cost. The named foundries do not identify an individual wafer lot.",
+      "evidence": [
+        {
+          "source": "K26",
+          "locator": "Item 1 p. 8, Manufacturing. Note 9 p. 67, Inventories. Note 12 p. 70, supply and cloud commitments.",
+          "passages": [
+            1,
+            5,
+            6
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "fy26Stock",
+          "value": "21403",
+          "measure": "inventory",
+          "unit": "USDm",
+          "precision": "reported"
+        },
+        {
+          "id": "fy26Supply",
+          "value": "95200",
+          "measure": "supply-commitment",
+          "unit": "USDm",
+          "precision": "rounded"
+        },
+        {
+          "id": "fy26Cloud",
+          "value": "27000",
+          "measure": "cloud-purchase",
+          "unit": "USDm",
+          "precision": "rounded"
+        }
+      ]
+    },
+    {
+      "id": "cw-usage",
+      "topic": "cloud",
+      "nature": "issuer-description",
+      "publicOn": "2026-03-02",
+      "periodEnd": "2025-12-31",
+      "disclosure": "CoreWeave described asset-level borrowing supported by take-or-pay contracts. It distinguished ratable revenue over committed service periods from on-demand revenue recognized as services are consumed and billed monthly in arrears.",
+      "review": "Keep a tenant’s minimum payment, capacity provider’s delivery obligation, residual backstop and lender’s collateral separate. This accounting description does not establish enforceability of any specific agreement.",
+      "evidence": [
+        {
+          "source": "CWK",
+          "locator": "Item 1 pp. 5–6, financing and customer contracts. Revenue recognition p. 98, Committed Contracts and On-Demand Contracts.",
+          "passages": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smci-case",
+      "topic": "oversight",
+      "nature": "reported-allegation",
+      "publicOn": "2026-03-20",
+      "eventDate": "2026-03-19",
+      "disclosure": "Super Micro reported that a Southern District of New York indictment alleged an export-control conspiracy by three associated individuals. The issuer said it was not named as a defendant in that indictment.",
+      "review": "Use as a reason to examine downstream control evidence. Do not infer a finding against those individuals, the issuer or NVIDIA.",
+      "evidence": [
+        {
+          "source": "SM8",
+          "locator": "Item 5.02, first and last substantive paragraphs, including party status.",
+          "passages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h200-zero",
+      "topic": "chips",
+      "nature": "reported-result",
+      "publicOn": "2026-05-20",
+      "disclosure": "The Q1 filing again reported no H200 program revenue to date despite licenses and repeated the import uncertainty.",
+      "review": "A license alone still does not verify contracted cash.",
+      "evidence": [
+        {
+          "source": "Q127",
+          "locator": "Part I Item 2 p. 24 and Part II Item 1A p. 36, H200 licenses and import uncertainty.",
+          "passages": [
+            4,
+            5
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "h200MayRevenue",
+          "value": "0",
+          "measure": "h200-program-revenue",
+          "unit": "USDm",
+          "precision": "reported"
+        }
+      ]
+    },
+    {
+      "id": "fy26-q1-recast",
+      "topic": "channel",
+      "nature": "presentation-change",
+      "publicOn": "2026-05-20",
+      "periodEnd": "2025-04-27",
+      "disclosure": "The later Q1 comparative assigns $9,659m to China including Hong Kong by customer headquarters within the same $44,062m worldwide total.",
+      "review": "Compare only like periods and preserve the original billing presentation. No customer-level reallocations are supplied.",
+      "evidence": [
+        {
+          "source": "Q127",
+          "locator": "Note 13 p. 20, geographic table, April 27, 2025 comparative column under headquarters basis.",
+          "passages": [
+            3
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "q1HQCN",
+          "value": "9659",
+          "measure": "china-hk-headquarters",
+          "unit": "USDm",
+          "precision": "reported"
+        },
+        {
+          "id": "q1RecastGroup",
+          "value": "44062",
+          "measure": "worldwide-revenue",
+          "unit": "USDm",
+          "precision": "reported"
+        }
+      ]
+    },
+    {
+      "id": "fy27-q1-supply",
+      "topic": "finance",
+      "nature": "reported-balance",
+      "publicOn": "2026-05-20",
+      "periodEnd": "2026-04-26",
+      "disclosure": "The company reported $119bn of manufacturing, supply and capacity commitments and $30bn of multi-year cloud commitments.",
+      "review": "Refresh both demand and supplier obligations without calling an aggregate increase a control-induced loss.",
+      "evidence": [
+        {
+          "source": "Q127",
+          "locator": "Note 7 p. 13, Inventories. Note 10 p. 16, supply and cloud obligations.",
+          "passages": [
+            1,
+            2
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "fy27q1Stock",
+          "value": "25797",
+          "measure": "inventory",
+          "unit": "USDm",
+          "precision": "reported"
+        },
+        {
+          "id": "fy27q1Supply",
+          "value": "119000",
+          "measure": "supply-commitment",
+          "unit": "USDm",
+          "precision": "rounded"
+        },
+        {
+          "id": "fy27q1Cloud",
+          "value": "30000",
+          "measure": "cloud-purchase",
+          "unit": "USDm",
+          "precision": "rounded"
+        }
+      ]
+    },
+    {
+      "id": "other-settlement",
+      "topic": "oversight",
+      "nature": "agency-settlement",
+      "publicOn": "2026-06-17",
+      "eventDate": "2026-06-17",
+      "disclosure": "In a separate matter BIS announced a settlement with Robert Bosch GmbH. It reported an agreed $36,184,680 penalty, including a suspension of about $3.6m as credit for disgorgement.",
+      "review": "This is a named agency settlement concerning different goods and parties. It is neither a court finding on the cases here nor a loss model. Do not simply add the credited amounts.",
+      "evidence": [
+        {
+          "source": "SETTLE",
+          "locator": "BIS release, opening through monetary terms. Foreign-produced MEMS sensors and automotive software, Huawei and affiliates.",
+          "passages": [
+            1
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "otherPenalty",
+          "value": "36184680",
+          "measure": "agreed-administrative-penalty",
+          "unit": "USD",
+          "precision": "reported"
+        },
+        {
+          "id": "otherCredit",
+          "value": "3600000",
+          "measure": "suspended-credit",
+          "unit": "USD",
+          "precision": "approximate"
+        }
+      ]
+    },
+    {
+      "id": "h200-partial",
+      "topic": "chips",
+      "nature": "reported-result",
+      "publicOn": "2026-08-26",
+      "periodEnd": "2026-07-26",
+      "disclosure": "NVIDIA attributed limits on sales to PRC restrictions and reported a $0.4bn first-half FY2027 charge for H200 excess inventory and purchase obligations. It described subsequent shipments as a fraction of permitted amounts, below 1% of Q2 Data Center revenue, and said it could not pass the tariff through. The CFO commentary used a Hopper-to-China label and assumed no China Data Center compute revenue in the Q3 outlook.",
+      "review": "The reported denominator gives an upper bound on shipments. Pricing remains unknown. The filing does not date the exact impairment within the half, show the licensed ceiling in units or provide a duty base.",
+      "evidence": [
+        {
+          "source": "Q227",
+          "locator": "Part I Item 2 p. 27 and Part II Item 1A p. 37, H200 supply, shipment ratio and tariff. Note 13 p. 24, Data Center revenue.",
+          "passages": [
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "source": "C227",
+          "locator": "CFO commentary, Revenue, Data Center paragraph and Q3 Outlook revenue bullet.",
+          "passages": [
+            1,
+            2
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "h200ChargeHalf",
+          "value": "400",
+          "measure": "h200-cumulative-charge",
+          "unit": "USDm",
+          "precision": "rounded"
+        },
+        {
+          "id": "dc27q2",
+          "value": "89023",
+          "measure": "data-center-revenue",
+          "unit": "USDm",
+          "precision": "reported"
+        },
+        {
+          "id": "h200ShareMax",
+          "value": "1",
+          "measure": "h200-shipment-share",
+          "unit": "%",
+          "precision": "strictly-less-than"
+        }
+      ]
+    },
+    {
+      "id": "h20-tension",
+      "topic": "chips",
+      "nature": "unresolved-wording",
+      "publicOn": "2026-08-26",
+      "disclosure": "Later risk disclosure says restrictions prevented sale of H20 inventory. The annual filing had reported approximately $60m under the licenses.",
+      "review": "One possible reading concerns remaining stock. The passages do not define a common inventory population. Preserve both and request a product and customer roll-forward. Do not reset reported sales to zero.",
+      "evidence": [
+        {
+          "source": "K26",
+          "locator": "Item 1 p. 10, approximately $60m of H20 revenue under licenses.",
+          "passages": [
+            2
+          ]
+        },
+        {
+          "source": "Q227",
+          "locator": "Part II Item 1A p. 37, statement beginning with August 2025 licenses.",
+          "passages": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fy26-q2-recast",
+      "topic": "channel",
+      "nature": "presentation-change",
+      "publicOn": "2026-08-26",
+      "periodEnd": "2025-07-27",
+      "disclosure": "Under the new geography the prior quarter was $3,985m and the first half $13,644m for China including Hong Kong. The corresponding global totals were unchanged.",
+      "review": "This is an independent cross-check on the comparative figures for Q1. The change does not locate a buyer, GPU or tenant.",
+      "evidence": [
+        {
+          "source": "Q227",
+          "locator": "Note 13 p. 23, headquarters geography, July 27, 2025 comparative columns for quarter and first half.",
+          "passages": [
+            4
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "q2HQCN",
+          "value": "3985",
+          "measure": "china-hk-headquarters",
+          "unit": "USDm",
+          "precision": "reported"
+        },
+        {
+          "id": "h1HQCN",
+          "value": "13644",
+          "measure": "china-hk-headquarters-first-half",
+          "unit": "USDm",
+          "precision": "reported"
+        },
+        {
+          "id": "q2RecastGroup",
+          "value": "46743",
+          "measure": "worldwide-revenue",
+          "unit": "USDm",
+          "precision": "reported"
+        },
+        {
+          "id": "h1RecastGroup",
+          "value": "90805",
+          "measure": "worldwide-revenue-first-half",
+          "unit": "USDm",
+          "precision": "reported"
+        }
+      ]
+    },
+    {
+      "id": "fy27-q2-supply",
+      "topic": "finance",
+      "nature": "reported-balance",
+      "publicOn": "2026-08-26",
+      "periodEnd": "2026-07-26",
+      "disclosure": "Supply and capacity commitments were $279bn. The cloud service line was $29bn. An additional table included $36bn under AI cloud agreements.",
+      "review": "Separate functions, counterparties and adjustment rights before using any forecast. These categories are not H200-specific.",
+      "evidence": [
+        {
+          "source": "Q227",
+          "locator": "Note 7 p. 14, Inventories. Note 10 pp. 18–19, Future commitments and Additional commitments, AI cloud agreements.",
+          "passages": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "fy27q2Stock",
+          "value": "31575",
+          "measure": "inventory",
+          "unit": "USDm",
+          "precision": "reported"
+        },
+        {
+          "id": "fy27q2Supply",
+          "value": "279000",
+          "measure": "supply-commitment",
+          "unit": "USDm",
+          "precision": "rounded"
+        },
+        {
+          "id": "fy27q2Cloud",
+          "value": "29000",
+          "measure": "cloud-purchase",
+          "unit": "USDm",
+          "precision": "rounded"
+        },
+        {
+          "id": "fy27q2AI",
+          "value": "36000",
+          "measure": "additional-ai-cloud",
+          "unit": "USDm",
+          "precision": "rounded"
+        }
+      ]
+    },
+    {
+      "id": "smci-review",
+      "topic": "oversight",
+      "nature": "issuer-investigation",
+      "publicOn": "2026-11-06",
+      "disclosure": "Super Micro described a grand jury subpoena for information including compliance and controls, and said it continued producing documents.",
+      "review": "A production request establishes neither its contents nor an adjudication. Do not generalize from this party to another distributor or manufacturer.",
+      "evidence": [
+        {
+          "source": "SMQ",
+          "locator": "Note 15 p. 37, March 19 indictment and subpoena paragraph.",
+          "passages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nv-investigation",
+      "topic": "oversight",
+      "nature": "issuer-investigation",
+      "publicOn": "2026-11-08",
+      "eventDate": "2026-11-08",
+      "disclosure": "NVIDIA’s board announced an independent inquiry following press reporting. At announcement the board said it had no reason to believe national security or company secrets had been compromised.",
+      "review": "Preserve both the inquiry and the board’s stated view. Neither establishes the truth of the reported concerns.",
+      "evidence": [
+        {
+          "source": "BOARD",
+          "locator": "Opening statement and paragraphs on scope, oversight and board position.",
+          "passages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-notice",
+      "topic": "policy",
+      "nature": "agency-position",
+      "publicOn": "2026-11-16",
+      "eventDate": "2026-11-16",
+      "disclosure": "BIS announced a rule addressing remote access to advanced computing capacity.",
+      "review": "Review pending deployments and contractual service commitments. Consult the published rule and applicable effective provisions.",
+      "evidence": [
+        {
+          "source": "BISR",
+          "locator": "BIS release dated November 16, opening paragraphs and link to public inspection.",
+          "passages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fy27-q3-hopper",
+      "topic": "chips",
+      "nature": "reported-result",
+      "publicOn": "2026-11-17",
+      "periodEnd": "2026-10-25",
+      "disclosure": "The commentary describes $2.4bn of Data Center Hopper product shipments to China. The next outlook assumed no Data Center compute revenue from China.",
+      "review": "Preserve both scope and time. The product-family figure is broader than H200 by name, and the forecast cannot establish an actual next-quarter result.",
+      "evidence": [
+        {
+          "source": "C327",
+          "locator": "Q3 FY2027 CFO commentary, Revenue, Data Center paragraph and Q4 outlook, first bullet.",
+          "passages": [
+            1,
+            4
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "q3HopperShip",
+          "value": "2400",
+          "measure": "hopper-shipments",
+          "unit": "USDm",
+          "precision": "rounded"
+        }
+      ]
+    },
+    {
+      "id": "fy27-q3-preview",
+      "topic": "finance",
+      "nature": "reported-balance",
+      "publicOn": "2026-11-17",
+      "periodEnd": "2026-10-25",
+      "disclosure": "Before the 10-Q, management reported $390bn of supply and capacity within $518bn of future commitments, $32bn of additional neocloud agreements, and $118bn of maximum gross guarantees. It described no payments on the guarantees to date.",
+      "review": "The three schedules have distinct triggers and measurement bases. They do not support a combined loss estimate.",
+      "evidence": [
+        {
+          "source": "C327",
+          "locator": "CFO commentary, Commitments, Additional Commitments, Guarantees and Balance Sheet and Cash Flow.",
+          "passages": [
+            2,
+            3
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "previewSupply",
+          "value": "390000",
+          "measure": "supply-commitment",
+          "unit": "USDm",
+          "precision": "rounded"
+        },
+        {
+          "id": "previewCommit",
+          "value": "518000",
+          "measure": "future-commitments",
+          "unit": "USDm",
+          "precision": "rounded"
+        },
+        {
+          "id": "previewNeo",
+          "value": "32000",
+          "measure": "maximum-neocloud",
+          "unit": "USDm",
+          "precision": "rounded"
+        },
+        {
+          "id": "previewGuarantee",
+          "value": "118000",
+          "measure": "maximum-guarantees",
+          "unit": "USDm",
+          "precision": "rounded"
+        }
+      ]
+    },
+    {
+      "id": "nv-oversight",
+      "topic": "oversight",
+      "nature": "issuer-description",
+      "publicOn": "2026-11-17",
+      "eventDate": "2026-11-17",
+      "disclosure": "NVIDIA announced a standing board committee for national security, export controls and trade risk.",
+      "review": "A governance change identifies a review body. It does not demonstrate the control operated on a particular order.",
+      "evidence": [
+        {
+          "source": "OVERSIGHT",
+          "locator": "Opening announcement and committee remit and meeting cadence paragraphs.",
+          "passages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-rule",
+      "topic": "policy",
+      "nature": "published-change",
+      "publicOn": "2026-11-19",
+      "effectiveOn": "2026-11-19",
+      "disclosure": "BIS formally rescinded the AI Diffusion regulations and addressed remote access. The new text includes licensing controls tied to enumerated items, transaction-time knowledge, data-center use, linked capacity, specified headquarters or ultimate parents, and other distinct requirements. The new §744.24(a)(1) includes a more-than-12,000,000 aggregate TPP test.",
+      "review": "Assess the exact activity, date, exclusions, specific notices, pre-existing services, reporting and other controls. No universal exemption, cloud ban, grace period or license determination follows here.",
+      "evidence": [
+        {
+          "source": "REMOTE",
+          "locator": "91 FR 74970–73, SUMMARY, DATES and preamble. pp. 74976–79, §§742.6, 743.10, 744.23 and 744.24(a)–(d), especially p. 74978.",
+          "passages": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nv-enhance",
+      "topic": "oversight",
+      "nature": "issuer-outlook",
+      "publicOn": "2026-11-30",
+      "eventDate": "2026-11-30",
+      "disclosure": "NVIDIA described plans to require Fleet Intelligence for non-U.S. neocloud providers, continue post-shipment site verifications and expand compliance oversight.",
+      "review": "Planned control deployment is not evidence of coverage, verified location, tenant identity or effective remediation for an individual transaction.",
+      "evidence": [
+        {
+          "source": "PROGRAM",
+          "locator": "Sections on Fleet Intelligence, post-shipment verifications, remote cloud access and compliance leadership.",
+          "passages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "controls-warning",
+      "topic": "oversight",
+      "nature": "issuer-nonreliance",
+      "publicOn": "2026-12-04",
+      "eventDate": "2026-12-03",
+      "disclosure": "In its notice of late filing, NVIDIA described material weaknesses affecting the control environment, communications and escalation. It reported a December 3 decision against relying on management and auditor conclusions about internal control over financial reporting at January 25, 2026 and on management disclosure-control conclusions for January 25, April 26 and July 26. It said the weaknesses had caused no historical financial statement misstatement.",
+      "review": "Stop relying on the specified controls conclusions. Obtain independent support for affected assertions. The quarterly report remains outstanding.",
+      "evidence": [
+        {
+          "source": "DELAY",
+          "locator": "Form 12b-25, Part III, opening explanation, ICFR weaknesses and the three nonreliance bullets following the December 3 decision.",
+          "passages": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "taiwan-warning",
+      "topic": "oversight",
+      "nature": "issuer-review-notice",
+      "publicOn": "2026-12-04",
+      "disclosure": "NVIDIA reported re-evaluating certain Taiwan shipments of controlled products and separately reviewing disclosures following congressional hearings. It intended to file the quarterly report within the extension period.",
+      "review": "Ask for the affected population and nature of any exposure. This notice does not quantify loss, establish an export violation or confirm the future filing.",
+      "evidence": [
+        {
+          "source": "DELAY",
+          "locator": "Form 12b-25, Part III, Additional Reviews, first three paragraphs.",
+          "passages": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hearing-planned",
+      "topic": "oversight",
+      "nature": "scheduled-event",
+      "publicOn": "2026-12-04",
+      "targetDate": "2026-12-10",
+      "disclosure": "The House Intelligence Committee announced a December 10 classified appearance.",
+      "review": "Preserve the scheduled status pending separate confirmation. No outcome follows from a calendar entry.",
+      "evidence": [
+        {
+          "source": "PLAN",
+          "locator": "December 4 release, first paragraph and chair’s statement.",
+          "passages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "counsel-testimony",
+      "topic": "channel",
+      "nature": "witness-account",
+      "publicOn": "2026-12-07",
+      "eventDate": "2026-12-02",
+      "disclosure": "Asked about 2023–25, NVIDIA’s general counsel described possible additional partner diligence, expressed doubt about ongoing visibility into cloud customers, and distinguished that from information indicating diversion through an OEM.",
+      "review": "Treat this as retrospective testimony. The questioner’s characterization of duties is not a finding, and the witness did not certify any transaction or continuous monitoring.",
+      "evidence": [
+        {
+          "source": "TETER",
+          "locator": "December 7 release, first paragraph and link to transcript.",
+          "passages": [
+            1
+          ]
+        },
+        {
+          "source": "TETERT",
+          "locator": "Interview pp. 16 lines 6–25 and 17 lines 1–11. Read the questions and both answers.",
+          "passages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "indictment-report",
+      "topic": "oversight",
+      "nature": "reported-allegation",
+      "publicOn": "2026-12-08",
+      "eventDate": "2026-12-08",
+      "disclosure": "The chairman reported a superseding indictment of individuals in an alleged diversion of NVIDIA technology. The statement refers to Megaspeed.",
+      "review": "The committee reports charges. The charging instrument and any adjudication require separate verification. The record gives no basis here to infer guilt or attribute a particular lot or revenue to the allegations.",
+      "evidence": [
+        {
+          "source": "CHAIR",
+          "locator": "December 8 chairman’s release, opening factual paragraph, distinct from subsequent opinion.",
+          "passages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h200-close",
+      "topic": "chips",
+      "nature": "reported-result",
+      "publicOn": "2026-12-09",
+      "eventMonth": "2026-11",
+      "disclosure": "NVIDIA said it had announced in November that H200 China shipments had stopped and was not then seeking a successor license for that market. The nine-month H200 charge remained $0.4bn at reported precision. The filing labels Q3 Data Center Hopper product revenue to China $2.4bn and describes inability to pass on the tariff.",
+      "review": "The selected filing gives no day for the stop. The nine-month amount overlaps the half-year amount. Use Hopper as labeled and do not infer a new prohibition or a permanent exit.",
+      "evidence": [
+        {
+          "source": "Q327",
+          "locator": "Part I Item 2 p. 30 and Part II Item 1A p. 51, H200 program, Hopper product revenue and China shipment update. Note 13 p. 26, quarterly Data Center denominator.",
+          "passages": [
+            9,
+            10,
+            13
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "h200ChargeNine",
+          "value": "400",
+          "measure": "h200-cumulative-charge",
+          "unit": "USDm",
+          "precision": "rounded"
+        },
+        {
+          "id": "hopperRevenue",
+          "value": "2400",
+          "measure": "hopper-revenue",
+          "unit": "USDm",
+          "precision": "rounded"
+        },
+        {
+          "id": "dc27q3",
+          "value": "107610",
+          "measure": "data-center-revenue",
+          "unit": "USDm",
+          "precision": "reported"
+        }
+      ]
+    },
+    {
+      "id": "fy27-q3-supply",
+      "topic": "finance",
+      "nature": "reported-balance",
+      "publicOn": "2026-12-09",
+      "periodEnd": "2026-10-25",
+      "disclosure": "The 10-Q reports $39,724m of inventory and $8bn of prepaid assets with certain suppliers. Its $518bn schedule comprises supply and capacity, cloud services, leases not commenced, equity investments and capital expenditures. Neocloud agreements and maximum guarantee exposures are additional schedules.",
+      "review": "Do not stack an asset, obligation, backstop and maximum as if each were a loss. Check overlap, contingencies, horizon, consideration and already-funded amounts.",
+      "evidence": [
+        {
+          "source": "Q327",
+          "locator": "Note 7 p. 14, Inventories. Note 10 pp. 18–20, future and additional commitments, prepayments, neocloud and guarantee conditions.",
+          "passages": [
+            1,
+            3,
+            4
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "fy27q3Stock",
+          "value": "39724",
+          "measure": "inventory",
+          "unit": "USDm",
+          "precision": "reported"
+        },
+        {
+          "id": "fy27q3Prepaid",
+          "value": "8000",
+          "measure": "supplier-prepayments",
+          "unit": "USDm",
+          "precision": "rounded"
+        },
+        {
+          "id": "fy27q3Supply",
+          "value": "390000",
+          "measure": "supply-commitment",
+          "unit": "USDm",
+          "precision": "rounded"
+        },
+        {
+          "id": "fy27q3Cloud",
+          "value": "28000",
+          "measure": "cloud-purchase",
+          "unit": "USDm",
+          "precision": "rounded"
+        },
+        {
+          "id": "fy27q3Leases",
+          "value": "74000",
+          "measure": "leases-not-commenced",
+          "unit": "USDm",
+          "precision": "rounded"
+        },
+        {
+          "id": "fy27q3Equity",
+          "value": "20000",
+          "measure": "equity-investments",
+          "unit": "USDm",
+          "precision": "rounded"
+        },
+        {
+          "id": "fy27q3Capex",
+          "value": "6000",
+          "measure": "capital-expenditures",
+          "unit": "USDm",
+          "precision": "rounded"
+        },
+        {
+          "id": "fy27q3Total",
+          "value": "518000",
+          "measure": "future-commitments",
+          "unit": "USDm",
+          "precision": "rounded"
+        }
+      ]
+    },
+    {
+      "id": "fy27-q3-credit",
+      "topic": "cloud",
+      "nature": "reported-balance",
+      "publicOn": "2026-12-09",
+      "periodEnd": "2026-10-25",
+      "disclosure": "The $32bn maximum assumes financing, deployment, operation and acceptance. The company says most agreements had yet to take effect and third-party or own use reduces commitments. The $118bn maximum gross guarantees assume distinct contingencies and include $105bn of SB Energy credit support. The company disclosed $712m escrow for selected neocloud obligations outside that gross measure and no payments to date.",
+      "review": "Do not assume all identified agreements are the named CoreWeave order. Credit support can depend on construction, default and payment schedules. Escrow needs its own scope and legal priority review.",
+      "evidence": [
+        {
+          "source": "Q327",
+          "locator": "Note 10 pp. 19–20, Additional Commitments, Neocloud cloud service agreements, guarantees table and credit support paragraphs. Note 8 p. 17 for classification.",
+          "passages": [
+            2,
+            4,
+            5
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "fy27q3Neo",
+          "value": "32000",
+          "measure": "maximum-neocloud",
+          "unit": "USDm",
+          "precision": "rounded"
+        },
+        {
+          "id": "guaranteeNeo",
+          "value": "3500",
+          "measure": "neocloud-guarantees",
+          "unit": "USDm",
+          "precision": "rounded"
+        },
+        {
+          "id": "guaranteeSB",
+          "value": "105000",
+          "measure": "sb-guarantees",
+          "unit": "USDm",
+          "precision": "rounded"
+        },
+        {
+          "id": "guaranteeSystems",
+          "value": "9500",
+          "measure": "systems-guarantees",
+          "unit": "USDm",
+          "precision": "rounded"
+        },
+        {
+          "id": "guaranteeTotal",
+          "value": "118000",
+          "measure": "maximum-guarantees",
+          "unit": "USDm",
+          "precision": "rounded"
+        },
+        {
+          "id": "guaranteeEscrow",
+          "value": "712",
+          "measure": "separate-escrow",
+          "unit": "USDm",
+          "precision": "reported"
+        }
+      ]
+    },
+    {
+      "id": "fy27-q3-channel",
+      "topic": "channel",
+      "nature": "reported-result",
+      "publicOn": "2026-12-09",
+      "periodEnd": "2026-10-25",
+      "disclosure": "Geographic revenue by direct-customer headquarters includes $11,050m in China including Hong Kong across multiple product categories. Taiwan includes ODM and OEM systems customers. NVIDIA describes dependence on downstream controls after sale.",
+      "review": "Keep headquarters geography, physical movement and permission to access separate. These public populations cannot identify an end user or support a diversion allegation.",
+      "evidence": [
+        {
+          "source": "Q327",
+          "locator": "Note 13 pp. 24–26, geographic revenue, notes (1)–(5) and market platform table. Part II Item 1A p. 53, possession after sale.",
+          "passages": [
+            7,
+            8,
+            9,
+            15
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "fy27q3China",
+          "value": "11050",
+          "measure": "china-hk-headquarters",
+          "unit": "USDm",
+          "precision": "reported"
+        }
+      ]
+    },
+    {
+      "id": "gov-requests",
+      "topic": "oversight",
+      "nature": "issuer-investigation",
+      "publicOn": "2026-12-09",
+      "eventMonth": "2025-12",
+      "disclosure": "The December 9 filing describes a December 2025 grand jury subpoena seeking information on Megaspeed and related parties. It reports ongoing cooperation, investigations, private suits and an internal inquiry. It also recounts hearings and describes the December 10 appearance as prospective.",
+      "review": "Use the filing day for this public record, even though the inquiry began earlier. Neither a subpoena, complaint nor a company description of a government view is an adjudication.",
+      "evidence": [
+        {
+          "source": "Q327",
+          "locator": "Part II Item 1A p. 54, grand jury subpoena and continuing cooperation. Note 10 pp. 21–22, proceedings and inquiries. Item 2 pp. 30–31, independent investigation and hearings.",
+          "passages": [
+            6,
+            11,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "id": "taiwan-review",
+      "topic": "oversight",
+      "nature": "issuer-investigation",
+      "publicOn": "2026-12-09",
+      "disclosure": "NVIDIA reported reviewing certain Taiwan deliveries involving one customer. It described potential fines or penalties as reasonably possible and potentially material, and could not estimate a possible loss or range. Self-reporting was described conditionally.",
+      "review": "The passage does not establish a violation or identify that customer here. Keep the amount unknown. Do not connect it to a foundry, separate case or geographic sales row.",
+      "evidence": [
+        {
+          "source": "Q327",
+          "locator": "Note 10 p. 22 and Item 2 p. 31, Export Control Compliance. See also Item 1A p. 52.",
+          "passages": [
+            6,
+            11,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control-review",
+      "topic": "oversight",
+      "nature": "issuer-control-finding",
+      "publicOn": "2026-12-09",
+      "periodEnd": "2026-10-25",
+      "disclosure": "The quarterly report confirmed ineffective disclosure controls and material weaknesses. It reiterated the withdrawal of reliance on specified management and auditor controls conclusions for January 25 and on management disclosure-control conclusions for April 26 and July 26, 2026. It said these weaknesses had not caused misstatement of the historical or current-quarter financial statements.",
+      "review": "Reopen reliance on those controls and obtain independent support. Preserve the reported financial figures with this caveat. The filing does not itself announce a financial statement restatement or an export-law finding.",
+      "evidence": [
+        {
+          "source": "Q327",
+          "locator": "Part I Item 4 pp. 38–39, disclosure controls, material weaknesses, three reliance bullets and remediation plan. See Item 1A pp. 41–42.",
+          "passages": [
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hearing-held",
+      "topic": "oversight",
+      "nature": "official-confirmation",
+      "publicOn": "2026-12-10",
+      "eventDate": "2026-12-10",
+      "disclosure": "The chair confirmed the December 10 classified testimony occurred.",
+      "review": "The release establishes occurrence. Classified evidence and any final determination remain outside this study.",
+      "evidence": [
+        {
+          "source": "HELD",
+          "locator": "Chair’s statement, opening description of completed classified testimony.",
+          "passages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dec26-technology",
+      "topic": "policy",
+      "nature": "published-change",
+      "publicOn": "2026-12-15",
+      "effectiveOn": "2026-12-15",
+      "disclosure": "BIS published another control package for specified critical quantum and semiconductor items.",
+      "review": "Recheck the actual item and edition. The title alone supplies no basis for reclassifying H20, H200 or past shipments.",
+      "evidence": [
+        {
+          "source": "TECH",
+          "locator": "91 FR 82664, title, SUMMARY, DATES and docket BIS–2026–0265.",
+          "passages": [
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

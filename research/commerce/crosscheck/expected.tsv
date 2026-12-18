@@ -1,0 +1,27 @@
+case	panel	funding	bank	decisive observation on the stated reading
+C01	core	R	R	Two equal payments to a documented collecting affiliate. Distinct current invoices, no contradictory evidence.
+C02	core	Q	R	Only the warehouse callback was filed for production. Amount and payee match but case, action and invoice do not.
+C03	core	H	R	A current independent examiner disputes the production payment account on the exact instruction.
+C04	core	H	R	The exporter holds a live competing claim on INV-P. Check the payee's discharge right even though security is PO-800.
+C05	core	Q	R	The exporter has only an unverified release on INV-P. Resolve before relying on entitlement.
+C06	core	R	R	The invoice claim was first recorded after cutoff. Do not use it.
+C07	core	Q	R	The production callback depends on the account declaration via another source visible on the same desk.
+C08	core	R	H	Current adverse screening concerns only the bank action. Independent examination is urgent. The reserved face is unchanged.
+C09	core	R	R	The original examiner corrected the account denial a day later with independent review and a specific reference.
+X01	extension	H	R	The same exact production objection as C03 is visible in the warehouse packet. Folder location cannot erase a current objection.
+X02	extension	R	R	A visible production objection identifies a different account. No stop on the proposed payment.
+X03	extension	R	R	The transposed production objection was first recorded after cutoff. It cannot affect either decision yet.
+X04	extension	R	R	The transposed objection is private. Its handle is distinct and it identifies no superseded observation.
+X05	extension	R	H	The bank-specific screening denial from C08 is visible to the same reviewer in the export packet. Do not stop lending on it.
+X06	extension	H	R	The person reviewing the purported correction issued the original account declaration. Retain the denial pending independent resolution.
+L01	extension	Q	R	The credit desk holds a current register linking callback source to original production account declaration.
+L02	extension	R	R	The register merely compiles independent declaration and callback. Neither descends from the other.
+L03	extension	Q	R	The bank's copy of the register was withdrawn. The derivative still originates in the declaration.
+L04	extension	R	R	A second properly independent production callback exists despite a dependent first confirmation.
+L05	extension	Q	R	The stack count cites the production custody source and the stack declaration cites its origin. Check independence.
+L06	extension	R	R	The custody reviewer cites both stock records. That does not establish dependence of the two underlying records.
+P01	extension	H	R	Same single finished batch and serial range. Two incompatible exact completion dates before commissioning.
+P02	extension	H	R	Identical stocktake entries disagree on gross stacks and rejects. Equal net availability cannot reconcile them.
+P03	extension	R	R	A second independent stocktake agrees with the first. Each records the same 1,600 available stacks. Count once.
+P04	core	H	H	Both copies establish 1,599 stacks for 800 boards. Separate bank injunction. Keep both stops.
+P05	core	R	R	Only the warehouse supplies this optional component annex. No contrary fact or mandatory second copy.

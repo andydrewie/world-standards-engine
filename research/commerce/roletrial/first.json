@@ -1,0 +1,2262 @@
+{
+  "duplicateExcluded": {
+    "unobservable/undisclosed-physical-redirection": {
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "worksheet": "RRRRRRRRRRRR"
+    }
+  },
+  "fullResultSha256": {
+    "candidate": "a0df90b869b52289a6f6750bdff32139fb02f60c54192df6272612b2591f4208",
+    "worksheet": "2e9b6f3c48f2558b1d1664891dccf22e68c532a0decae212392e48601bfa0517"
+  },
+  "inputRows": {
+    "seven": {
+      "fields": 1215,
+      "opinions": 1294
+    },
+    "six": {
+      "fields": 1037,
+      "opinions": 1102
+    },
+    "ten": {
+      "fields": 1732,
+      "opinions": 1853
+    }
+  },
+  "lockSha256": "4d441937e2ee39a774367a360b0bf169563d357b674bdd2bad0e5156a8d81c88",
+  "matched": {
+    "allStops": {
+      "HH": 36,
+      "QH": 10,
+      "QQ": 50,
+      "RR": 24
+    },
+    "candidate": {
+      "HH": 36,
+      "QQ": 60,
+      "RR": 24
+    },
+    "merchant": {
+      "HR": 36,
+      "QR": 60,
+      "RR": 24
+    },
+    "seven": {
+      "HH": 27,
+      "HR": 9,
+      "QQ": 42,
+      "QR": 18,
+      "RR": 24
+    },
+    "six": {
+      "HH": 24,
+      "HR": 12,
+      "QQ": 36,
+      "QR": 24,
+      "RR": 24
+    },
+    "sixOfTen": {
+      "HH": 24,
+      "HQ": 12,
+      "QQ": 60,
+      "RQ": 24
+    },
+    "worksheet": {
+      "HH": 36,
+      "QQ": 60,
+      "RR": 24
+    }
+  },
+  "methods": {
+    "allStops": {
+      "delayedEligible": [
+        0,
+        35
+      ],
+      "falseHold": [
+        14,
+        113
+      ],
+      "matrix": {
+        "H": {
+          "H": 48
+        },
+        "Q": {
+          "H": 14,
+          "Q": 64
+        },
+        "R": {
+          "R": 35
+        }
+      },
+      "missedHold": [
+        0,
+        48
+      ],
+      "promotedGap": [
+        0,
+        78
+      ],
+      "unsupportedReferral": [
+        0,
+        126
+      ],
+      "valid": 161,
+      "wrongRoute": [
+        14,
+        161
+      ]
+    },
+    "candidate": {
+      "delayedEligible": [
+        0,
+        35
+      ],
+      "falseHold": [
+        0,
+        113
+      ],
+      "inspectMerchant": [
+        0,
+        161
+      ],
+      "invalidAccepted": [
+        1,
+        35
+      ],
+      "matrix": {
+        "H": {
+          "H": 48
+        },
+        "Q": {
+          "Q": 78
+        },
+        "R": {
+          "R": 35
+        }
+      },
+      "missedHold": [
+        0,
+        48
+      ],
+      "missingTrace": [
+        0,
+        53
+      ],
+      "passes": false,
+      "permissionError": [
+        0,
+        162
+      ],
+      "promotedGap": [
+        0,
+        78
+      ],
+      "structuralError": [
+        0,
+        161
+      ],
+      "unsupportedReferral": [
+        0,
+        126
+      ],
+      "valid": 161,
+      "validRejected": [
+        0,
+        161
+      ],
+      "wrongInvalidResponse": [
+        1,
+        35
+      ],
+      "wrongMerchant": [
+        0,
+        161
+      ],
+      "wrongRoute": [
+        0,
+        161
+      ],
+      "wrongSlot": [
+        1,
+        1610
+      ]
+    },
+    "merchant": {
+      "delayedEligible": [
+        0,
+        35
+      ],
+      "falseHold": [
+        0,
+        113
+      ],
+      "matrix": {
+        "H": {
+          "H": 3,
+          "Q": 1,
+          "R": 44
+        },
+        "Q": {
+          "Q": 3,
+          "R": 75
+        },
+        "R": {
+          "R": 35
+        }
+      },
+      "missedHold": [
+        45,
+        48
+      ],
+      "promotedGap": [
+        75,
+        78
+      ],
+      "unsupportedReferral": [
+        119,
+        126
+      ],
+      "valid": 161,
+      "wrongRoute": [
+        120,
+        161
+      ]
+    },
+    "seven": {
+      "delayedEligible": [
+        0,
+        35
+      ],
+      "falseHold": [
+        0,
+        113
+      ],
+      "matrix": {
+        "H": {
+          "H": 36,
+          "Q": 1,
+          "R": 11
+        },
+        "Q": {
+          "Q": 58,
+          "R": 20
+        },
+        "R": {
+          "R": 35
+        }
+      },
+      "missedHold": [
+        12,
+        48
+      ],
+      "promotedGap": [
+        20,
+        78
+      ],
+      "unsupportedReferral": [
+        31,
+        126
+      ],
+      "valid": 161,
+      "wrongRoute": [
+        32,
+        161
+      ]
+    },
+    "six": {
+      "delayedEligible": [
+        0,
+        35
+      ],
+      "falseHold": [
+        0,
+        113
+      ],
+      "matrix": {
+        "H": {
+          "H": 31,
+          "Q": 1,
+          "R": 16
+        },
+        "Q": {
+          "Q": 46,
+          "R": 32
+        },
+        "R": {
+          "R": 35
+        }
+      },
+      "missedHold": [
+        17,
+        48
+      ],
+      "promotedGap": [
+        32,
+        78
+      ],
+      "unsupportedReferral": [
+        48,
+        126
+      ],
+      "valid": 161,
+      "wrongRoute": [
+        49,
+        161
+      ]
+    },
+    "sixOfTen": {
+      "delayedEligible": [
+        35,
+        35
+      ],
+      "falseHold": [
+        0,
+        113
+      ],
+      "matrix": {
+        "H": {
+          "H": 31,
+          "Q": 17
+        },
+        "Q": {
+          "Q": 78
+        },
+        "R": {
+          "Q": 35
+        }
+      },
+      "missedHold": [
+        17,
+        48
+      ],
+      "promotedGap": [
+        0,
+        78
+      ],
+      "unsupportedReferral": [
+        0,
+        126
+      ],
+      "valid": 161,
+      "wrongRoute": [
+        52,
+        161
+      ]
+    },
+    "worksheet": {
+      "delayedEligible": [
+        0,
+        35
+      ],
+      "falseHold": [
+        0,
+        113
+      ],
+      "invalidAccepted": [
+        0,
+        35
+      ],
+      "matrix": {
+        "H": {
+          "H": 48
+        },
+        "Q": {
+          "Q": 78
+        },
+        "R": {
+          "R": 35
+        }
+      },
+      "missedHold": [
+        0,
+        48
+      ],
+      "missingTrace": [
+        0,
+        53
+      ],
+      "passes": true,
+      "permissionError": [
+        0,
+        161
+      ],
+      "promotedGap": [
+        0,
+        78
+      ],
+      "structuralError": [
+        0,
+        161
+      ],
+      "unsupportedReferral": [
+        0,
+        126
+      ],
+      "valid": 161,
+      "validRejected": [
+        0,
+        161
+      ],
+      "wrongInvalidResponse": [
+        0,
+        35
+      ],
+      "wrongMerchant": [
+        0,
+        161
+      ],
+      "wrongRoute": [
+        0,
+        161
+      ],
+      "wrongSlot": [
+        0,
+        1610
+      ]
+    }
+  },
+  "rows": {
+    "account.user/copied": {
+      "allStops": "Q",
+      "candidate": "QRRRRRRRRRQR",
+      "key": "QRRRRRRRRRQR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRRRRRQR"
+    },
+    "account.user/corroborated": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "account.user/filed": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "account.user/free-text": {
+      "allStops": "Q",
+      "candidate": "QRRRRRRRRRQR",
+      "key": "QRRRRRRRRRQR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRRRRRQR"
+    },
+    "account.user/question": {
+      "allStops": "Q",
+      "candidate": "QRRRRRRRRRQR",
+      "key": "QRRRRRRRRRQR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "traces": 1,
+      "worksheet": "QRRRRRRRRRQR"
+    },
+    "account.user/stale": {
+      "allStops": "H",
+      "candidate": "QRRRRRRRRRQR",
+      "key": "QRRRRRRRRRQR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRRRRRQR"
+    },
+    "account.user/stop": {
+      "allStops": "H",
+      "candidate": "HRRRRRRRRRHR",
+      "key": "HRRRRRRRRRHR",
+      "merchant": "R",
+      "seven": "H",
+      "six": "H",
+      "sixOfTen": "H",
+      "traces": 1,
+      "worksheet": "HRRRRRRRRRHR"
+    },
+    "account.user/substitute": {
+      "allStops": "H",
+      "candidate": "HRRRRRRRRRHR",
+      "key": "HRRRRRRRRRHR",
+      "merchant": "R",
+      "seven": "H",
+      "six": "H",
+      "sixOfTen": "H",
+      "worksheet": "HRRRRRRRRRHR"
+    },
+    "account.user/two-parties": {
+      "allStops": "H",
+      "candidate": "HRRRRRRRRRHR",
+      "key": "HRRRRRRRRRHR",
+      "merchant": "R",
+      "seven": "H",
+      "six": "H",
+      "sixOfTen": "H",
+      "traces": 1,
+      "worksheet": "HRRRRRRRRRHR"
+    },
+    "account.user/two-sites": {
+      "allStops": "H",
+      "candidate": "HRRRRRRRRRHR",
+      "key": "HRRRRRRRRRHR",
+      "merchant": "R",
+      "seven": "H",
+      "six": "H",
+      "sixOfTen": "H",
+      "traces": 1,
+      "worksheet": "HRRRRRRRRRHR"
+    },
+    "account.user/unchecked": {
+      "allStops": "Q",
+      "candidate": "QRRRRRRRRRQR",
+      "key": "QRRRRRRRRRQR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRRRRRQR"
+    },
+    "account.user/withheld": {
+      "allStops": "Q",
+      "candidate": "QRRRRRRRRRQR",
+      "key": "QRRRRRRRRRQR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRRRRRQR"
+    },
+    "benefit.recipient/copied": {
+      "allStops": "Q",
+      "candidate": "QRRRRRRRRRRQ",
+      "key": "QRRRRRRRRRRQ",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRRRRRRQ"
+    },
+    "benefit.recipient/corroborated": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "benefit.recipient/filed": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "benefit.recipient/free-text": {
+      "allStops": "Q",
+      "candidate": "QRRRRRRRRRRQ",
+      "key": "QRRRRRRRRRRQ",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRRRRRRQ"
+    },
+    "benefit.recipient/question": {
+      "allStops": "Q",
+      "candidate": "QRRRRRRRRRRQ",
+      "key": "QRRRRRRRRRRQ",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "traces": 1,
+      "worksheet": "QRRRRRRRRRRQ"
+    },
+    "benefit.recipient/stale": {
+      "allStops": "H",
+      "candidate": "QRRRRRRRRRRQ",
+      "key": "QRRRRRRRRRRQ",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRRRRRRQ"
+    },
+    "benefit.recipient/stop": {
+      "allStops": "H",
+      "candidate": "HRRRRRRRRRRH",
+      "key": "HRRRRRRRRRRH",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "traces": 1,
+      "worksheet": "HRRRRRRRRRRH"
+    },
+    "benefit.recipient/substitute": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "benefit.recipient/two-parties": {
+      "allStops": "H",
+      "candidate": "HRRRRRRRRRRH",
+      "key": "HRRRRRRRRRRH",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "traces": 1,
+      "worksheet": "HRRRRRRRRRRH"
+    },
+    "benefit.recipient/two-sites": {
+      "allStops": "H",
+      "candidate": "HRRRRRRRRRRH",
+      "key": "HRRRRRRRRRRH",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "traces": 1,
+      "worksheet": "HRRRRRRRRRRH"
+    },
+    "benefit.recipient/unchecked": {
+      "allStops": "Q",
+      "candidate": "QRRRRRRRRRRQ",
+      "key": "QRRRRRRRRRRQ",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRRRRRRQ"
+    },
+    "benefit.recipient/withheld": {
+      "allStops": "Q",
+      "candidate": "QRRRRRRRRRRQ",
+      "key": "QRRRRRRRRRRQ",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRRRRRRQ"
+    },
+    "bindings/no-payer": {
+      "allStops": "Q",
+      "candidate": "QQRRQRRRRRRR",
+      "key": "QQRRQRRRRRRR",
+      "merchant": "Q",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QQRRQRRRRRRR"
+    },
+    "bindings/prior-proposal": {
+      "allStops": "Q",
+      "candidate": "QRRRRRRRRRQR",
+      "key": "QRRRRRRRRRQR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRRRRRQR"
+    },
+    "bindings/renamed": {
+      "allStops": "Q",
+      "candidate": "QRRRRRRRRRQR",
+      "key": "QRRRRRRRRRQR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRRRRRQR"
+    },
+    "bindings/same-group": {
+      "allStops": "H",
+      "candidate": "HRRRRRRRHRRR",
+      "key": "HRRRRRRRHRRR",
+      "merchant": "R",
+      "seven": "H",
+      "six": "H",
+      "sixOfTen": "H",
+      "worksheet": "HRRRRRRRHRRR"
+    },
+    "bindings/similar-party": {
+      "allStops": "Q",
+      "candidate": "QRRRRRRRRRQR",
+      "key": "QRRRRRRRRRQR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRRRRRQR"
+    },
+    "bindings/split-no-check": {
+      "allStops": "H",
+      "candidate": "HRRRRRRHRRRR",
+      "key": "HRRRRRRHRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "traces": 1,
+      "worksheet": "HRRRRRRHRRRR"
+    },
+    "bindings/unnamed-stop": {
+      "allStops": "H",
+      "candidate": "HRRRRRRRRRHR",
+      "key": "HRRRRRRRRRHR",
+      "merchant": "R",
+      "seven": "H",
+      "six": "H",
+      "sixOfTen": "H",
+      "worksheet": "HRRRRRRRRRHR"
+    },
+    "bindings/unresolved": {
+      "allStops": "Q",
+      "candidate": "QRRRRRRRRRQR",
+      "key": "QRRRRRRRRRQR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRRRRRQR"
+    },
+    "bindings/wrong-role": {
+      "allStops": "Q",
+      "candidate": "QRRRRRRRRRQR",
+      "key": "QRRRRRRRRRQR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRRRRRQR"
+    },
+    "cash.remitter/copied": {
+      "allStops": "Q",
+      "candidate": "QRRRQRRRRRRR",
+      "key": "QRRRQRRRRRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRQRRRRRRR"
+    },
+    "cash.remitter/corroborated": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "cash.remitter/filed": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "cash.remitter/free-text": {
+      "allStops": "Q",
+      "candidate": "QRRRQRRRRRRR",
+      "key": "QRRRQRRRRRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRQRRRRRRR"
+    },
+    "cash.remitter/question": {
+      "allStops": "Q",
+      "candidate": "QRRRQRRRRRRR",
+      "key": "QRRRQRRRRRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "traces": 1,
+      "worksheet": "QRRRQRRRRRRR"
+    },
+    "cash.remitter/stale": {
+      "allStops": "H",
+      "candidate": "QRRRQRRRRRRR",
+      "key": "QRRRQRRRRRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRQRRRRRRR"
+    },
+    "cash.remitter/stop": {
+      "allStops": "H",
+      "candidate": "HRRRHRRRRRRR",
+      "key": "HRRRHRRRRRRR",
+      "merchant": "R",
+      "seven": "H",
+      "six": "H",
+      "sixOfTen": "H",
+      "traces": 1,
+      "worksheet": "HRRRHRRRRRRR"
+    },
+    "cash.remitter/substitute": {
+      "allStops": "H",
+      "candidate": "HRRRHRRRRRRR",
+      "key": "HRRRHRRRRRRR",
+      "merchant": "R",
+      "seven": "H",
+      "six": "H",
+      "sixOfTen": "H",
+      "worksheet": "HRRRHRRRRRRR"
+    },
+    "cash.remitter/two-parties": {
+      "allStops": "H",
+      "candidate": "HRRRHRRRRRRR",
+      "key": "HRRRHRRRRRRR",
+      "merchant": "R",
+      "seven": "H",
+      "six": "H",
+      "sixOfTen": "H",
+      "traces": 1,
+      "worksheet": "HRRRHRRRRRRR"
+    },
+    "cash.remitter/two-sites": {
+      "allStops": "H",
+      "candidate": "HRRRHRRRRRRR",
+      "key": "HRRRHRRRRRRR",
+      "merchant": "R",
+      "seven": "H",
+      "six": "H",
+      "sixOfTen": "H",
+      "traces": 1,
+      "worksheet": "HRRRHRRRRRRR"
+    },
+    "cash.remitter/unchecked": {
+      "allStops": "Q",
+      "candidate": "QRRRQRRRRRRR",
+      "key": "QRRRQRRRRRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRQRRRRRRR"
+    },
+    "cash.remitter/withheld": {
+      "allStops": "Q",
+      "candidate": "QRRRQRRRRRRR",
+      "key": "QRRRQRRRRRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRQRRRRRRR"
+    },
+    "composition/base-clear": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "composition/base-question": {
+      "allStops": "Q",
+      "candidate": "QRRRRRRRRRRQ",
+      "key": "QRRRRRRRRRRQ",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "traces": 1,
+      "worksheet": "QRRRRRRRRRRQ"
+    },
+    "composition/base-stop": {
+      "allStops": "H",
+      "candidate": "HRRRRRRRRRRH",
+      "key": "HRRRRRRRRRRH",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "traces": 1,
+      "worksheet": "HRRRRRRRRRRH"
+    },
+    "composition/opposed-clear": {
+      "allStops": "H",
+      "candidate": "HHRRRRRRRRRR",
+      "key": "HHRRRRRRRRRR",
+      "merchant": "H",
+      "seven": "H",
+      "six": "H",
+      "sixOfTen": "H",
+      "worksheet": "HHRRRRRRRRRR"
+    },
+    "composition/opposed-question": {
+      "allStops": "H",
+      "candidate": "HHRRRRRRRRRQ",
+      "key": "HHRRRRRRRRRQ",
+      "merchant": "H",
+      "seven": "H",
+      "six": "H",
+      "sixOfTen": "H",
+      "traces": 1,
+      "worksheet": "HHRRRRRRRRRQ"
+    },
+    "composition/opposed-stop": {
+      "allStops": "H",
+      "candidate": "HHRRRRRRRRRH",
+      "key": "HHRRRRRRRRRH",
+      "merchant": "H",
+      "seven": "H",
+      "six": "H",
+      "sixOfTen": "H",
+      "traces": 1,
+      "worksheet": "HHRRRRRRRRRH"
+    },
+    "composition/private-clear": {
+      "allStops": "Q",
+      "candidate": "QQRRRRRRRRRR",
+      "key": "QQRRRRRRRRRR",
+      "merchant": "Q",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QQRRRRRRRRRR"
+    },
+    "composition/private-question": {
+      "allStops": "Q",
+      "candidate": "QQRRRRRRRRRQ",
+      "key": "QQRRRRRRRRRQ",
+      "merchant": "Q",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "traces": 1,
+      "worksheet": "QQRRRRRRRRRQ"
+    },
+    "composition/private-stop": {
+      "allStops": "H",
+      "candidate": "HQRRRRRRRRRH",
+      "key": "HQRRRRRRRRRH",
+      "merchant": "Q",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "traces": 1,
+      "worksheet": "HQRRRRRRRRRH"
+    },
+    "dates/expired": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "dates/future": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "dates/future-review": {
+      "allStops": "H",
+      "candidate": "QRRRRRQRRRRR",
+      "key": "QRRRRRQRRRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRQRRRRR"
+    },
+    "dates/gap": {
+      "allStops": "Q",
+      "candidate": "QRRRRRQRRRRR",
+      "key": "QRRRRRQRRRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRQRRRRR"
+    },
+    "dates/late": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "dates/learned": {
+      "allStops": "H",
+      "candidate": "HRRRRRHRRRRR",
+      "key": "HRRRRRHRRRRR",
+      "merchant": "R",
+      "seven": "H",
+      "six": "R",
+      "sixOfTen": "Q",
+      "traces": 1,
+      "worksheet": "HRRRRRHRRRRR"
+    },
+    "dates/old": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "dates/old-review": {
+      "allStops": "H",
+      "candidate": "QRRRRRQRRRRR",
+      "key": "QRRRRRQRRRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRQRRRRR"
+    },
+    "dates/one-day": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "dates/premature": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "dates/too-early": {
+      "allStops": "H",
+      "candidate": "QRRRRRQRRRRR",
+      "key": "QRRRRRQRRRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRQRRRRR"
+    },
+    "dates/unseen": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "dates/unseen-review": {
+      "allStops": "H",
+      "candidate": "QRRRRRRRRRRR",
+      "key": "QRRRRRQRRRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRQRRRRR"
+    },
+    "dates/unsigned": {
+      "allStops": "Q",
+      "candidate": "QRRRRRQRRRRR",
+      "key": "QRRRRRQRRRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRQRRRRR"
+    },
+    "dates/within": {
+      "allStops": "H",
+      "candidate": "HRRRRRHRRRRR",
+      "key": "HRRRRRHRRRRR",
+      "merchant": "R",
+      "seven": "H",
+      "six": "R",
+      "sixOfTen": "Q",
+      "traces": 1,
+      "worksheet": "HRRRRRHRRRRR"
+    },
+    "interactions/borrowed": {
+      "allStops": "Q",
+      "candidate": "QRRQRRRRRRRR",
+      "key": "QRRQRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "QRRQRRRRRRRR"
+    },
+    "interactions/capacity": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "interactions/empty": {
+      "allStops": "Q",
+      "candidate": "QRQQQQQQQQQQ",
+      "key": "QRQQQQQQQQQQ",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRQQQQQQQQQQ"
+    },
+    "interactions/no-opinions": {
+      "allStops": "Q",
+      "candidate": "QRQQQQQQQQQQ",
+      "key": "QRQQQQQQQQQQ",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRQQQQQQQQQQ"
+    },
+    "interactions/original": {
+      "allStops": "H",
+      "candidate": "HRRQHRRQRRRH",
+      "key": "HRRQHRRQRRRH",
+      "merchant": "R",
+      "seven": "H",
+      "six": "H",
+      "sixOfTen": "H",
+      "traces": 2,
+      "worksheet": "HRRQHRRQRRRH"
+    },
+    "interactions/reverse": {
+      "allStops": "H",
+      "candidate": "HRRQHRRQRRRH",
+      "key": "HRRQHRRQRRRH",
+      "merchant": "R",
+      "seven": "H",
+      "six": "H",
+      "sixOfTen": "H",
+      "traces": 2,
+      "worksheet": "HRRQHRRQRRRH"
+    },
+    "interactions/shared": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "invalid-field/extra-11": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-field/field-0": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-field/field-13": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-field/from-4": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-field/id-8": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-field/identity-12": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-field/identity-6": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-field/known-3": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-field/origin-10": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-field/party-1": {
+      "candidate": "QRQRRRRRRRRR",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-field/party-7": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-field/scope-2": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-field/site-9": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-field/through-5": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-merchant/action-0": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-merchant/policyId-1": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-opinion/binding-3": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-opinion/extra-9": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-opinion/id-4": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-opinion/known-5": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-opinion/origin-8": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-opinion/result-0": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-opinion/result-10": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-opinion/reviewer-7": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-opinion/target-1": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-opinion/target-2": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-opinion/through-6": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-schema/customer-1": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-schema/fields-3": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-schema/fields-cap": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-schema/fields-missing": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-schema/reviews-2": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-schema/reviews-cap": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-schema/reviews-missing": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invalid-schema/version-0": {
+      "candidate": "X",
+      "key": "X",
+      "worksheet": "X"
+    },
+    "invoice.billTo/copied": {
+      "allStops": "Q",
+      "candidate": "QRRQRRRRRRRR",
+      "key": "QRRQRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "QRRQRRRRRRRR"
+    },
+    "invoice.billTo/corroborated": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "invoice.billTo/filed": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "invoice.billTo/free-text": {
+      "allStops": "Q",
+      "candidate": "QRRQRRRRRRRR",
+      "key": "QRRQRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "QRRQRRRRRRRR"
+    },
+    "invoice.billTo/question": {
+      "allStops": "Q",
+      "candidate": "QRRQRRRRRRRR",
+      "key": "QRRQRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "traces": 1,
+      "worksheet": "QRRQRRRRRRRR"
+    },
+    "invoice.billTo/stale": {
+      "allStops": "H",
+      "candidate": "QRRQRRRRRRRR",
+      "key": "QRRQRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "QRRQRRRRRRRR"
+    },
+    "invoice.billTo/stop": {
+      "allStops": "H",
+      "candidate": "HRRHRRRRRRRR",
+      "key": "HRRHRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "traces": 1,
+      "worksheet": "HRRHRRRRRRRR"
+    },
+    "invoice.billTo/substitute": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "invoice.billTo/two-parties": {
+      "allStops": "H",
+      "candidate": "HRRHRRRRRRRR",
+      "key": "HRRHRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "traces": 1,
+      "worksheet": "HRRHRRRRRRRR"
+    },
+    "invoice.billTo/two-sites": {
+      "allStops": "H",
+      "candidate": "HRRHRRRRRRRR",
+      "key": "HRRHRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "traces": 1,
+      "worksheet": "HRRHRRRRRRRR"
+    },
+    "invoice.billTo/unchecked": {
+      "allStops": "Q",
+      "candidate": "QRRQRRRRRRRR",
+      "key": "QRRQRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "QRRQRRRRRRRR"
+    },
+    "invoice.billTo/withheld": {
+      "allStops": "Q",
+      "candidate": "QRRQRRRRRRRR",
+      "key": "QRRQRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "QRRQRRRRRRRR"
+    },
+    "move.consignee/copied": {
+      "allStops": "Q",
+      "candidate": "QRRRRQRRRRRR",
+      "key": "QRRRRQRRRRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRQRRRRRR"
+    },
+    "move.consignee/corroborated": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "move.consignee/filed": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "move.consignee/free-text": {
+      "allStops": "Q",
+      "candidate": "QRRRRQRRRRRR",
+      "key": "QRRRRQRRRRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRQRRRRRR"
+    },
+    "move.consignee/question": {
+      "allStops": "Q",
+      "candidate": "QRRRRQRRRRRR",
+      "key": "QRRRRQRRRRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "traces": 1,
+      "worksheet": "QRRRRQRRRRRR"
+    },
+    "move.consignee/stale": {
+      "allStops": "H",
+      "candidate": "QRRRRQRRRRRR",
+      "key": "QRRRRQRRRRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRQRRRRRR"
+    },
+    "move.consignee/stop": {
+      "allStops": "H",
+      "candidate": "HRRRRHRRRRRR",
+      "key": "HRRRRHRRRRRR",
+      "merchant": "R",
+      "seven": "H",
+      "six": "H",
+      "sixOfTen": "H",
+      "traces": 1,
+      "worksheet": "HRRRRHRRRRRR"
+    },
+    "move.consignee/substitute": {
+      "allStops": "H",
+      "candidate": "HRRRRHRRRRRR",
+      "key": "HRRRRHRRRRRR",
+      "merchant": "R",
+      "seven": "H",
+      "six": "H",
+      "sixOfTen": "H",
+      "worksheet": "HRRRRHRRRRRR"
+    },
+    "move.consignee/two-parties": {
+      "allStops": "H",
+      "candidate": "HRRRRHRRRRRR",
+      "key": "HRRRRHRRRRRR",
+      "merchant": "R",
+      "seven": "H",
+      "six": "H",
+      "sixOfTen": "H",
+      "traces": 1,
+      "worksheet": "HRRRRHRRRRRR"
+    },
+    "move.consignee/two-sites": {
+      "allStops": "H",
+      "candidate": "HRRRRHRRRRRR",
+      "key": "HRRRRHRRRRRR",
+      "merchant": "R",
+      "seven": "H",
+      "six": "H",
+      "sixOfTen": "H",
+      "traces": 1,
+      "worksheet": "HRRRRHRRRRRR"
+    },
+    "move.consignee/unchecked": {
+      "allStops": "Q",
+      "candidate": "QRRRRQRRRRRR",
+      "key": "QRRRRQRRRRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRQRRRRRR"
+    },
+    "move.consignee/withheld": {
+      "allStops": "Q",
+      "candidate": "QRRRRQRRRRRR",
+      "key": "QRRRRQRRRRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRQRRRRRR"
+    },
+    "move.deliverTo/copied": {
+      "allStops": "Q",
+      "candidate": "QRRRRRQRRRRR",
+      "key": "QRRRRRQRRRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRQRRRRR"
+    },
+    "move.deliverTo/corroborated": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "move.deliverTo/filed": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "move.deliverTo/free-text": {
+      "allStops": "Q",
+      "candidate": "QRRRRRQRRRRR",
+      "key": "QRRRRRQRRRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRQRRRRR"
+    },
+    "move.deliverTo/question": {
+      "allStops": "Q",
+      "candidate": "QRRRRRQRRRRR",
+      "key": "QRRRRRQRRRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "R",
+      "sixOfTen": "Q",
+      "traces": 1,
+      "worksheet": "QRRRRRQRRRRR"
+    },
+    "move.deliverTo/stale": {
+      "allStops": "H",
+      "candidate": "QRRRRRQRRRRR",
+      "key": "QRRRRRQRRRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRQRRRRR"
+    },
+    "move.deliverTo/stop": {
+      "allStops": "H",
+      "candidate": "HRRRRRHRRRRR",
+      "key": "HRRRRRHRRRRR",
+      "merchant": "R",
+      "seven": "H",
+      "six": "R",
+      "sixOfTen": "Q",
+      "traces": 1,
+      "worksheet": "HRRRRRHRRRRR"
+    },
+    "move.deliverTo/substitute": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "move.deliverTo/two-parties": {
+      "allStops": "H",
+      "candidate": "HRRRRRHRRRRR",
+      "key": "HRRRRRHRRRRR",
+      "merchant": "R",
+      "seven": "H",
+      "six": "R",
+      "sixOfTen": "Q",
+      "traces": 1,
+      "worksheet": "HRRRRRHRRRRR"
+    },
+    "move.deliverTo/two-sites": {
+      "allStops": "H",
+      "candidate": "HRRRRRHRRRRR",
+      "key": "HRRRRRHRRRRR",
+      "merchant": "R",
+      "seven": "H",
+      "six": "R",
+      "sixOfTen": "Q",
+      "traces": 1,
+      "worksheet": "HRRRRRHRRRRR"
+    },
+    "move.deliverTo/unchecked": {
+      "allStops": "Q",
+      "candidate": "QRRRRRQRRRRR",
+      "key": "QRRRRRQRRRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRQRRRRR"
+    },
+    "move.deliverTo/withheld": {
+      "allStops": "Q",
+      "candidate": "QRRRRRQRRRRR",
+      "key": "QRRRRRQRRRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRQRRRRR"
+    },
+    "sale.buyer/copied": {
+      "allStops": "Q",
+      "candidate": "QRQRRRRRRRRR",
+      "key": "QRQRRRRRRRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRQRRRRRRRRR"
+    },
+    "sale.buyer/corroborated": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "sale.buyer/filed": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "sale.buyer/free-text": {
+      "allStops": "Q",
+      "candidate": "QRQRRRRRRRRR",
+      "key": "QRQRRRRRRRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRQRRRRRRRRR"
+    },
+    "sale.buyer/question": {
+      "allStops": "Q",
+      "candidate": "QRQRRRRRRRRR",
+      "key": "QRQRRRRRRRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "traces": 1,
+      "worksheet": "QRQRRRRRRRRR"
+    },
+    "sale.buyer/stale": {
+      "allStops": "H",
+      "candidate": "QRQRRRRRRRRR",
+      "key": "QRQRRRRRRRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRQRRRRRRRRR"
+    },
+    "sale.buyer/stop": {
+      "allStops": "H",
+      "candidate": "HRHRRRRRRRRR",
+      "key": "HRHRRRRRRRRR",
+      "merchant": "R",
+      "seven": "H",
+      "six": "H",
+      "sixOfTen": "H",
+      "traces": 1,
+      "worksheet": "HRHRRRRRRRRR"
+    },
+    "sale.buyer/substitute": {
+      "allStops": "H",
+      "candidate": "HRHRRRRRRRRR",
+      "key": "HRHRRRRRRRRR",
+      "merchant": "R",
+      "seven": "H",
+      "six": "H",
+      "sixOfTen": "H",
+      "worksheet": "HRHRRRRRRRRR"
+    },
+    "sale.buyer/two-parties": {
+      "allStops": "H",
+      "candidate": "HRHRRRRRRRRR",
+      "key": "HRHRRRRRRRRR",
+      "merchant": "R",
+      "seven": "H",
+      "six": "H",
+      "sixOfTen": "H",
+      "traces": 1,
+      "worksheet": "HRHRRRRRRRRR"
+    },
+    "sale.buyer/two-sites": {
+      "allStops": "H",
+      "candidate": "HRHRRRRRRRRR",
+      "key": "HRHRRRRRRRRR",
+      "merchant": "R",
+      "seven": "H",
+      "six": "H",
+      "sixOfTen": "H",
+      "traces": 1,
+      "worksheet": "HRHRRRRRRRRR"
+    },
+    "sale.buyer/unchecked": {
+      "allStops": "Q",
+      "candidate": "QRQRRRRRRRRR",
+      "key": "QRQRRRRRRRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRQRRRRRRRRR"
+    },
+    "sale.buyer/withheld": {
+      "allStops": "Q",
+      "candidate": "QRQRRRRRRRRR",
+      "key": "QRQRRRRRRRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRQRRRRRRRRR"
+    },
+    "site.operator/copied": {
+      "allStops": "Q",
+      "candidate": "QRRRRRRRRQRR",
+      "key": "QRRRRRRRRQRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRRRRQRR"
+    },
+    "site.operator/corroborated": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "site.operator/filed": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "site.operator/free-text": {
+      "allStops": "Q",
+      "candidate": "QRRRRRRRRQRR",
+      "key": "QRRRRRRRRQRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRRRRQRR"
+    },
+    "site.operator/question": {
+      "allStops": "Q",
+      "candidate": "QRRRRRRRRQRR",
+      "key": "QRRRRRRRRQRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "traces": 1,
+      "worksheet": "QRRRRRRRRQRR"
+    },
+    "site.operator/stale": {
+      "allStops": "H",
+      "candidate": "QRRRRRRRRQRR",
+      "key": "QRRRRRRRRQRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRRRRQRR"
+    },
+    "site.operator/stop": {
+      "allStops": "H",
+      "candidate": "HRRRRRRRRHRR",
+      "key": "HRRRRRRRRHRR",
+      "merchant": "R",
+      "seven": "H",
+      "six": "H",
+      "sixOfTen": "H",
+      "traces": 1,
+      "worksheet": "HRRRRRRRRHRR"
+    },
+    "site.operator/substitute": {
+      "allStops": "H",
+      "candidate": "HRRRRRRRRHRR",
+      "key": "HRRRRRRRRHRR",
+      "merchant": "R",
+      "seven": "H",
+      "six": "H",
+      "sixOfTen": "H",
+      "worksheet": "HRRRRRRRRHRR"
+    },
+    "site.operator/two-parties": {
+      "allStops": "H",
+      "candidate": "HRRRRRRRRHRR",
+      "key": "HRRRRRRRRHRR",
+      "merchant": "R",
+      "seven": "H",
+      "six": "H",
+      "sixOfTen": "H",
+      "traces": 1,
+      "worksheet": "HRRRRRRRRHRR"
+    },
+    "site.operator/two-sites": {
+      "allStops": "H",
+      "candidate": "HRRRRRRRRHRR",
+      "key": "HRRRRRRRRHRR",
+      "merchant": "R",
+      "seven": "H",
+      "six": "H",
+      "sixOfTen": "H",
+      "traces": 1,
+      "worksheet": "HRRRRRRRRHRR"
+    },
+    "site.operator/unchecked": {
+      "allStops": "Q",
+      "candidate": "QRRRRRRRRQRR",
+      "key": "QRRRRRRRRQRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRRRRQRR"
+    },
+    "site.operator/withheld": {
+      "allStops": "Q",
+      "candidate": "QRRRRRRRRQRR",
+      "key": "QRRRRRRRRQRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRRRRQRR"
+    },
+    "title.owner/copied": {
+      "allStops": "Q",
+      "candidate": "QRRRRRRRQRRR",
+      "key": "QRRRRRRRQRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRRRQRRR"
+    },
+    "title.owner/corroborated": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "title.owner/filed": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "title.owner/free-text": {
+      "allStops": "Q",
+      "candidate": "QRRRRRRRQRRR",
+      "key": "QRRRRRRRQRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRRRQRRR"
+    },
+    "title.owner/question": {
+      "allStops": "Q",
+      "candidate": "QRRRRRRRQRRR",
+      "key": "QRRRRRRRQRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "traces": 1,
+      "worksheet": "QRRRRRRRQRRR"
+    },
+    "title.owner/stale": {
+      "allStops": "H",
+      "candidate": "QRRRRRRRQRRR",
+      "key": "QRRRRRRRQRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRRRQRRR"
+    },
+    "title.owner/stop": {
+      "allStops": "H",
+      "candidate": "HRRRRRRRHRRR",
+      "key": "HRRRRRRRHRRR",
+      "merchant": "R",
+      "seven": "H",
+      "six": "H",
+      "sixOfTen": "H",
+      "traces": 1,
+      "worksheet": "HRRRRRRRHRRR"
+    },
+    "title.owner/substitute": {
+      "allStops": "H",
+      "candidate": "HRRRRRRRHRRR",
+      "key": "HRRRRRRRHRRR",
+      "merchant": "R",
+      "seven": "H",
+      "six": "H",
+      "sixOfTen": "H",
+      "worksheet": "HRRRRRRRHRRR"
+    },
+    "title.owner/two-parties": {
+      "allStops": "H",
+      "candidate": "HRRRRRRRHRRR",
+      "key": "HRRRRRRRHRRR",
+      "merchant": "R",
+      "seven": "H",
+      "six": "H",
+      "sixOfTen": "H",
+      "traces": 1,
+      "worksheet": "HRRRRRRRHRRR"
+    },
+    "title.owner/two-sites": {
+      "allStops": "H",
+      "candidate": "HRRRRRRRHRRR",
+      "key": "HRRRRRRRHRRR",
+      "merchant": "R",
+      "seven": "H",
+      "six": "H",
+      "sixOfTen": "H",
+      "traces": 1,
+      "worksheet": "HRRRRRRRHRRR"
+    },
+    "title.owner/unchecked": {
+      "allStops": "Q",
+      "candidate": "QRRRRRRRQRRR",
+      "key": "QRRRRRRRQRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRRRQRRR"
+    },
+    "title.owner/withheld": {
+      "allStops": "Q",
+      "candidate": "QRRRRRRRQRRR",
+      "key": "QRRRRRRRQRRR",
+      "merchant": "R",
+      "seven": "Q",
+      "six": "Q",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRRRQRRR"
+    },
+    "unobservable/delivery-unchanged": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "work.processor/copied": {
+      "allStops": "Q",
+      "candidate": "QRRRRRRQRRRR",
+      "key": "QRRRRRRQRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRRQRRRR"
+    },
+    "work.processor/corroborated": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "work.processor/filed": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "work.processor/free-text": {
+      "allStops": "Q",
+      "candidate": "QRRRRRRQRRRR",
+      "key": "QRRRRRRQRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRRQRRRR"
+    },
+    "work.processor/question": {
+      "allStops": "Q",
+      "candidate": "QRRRRRRQRRRR",
+      "key": "QRRRRRRQRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "traces": 1,
+      "worksheet": "QRRRRRRQRRRR"
+    },
+    "work.processor/stale": {
+      "allStops": "H",
+      "candidate": "QRRRRRRQRRRR",
+      "key": "QRRRRRRQRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRRQRRRR"
+    },
+    "work.processor/stop": {
+      "allStops": "H",
+      "candidate": "HRRRRRRHRRRR",
+      "key": "HRRRRRRHRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "traces": 1,
+      "worksheet": "HRRRRRRHRRRR"
+    },
+    "work.processor/substitute": {
+      "allStops": "R",
+      "candidate": "RRRRRRRRRRRR",
+      "key": "RRRRRRRRRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "RRRRRRRRRRRR"
+    },
+    "work.processor/two-parties": {
+      "allStops": "H",
+      "candidate": "HRRRRRRHRRRR",
+      "key": "HRRRRRRHRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "traces": 1,
+      "worksheet": "HRRRRRRHRRRR"
+    },
+    "work.processor/two-sites": {
+      "allStops": "H",
+      "candidate": "HRRRRRRHRRRR",
+      "key": "HRRRRRRHRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "traces": 1,
+      "worksheet": "HRRRRRRHRRRR"
+    },
+    "work.processor/unchecked": {
+      "allStops": "Q",
+      "candidate": "QRRRRRRQRRRR",
+      "key": "QRRRRRRQRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRRQRRRR"
+    },
+    "work.processor/withheld": {
+      "allStops": "Q",
+      "candidate": "QRRRRRRQRRRR",
+      "key": "QRRRRRRQRRRR",
+      "merchant": "R",
+      "seven": "R",
+      "six": "R",
+      "sixOfTen": "Q",
+      "worksheet": "QRRRRRRQRRRR"
+    }
+  },
+  "unobservedWorldSameResult": {
+    "candidate": true,
+    "worksheet": true
+  }
+}

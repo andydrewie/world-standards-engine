@@ -1,0 +1,373 @@
+[
+  {
+    "id": "existing-system",
+    "known": "2022-03-18",
+    "sources": [
+      "FY2022"
+    ],
+    "kind": "process",
+    "established": "The issuer reported an ERP upgrade in progress. Its auditor described testing inventory controls and demand assumptions against actual results and other evidence.",
+    "review": "Ask the controller to produce the existing demand, purchase and provision review before adding a new process.",
+    "missing": "Coverage by model, integration with export review and performance on a particular order."
+  },
+  {
+    "id": "alternative",
+    "known": "2022-08-31",
+    "sources": [
+      "A22"
+    ],
+    "kind": "issuer notice",
+    "established": "The issuer said it had been told of a requirement on 26 August and was discussing alternatives with customers.",
+    "review": "Require the original communication and scope. Check affected commitments and customer acceptance of substitutes.",
+    "missing": "Private notice, eligibility and buyer consent."
+  },
+  {
+    "id": "offset",
+    "known": "2022-11-16",
+    "sources": [
+      "C22"
+    ],
+    "kind": "management account",
+    "established": "Management attributed a substantial sales offset to alternative products.",
+    "review": "Ask what incremental recovery any proposed change could add beyond the existing alternatives.",
+    "missing": "Unit-level recovery, margin, lead time and preserved demand."
+  },
+  {
+    "id": "cancellation",
+    "known": "2023-02-24",
+    "sources": [
+      "FY2023"
+    ],
+    "kind": "issuer terms",
+    "established": "The issuer described cancellation in its manufacturing relationships as generally possible with potential cost reimbursement.",
+    "review": "Price the actual cancellation clause against fulfillment, rescheduling and other options.",
+    "missing": "Contract, timing and actual incurred costs."
+  },
+  {
+    "id": "screening-precedent",
+    "known": "2023-04-06",
+    "sources": [
+      "OFFICE"
+    ],
+    "kind": "other company settlement",
+    "established": "OFAC described an indirect-sales information problem and remedial persistent screening in the Microsoft matter.",
+    "review": "Test the actual end-customer evidence and challenge paths under the relevant rules.",
+    "missing": "Any evidence that another issuer used these controls or had similar conduct."
+  },
+  {
+    "id": "before-firm",
+    "known": "2023-05-26",
+    "sources": [
+      "FY2024Q1"
+    ],
+    "kind": "issuer terms",
+    "established": "The issuer described some pre-firm-order adjustment options and reported relocations of certain operations following the 2022 controls.",
+    "review": "Locate the point of commercial commitment. Require a priced and lawful option before assuming reversibility.",
+    "missing": "Whether the relevant order qualifies and who may exercise a right."
+  },
+  {
+    "id": "device-check",
+    "known": "2023-08-24",
+    "sources": [
+      "H100"
+    ],
+    "kind": "technical article",
+    "established": "An issuer article dated 3 August 2023 describes attestation of an H100 and its software configuration.",
+    "review": "Keep a technical integrity check separate from identity, delivery and use.",
+    "missing": "Deployment, actual device, custody, beneficial user and authorization."
+  },
+  {
+    "id": "shorter-window",
+    "known": "2023-10-24",
+    "sources": [
+      "B23"
+    ],
+    "kind": "issuer notice",
+    "established": "The issuer reported immediate application on 23 October to a defined product subset.",
+    "review": "Check recipient-specific instructions before using a general transition schedule.",
+    "missing": "Which recipients and current lots the instruction covered."
+  },
+  {
+    "id": "routing",
+    "known": "2024-05-29",
+    "sources": [
+      "FY2025Q1"
+    ],
+    "kind": "channel",
+    "established": "The issuer said most shipments associated with Singapore revenue in the quarter went to the United States or Taiwan.",
+    "review": "Compare purchaser, billed address, destination and use on distinct records.",
+    "missing": "Resale, receipt or diversion of any specific unit."
+  },
+  {
+    "id": "pressure",
+    "known": "2024-11-20",
+    "sources": [
+      "FY2025Q3"
+    ],
+    "kind": "finance",
+    "established": "Stock rose to $7,654m while the excess purchase accrual fell to $1,728m. The issuer associated year-on-year growth in $28.9bn of broader obligations primarily with Blackwell.",
+    "review": "Check the product mix, parts commonality and outstanding order boundaries.",
+    "missing": "The restricted share, contract timing, buyer obligations and recoveries."
+  },
+  {
+    "id": "red-lines",
+    "known": "2025-01-02",
+    "sources": [
+      "J02",
+      "J02PDF"
+    ],
+    "kind": "policy request",
+    "established": "A dated letter discussed a prospective global licensing framework.",
+    "review": "Review which products and destinations might be exposed under a changed framework.",
+    "missing": "A final applicable restriction or transaction match."
+  },
+  {
+    "id": "incumbent",
+    "known": "2025-01-10",
+    "sources": [
+      "ORVER",
+      "ORLIST",
+      "ORLOG"
+    ],
+    "kind": "vendor documentation",
+    "established": "The 24C edition documents list integration and a search of prior screening records. The date is the vendor revision marker.",
+    "review": "Compare an equivalent existing workflow and its acquisition burden.",
+    "missing": "Historical availability at a specific institution, procurement, permissions and performance."
+  },
+  {
+    "id": "issuer-reaction",
+    "known": "2025-01-14",
+    "sources": [
+      "J13"
+    ],
+    "kind": "issuer statement",
+    "established": "An issuer statement dated January 13, modified January 14, objected to restrictions in the AI Diffusion framework.",
+    "review": "Open a policy watch and seek the text.",
+    "missing": "Legal scope for any particular product or transaction."
+  },
+  {
+    "id": "framework",
+    "known": "2025-01-15",
+    "sources": [
+      "DIFF"
+    ],
+    "kind": "regulation",
+    "established": "BIS printed the AI Diffusion framework with separate effective and compliance dates.",
+    "review": "Read each requirement, exception and transition date against actual classifications.",
+    "missing": "Applicability to a named order."
+  },
+  {
+    "id": "manufacturing",
+    "known": "2025-01-16",
+    "sources": [
+      "FABS"
+    ],
+    "kind": "regulation",
+    "established": "BIS published further due diligence measures covering specified manufacturing actors and activities.",
+    "review": "Review the production role, date and item with the relevant supplier.",
+    "missing": "Whether those conditions apply to a given wafer or design."
+  },
+  {
+    "id": "issuer-products",
+    "known": "2025-01-17",
+    "sources": [
+      "A25"
+    ],
+    "kind": "issuer filing",
+    "established": "The filing discusses examples including H200 and potential coverage subject to the stated qualifications.",
+    "review": "Match exact model and technical characteristics.",
+    "missing": "Eligibility of any unlisted model and the status of a specific order."
+  },
+  {
+    "id": "calendar",
+    "known": "2025-01-28",
+    "sources": [
+      "J20"
+    ],
+    "kind": "policy review",
+    "established": "The presidential memorandum dated January 20 directed a review for an April 1 report to the President. This reading uses the page modified January 28.",
+    "review": "Put the report target on a watch calendar. Check for issued instructions before acting.",
+    "missing": "Outcome, public release and product-specific duty."
+  },
+  {
+    "id": "named-request",
+    "known": "2025-01-30",
+    "sources": [
+      "J29PDF",
+      "J30PAGE"
+    ],
+    "kind": "policy request",
+    "established": "The 29 January letter requested consideration of H20 controls and third-country risks. The publisher dates the linked item 30 January.",
+    "review": "Trigger a named-product demand stress and separate end-user evidence review before the next changeable order.",
+    "missing": "A binding notice, amount, particular user, shipment, cancellation right or confirmed control failure."
+  },
+  {
+    "id": "annual-refresh",
+    "known": "2025-02-26",
+    "sources": [
+      "FY2025"
+    ],
+    "kind": "finance",
+    "established": "The issuer reported stock of $10,080m, an excess purchase accrual of $2,095m and $30.8bn of supply and capacity obligations. The audit describes existing provision tests.",
+    "review": "Refresh the stress using the existing order, demand and provision process.",
+    "missing": "Model-specific stock and orders still open, legal scope and net economics."
+  },
+  {
+    "id": "notice",
+    "known": "2025-04-15",
+    "sources": [
+      "B25"
+    ],
+    "kind": "issuer notice",
+    "established": "The filing reports communications on April 9 and 14, and anticipates up to about $5.5bn of charges.",
+    "review": "For a covered transaction, require the applicable license before proceeding. Reassess existing promises and options.",
+    "missing": "Private notice, exact affected lots and recoverable value."
+  },
+  {
+    "id": "requested-records",
+    "known": "2025-04-16",
+    "sources": [
+      "APR16",
+      "APRPDF"
+    ],
+    "kind": "information request",
+    "established": "The committee release links a request directed to the company seeking material by April 30.",
+    "review": "Check what was actually requested and preserve the source, role, time and authority of any response.",
+    "missing": "Any response, receipt or adjudicated outcome."
+  },
+  {
+    "id": "later-directory",
+    "known": "2025-05-01",
+    "sources": [
+      "MAY01",
+      "APR16"
+    ],
+    "kind": "publication difference",
+    "established": "The committee directory entry bears a later date than the same request linked by the April 16 release.",
+    "review": "Use the dated original link to reconstruct the earlier public availability.",
+    "missing": "Private delivery, timing within a day and response."
+  },
+  {
+    "id": "observed-charge",
+    "known": "2025-05-28",
+    "sources": [
+      "Q126",
+      "C126"
+    ],
+    "kind": "result",
+    "established": "The CFO reconciliation gives a $4,538m first-quarter charge. NVIDIA describes reuse of materials.",
+    "review": "Compare incremental, verified recoveries to reuse already described.",
+    "missing": "A causal allocation of any variance to the screening method."
+  },
+  {
+    "id": "outside-sale",
+    "known": "2025-08-27",
+    "sources": [
+      "Q226",
+      "C226"
+    ],
+    "kind": "result",
+    "established": "The issuer reported a $180m release associated with a separate outside-China sale. The first-half reconciliation gives $4,358m net.",
+    "review": "Reconcile claims and recoveries by lot and period before any netting.",
+    "missing": "A portfolio loss prevented by earlier screening."
+  },
+  {
+    "id": "insignificant",
+    "known": "2025-11-19",
+    "sources": [
+      "C326"
+    ],
+    "kind": "result",
+    "established": "The third-quarter reconciliation characterizes the quarterly effect as insignificant.",
+    "review": "Retain that precision.",
+    "missing": "Exact third-quarter charge or release."
+  },
+  {
+    "id": "import",
+    "known": "2026-01-14",
+    "sources": [
+      "JAN26"
+    ],
+    "kind": "proclamation",
+    "established": "A White House proclamation dated January 14 described 25% duty on covered entries from January 15, subject to exceptions.",
+    "review": "Verify the entry, value and exclusions apart from any export approval.",
+    "missing": "Specific customs liability, legal entitlement and delivered economics."
+  },
+  {
+    "id": "program",
+    "known": "2026-02-25",
+    "sources": [
+      "K26"
+    ],
+    "kind": "result",
+    "established": "The issuer described limited H20 revenue under licenses and a separate H200 license subject to inspection and import uncertainty.",
+    "review": "Separate permission, import, cost, delivery and collectibility.",
+    "missing": "Admissibility, quantity, contractual payment rights and actual collections."
+  },
+  {
+    "id": "partial",
+    "known": "2026-08-26",
+    "sources": [
+      "Q227"
+    ],
+    "kind": "result",
+    "established": "NVIDIA reported partial H200 shipments and a $0.4bn first-half FY2027 charge.",
+    "review": "Check program volumes and residual exposure apart from H20.",
+    "missing": "A price or exact remaining capacity."
+  },
+  {
+    "id": "comparative",
+    "known": "2026-11-17",
+    "sources": [
+      "C327"
+    ],
+    "kind": "result",
+    "established": "A later exhibit reports $4.3bn net H20 charges for the first nine months of FY2026 at rounded precision.",
+    "review": "Keep overlapping periods apart.",
+    "missing": "Exact quarterly difference."
+  },
+  {
+    "id": "fleet",
+    "known": "2026-11-30",
+    "sources": [
+      "PROGRAM"
+    ],
+    "kind": "issuer program",
+    "established": "NVIDIA described installed coverage, future Fleet Intelligence requirements and continued site verification.",
+    "review": "Check actual date, applicability, deployment and exceptions per device.",
+    "missing": "Full denominator, legal user, reliability and attributable effects."
+  },
+  {
+    "id": "withdrawal",
+    "known": "2026-12-04",
+    "sources": [
+      "DELAY"
+    ],
+    "kind": "issuer nonreliance",
+    "established": "The issuer described a December 3 decision affecting specified control conclusions and a separate review of Taiwan shipments.",
+    "review": "Reopen reliance only where those conclusions matter and obtain independent evidence.",
+    "missing": "Final findings, scope and consequences of the shipment review."
+  },
+  {
+    "id": "testimony",
+    "known": "2026-12-07",
+    "sources": [
+      "TETERT"
+    ],
+    "kind": "retrospective evidence",
+    "established": "A December 2 interview published December 7 describes limits on visibility into ongoing cloud customers.",
+    "review": "Identify who has direct evidence and permission to communicate it.",
+    "missing": "A specific event, all controls in place and any finding."
+  },
+  {
+    "id": "quarterly-update",
+    "known": "2026-12-09",
+    "sources": [
+      "Q327"
+    ],
+    "kind": "issuer filing",
+    "established": "The 10-Q describes material weaknesses and continuing financial ERP work. Its account distinguishes the control conclusions from financial statement misstatement.",
+    "review": "Check exceptions and independence of escalation. Separate documented controls from evidence of operation.",
+    "missing": "Remediation success, individual guilt or quantified avoidable loss."
+  }
+]

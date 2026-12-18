@@ -1,0 +1,1856 @@
+[
+  {
+    "id": "CT-X001",
+    "source": "CT-BECP",
+    "known": "2017-01-31",
+    "period": "January 2017",
+    "status": "documented",
+    "claim": "BIS describes a hold and release process including questionable shipments through known diversion hubs and a stop mechanism familiar to staff.",
+    "limit": "Program guidance. Check current EAR requirements separately. A manual control is a defensible comparator.",
+    "references": [
+      {
+        "source": "CT-BECP",
+        "locator": "Physical pp. 19 and 22, risk assessment and export authorization, back cover date",
+        "anchors": [
+          "19-19",
+          "22-22",
+          "56-56"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X002",
+    "source": "CT-NIST",
+    "known": "2022-04-30",
+    "period": "April 2022",
+    "status": "documented",
+    "claim": "Trusted placement via platform state and trusted asset tags already had public prototype treatment. The starting scenario expressly lacks assurance that a claimed tag is accurate.",
+    "limit": "Prior architecture, not Fleet testing. Tag assignment, accurate site binding, revocation and mobility remain external trust decisions.",
+    "references": [
+      {
+        "source": "CT-NIST",
+        "locator": "Physical pp. 2 and 8–12, sections 2.2.1–2.2.4, and prototype discussion",
+        "anchors": [
+          "2-2",
+          "8-12",
+          "16-18"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-001",
+    "source": "CT-A22",
+    "known": "2022-08-31",
+    "period": "26 Aug 2022 notice",
+    "status": "documented",
+    "claim": "NVIDIA reported an immediate A100 and forthcoming H100 requirement. It identified about $400m of conditional China sales exposure in the quarter outlook.",
+    "limit": "No realized loss or ban on all alternatives. Public readers learned of the notice days later.",
+    "references": [
+      {
+        "source": "CT-A22",
+        "locator": "Form 8-K, Item 8.01, paragraphs 1–4",
+        "anchors": [
+          "30-34"
+        ]
+      }
+    ],
+    "issuerNotice": "2022-08-26"
+  },
+  {
+    "id": "CT-002",
+    "source": "CT-B22",
+    "known": "2022-09-01",
+    "period": "after 31 Aug 2022",
+    "status": "documented",
+    "claim": "NVIDIA disclosed authorization covering H100 development and a separate permission for exports supporting US A100 customers through March 1, 2023.",
+    "limit": "Each use and date matters. This disclosure cannot license a different transaction.",
+    "references": [
+      {
+        "source": "CT-B22",
+        "locator": "Form 8-K, Item 8.01",
+        "anchors": [
+          "30-31"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X003",
+    "source": "CT-RATS",
+    "known": "2023-01-31",
+    "period": "January 2023",
+    "status": "documented",
+    "claim": "An attestation verifier appraises evidence under policy. A relying party makes its own decision. Freshness mechanisms include nonces.",
+    "limit": "Informational architecture. Fresh evidence of one measured state cannot prove every element of a legal conclusion.",
+    "references": [
+      {
+        "source": "CT-RATS",
+        "locator": "RFC 9334 title, verifier and relying party roles, sections 10 and 10.2",
+        "anchors": [
+          "5-21",
+          "384-404",
+          "1441-1459",
+          "1496-1516"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-003",
+    "source": "CT-A23",
+    "known": "2023-10-17",
+    "period": "17 Oct 2023 announcement",
+    "status": "documented",
+    "claim": "NVIDIA’s filing called out headquarters and ultimate-parent headquarters alongside shipment destinations.",
+    "limit": "Issuer summary. Review the rule for the actual item, action and date.",
+    "references": [
+      {
+        "source": "CT-A23",
+        "locator": "Form 8-K, Item 8.01, paragraphs 1–5",
+        "anchors": [
+          "31-36"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-004",
+    "source": "CT-B23",
+    "known": "2023-10-24",
+    "period": "23 Oct 2023 notice",
+    "status": "documented",
+    "claim": "NVIDIA reported immediate application for a specified data center product subset including A800 and H800, ahead of its earlier timetable.",
+    "limit": "A notice to this issuer does not establish every exporter received identical terms.",
+    "references": [
+      {
+        "source": "CT-B23",
+        "locator": "Form 8-K, Item 8.01, paragraph 1",
+        "anchors": [
+          "31-32"
+        ]
+      }
+    ],
+    "issuerNotice": "2023-10-23"
+  },
+  {
+    "id": "CT-005",
+    "source": "CT-K24",
+    "known": "2024-02-21",
+    "period": "FY2024",
+    "status": "documented",
+    "claim": "NVIDIA warned that export controls could constrain alternative manufacturing locations while it sought supply-chain redundancy.",
+    "limit": "A disclosed constraint cannot size transferable inventory or spare capacity.",
+    "references": [
+      {
+        "source": "CT-K24",
+        "locator": "Form 10-K, Item 1, government controls discussion",
+        "anchors": [
+          "176-180"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X044",
+    "source": "CT-Q324",
+    "known": "2024-11-20",
+    "period": "20 Nov 2024 publication",
+    "status": "documented",
+    "claim": "NVIDIA classifies $7,697m of $35,082m quarterly revenue by Singapore billing, expressly noting most corresponding shipments went elsewhere.",
+    "limit": "Billing, shipping destination, end user and actual deployment differ. Rounded billing percentage cannot estimate diversion or identify a beneficial user.",
+    "references": [
+      {
+        "source": "CT-Q324",
+        "locator": "Form 10-Q, geographic revenue table and preceding scope, quarter ended October 27, 2024",
+        "anchors": [
+          "667-678"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-007",
+    "source": "CT-GAO2025",
+    "known": "2024-12-02",
+    "period": "GAO-25-107386",
+    "status": "documented",
+    "claim": "GAO identified ten challenges and described company compliance programs and BIS outreach on semiconductor controls.",
+    "limit": "Industry context. No estimate of loss prevented or relative WSE performance.",
+    "references": [
+      {
+        "source": "CT-GAO2025",
+        "locator": "Public release date and What GAO Found",
+        "anchors": [
+          "32-34",
+          "164-166"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X004",
+    "source": "CT-GAOP",
+    "known": "2024-12-02",
+    "period": "2024 review",
+    "status": "documented",
+    "claim": "GAO interviewed representatives from four advanced semiconductor companies, one external counsel and two industry associations. Compliance costs included staffing and external advice.",
+    "limit": "Qualitative interviews. No representative cost per transaction or counterfactual efficacy estimate.",
+    "references": [
+      {
+        "source": "CT-GAOP",
+        "locator": "Physical pp. 9–10, Table 2, methodology p. 13",
+        "anchors": [
+          "9-10",
+          "13-13"
+        ]
+      },
+      {
+        "source": "CT-GAO2025",
+        "locator": "publication date",
+        "anchors": [
+          "32-34"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X032",
+    "source": "CT-LOOPS",
+    "known": "2024-12-05",
+    "period": "5 Dec 2024 posting",
+    "status": "documented",
+    "claim": "Public index dates the chair’s letter to the Commerce Secretary.",
+    "limit": "The attached text is a policy request.",
+    "references": [
+      {
+        "source": "CT-LOOPS",
+        "locator": "Title, date and summary",
+        "anchors": [
+          "47-52"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X033",
+    "source": "CT-LOOPSP",
+    "known": "2024-12-05",
+    "period": "4 Dec 2024 letter, posted Dec 5",
+    "status": "documented",
+    "claim": "The letter addressed December semiconductor controls. A bounded literal search found no standalone H20 reference.",
+    "limit": "A general concern cannot be treated as an H20-specific request. Search limits apply.",
+    "references": [
+      {
+        "source": "CT-LOOPSP",
+        "locator": "Opening paragraph, all three physical pages",
+        "anchors": [
+          "1-3"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X034",
+    "source": "CT-JAN2",
+    "known": "2025-01-02",
+    "period": "2 Jan 2025 posting",
+    "status": "documented",
+    "claim": "The public index dates the AI framework letter January 2, 2025.",
+    "limit": "Use the document and index date even though the filename contains 01.02.24.",
+    "references": [
+      {
+        "source": "CT-JAN2",
+        "locator": "Title, date and summary",
+        "anchors": [
+          "47-52"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X035",
+    "source": "CT-JAN2P",
+    "known": "2025-01-06",
+    "period": "2 Jan 2025 letter, 6 Jan PDF server date",
+    "status": "documented",
+    "claim": "The authors raised global licensing and diversion through foreign entities. The literal search found no standalone H20 reference.",
+    "limit": "Supports earlier channel stress review, separate from an H20-specific request.",
+    "references": [
+      {
+        "source": "CT-JAN2P",
+        "locator": "Opening and requests, physical pp. 1–2",
+        "anchors": [
+          "1-2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-038",
+    "source": "CT-WH2025",
+    "known": "2025-01-28",
+    "period": "20 Jan 2025 memorandum, 28 Jan web revision",
+    "status": "documented",
+    "claim": "The President directed an export system review by State and Commerce with a Commerce-coordinated report due April 1.",
+    "limit": "This is a review calendar. It did not name H20, impose a sales hold, promise publication or establish actual delivery.",
+    "references": [
+      {
+        "source": "CT-WH2025",
+        "locator": "Memorandum §§4(c), 5(a), heading and date",
+        "anchors": [
+          "149-151",
+          "184-186",
+          "191-192"
+        ]
+      }
+    ],
+    "reportDue": "2025-04-01"
+  },
+  {
+    "id": "CT-037",
+    "source": "CT-WALTZP",
+    "known": "2025-01-30",
+    "period": "29 Jan 2025 letter, 30 Jan posting",
+    "status": "documented",
+    "claim": "Two House committee leaders asked the National Security Advisor to consider controls on NVIDIA H20 and similar chips, including inference concerns.",
+    "limit": "A public reason to test exposure 69 days before April 9. No legal change, customer proof, charge estimate or probability follows. Posting date from CT-WALTZ.",
+    "references": [
+      {
+        "source": "CT-WALTZP",
+        "locator": "January 29 letter p. 1, first paragraph, CT-WALTZ dated index",
+        "anchors": [
+          "1-1"
+        ]
+      },
+      {
+        "source": "CT-WALTZ",
+        "locator": "public letter date",
+        "anchors": [
+          "47-52"
+        ]
+      }
+    ],
+    "letter": "2025-01-29"
+  },
+  {
+    "id": "CT-X031",
+    "source": "CT-WALTZ",
+    "known": "2025-01-30",
+    "period": "30 Jan 2025 posting",
+    "status": "documented",
+    "claim": "The committee dates its public posting and letter link January 30. Use the original PDF for the wording.",
+    "limit": "Later changes to the index prevent dating its current prose to January. The letter is advocacy rather than a legal determination.",
+    "references": [
+      {
+        "source": "CT-WALTZ",
+        "locator": "Title, public date, identification of authors and full-letter link",
+        "anchors": [
+          "47-52",
+          "55-59"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-008",
+    "source": "CT-K25",
+    "known": "2025-02-26",
+    "period": "FY2025",
+    "status": "documented",
+    "claim": "NVIDIA had already warned that reduced demand from controls could create excess inventory or related supply charges.",
+    "limit": "This supports scenario testing. It does not forecast an H20 notice, timing or charge.",
+    "references": [
+      {
+        "source": "CT-K25",
+        "locator": "Form 10-K, Item 1A, export controls and sanctions",
+        "anchors": [
+          "448-450"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X045",
+    "source": "CT-K25",
+    "known": "2025-02-26",
+    "period": "FY2025, public Feb 26",
+    "status": "documented",
+    "claim": "The annual disclosure reports 18% based on Singapore billing and less than 2% based on shipments there.",
+    "limit": "Annual and quarterly observations cover different periods. Neither identifies an individual shipment or proves any diversion.",
+    "references": [
+      {
+        "source": "CT-K25",
+        "locator": "Form 10-K, geographic revenue table and first footnote",
+        "anchors": [
+          "1711-1718"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-009",
+    "source": "CT-B25",
+    "known": "2025-04-15",
+    "period": "9 and 14 Apr 2025 notices",
+    "status": "documented",
+    "claim": "NVIDIA reported the April 9 licensing notice and April 14 duration update. Its April 15 estimate was up to approximately $5.5bn.",
+    "limit": "An estimate for inventory, purchase commitments and reserves. Public availability follows both private notices.",
+    "references": [
+      {
+        "source": "CT-B25",
+        "locator": "Form 8-K, Item 8.01, paragraphs 1–2",
+        "anchors": [
+          "30-31"
+        ]
+      }
+    ],
+    "issuerNotice": "2025-04-09",
+    "issuerUpdate": "2025-04-14"
+  },
+  {
+    "id": "CT-X036",
+    "source": "CT-DHOUSE",
+    "known": "2025-04-16",
+    "period": "16 Apr 2025 posting",
+    "status": "documented",
+    "claim": "The committee report page is dated April 16.",
+    "limit": "This edition follows the April 15 H20 filing.",
+    "references": [
+      {
+        "source": "CT-DHOUSE",
+        "locator": "Date, heading, summary and report link",
+        "anchors": [
+          "46-52",
+          "57-61"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X037",
+    "source": "CT-DEEPREP",
+    "known": "2025-04-16",
+    "period": "16 Apr 2025 report",
+    "status": "documented",
+    "claim": "The committee cites a private analyst’s H20 estimate and discusses expanding controls.",
+    "limit": "The estimate is secondary. Do not use as verified customer purchases, deployment or a pre-notice warning from this report.",
+    "references": [
+      {
+        "source": "CT-DEEPREP",
+        "locator": "Physical pp. 8 and 10, endnotes at physical p. 15",
+        "anchors": [
+          "8-8",
+          "10-10",
+          "15-15"
+        ]
+      },
+      {
+        "source": "CT-DHOUSE",
+        "locator": "publication date",
+        "anchors": [
+          "46-52"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-010",
+    "source": "CT-C126",
+    "known": "2025-05-28",
+    "period": "Q1 FY2026",
+    "status": "documented",
+    "claim": "The CFO commentary reports an H20 inventory and purchase obligation charge of $4,538m in its reconciliation.",
+    "limit": "Different measure from foregone sales. A lower amount than the earlier ceiling is not a saving attributable to a tool.",
+    "references": [
+      {
+        "source": "CT-C126",
+        "locator": "CFO commentary, H20 discussion and gross profit reconciliation",
+        "anchors": [
+          "39-39",
+          "143-147"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-011",
+    "source": "CT-GUARD",
+    "known": "2025-08-05",
+    "period": "5 Aug 2025",
+    "status": "documented",
+    "claim": "NVIDIA’s security post opposed embedded backdoors and kill switches and distinguished owner-controlled software.",
+    "limit": "A stated policy is not an independent technical audit or evidence of a deployed fleet service.",
+    "references": [
+      {
+        "source": "CT-GUARD",
+        "locator": "David Reber Jr., title, opening and software section",
+        "anchors": [
+          "1-2",
+          "10-13",
+          "20-26"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X043",
+    "source": "CT-WALTZPR",
+    "known": "2025-12-08",
+    "period": "30 Jan 2025 release, 8 Dec 2025 web revision",
+    "status": "documented",
+    "claim": "The committee also reproduced the letter, explicitly naming H20 and asking for closer review of shipments through third countries including Singapore.",
+    "limit": "One underlying letter. Reproduction supplies another date anchor but no independent proof of use, routing, risk magnitude or legal applicability.",
+    "references": [
+      {
+        "source": "CT-WALTZPR",
+        "locator": "Date, link and reproduced letter, opening and third requests",
+        "anchors": [
+          "46-51",
+          "57-63"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X041",
+    "source": "CT-BISH",
+    "known": "2026-01-13",
+    "period": "13 Jan 2026 announcement",
+    "status": "documented",
+    "claim": "BIS announced case-by-case license review for H200 and similar chips subject to specified requirements.",
+    "limit": "Review policy is separate from issuance, shipment and end-user approval.",
+    "references": [
+      {
+        "source": "CT-BISH",
+        "locator": "Agency issuance announcement",
+        "anchors": [
+          "26-31"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X042",
+    "source": "CT-POLICY",
+    "known": "2026-01-15",
+    "period": "15 Jan 2026 publication",
+    "status": "documented",
+    "claim": "The published rule gives criteria for individual review of specified advanced chips and identifies H200 as an example.",
+    "limit": "Consult the full conditions and governing edition. H20 is a different product.",
+    "references": [
+      {
+        "source": "CT-POLICY",
+        "locator": "91 FR 1684–89, dates, background and amendments",
+        "anchors": [
+          "1-3",
+          "4-6"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X049",
+    "source": "CT-V03I",
+    "known": "2026-03-06",
+    "period": "6 Mar 2026 release candidate",
+    "status": "documented",
+    "claim": "The inspected prerequisites in this release candidate lack the later explicit architecture condition.",
+    "limit": "Absence here cannot exclude another earlier source or independently prove what ran.",
+    "references": [
+      {
+        "source": "CT-V03I",
+        "locator": "v1.0.0-rc.3, installation prerequisites",
+        "anchors": [
+          "1-18"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X050",
+    "source": "CT-V03R",
+    "known": "2026-03-06",
+    "period": "6 Mar 2026 release candidate",
+    "status": "documented",
+    "claim": "README states host telemetry and attestation capability but the OS table does not give the later GPU family list.",
+    "limit": "A release candidate does not establish service availability.",
+    "references": [
+      {
+        "source": "CT-V03R",
+        "locator": "v1.0.0-rc.3, opening and support table",
+        "anchors": [
+          "1-5",
+          "28-36"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X051",
+    "source": "CT-V04I",
+    "known": "2026-03-10",
+    "period": "10 Mar 2026 release candidate",
+    "status": "documented",
+    "claim": "The Fleet-specific attestation prerequisite states Blackwell or newer and non-CC mode.",
+    "limit": "First explicit prerequisite in this inspected candidate sequence. Immutable content reference at retrieval, no categorical first publication or deployment claim.",
+    "references": [
+      {
+        "source": "CT-V04I",
+        "locator": "v1.0.0-rc.4, installation prerequisites line 16",
+        "anchors": [
+          "13-20"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X052",
+    "source": "CT-V04R",
+    "known": "2026-03-10",
+    "period": "10 Mar 2026 release candidate",
+    "status": "documented",
+    "claim": "The agent OS table lists Hopper, Blackwell and Rubin.",
+    "limit": "This support matrix covers the agent. Its installation notes narrow the attestation path.",
+    "references": [
+      {
+        "source": "CT-V04R",
+        "locator": "v1.0.0-rc.4, description and supported platforms table",
+        "anchors": [
+          "1-4",
+          "27-35"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-039",
+    "source": "CT-V10I",
+    "known": "2026-03-12",
+    "period": "v1.0.0 released 12 Mar 2026 20:44:42 UTC",
+    "status": "documented",
+    "claim": "The v1.0.0 agent guide limits Fleet attestation to Blackwell or newer GPUs in non-confidential-computing mode. Its README also lists Hopper for the agent.",
+    "limit": "Tagged software documentation only. It cannot date service availability, attestation on any given unit, customer adoption or an export obligation.",
+    "references": [
+      {
+        "source": "CT-V10I",
+        "locator": "Commit f2b4b8ef, docs/install-deb.md line 17 and CT-V10R lines 27–35, release 296401579",
+        "anchors": [
+          "14-20"
+        ]
+      },
+      {
+        "source": "CT-V10R",
+        "locator": "v1.0.0 README support table",
+        "anchors": [
+          "27-35"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X053",
+    "source": "CT-V10R",
+    "known": "2026-03-12",
+    "period": "12 Mar 2026 release",
+    "status": "documented",
+    "claim": "README lists Hopper, Blackwell and Rubin alongside a general host agent description.",
+    "limit": "An architecture supporting the agent need not support every feature.",
+    "references": [
+      {
+        "source": "CT-V10R",
+        "locator": "v1.0.0, description and supported platforms table",
+        "anchors": [
+          "1-4",
+          "27-35"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-012",
+    "source": "CT-SM8",
+    "known": "2026-03-20",
+    "period": "19–20 Mar 2026",
+    "status": "documented",
+    "claim": "Super Micro Computer reported the March 19 unsealing against three associated individuals, personnel changes, an acting compliance officer and cooperation.",
+    "limit": "The company said it was not a defendant. Charges alone do not decide guilt.",
+    "references": [
+      {
+        "source": "CT-SM8",
+        "locator": "Form 8-K, response and appointment paragraphs",
+        "anchors": [
+          "31-34"
+        ]
+      }
+    ],
+    "reportedUnsealing": "2026-03-19"
+  },
+  {
+    "id": "CT-X054",
+    "source": "CT-V13I",
+    "known": "2026-05-18",
+    "period": "18 May 2026 release candidate",
+    "status": "documented",
+    "claim": "The guide makes support for Hopper without attestation explicit alongside the Blackwell and non-CC requirement.",
+    "limit": "Bound to this agent path and date, no general claim about other GPU security systems.",
+    "references": [
+      {
+        "source": "CT-V13I",
+        "locator": "v1.3.0-rc.1, installation prerequisites lines 15–16",
+        "anchors": [
+          "13-18"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X055",
+    "source": "CT-V13R",
+    "known": "2026-05-18",
+    "period": "18 May 2026 release candidate",
+    "status": "documented",
+    "claim": "The README still includes Hopper in the agent support list.",
+    "limit": "Compatible with a narrower feature prerequisite.",
+    "references": [
+      {
+        "source": "CT-V13R",
+        "locator": "v1.3.0-rc.1, supported platforms table",
+        "anchors": [
+          "27-35"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-013",
+    "source": "CT-BCRS",
+    "known": "2026-06-17",
+    "period": "17 Jun 2026",
+    "status": "documented",
+    "claim": "BIS clarified that its May guidance covers 3A090.a and advanced computing items containing such ICs, including related .z entries.",
+    "limit": "Guidance on enforcement for certain headquarters. It does not classify any particular GPU.",
+    "references": [
+      {
+        "source": "CT-BCRS",
+        "locator": "FAQ updated June 17, Q1",
+        "anchors": [
+          "1-1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-014",
+    "source": "CT-BOSCH",
+    "known": "2026-06-17",
+    "period": "June 2026 order",
+    "status": "documented",
+    "claim": "A separate BIS order records admissions, a $36,184,680 assessment and a conditional suspension of part of that sum.",
+    "limit": "Unrelated software matter. The assessment is neither a GPU benchmark nor the amount evidenced as paid.",
+    "references": [
+      {
+        "source": "CT-BOSCH",
+        "locator": "Order pp. 10–11, recitals and FIRST through FOURTH",
+        "anchors": [
+          "10-11"
+        ]
+      },
+      {
+        "source": "CT-SETTLE",
+        "locator": "publication date",
+        "anchors": [
+          "26-28"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X020",
+    "source": "CT-SETTLE",
+    "known": "2026-06-17",
+    "period": "17 Jun 2026 release",
+    "status": "documented",
+    "claim": "BIS announced an administrative settlement concerning Robert Bosch GmbH.",
+    "limit": "The order, not the rounded headline, governs the assessment. No NVIDIA connection inferred.",
+    "references": [
+      {
+        "source": "CT-SETTLE",
+        "locator": "BIS June 17 release and headline",
+        "anchors": [
+          "26-28"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X021",
+    "source": "CT-BOSCH",
+    "known": "2026-06-17",
+    "period": "June 2026 order",
+    "status": "documented",
+    "claim": "BIS assessed $36,184,680. It directed $32,583,651 within 30 days and suspended $3,601,029 subject to a DOJ disgorgement credit and default terms. Timely payment was also a condition for privileges.",
+    "limit": "Do not add the credited amount twice, treat the entire assessment as paid or transfer a penalty outcome between cases.",
+    "references": [
+      {
+        "source": "CT-BOSCH",
+        "locator": "Order pp. 10–11, FIRST and THIRD",
+        "anchors": [
+          "10-11"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X011",
+    "source": "CT-H3447",
+    "known": "2026-07-10",
+    "period": "15 May 2025 introduced text",
+    "status": "documented",
+    "claim": "The House introduced definition also includes multiple options.",
+    "limit": "Do not turn a witness’s concern about embedded controls into a hardware-only reading of this version. Subsequent text outside this comparison.",
+    "references": [
+      {
+        "source": "CT-H3447",
+        "locator": "As introduced, cover and definitions §3(2)",
+        "anchors": [
+          "1-1",
+          "3-3"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X010",
+    "source": "CT-S1705",
+    "known": "2026-07-11",
+    "period": "8 May 2025 introduced text",
+    "status": "documented",
+    "claim": "The introduced chip security mechanism definition includes software, firmware, hardware and physical methods.",
+    "limit": "Proposal only. Neither current law nor proof that any specific product meets proposed standards.",
+    "references": [
+      {
+        "source": "CT-S1705",
+        "locator": "As introduced, cover and definitions §3(2)",
+        "anchors": [
+          "1-1",
+          "3-3"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-015",
+    "source": "CT-NPROD",
+    "known": "2026-08-14",
+    "period": "11 May article, 14 Aug 2026 revision",
+    "status": "documented",
+    "claim": "The revised article describes general availability at no service charge. It lists Hopper, Blackwell and Vera Rubin, limiting Fleet attestation to the latter two.",
+    "limit": "August version. Cannot date each feature to May or infer customer enrollment, coverage, site or user identity.",
+    "references": [
+      {
+        "source": "CT-NPROD",
+        "locator": "Developer article, integrity and Get started sections, final paragraph",
+        "anchors": [
+          "14-16",
+          "38-38",
+          "67-69",
+          "71-74"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X012",
+    "source": "CT-NPROD",
+    "known": "2026-08-14",
+    "period": "11 May article revised 14 Aug 2026",
+    "status": "documented",
+    "claim": "A host-based agent streams telemetry. The article describes signed runtime evidence appraised via the remote service against reference manifests, with daily or on-demand integrity checks.",
+    "limit": "No dated evidence of coverage for an individual device or tenant. The article’s architecture list limits this Fleet attestation path.",
+    "references": [
+      {
+        "source": "CT-NPROD",
+        "locator": "Authors, service description, host agent and attestation flow",
+        "anchors": [
+          "14-16",
+          "38-38",
+          "49-49",
+          "60-64",
+          "67-69",
+          "74-74"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-016",
+    "source": "CT-SMQ",
+    "known": "2026-11-06",
+    "period": "quarter ended 30 Sep 2026",
+    "status": "documented",
+    "claim": "Super Micro Computer reported an SDNY grand jury subpoena relating to the indictment, compliance program and internal controls, and continuing production.",
+    "limit": "Receipt or response alone establishes no misconduct. Separate from NVIDIA’s later disclosure of a California request.",
+    "references": [
+      {
+        "source": "CT-SMQ",
+        "locator": "Form 10-Q, notes p. 37, SDNY paragraph",
+        "anchors": [
+          "910-911"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-017",
+    "source": "CT-BOARD",
+    "known": "2026-11-08",
+    "period": "8 Nov 2026",
+    "status": "documented",
+    "claim": "NVIDIA’s board announced an independent inquiry with outside counsel in response to reporting concerning its CEO.",
+    "limit": "The board did not establish a compromise, a diversion or a legal violation.",
+    "references": [
+      {
+        "source": "CT-BOARD",
+        "locator": "Board statement, paragraphs 1–6",
+        "anchors": [
+          "47-54"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X040",
+    "source": "CT-BISR",
+    "known": "2026-11-16",
+    "period": "16 Nov 2026 announcement",
+    "status": "documented",
+    "claim": "BIS announced that an interim final rule addressing remote access was on display.",
+    "limit": "A readiness trigger. Use the November 19 edition for the effective rule.",
+    "references": [
+      {
+        "source": "CT-BISR",
+        "locator": "Agency release date and on-display notice",
+        "anchors": [
+          "26-31"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-018",
+    "source": "CT-OVERSIGHT",
+    "known": "2026-11-17",
+    "period": "17 Nov 2026",
+    "status": "documented",
+    "claim": "The board announced a standing national security and export control oversight committee with at least quarterly meetings.",
+    "limit": "A governance design does not establish operating effectiveness.",
+    "references": [
+      {
+        "source": "CT-OVERSIGHT",
+        "locator": "News summary and committee description",
+        "anchors": [
+          "47-54"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X038",
+    "source": "CT-HMEET",
+    "known": "2026-11-17",
+    "period": "17 Nov 2026 announcement",
+    "status": "documented",
+    "claim": "The chairs announced planned voluntary transcribed interviews for December 1 and 2.",
+    "limit": "Consult the subsequent releases for each actual interview. A separate classified hearing followed.",
+    "references": [
+      {
+        "source": "CT-HMEET",
+        "locator": "Three chairs’ announcement and dates",
+        "anchors": [
+          "46-52"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-006",
+    "source": "CT-MSC",
+    "known": "2026-11-18",
+    "period": "27 Mar 2024 displayed update, 18 Nov 2026 web build",
+    "status": "documented",
+    "claim": "Dynamics 365 SCM documentation describes export checks from confirmation through invoicing, with license history at posting stages.",
+    "limit": "Documented configurable feature only. Manual checks do not consume quantity or create the same history. No evidence of NVIDIA use.",
+    "references": [
+      {
+        "source": "CT-MSC",
+        "locator": "Checking and enforcing export control rules for sales orders, first three paragraphs and displayed revision",
+        "anchors": [
+          "46-50",
+          "59-60"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X006",
+    "source": "CT-MSB",
+    "known": "2026-11-18",
+    "period": "17 Jun 2025 documentation",
+    "status": "documented",
+    "claim": "Jurisdiction-specific rule sets can contain codes, categories, restrictions, exceptions and licenses.",
+    "limit": "The settings require competent interpretation and updates. This describes a commercial capability without establishing adoption by an issuer.",
+    "references": [
+      {
+        "source": "CT-MSB",
+        "locator": "Overview, jurisdictions, restrictions, exceptions and licenses",
+        "anchors": [
+          "15-25",
+          "35-46",
+          "56-57"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-019",
+    "source": "CT-REMOTE",
+    "known": "2026-11-19",
+    "period": "19 Nov 2026",
+    "status": "documented",
+    "claim": "BIS issued a rule effective November 19 adding remote access controls for specified advanced computing items.",
+    "limit": "Item, access, end user, ownership and timing matter. This is not a blanket prohibition on cloud access.",
+    "references": [
+      {
+        "source": "CT-REMOTE",
+        "locator": "91 FR 74970, summary and dates",
+        "anchors": [
+          "1-1"
+        ]
+      }
+    ],
+    "effective": "2026-11-19"
+  },
+  {
+    "id": "CT-X022",
+    "source": "CT-REMOTE",
+    "known": "2026-11-19",
+    "period": "19 Nov 2026",
+    "status": "documented",
+    "claim": "The actual rule adds specified aggregate-computing and linked-data-center checks and reporting provisions.",
+    "limit": "Determine all parties, date, actual access, end use and exemptions. See the separately versioned regime register for interpretation and unimplemented duties.",
+    "references": [
+      {
+        "source": "CT-REMOTE",
+        "locator": "91 FR 74970–71 and amendment text pp. 74977–79",
+        "anchors": [
+          "1-2",
+          "8-10"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-020",
+    "source": "CT-BOARD2",
+    "known": "2026-11-23",
+    "period": "23 Nov 2026",
+    "status": "documented",
+    "claim": "The board announced reinstatement of its CEO and described the continuing independent review.",
+    "limit": "The personnel decision does not resolve the investigation.",
+    "references": [
+      {
+        "source": "CT-BOARD2",
+        "locator": "Reinstatement release, paragraphs 1, 4–5",
+        "anchors": [
+          "47-53"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-021",
+    "source": "CT-PROGRAM",
+    "known": "2026-11-30",
+    "period": "30 Nov 2026 announcement",
+    "status": "documented",
+    "claim": "NVIDIA said Fleet Intelligence was introduced in 2025, covered over 100,000 data center GPUs by the announcement and would be required for non-US neocloud providers.",
+    "limit": "No denominator, audit result or completion date. The count describes November 2026, not 2025.",
+    "references": [
+      {
+        "source": "CT-PROGRAM",
+        "locator": "Deploying Fleet Intelligence and statements of expectation",
+        "anchors": [
+          "52-52",
+          "60-60"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-022",
+    "source": "CT-PROGRAM",
+    "known": "2026-11-30",
+    "period": "30 Nov 2026 announcement",
+    "status": "documented",
+    "claim": "NVIDIA said it would continue site checks, was implementing remote cloud protections and was evaluating external chief compliance officer candidates.",
+    "limit": "Distinct implementation stages. No claim all sites passed, role filled or transactions cleared.",
+    "references": [
+      {
+        "source": "CT-PROGRAM",
+        "locator": "Post-shipment verification, remote access and leadership paragraphs",
+        "anchors": [
+          "53-58",
+          "60-60"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-023",
+    "source": "CT-BFAQ",
+    "known": "2026-12-01",
+    "period": "1 Dec 2026 guidance",
+    "status": "documented",
+    "claim": "BIS explained two limited continuing-activity cases and separated them from the physical en-route provision. New covered remote activity receives no such grace.",
+    "limit": "Check exact conditions and authorization steps. Treating the transition as a general extension could release an ineligible order.",
+    "references": [
+      {
+        "source": "CT-BFAQ",
+        "locator": "FAQ pp. 1–2, Q1 and Q2",
+        "anchors": [
+          "1-2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-024",
+    "source": "CT-DELAY",
+    "known": "2026-12-04",
+    "period": "3 Dec determination, 4 Dec filing",
+    "status": "documented",
+    "claim": "NVIDIA’s late filing notice disclosed material weaknesses including escalation of hotline reports and stated that prior financial statements had not been misstated as a result.",
+    "limit": "The non-reliance statements concern controls. Neither an export adjudication nor an amount recoverable by WSE.",
+    "references": [
+      {
+        "source": "CT-DELAY",
+        "locator": "NT 10-Q, Part III, determination and planned filing",
+        "anchors": [
+          "35-53"
+        ]
+      }
+    ],
+    "issuerDetermination": "2026-12-03"
+  },
+  {
+    "id": "CT-025",
+    "source": "CT-PLAN",
+    "known": "2026-12-04",
+    "period": "4 Dec 2026 announcement",
+    "status": "documented",
+    "claim": "The House Intelligence chair announced a classified appearance scheduled for December 10.",
+    "limit": "This announcement alone cannot prove testimony occurred or disclose its contents.",
+    "references": [
+      {
+        "source": "CT-PLAN",
+        "locator": "Chair announcement, heading and first paragraph",
+        "anchors": [
+          "23-26"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-026",
+    "source": "CT-HUANGT",
+    "known": "2026-12-04",
+    "period": "1 Dec 2026 interview",
+    "status": "documented",
+    "claim": "NVIDIA’s CEO described Fleet and site checks in a transcribed interview. He described an initial focus on foreign neoclouds in Southeast Asia.",
+    "limit": "Public December 4. The same company’s account cannot independently verify coverage or establish a finished global rollout.",
+    "references": [
+      {
+        "source": "CT-HUANGT",
+        "locator": "Huang interview pp. 50–51 and 224–225, rollout discussion",
+        "anchors": [
+          "50-51",
+          "224-225"
+        ]
+      },
+      {
+        "source": "CT-HUANG",
+        "locator": "sworn interview and publication date",
+        "anchors": [
+          "46-52"
+        ]
+      }
+    ],
+    "interview": "2026-12-01"
+  },
+  {
+    "id": "CT-027",
+    "source": "CT-HUANGT",
+    "known": "2026-12-04",
+    "period": "1 Dec 2026 interview",
+    "status": "documented",
+    "claim": "NVIDIA’s CEO recalled an eventual no-sell decision and did not recall its reason in this answer.",
+    "limit": "This recollection cannot date the decision or establish whether each downstream order was stopped.",
+    "references": [
+      {
+        "source": "CT-HUANGT",
+        "locator": "Huang interview p. 117 lines 1–10",
+        "anchors": [
+          "117-117"
+        ]
+      },
+      {
+        "source": "CT-HUANG",
+        "locator": "sworn interview and publication date",
+        "anchors": [
+          "46-52"
+        ]
+      }
+    ],
+    "interview": "2026-12-01"
+  },
+  {
+    "id": "CT-X005",
+    "source": "CT-DMSFT",
+    "known": "2026-12-04",
+    "period": "July–September 2023 chronology reported in 2025 revision",
+    "status": "documented",
+    "claim": "The October 2023-labelled version 10.0.36 notes report July preview and September general availability and list advanced export management.",
+    "limit": "Retrospective corroboration only. Feature enablement, entitlement and installed version are separate.",
+    "references": [
+      {
+        "source": "CT-DMSFT",
+        "locator": "Release dates, features table, displayed revision",
+        "anchors": [
+          "10-18",
+          "25-25",
+          "176-177"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X023",
+    "source": "CT-HUANG",
+    "known": "2026-12-04",
+    "period": "4 Dec 2026 publication of 1 Dec interview",
+    "status": "documented",
+    "claim": "The header dates the publication of the December 1 interview to December 4. The current page describes the interview as under oath.",
+    "limit": "Use only the release event and separately dated transcript for December 4. Later webpage wording is retrospective.",
+    "references": [
+      {
+        "source": "CT-HUANG",
+        "locator": "Committee release, date and opening paragraph",
+        "anchors": [
+          "46-52"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X028",
+    "source": "CT-HUANGT",
+    "known": "2026-12-04",
+    "period": "1 Dec 2026 interview, public Dec 4",
+    "status": "documented",
+    "claim": "The CEO described work through computer makers, checks and early regional focus, and distinguished software from embedded hardware in discussing policy.",
+    "limit": "The speaker’s account of earlier actions is retrospective. The questioner disputed the premise concerning hardware. Compare introduced bills directly.",
+    "references": [
+      {
+        "source": "CT-HUANGT",
+        "locator": "Interview opening, Fleet and site checks, channel discussion and proposed controls",
+        "anchors": [
+          "1-1",
+          "50-51",
+          "70-70",
+          "117-117",
+          "145-145",
+          "224-225"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X048",
+    "source": "CT-HUANGT",
+    "known": "2026-12-04",
+    "period": "1 Dec 2026 interview, public Dec 4",
+    "status": "documented",
+    "claim": "The witness discussed cloud visibility limits and pilot and outage risk. He described prior imposition for a group in Southeast Asia and expansion.",
+    "limit": "The oral account and the broader prospective November announcement do not yield a verified universal effective date, attestation coverage or exception policy.",
+    "references": [
+      {
+        "source": "CT-HUANGT",
+        "locator": "Huang pp. 222 and 224–225, workload visibility, rollout timing and geography",
+        "anchors": [
+          "222-222",
+          "224-225"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-028",
+    "source": "CT-TETERT",
+    "known": "2026-12-07",
+    "period": "2 Dec 2026 interview",
+    "status": "documented",
+    "claim": "NVIDIA’s general counsel recalled an October 2025 block and uncertainty about June. He described incomplete site verification and limits to monitoring clients.",
+    "limit": "Public December 7. Recollection does not establish the first block date or prove a missing device.",
+    "references": [
+      {
+        "source": "CT-TETERT",
+        "locator": "Teter interview pp. 16–17, 23 lines 6–24, 115–116",
+        "anchors": [
+          "16-17",
+          "23-23",
+          "115-116"
+        ]
+      },
+      {
+        "source": "CT-TETER",
+        "locator": "sworn interview and publication date",
+        "anchors": [
+          "46-52"
+        ]
+      }
+    ],
+    "interview": "2026-12-02"
+  },
+  {
+    "id": "CT-029",
+    "source": "CT-TETERT",
+    "known": "2026-12-07",
+    "period": "2 Dec 2026 interview",
+    "status": "documented",
+    "claim": "General counsel described a rollout and expressed uncertainty about Fleet use for particular Hopper products.",
+    "limit": "No verified model-level installation list. Check the dated technical documentation separately.",
+    "references": [
+      {
+        "source": "CT-TETERT",
+        "locator": "Teter interview pp. 27 and 173 lines 9–15",
+        "anchors": [
+          "27-27",
+          "173-173"
+        ]
+      },
+      {
+        "source": "CT-TETER",
+        "locator": "sworn interview and publication date",
+        "anchors": [
+          "46-52"
+        ]
+      }
+    ],
+    "interview": "2026-12-02"
+  },
+  {
+    "id": "CT-X024",
+    "source": "CT-TETER",
+    "known": "2026-12-07",
+    "period": "7 Dec 2026 publication of 2 Dec interview",
+    "status": "documented",
+    "claim": "The chairs identify a separate interview under oath with NVIDIA’s general counsel.",
+    "limit": "The public copy contains redactions. No inference from missing material.",
+    "references": [
+      {
+        "source": "CT-TETER",
+        "locator": "Committee release, date and opening paragraph",
+        "anchors": [
+          "46-52"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X029",
+    "source": "CT-TETERT",
+    "known": "2026-12-07",
+    "period": "2 Dec 2026 interview, public Dec 7",
+    "status": "documented",
+    "claim": "General counsel distinguished direct partner diligence from ongoing client monitoring, described efforts to verify equipment post-shipment and recalled an October block. He did not assert complete physical verification.",
+    "limit": "No independent confirmation of inspection results, the reasons access was limited, when every affiliate was included or whether alternative transactions occurred.",
+    "references": [
+      {
+        "source": "CT-TETERT",
+        "locator": "Interview opening, cloud partners, timing and inspection limits",
+        "anchors": [
+          "1-1",
+          "16-17",
+          "23-27",
+          "49-50",
+          "115-116",
+          "128-128"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X030",
+    "source": "CT-TETERT",
+    "known": "2026-12-07",
+    "period": "2 Dec 2026 interview, public Dec 7",
+    "status": "documented",
+    "claim": "General counsel described rollout, interest in verifiable inventory and expressed uncertainty about Fleet use with Hopper and specific H200 products.",
+    "limit": "A desired control or a witness’s understanding is distinct from an effective customer mandate and exact technical support matrix.",
+    "references": [
+      {
+        "source": "CT-TETERT",
+        "locator": "Fleet discussion, inventory sharing aspirations and H200 discussion",
+        "anchors": [
+          "27-27",
+          "51-51",
+          "171-174"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X046",
+    "source": "CT-TETERT",
+    "known": "2026-12-07",
+    "period": "2 Dec 2026 interview, public Dec 7",
+    "status": "documented",
+    "claim": "The witness described red-flag training, regional onboarding with an external opinion and sharing inspection materials with BIS. He distinguished underlying data, comparisons and photos from a standalone formal report.",
+    "limit": "These are recollections. Verify cohort, timing, covered entities, privileges, actual materials and agency receipt independently.",
+    "references": [
+      {
+        "source": "CT-TETERT",
+        "locator": "Teter pp. 55–57, red-flag training, regional onboarding and communication to BIS",
+        "anchors": [
+          "55-57"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X047",
+    "source": "CT-TETERT",
+    "known": "2026-12-07",
+    "period": "2 Dec 2026 interview, public Dec 7",
+    "status": "documented",
+    "claim": "The witness described limited visibility into workloads and endorsed communicating block information to equipment makers.",
+    "limit": "A commitment to communicate cannot establish a given counterparty acknowledged, implemented or later rescinded a hold.",
+    "references": [
+      {
+        "source": "CT-TETERT",
+        "locator": "Teter pp. 122 and 128, end-use visibility and OEM notifications",
+        "anchors": [
+          "122-122",
+          "128-128"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-030",
+    "source": "CT-DCASE",
+    "known": "2026-12-08",
+    "period": "around Feb and Jun 2025, alleged",
+    "status": "allegation",
+    "claim": "The superseding indictment alleges a manufacturer hold around February 2025 and a separate NVIDIA no-sell listing around June.",
+    "limit": "Public December 8, 2026. Approximate allegations, different actors, no adjudication or proof of contemporaneous visibility to others.",
+    "references": [
+      {
+        "source": "CT-DCASE",
+        "locator": "S2 26 Cr. 100 (ER), pp. 2–4, paragraphs 3 and 6",
+        "anchors": [
+          "2-4"
+        ]
+      },
+      {
+        "source": "CT-DDEC",
+        "locator": "allegation warning and filing link",
+        "anchors": [
+          "158-163"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-031",
+    "source": "CT-DDEC",
+    "known": "2026-12-08",
+    "period": "8 Dec 2026 unsealing",
+    "status": "documented",
+    "claim": "SDNY announced a superseding indictment against three people. It described one as awaiting trial and two as fugitives.",
+    "limit": "As reported that day. Charges are allegations. The defendants are presumed innocent unless proven guilty.",
+    "references": [
+      {
+        "source": "CT-DDEC",
+        "locator": "SDNY press release, opening and presumption of innocence",
+        "anchors": [
+          "125-137",
+          "158-163"
+        ]
+      }
+    ],
+    "unsealed": "2026-12-08"
+  },
+  {
+    "id": "CT-032",
+    "source": "CT-DDEC",
+    "known": "2026-12-08",
+    "period": "reported by 8 Dec 2026",
+    "status": "documented",
+    "claim": "SDNY separately reported that a broker previously charged had pleaded guilty to a conspiracy to violate US export controls.",
+    "limit": "The release gives no plea date here. This admission cannot decide liability of another person or company.",
+    "references": [
+      {
+        "source": "CT-DDEC",
+        "locator": "SDNY press release, January 2025 introduction paragraph",
+        "anchors": [
+          "148-148"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X025",
+    "source": "CT-CHAIR",
+    "known": "2026-12-08",
+    "period": "8 Dec 2026 release",
+    "status": "documented",
+    "claim": "The chair characterized a prosecution involving alleged diversion of NVIDIA technology.",
+    "limit": "Name spellings and employment characterizations differ from the charging document. Use the court caption and prosecutor status, without resolving parties by approximate matches.",
+    "references": [
+      {
+        "source": "CT-CHAIR",
+        "locator": "House Select Committee chair release, introductory paragraph",
+        "anchors": [
+          "46-51"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X026",
+    "source": "CT-DCASE",
+    "known": "2026-12-08",
+    "period": "as publicly unsealed 8 Dec 2026",
+    "status": "documented",
+    "claim": "The caption names three individuals. Paragraph 5 describes earlier charges around March 17, 2026 involving two of them and a different third defendant. It refers to about $2.5bn in alleged server diversion. The charging text qualifies message translations.",
+    "limit": "Charging allegations, not findings. Preserve the anonymous manufacturer and other placeholders. The server figure is neither NVIDIA revenue nor avoidable loss.",
+    "references": [
+      {
+        "source": "CT-DCASE",
+        "locator": "Caption, paragraphs 2–6 including p. 2 note 1, statutory allegations and counts",
+        "anchors": [
+          "1-4",
+          "10-12"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X027",
+    "source": "CT-DDEC",
+    "known": "2026-12-08",
+    "period": "8 Dec 2026 release",
+    "status": "documented",
+    "claim": "The prosecutor describes the manufacturer’s alleged hold more narrowly as around late February 2025. The release explicitly labels descriptions of the charging document allegations.",
+    "limit": "A press summary does not override the pleading. It does not disclose contemporaneous cross-company knowledge or establish whether a named business was eligible for a license.",
+    "references": [
+      {
+        "source": "CT-DDEC",
+        "locator": "Summary of allegations, prior customer review, and final warning",
+        "anchors": [
+          "144-150",
+          "158-162"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-033",
+    "source": "CT-Q327",
+    "known": "2026-12-09",
+    "period": "quarter ended 25 Oct 2026",
+    "status": "documented",
+    "claim": "NVIDIA described material weaknesses and steps toward remediation. It said these weaknesses had not misstated the prior or current financial statements.",
+    "limit": "Remediation still required operation and testing. Distinguish prior control conclusions from reported figures.",
+    "references": [
+      {
+        "source": "CT-Q327",
+        "locator": "Form 10-Q, Part I Item 4, identified weaknesses and remediation",
+        "anchors": [
+          "970-989"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-034",
+    "source": "CT-Q327",
+    "known": "2026-12-09",
+    "period": "Dec 2025 service disclosed in filing",
+    "status": "documented",
+    "claim": "The December 9 filing reports a December 2025 Northern District of California grand jury subpoena concerning Megaspeed and related parties and describes cooperation.",
+    "limit": "Do not backdate public knowledge or merge the request with the New York prosecution. A request is not a finding.",
+    "references": [
+      {
+        "source": "CT-Q327",
+        "locator": "Form 10-Q, Part II Item 1A, litigation and inquiries, December 2025 subpoena paragraph",
+        "anchors": [
+          "1145-1147"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-035",
+    "source": "CT-Q327",
+    "known": "2026-12-09",
+    "period": "Q3 FY2027 risk disclosure",
+    "status": "documented",
+    "claim": "NVIDIA reported continuing assistance to authorities, a lack of post-sale physical control and reliance on customer and partner compliance programs.",
+    "limit": "Identifying dependency gives no downstream coverage rate and no proof that a particular product was diverted.",
+    "references": [
+      {
+        "source": "CT-Q327",
+        "locator": "Form 10-Q, Part II Item 1A, complex export controls paragraph",
+        "anchors": [
+          "1131-1131"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-036",
+    "source": "CT-HELD",
+    "known": "2026-12-10",
+    "period": "10 Dec 2026 classified hearing",
+    "status": "documented",
+    "claim": "The House Intelligence chair confirmed NVIDIA’s CEO testified at the full committee’s classified hearing.",
+    "limit": "No public transcript of this proceeding was verified. The two earlier released interview transcripts are distinct.",
+    "references": [
+      {
+        "source": "CT-HELD",
+        "locator": "Chair statement following testimony, opening and remarks",
+        "anchors": [
+          "23-26"
+        ]
+      }
+    ],
+    "hearing": "2026-12-10"
+  },
+  {
+    "id": "CT-X007",
+    "source": "CT-OTM",
+    "known": "2026-12-17",
+    "period": "25C documentation as observed",
+    "status": "documented",
+    "claim": "Oracle distinguishes a host call carrying limited data from a complete trade transaction whose results persist.",
+    "limit": "No assertion that any company used this configuration in a prior period.",
+    "references": [
+      {
+        "source": "CT-OTM",
+        "locator": "GTM Screening Overview, screening types",
+        "anchors": [
+          "1-7"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X008",
+    "source": "CT-ORPS",
+    "known": "2026-12-17",
+    "period": "25C documentation as observed",
+    "status": "documented",
+    "claim": "Oracle describes government list content, configurable matching, screening steps and review of potential matches.",
+    "limit": "A potential match requires resolution. A negative result depends on scope and freshness.",
+    "references": [
+      {
+        "source": "CT-ORPS",
+        "locator": "About Restricted Party Screening, parameter and review steps",
+        "anchors": [
+          "6-11"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X009",
+    "source": "CT-ERP1",
+    "known": "2026-12-17",
+    "period": "25C documentation as observed",
+    "status": "documented",
+    "claim": "Documentation notes a 60-day ad hoc audit purge and archive, excluded-party handling and a default maximum of 500 returned matches.",
+    "limit": "This is an ad hoc feature and configurable behavior. No universal retention, completeness or regulatory safe harbor follows.",
+    "references": [
+      {
+        "source": "CT-ERP1",
+        "locator": "Ad hoc restricted-party screen, audit and match notes",
+        "anchors": [
+          "8-8",
+          "16-20"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X013",
+    "source": "CT-FAG",
+    "known": "2026-12-17",
+    "period": "17 Dec snapshot",
+    "status": "documented",
+    "claim": "Agent documentation lists several architectures, bare-metal and Kubernetes environments, optional Slurm attribution and local/offline use without enrollment.",
+    "limit": "Agent compatibility is distinct from enrollment, service coverage and hardware-specific attestation. Job labels do not establish an ultimate user.",
+    "references": [
+      {
+        "source": "CT-FAG",
+        "locator": "Agent 1.6, overview, opt-in workload attribution, support table and enrollment",
+        "anchors": [
+          "17-25",
+          "37-40",
+          "45-55",
+          "69-69"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X014",
+    "source": "CT-FOOB",
+    "known": "2026-12-17",
+    "period": "17 Dec snapshot",
+    "status": "documented",
+    "claim": "The out-of-band collector uses server management controllers and Redfish. It collects inventory in batches and describes backend-issued nonces for GPU attestation.",
+    "limit": "Enrolled controllers, configuration, collection success, selected equipment and trust boundaries need separate checks.",
+    "references": [
+      {
+        "source": "CT-FOOB",
+        "locator": "Collector 1.1, overview, inventory and attestation",
+        "anchors": [
+          "15-24",
+          "37-37"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X015",
+    "source": "CT-FSIGN",
+    "known": "2026-12-17",
+    "period": "17 Dec snapshot",
+    "status": "documented",
+    "claim": "The sign-up guide describes corporate email, application review and a separate onboarding invitation.",
+    "limit": "A no-charge service can still have approval, labor, legal and integration costs.",
+    "references": [
+      {
+        "source": "CT-FSIGN",
+        "locator": "Signing up, corporate email and invitation",
+        "anchors": [
+          "7-18"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X016",
+    "source": "CT-FDAT",
+    "known": "2026-12-17",
+    "period": "17 Dec snapshot",
+    "status": "documented",
+    "claim": "Documented data include IP fields, GPU UUID, serial, power in watts and cumulative millijoules since driver reload.",
+    "limit": "Identifiers are sensitive. A device counter requires time and reset handling. Neither public IP nor hardware utilization proves physical site or legal beneficiary.",
+    "references": [
+      {
+        "source": "CT-FDAT",
+        "locator": "Machine metadata, device identifiers and GPU metrics",
+        "anchors": [
+          "24-25",
+          "42-46",
+          "87-88"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X017",
+    "source": "CT-FSHARE",
+    "known": "2026-12-17",
+    "period": "17 Dec snapshot, service version 1.3.0 onward per guide",
+    "status": "documented",
+    "claim": "The guide describes organization-administered sharing, external groups and invitation acceptance, with some settings restricted.",
+    "limit": "A possible consent channel does not supply legal permission, establish actual sharing or assure granularity for lender or regulator access.",
+    "references": [
+      {
+        "source": "CT-FSHARE",
+        "locator": "Cross-organization sharing, invitation and external access",
+        "anchors": [
+          "15-18",
+          "20-25",
+          "27-31"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X018",
+    "source": "CT-FREP",
+    "known": "2026-12-17",
+    "period": "17 Dec snapshot",
+    "status": "documented",
+    "claim": "An NVIDIA signature covers the CSV and generation timestamp. The guide limits successful verification to producer and unchanged bytes. It describes no public transparency log and a latest-key distribution model.",
+    "limit": "Inspect filters, omissions, capture times, signer status and attestation separately. An older key or reissued signature should never be silently substituted.",
+    "references": [
+      {
+        "source": "CT-FREP",
+        "locator": "Reports, signed inventory bundle, verification and key rotation",
+        "anchors": [
+          "22-29",
+          "53-65"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X019",
+    "source": "CT-REL",
+    "known": "2026-12-17",
+    "period": "undated service history, 17 Dec snapshot",
+    "status": "documented",
+    "claim": "Entries mention duplicate GB200 serials, partial visibility on enrollment, a signed PDF description, a GB200 service-verification issue and full versus partial attestation states.",
+    "limit": "Release notes describe changes or fixes. They neither date customer incidence nor establish a current defect or equivalence between PDF and CSV signing formats.",
+    "references": [
+      {
+        "source": "CT-REL",
+        "locator": "Service 1.3, 1.4, 1.5, 1.10 and 1.11 release notes",
+        "anchors": [
+          "25-35",
+          "54-54",
+          "79-79",
+          "144-150",
+          "164-175",
+          "180-193"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CT-X039",
+    "source": "CT-AIEdge",
+    "known": "2026-12-17",
+    "period": "16 Apr 2026 scheduled program, as seen Dec 17",
+    "status": "documented",
+    "claim": "The listing names Alperovitch, Mahmood and Chan.",
+    "limit": "No basis here to identify this as testimony by NVIDIA. Listing alone does not verify proceeding or attendance.",
+    "references": [
+      {
+        "source": "CT-AIEdge",
+        "locator": "Meeting status, scheduled time and witness list",
+        "anchors": [
+          "46-58"
+        ]
+      }
+    ]
+  }
+]

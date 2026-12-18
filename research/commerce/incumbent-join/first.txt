@@ -1,0 +1,50 @@
+X first disagreements []
+Paper {'H': 47, 'Q': 38, 'R': 43}
+Methods: missed_freeze / needless_freeze / total_disagreements, then first-freeze and first-H timing vs paper
+S 55 0 58 on-time/late-or-never/earlier/absent-both (13, 17, 0, 2) on-time/late-or-never/earlier/absent-both (10, 10, 0, 12) 
+  snapshot 2, paper->method {'HH': 6, 'HQ': 1, 'HR': 6, 'QQ': 2, 'QR': 9, 'RR': 8}
+A 23 0 38 on-time/late-or-never/earlier/absent-both (19, 11, 0, 2) on-time/late-or-never/earlier/absent-both (10, 10, 0, 12) 
+  snapshot 2, paper->method {'HH': 6, 'HQ': 4, 'HR': 3, 'QQ': 9, 'QR': 2, 'RR': 8}
+B 15 0 15 on-time/late-or-never/earlier/absent-both (23, 7, 0, 2) on-time/late-or-never/earlier/absent-both (13, 7, 0, 12) 
+  snapshot 2, paper->method {'HH': 10, 'HR': 3, 'QQ': 11, 'RR': 8}
+X 0 0 0 on-time/late-or-never/earlier/absent-both (30, 0, 0, 2) on-time/late-or-never/earlier/absent-both (20, 0, 0, 12) 
+  snapshot 2, paper->method {'HH': 13, 'QQ': 11, 'RR': 8}
+Paper first H dates {0: 7, 1: 8, 2: 4, 3: 1, 4: 12}
+Delay sensitivity (work is completed after N periods, with no decision credited until then)
+  lag 0 first H completed by 2 19 unblocked after earlier stop by 2 6
+  lag 1 first H completed by 2 15 unblocked after earlier stop by 2 0
+  lag 2 first H completed by 2 7 unblocked after earlier stop by 2 0
+chain	paper	S	A	B	X
+01	RRRR	RRRR	RRRR	RRRR	RRRR
+02	RRRR	RRRR	RRRR	RRRR	RRRR
+03	RHHH	RHHH	RHHH	RHHH	RHHH
+04	RHHR	RHHR	RHHR	RHHR	RHHR
+05	RHRR	RHRR	RHRR	RHRR	RHRR
+06	RHHH	RHHH	RHHH	RHHH	RHHH
+07	RHRR	RHRR	RHRR	RHRR	RHRR
+08	RRHH	RRHH	RRHH	RRHH	RRHH
+09	RHRR	RHRR	RHRR	RHRR	RHRR
+10	HHHH	RRRR	RQQQ	RHHH	HHHH
+11	HHHH	RRRR	RRRR	RHHH	HHHH
+12	HHHH	RRRR	RRRR	RRRR	HHHH
+13	HHHH	RRRR	RQQQ	RRRR	HHHH
+14	QQHH	RRRR	RQQQ	QQHH	QQHH
+15	QQQH	RRRR	RQQQ	QQQH	QQQH
+16	QQQQ	RRRR	RRRR	QQQQ	QQQQ
+17	RQQQ	RRRR	RQQQ	RQQQ	RQQQ
+18	RQRR	RRRR	RQRR	RQRR	RQRR
+19	RQQR	RRRR	RQQR	RQQR	RQQR
+20	RQQQ	RRRR	RQQQ	RQQQ	RQQQ
+21	RRQR	RRRR	RRQR	RRQR	RRQR
+22	RRHR	RRHR	RRHR	RRHR	RRHR
+23	HHRR	RRRR	RQRR	RHRR	HHRR
+24	HHQR	RRRR	RQRR	RHQR	HHQR
+25	RQHH	RQHH	RQHH	RQHH	RQHH
+26	RHRR	RHRR	RHRR	RHRR	RHRR
+27	HHHH	RRRR	RQRR	RHRR	HHHH
+28	QQQQ	QQQQ	QQQQ	QQQQ	QQQQ
+29	QQQQ	QQQQ	QQQQ	QQQQ	QQQQ
+30	QHHH	QQQQ	QQQQ	QHHH	QHHH
+31	QQQQ	RRRR	QQQQ	QQQQ	QQQQ
+32	QQQQ	RRRR	RQQQ	QQQQ	QQQQ
+Verified design, paper key, reversed input, three future truncations and observational twins.

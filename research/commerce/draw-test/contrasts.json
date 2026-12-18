@@ -1,0 +1,78 @@
+{
+  "revision": "3c45444b69f295866c8d339428cc1cb7527ce4e5",
+  "pairs": {
+    "T01-T02": {
+      "type": "cutoff",
+      "sameStreamsAndStatus": false,
+      "equalOriginal": true
+    },
+    "T11-T12": {
+      "type": "private",
+      "sameStreamsAndStatus": true,
+      "equalOriginal": true
+    },
+    "T13-T14": {
+      "type": "future",
+      "sameStreamsAndStatus": true,
+      "equalOriginal": true
+    },
+    "T18-T19": {
+      "type": "ordering",
+      "sameStreamsAndStatus": true,
+      "equalOriginal": true
+    },
+    "F18-F19": {
+      "type": "ordering",
+      "sameStreamsAndStatus": true,
+      "equalOriginal": true
+    },
+    "F20-F21": {
+      "type": "private",
+      "sameStreamsAndStatus": true,
+      "equalOriginal": true
+    },
+    "F22-F23": {
+      "type": "future",
+      "sameStreamsAndStatus": true,
+      "equalOriginal": true
+    },
+    "X01-X02": {
+      "type": "error",
+      "sameStreamsAndStatus": true,
+      "equalOriginal": true
+    }
+  },
+  "refusalContrasts": {
+    "A01": {
+      "request": 90,
+      "handoff": "human-review",
+      "possibleMinor": 180,
+      "supportedMinor": 90
+    },
+    "A02": {
+      "request": 91,
+      "handoff": "seek-evidence",
+      "possibleMinor": 180,
+      "supportedMinor": 90
+    },
+    "A05": {
+      "request": 90,
+      "handoff": "human-review",
+      "possibleMinor": 90,
+      "supportedMinor": 90
+    },
+    "A06": {
+      "request": 91,
+      "handoff": "hold-proposal",
+      "possibleMinor": 90,
+      "supportedMinor": 90
+    },
+    "A09": {
+      "request": 90,
+      "handoff": "hold-proposal",
+      "possibleMinor": 180,
+      "supportedMinor": 90
+    }
+  },
+  "allMalformedExit2EmptyStdout": true
+}

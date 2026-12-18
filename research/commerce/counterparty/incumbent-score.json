@@ -1,0 +1,343 @@
+{
+  "failures": [],
+  "legacyOnly": [
+    {
+      "allStates": [
+        "supported",
+        "supported",
+        "block",
+        "supported",
+        "supported"
+      ],
+      "case": "holder-mismatch",
+      "clause": 3,
+      "expected": "block",
+      "legacyRequest": "797a303212b95a2c1c5f5457d1fa1a44be43cb6929d89b418ca077c630c28cdd",
+      "observed": "block"
+    },
+    {
+      "allStates": [
+        "supported",
+        "supported",
+        "block",
+        "supported",
+        "supported"
+      ],
+      "case": "same-person",
+      "clause": 3,
+      "expected": "block",
+      "legacyRequest": "fe0840dc697037e11d2e4cab1604219c5d23595b9d16a396d8387ca768b308e5",
+      "observed": "block"
+    },
+    {
+      "allStates": [
+        "supported",
+        "supported",
+        "block",
+        "supported",
+        "supported"
+      ],
+      "case": "request-channel",
+      "clause": 3,
+      "expected": "block",
+      "legacyRequest": "8d714433ae182084bbe5eaad73ee9d5cfa421a02ad815c6441532847c778f193",
+      "observed": "block"
+    },
+    {
+      "allStates": [
+        "supported",
+        "supported",
+        "block",
+        "supported",
+        "supported"
+      ],
+      "case": "contact-revoked",
+      "clause": 3,
+      "expected": "block",
+      "legacyRequest": "9625d01a3037c504058dc39ec4fca0469aab1130b90ae5dd6b8d88df4dc832b3",
+      "observed": "block"
+    },
+    {
+      "allStates": [
+        "supported",
+        "supported",
+        "open",
+        "supported",
+        "supported"
+      ],
+      "case": "contact-too-late",
+      "clause": 3,
+      "expected": "open",
+      "legacyRequest": "6ffc854d738553a9d4016b14d6a78c403f052ca6a7c6f688e0b82c703ecee917",
+      "observed": "open"
+    },
+    {
+      "allStates": [
+        "supported",
+        "supported",
+        "supported",
+        "block",
+        "supported"
+      ],
+      "case": "another-signer",
+      "clause": 4,
+      "expected": "block",
+      "legacyRequest": "057b915570c423ad8f3c175f0aa47dc5b30f4f6ddd3a6521d8e996c754654714",
+      "observed": "block"
+    },
+    {
+      "allStates": [
+        "supported",
+        "supported",
+        "supported",
+        "block",
+        "supported"
+      ],
+      "case": "too-small",
+      "clause": 4,
+      "expected": "block",
+      "legacyRequest": "790215c16bf3af55a3783b5641563c18a9cc1df295260f115a953d3b4be457a1",
+      "observed": "block"
+    },
+    {
+      "allStates": [
+        "supported",
+        "supported",
+        "supported",
+        "block",
+        "supported"
+      ],
+      "case": "reserved-demand",
+      "clause": 4,
+      "expected": "block",
+      "legacyRequest": "d3591aca3f56ce6506d5341fcfb166716cdd07a56aa64eb60ddd9c9123903a4f",
+      "observed": "block"
+    },
+    {
+      "allStates": [
+        "supported",
+        "supported",
+        "supported",
+        "block",
+        "supported"
+      ],
+      "case": "buyer-exclusion",
+      "clause": 4,
+      "expected": "block",
+      "legacyRequest": "c80bfd4a1c064eb7351d6ed30f72cbf1b006b3adee3dc708f8cb688f1ca0dfb9",
+      "observed": "block"
+    },
+    {
+      "allStates": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "block"
+      ],
+      "case": "provider-declined",
+      "clause": 5,
+      "expected": "block",
+      "legacyRequest": "4341d9a13b6731d68617795dfeccb7afc827b712bedfa5834d6ee74142f6d1df",
+      "observed": "block"
+    },
+    {
+      "allStates": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "open"
+      ],
+      "case": "missing-exception",
+      "clause": 5,
+      "expected": "open",
+      "legacyRequest": "a75bee26223a11f2c2e0eee1396a15a29daa6221390b2e312597d5020b1e1aa6",
+      "observed": "open"
+    },
+    {
+      "allStates": [
+        "open",
+        "open",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "case": "different-controllers",
+      "clause": 1,
+      "expected": "open",
+      "legacyRequest": "f00531f5940fb243dafdf46927717f0fcf5d6fd4aebe322acf8ef2bf8cb29f41",
+      "observed": "open"
+    },
+    {
+      "allStates": [
+        "supported",
+        "block",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "case": "market-restricted",
+      "clause": 2,
+      "expected": "block",
+      "legacyRequest": "699424952d0686478ba23259f32cff53c5247e7e086b71538ca990da96749fdf",
+      "observed": "block"
+    }
+  ],
+  "paired": [
+    {
+      "buyerPartyAll": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "case": "direct",
+      "handoff": "human-review",
+      "legacyRequest": "52e4705f6e6554055990a4fd55b5e6eaf5b6e54a92706d1f4eb2fce816782122",
+      "merchantRequest": "c4848ce9f330cc62cf205f7e86fd7e6023e7e511ef9cfa1315030fe793304b29",
+      "merchantTwo": [
+        "supported",
+        "supported"
+      ]
+    },
+    {
+      "buyerPartyAll": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "case": "affiliate",
+      "handoff": "human-review",
+      "legacyRequest": "d6190668fbe3a4ada8d250d5b5fa716096d125b6931fa718809419ac264e204c",
+      "merchantRequest": "0918abafc109b8e1c072d7506cad631e4ad918d693c19accfe1621048ebb5adf",
+      "merchantTwo": [
+        "supported",
+        "supported"
+      ]
+    },
+    {
+      "buyerPartyAll": [
+        "open",
+        "open",
+        "open",
+        "open",
+        "open"
+      ],
+      "case": "old-files",
+      "handoff": "seek-evidence",
+      "legacyRequest": "d83d060eaad172c158e851aa7e1ec25a646e6211e223d9161ddf97d7c40f81b1",
+      "merchantRequest": "316a3e7cc934ba7e99e4a6c7f2de3b15880056951ec8a0e39b9e6e016c05ecc2",
+      "merchantTwo": [
+        "open",
+        "open"
+      ]
+    },
+    {
+      "buyerPartyAll": [
+        "supported",
+        "supported",
+        "open",
+        "open",
+        "supported"
+      ],
+      "case": "account-edited",
+      "handoff": "seek-evidence",
+      "legacyRequest": "6ebeb1e98d3e7113f752136d0de04701b9e6964ce2f089ec7a098e4e02369f2e",
+      "merchantRequest": "ba4c9448dfffd728fe9faa1d89d5edbc88859138b93d34933a3adbdf854e2754",
+      "merchantTwo": [
+        "open",
+        "open"
+      ]
+    },
+    {
+      "buyerPartyAll": [
+        "supported",
+        "supported",
+        "open",
+        "open",
+        "supported"
+      ],
+      "case": "one-cent-lower",
+      "handoff": "seek-evidence",
+      "legacyRequest": "e816881ee38dcb6de92e6a79525366a1812adad5263c89c532a18f40fb529bd8",
+      "merchantRequest": "f0b247bc7d1b39be636ebf438d36ee0571d412e0c6993e8d15317e271f43e08d",
+      "merchantTwo": [
+        "open",
+        "open"
+      ]
+    },
+    {
+      "buyerPartyAll": [
+        "supported",
+        "supported",
+        "block",
+        "supported",
+        "supported"
+      ],
+      "case": "account-denied",
+      "handoff": "hold-proposal",
+      "legacyRequest": "b05be3075f0747d4e833a53aedd25391270f7992102fb44ccfdd81bf40479f36",
+      "merchantRequest": "78fb071abef1cdf47e36212ecdf1bb6d6330f82e701237549bf6bbe4d7e81f61",
+      "merchantTwo": [
+        "conflict",
+        "supported"
+      ]
+    },
+    {
+      "buyerPartyAll": [
+        "supported",
+        "supported",
+        "open",
+        "supported",
+        "supported"
+      ],
+      "case": "account-unknown",
+      "handoff": "seek-evidence",
+      "legacyRequest": "5bf8abd8d894702e7742558048042a72228abfae2ed12ab329fba6d850c7fbfc",
+      "merchantRequest": "de3f63b8335ecef6bfa4ac71ae2543b84c538629319238e7ea1ee868a831102b",
+      "merchantTwo": [
+        "open",
+        "supported"
+      ]
+    },
+    {
+      "buyerPartyAll": [
+        "supported",
+        "supported",
+        "supported",
+        "block",
+        "supported"
+      ],
+      "case": "no-discharge",
+      "handoff": "hold-proposal",
+      "legacyRequest": "b7ea7ffdca7134d9f2df8e79b397c0b8189c2a9f7ba9880af83e16b43317f6ac",
+      "merchantRequest": "3fd845ce79cb34f0da84eb3fc311cdcaa341061a2dac769109f6c3b7053bccc6",
+      "merchantTwo": [
+        "supported",
+        "conflict"
+      ]
+    },
+    {
+      "buyerPartyAll": [
+        "supported",
+        "supported",
+        "supported",
+        "open",
+        "supported"
+      ],
+      "case": "missing-collection",
+      "handoff": "seek-evidence",
+      "legacyRequest": "140ba79c60e833c8de293ee571bb42f73e2caebf2547974cab7f73ff6a4e2074",
+      "merchantRequest": "e00e3b34eb724d47ed3f5ee37e6347bcf5bf58f9382961b4fd0c3f7b465d6900",
+      "merchantTwo": [
+        "supported",
+        "open"
+      ]
+    }
+  ],
+  "version": "incumbent-party/1"
+}

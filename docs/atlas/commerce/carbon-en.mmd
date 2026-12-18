@@ -1,0 +1,22 @@
+flowchart TB
+    accTitle: Which route fits 220 kg CO₂e?
+    %% title: Which route fits<br/>220 kg CO₂e?
+    accDescr: For one tonne, two different routes each yield 220 kg CO₂e. Freight emissions alone cannot identify the journey. Ask for carrier records and handoffs.
+    %% topic: Freight emissions
+    basis["One tonne of freight"]
+    factors["Grams CO₂e per tonne-km"]
+    rates["Road 100   /   Sea 20"]
+    roadin["Road<br/>150 km<br/>15 kg"]
+    sea["Sea<br/>10,000 km<br/>200 kg"]
+    roadout["Road<br/>50 km<br/>5 kg"]
+    road["Road only<br/>2,200 km<br/>220 kg"]
+    total["220<br/>kg CO₂e"]
+    %% equal: Both routes
+    action["Either route fits the total.<br/>Check carrier and handoff records."]
+    basis --- factors --- rates
+    rates --> roadin & road
+    roadin --> sea --> roadout --> total
+    road --> total
+    total --> action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class total ink

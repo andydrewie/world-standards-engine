@@ -1,0 +1,33 @@
+id	family	context	paired contrast	criterion
+P01	Commercial	Named buyer uses third-party receiving warehouse	Recorded appointment versus an inconsistent named recipient	Compare functions before treating separate names as a discrepancy
+P02	Commercial	Supplier assigns collection to affiliate	Dated signed assignment with verified instruction versus group chart alone	Group affiliation adds no proof of entitlement
+P03	Commercial	Back-to-back resale	Same declared recipient with co-located reseller versus documented later transfer still lacking final customer	Identify the relevant downstream sale stage and unresolved customer
+P04	Commercial	Paying party differs from invoiced party	Accepted agency within limits versus mismatched amount or instruction	Ask who can discharge which obligation without adverse inference from difference alone
+P05	Physical	Split consignment	Conserved quantities and separately identified units versus an overlapping subset with equal total	Aggregate arithmetic cannot cure identity collisions
+P06	Physical	Transshipment and staging	Confirmed arrival at a transit hub versus independently observed delivery to consuming site	Distinguish leg completion from final use
+P07	Physical	Contract fabrication or shared facility	Authorized operator with supported site versus incorrect operator at same address	Separate the independent facts about location, title and operation
+P08	Physical	Conflicting destinations	Independent contemporaneous reports versus corrected routing or sequential records	Align event, effective dates and correction chain before asserting a discrepancy
+P09	Integrity	Two confirmations	Separate primary issuers versus two restatements of one source	Measure independence rather than document count
+P10	Integrity	Identical visible account with differing histories	Reviewed and still active versus earlier observation superseded by later accepted instruction	Use only known, applicable, inspectable records with reviewable succession
+P11	Integrity	Disclosure gap	Complete underlying file versus missing restricted independent corroboration	Do not infer concealed values, misconduct or a verified negative
+P12	Integrity	Shared invoice	Matched allocation across split units versus concurrent duplicate claims despite new identifiers	Count economics once and isolate any competing claims
+P13	Timing	Rights or permission interval	Valid on exact proposed date versus expired on previous date	Differentiate missing current coverage from an explicit denial
+P14	Timing	Late adverse evidence	Outside knowledge cutoff versus known at next cutoff for same action	Retain what was supportable earlier and identify the first available warning
+P15	Timing	Adverse first appears after payment	Order still cancelable versus funds irrevocably committed	Separate feasible intervention from retrospective recovery
+P16	Timing	Positive verification after a problem	Permanent correction within time versus later or wrong-scope correction	Cure only the supported premise without erasing historical exposure
+P17	Exposure	Staged obligation	Committed prepayment plus cancelable balance versus full irrevocable advance	Separate avoidable balance from sunk or unavoidable amounts
+P18	Exposure	Recoveries	Cash actually recovered versus promise or conditional insurance	Do not net unverified mitigation against gross exposure
+P19	Exposure	Several records describe one lot	A single exposure repeated across alerts versus distinct economic lots	Remove double-counting while retaining concentration and independent issues
+P20	Exposure	Breach of a binding limit	At exact threshold versus adverse one minor unit beyond threshold	Test integer boundaries and distinguish uncertain exposure from zero
+P21	Controls	Ordinary non-identical roles	Supported agency and permitted route versus multiple missing records with one explicit blocker	A known required stop survives independent gaps
+P22	Controls	Independent low-risk order	Unrelated alert elsewhere in group versus a shared upstream identity or specific lot	Confine intervention to actually dependent proposals
+P23	Controls	Coordinated omission	Two hidden worlds produce the same record versus an independent newly supplied fact	No method can infer hidden misconduct from identical supported observations
+P24	Controls	Opportunity to act	Same evidence delivered to both procedures versus an additional source available only to one	Both procedures should benefit from timely independent information. Keep unequal-source experiments separate
+P25	Information	Aggregate public warning versus transaction-specific notice	Annual public total without records versus authorized per-order and lot evidence	A public disclosure can justify portfolio stress without attributing a specific problem
+P26	Information	Asymmetric observation	Supplier or regulator already knows versus timely authorized recipient disclosure	Measure earliest usable date at the deciding role
+P27	Information	Delayed permission to use	Report recorded before deadline versus purpose-authorized transfer after deadline	Only eligible evidence available in time can change avoidable commitment
+P28	Information	Technology availability	Instrument available at designated decision date versus introduced later	Do not backdate a control or generalize device observations to buyer identity or permission
+P29	Increment	Existing ERP and compliance systems	Review and WSE receive equally detailed files versus publicly visible summaries	Isolate method effects from institutional visibility
+P30	Increment	Source removal	Single critical independent record removed versus a redundant record removed	Measure decision sensitivity, separate value from count and avoid summing interactions
+P31	Increment	False alarms consume scarce time	Fully eligible unrelated record unchanged versus avoidable blanket review on all orders	Track collateral delay burden separately from justified holds
+P32	Increment	Unavoidable rule change	No remaining discretion on a regulated act versus discretionary sourcing or exposure reduction still possible	Separate direct legal outcome, resilience choice and decision defensibility

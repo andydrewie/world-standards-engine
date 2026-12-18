@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="772" viewBox="0 0 1060 772" lang="zh-Hant" role="img" aria-labelledby="title" aria-describedby="description" font-family="Liberation Sans,Arial,Noto Sans CJK TC,PingFang TC,Microsoft JhengHei,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title id="title">誰從這顆 GPU 的運算中受益？</title>
+<desc id="description">分開查設備及場址、合約權利、使用者與專案受益人。NVIDIA 在 2026 年 8 月修訂的文章列出三個支援 Fleet Intelligence 的 GPU 系列，其中兩個列有機群驗證。僅憑設備紀錄無法確認受益人。</desc>
+<!-- Mermaid SHA-256 24528729f1886b6d5826d78cdb64a8ca38f424da2e14f603622904a6dd108dd5 -->
+<rect x="1" y="1" width="1058" height="770" rx="14" fill="#fbf8ef" stroke="#d5dbcf" stroke-width="1.5"/>
+<g id="masthead">
+<text x="40" y="45" fill="#913d19" font-size="21" font-weight="700" text-anchor="start">11</text>
+<path d="M74.65 28.2L74.65 45" fill="none" stroke="#913d19" stroke-width="2"/>
+<text x="88.3" y="45" fill="#913d19" font-size="21" font-weight="700" text-anchor="start">設備與使用權</text>
+<text x="40" y="101" fill="#0c3436" font-size="47" font-weight="700" text-anchor="start" font-family="Liberation Serif,Times New Roman,Noto Serif CJK TC,Songti TC,serif">誰從這顆 GPU 的運算中受益？</text>
+<path d="M40 126L1020 126" fill="none" stroke="#a4bcb3" stroke-width="1.5"/>
+</g>
+<g id="three-independent-questions">
+<g id="rack" transform="translate(141 151) scale(1.04)">
+<path d="M8 14L42 0H94L60 14Z" fill="#dcebed" stroke="#0c3436" stroke-width="2.6"/>
+<path d="M60 14L94 0V84L60 98Z" fill="#09685d" stroke="#0c3436" stroke-width="2.6"/>
+<path d="M8 14H60V98H8Z" fill="#0c3436" stroke="#0c3436" stroke-width="2.6"/>
+<rect x="12" y="19" width="44" height="15" rx="2" fill="#fffefa" stroke="none" stroke-width="2"/>
+<path d="M17 24h23m-23 5h23" fill="none" stroke="#527670" stroke-width="1.7"/>
+<circle cx="49" cy="26" r="3" fill="#09685d" stroke="none" stroke-width="2"/>
+<path d="M67 25l20 -8m-20 14l20 -8" fill="none" stroke="#dcefe3" stroke-width="1.6"/>
+<rect x="12" y="38" width="44" height="15" rx="2" fill="#fffefa" stroke="none" stroke-width="2"/>
+<path d="M17 43h23m-23 5h23" fill="none" stroke="#527670" stroke-width="1.7"/>
+<circle cx="49" cy="45" r="3" fill="#09685d" stroke="none" stroke-width="2"/>
+<path d="M67 44l20 -8m-20 14l20 -8" fill="none" stroke="#dcefe3" stroke-width="1.6"/>
+<rect x="12" y="57" width="44" height="15" rx="2" fill="#ffce8a" stroke="none" stroke-width="2"/>
+<path d="M17 62h23m-23 5h23" fill="none" stroke="#527670" stroke-width="1.7"/>
+<circle cx="49" cy="64" r="3" fill="#913d19" stroke="none" stroke-width="2"/>
+<path d="M67 63l20 -8m-20 14l20 -8" fill="none" stroke="#dcefe3" stroke-width="1.6"/>
+<rect x="12" y="76" width="44" height="15" rx="2" fill="#fffefa" stroke="none" stroke-width="2"/>
+<path d="M17 81h23m-23 5h23" fill="none" stroke="#527670" stroke-width="1.7"/>
+<circle cx="49" cy="83" r="3" fill="#09685d" stroke="none" stroke-width="2"/>
+<path d="M67 82l20 -8m-20 14l20 -8" fill="none" stroke="#dcefe3" stroke-width="1.6"/>
+</g>
+<text x="192" y="298" fill="#09685d" font-size="26" font-weight="700" text-anchor="middle">實體保管</text>
+<text x="192" y="337" fill="#0c3436" font-size="22" font-weight="700" text-anchor="middle">現場是哪一部設備？</text>
+<text x="192" y="371" fill="#345757" font-size="21" font-weight="400" text-anchor="middle">核對序號與場址</text>
+<g id="contract" transform="translate(479 151) scale(1.04)">
+<path d="M20 15H82V95H20Z" fill="#dcefe3" stroke="#0c3436" stroke-width="2.6"/>
+<path d="M9 3H57L73 19V84H9Z" fill="#fffefa" stroke="#0c3436" stroke-width="2.6"/>
+<path d="M57 3V19H73" fill="#ffce8a" stroke="#0c3436" stroke-width="2.6"/>
+<path d="M20 20H40 M20 32H59 M20 41H59 M20 50H45" fill="none" stroke="#527670" stroke-width="2.6"/>
+<path d="M19 71Q38 40 28 72Q36 62 37 70L46 69" fill="none" stroke="#205477" stroke-width="2.8"/>
+<path d="M61 74L55 96L66 91L73 98L79 76" fill="#ffce8a" stroke="#0c3436" stroke-width="2"/>
+<circle cx="71" cy="66" r="19" fill="#ffce8a" stroke="#0c3436" stroke-width="2.5"/>
+<path d="M62 66l6 6 12 -13" fill="none" stroke="#0c3436" stroke-width="3.5"/>
+</g>
+<text x="530" y="298" fill="#205477" font-size="26" font-weight="700" text-anchor="middle">合約權利</text>
+<text x="530" y="337" fill="#0c3436" font-size="22" font-weight="700" text-anchor="middle">誰有權營運？</text>
+<text x="530" y="371" fill="#345757" font-size="21" font-weight="400" text-anchor="middle">核對租約與服務條款</text>
+<path d="M361 165L361 374" fill="none" stroke="#a4bcb3" stroke-width="1.5"/>
+<g id="user-and-beneficiary" transform="translate(817 151) scale(1.04)">
+<path d="M25 44V24H74V44M51 24V17" fill="none" stroke="#09685d" stroke-width="3"/>
+<rect x="34" y="0" width="34" height="24" rx="4" fill="#dcebed" stroke="#0c3436" stroke-width="2.5"/>
+<path d="M42 8H60M42 16H53" fill="none" stroke="#0c3436" stroke-width="2.2"/>
+<circle cx="25" cy="56" r="14" fill="#ffce8a" stroke="#0c3436" stroke-width="2.5"/>
+<path d="M4 96v-6a21 16 0 0 1 42 0v6Z" fill="#ffce8a" stroke="#0c3436" stroke-width="2.5"/>
+<circle cx="74" cy="56" r="14" fill="#dcefe3" stroke="#0c3436" stroke-width="2.5"/>
+<path d="M53 96v-6a21 16 0 0 1 42 0v6Z" fill="#dcefe3" stroke="#0c3436" stroke-width="2.5"/>
+</g>
+<text x="868" y="298" fill="#913d19" font-size="26" font-weight="700" text-anchor="middle">使用與受益</text>
+<text x="868" y="337" fill="#0c3436" font-size="22" font-weight="700" text-anchor="middle">實際替誰運算？</text>
+<text x="868" y="371" fill="#345757" font-size="21" font-weight="400" text-anchor="middle">查使用紀錄與委託書</text>
+<path d="M699 165L699 374" fill="none" stroke="#a4bcb3" stroke-width="1.5"/>
+</g>
+<g id="fleet-support-matrix">
+<path d="M40 403L1020 403" fill="none" stroke="#a4bcb3" stroke-width="1.5"/>
+<text x="40" y="448" fill="#0c3436" font-size="26" font-weight="700" text-anchor="start">NVIDIA Fleet Intelligence</text>
+<text x="1020" y="448" fill="#345757" font-size="22" font-weight="400" text-anchor="end">文章修訂於 2026 年 8 月 14 日</text>
+<text x="40" y="505" fill="#345757" font-size="21" font-weight="700" text-anchor="start">GPU 系列</text>
+<path d="M40 522L1020 522" fill="none" stroke="#527670" stroke-width="1.5"/>
+<text x="394" y="505" fill="#0c3436" font-size="23" font-weight="700" text-anchor="middle">Hopper</text>
+<text x="394" y="565" fill="#09685d" font-size="22" font-weight="700" text-anchor="middle">列入</text>
+<rect x="295" y="591" width="198" height="46" rx="4" fill="#ffead4" stroke="none" stroke-width="2"/>
+<text x="394" y="622" fill="#913d19" font-size="22" font-weight="700" text-anchor="middle">未列</text>
+<text x="642" y="505" fill="#0c3436" font-size="23" font-weight="700" text-anchor="middle">Blackwell</text>
+<text x="642" y="565" fill="#09685d" font-size="22" font-weight="700" text-anchor="middle">列入</text>
+<rect x="543" y="591" width="198" height="46" rx="4" fill="#dcefe3" stroke="none" stroke-width="2"/>
+<text x="642" y="622" fill="#09685d" font-size="22" font-weight="700" text-anchor="middle">列入</text>
+<text x="890" y="505" fill="#0c3436" font-size="23" font-weight="700" text-anchor="middle">Vera Rubin</text>
+<text x="890" y="565" fill="#09685d" font-size="22" font-weight="700" text-anchor="middle">列入</text>
+<rect x="791" y="591" width="198" height="46" rx="4" fill="#dcefe3" stroke="none" stroke-width="2"/>
+<text x="890" y="622" fill="#09685d" font-size="22" font-weight="700" text-anchor="middle">列入</text>
+<text x="40" y="565" fill="#0c3436" font-size="22" font-weight="400" text-anchor="start">支援服務</text>
+<text x="40" y="622" fill="#0c3436" font-size="22" font-weight="400" text-anchor="start">機群驗證</text>
+</g>
+<g id="takeaway">
+<path d="M1 664H1059V757Q1059 771 1045 771H15Q1 771 1 757Z" fill="#0c3436" stroke="none" stroke-width="0"/>
+<path d="M39 717L76 717" fill="none" stroke="#ffce8a" stroke-width="3.5"/>
+<path d="M0 0L-10 -5.5V5.5Z" fill="#ffce8a" transform="translate(76 717) rotate(0.0) scale(1.3)"/>
+<text x="100" y="707" fill="#ffce8a" font-size="25" font-weight="700" text-anchor="start">分開確認使用者與受益人。</text>
+<text x="100" y="741" fill="#fffefa" font-size="23" font-weight="400" text-anchor="start">即使設備已驗證，使用者也可能已經改變。</text>
+<text x="1020" y="707" fill="#dcefe3" font-size="21" font-weight="700" text-anchor="end">技術資料</text>
+<text x="1020" y="739" fill="#fffefa" font-size="21" font-weight="400" text-anchor="end">公司資料</text>
+</g>
+</svg>

@@ -1,0 +1,28 @@
+flowchart TB
+    accTitle: 誰會使用這批硬體？
+    %% title: 誰會使用<br/>這批硬體？
+    accDescr: 提案由 East Pier 下單、付款及收貨。Relay 將操作設備，供 Horizon Compute 使用。最終使用者和存取條件都要另行核實。
+    %% topic: AC-8 出口
+    lot["LOT-08<br/>800 組設備"]
+    seller["賣方兼貨主<br/>Orchard Devices"]
+    depot["目前保管人<br/>Harbor Storage"]
+    buyer["買方"]
+    payer["付款方"]
+    consignee["收貨人"]
+    east["East Pier Distribution<br/>新加坡"]
+    operator["營運商<br/>Relay Operations"]
+    user["最終使用者<br/>Horizon Compute"]
+    parent["控制公司<br/>Horizon Holdings"]
+    %% access: 提供存取權
+    %% controls: 控制
+    action["確認誰可存取設備。<br/>集團名稱無法證明存取權。"]
+    seller --- lot
+    depot --- lot
+    lot --- buyer & payer & consignee
+    buyer & payer & consignee --- east
+    lot --- operator
+    operator -->|提供存取權| user
+    parent -->|控制| user
+    user --> action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class user,lot ink

@@ -1,0 +1,277 @@
+{
+  "checkerSha256": {
+    "engine/check_commerce.py": "42c968ee45b0d1ceeae05795d7e15b7ee3962e69a0eeca7bf93b302bcf6d2607",
+    "research/commerce/formal/adapter.py": "d72025f0b464355ab0431a93109aa07147f37b3cedafab0da144ecd16758bfbc",
+    "research/commerce/formal/vectors.py": "a3f9c88060704e4f02a1c5be3f673417ac67983dc3836ad26dab5b63404f71e9"
+  },
+  "executableSha256": "e422abf63658d1db3dc19980d8ea2ba53e782b6e40375b15e0cf26018b01e321",
+  "frozenManifestSha256": "6296082a8e6a5eda04d53057de6316da4d49bccd36b29bc1eddb9dda0849567d",
+  "kernelReplay": {
+    "modelDeclarations": 149,
+    "proofModuleDeclarations": 24,
+    "targetDeclarations": 14,
+    "theorems": [
+      {
+        "axioms": [],
+        "target": "Wse.FrozenCommerce.mandatoryDominates",
+        "theorem": "Wse.CommerceProofs.mandatoryDominates",
+        "usesFunctions": [
+          "Wse.Commerce.decide",
+          "Wse.Commerce.route",
+          "Wse.Commerce.stop"
+        ],
+        "usesTheorems": []
+      },
+      {
+        "axioms": [],
+        "target": "Wse.FrozenCommerce.humanOnlyWhenComplete",
+        "theorem": "Wse.CommerceProofs.humanOnlyWhenComplete",
+        "usesFunctions": [
+          "Wse.Commerce.decide",
+          "Wse.Commerce.route",
+          "Wse.Commerce.stop"
+        ],
+        "usesTheorems": []
+      },
+      {
+        "axioms": [],
+        "target": "Wse.FrozenCommerce.adviceNeverExecutes",
+        "theorem": "Wse.CommerceProofs.adviceNeverExecutes",
+        "usesFunctions": [
+          "Wse.Commerce.decide",
+          "Wse.Commerce.route",
+          "Wse.Commerce.stop"
+        ],
+        "usesTheorems": []
+      },
+      {
+        "axioms": [],
+        "target": "Wse.FrozenCommerce.noInheritedAuthority",
+        "theorem": "Wse.CommerceProofs.noInheritedAuthority",
+        "usesFunctions": [
+          "Wse.Commerce.decide",
+          "Wse.Commerce.route",
+          "Wse.Commerce.stop"
+        ],
+        "usesTheorems": []
+      },
+      {
+        "axioms": [],
+        "target": "Wse.FrozenCommerce.supportedExactly",
+        "theorem": "Wse.CommerceProofs.supportedExactly",
+        "usesFunctions": [
+          "Wse.Commerce.reconcile"
+        ],
+        "usesTheorems": []
+      },
+      {
+        "axioms": [],
+        "target": "Wse.FrozenCommerce.adverseDisagreement",
+        "theorem": "Wse.CommerceProofs.adverseDisagreement",
+        "usesFunctions": [
+          "Wse.Commerce.reconcile"
+        ],
+        "usesTheorems": []
+      },
+      {
+        "axioms": [],
+        "target": "Wse.FrozenCommerce.currentExactly",
+        "theorem": "Wse.CommerceProofs.currentExactly",
+        "usesFunctions": [
+          "Wse.Commerce.window"
+        ],
+        "usesTheorems": []
+      },
+      {
+        "axioms": [],
+        "target": "Wse.FrozenCommerce.noExpiredPermission",
+        "theorem": "Wse.CommerceProofs.noExpiredPermission",
+        "usesFunctions": [
+          "Wse.Commerce.window"
+        ],
+        "usesTheorems": [
+          "Wse.CommerceProofs.currentExactly"
+        ]
+      },
+      {
+        "axioms": [],
+        "target": "Wse.FrozenCommerce.noFutureKnowledge",
+        "theorem": "Wse.CommerceProofs.noFutureKnowledge",
+        "usesFunctions": [
+          "Wse.Commerce.window"
+        ],
+        "usesTheorems": []
+      },
+      {
+        "axioms": [],
+        "target": "Wse.FrozenCommerce.reserveExactly",
+        "theorem": "Wse.CommerceProofs.reserveExactly",
+        "usesFunctions": [
+          "Wse.Commerce.reserve"
+        ],
+        "usesTheorems": []
+      },
+      {
+        "axioms": [],
+        "target": "Wse.FrozenCommerce.knownBreachSurvivesGaps",
+        "theorem": "Wse.CommerceProofs.knownBreachSurvivesGaps",
+        "usesFunctions": [
+          "Wse.Commerce.reserve"
+        ],
+        "usesTheorems": []
+      },
+      {
+        "axioms": [],
+        "target": "Wse.FrozenCommerce.reserveMonotonic",
+        "theorem": "Wse.CommerceProofs.reserveMonotonic",
+        "usesFunctions": [
+          "Wse.Commerce.reserve"
+        ],
+        "usesTheorems": [
+          "Wse.CommerceProofs.knownBreachSurvivesGaps"
+        ]
+      },
+      {
+        "axioms": [],
+        "target": "Wse.FrozenCommerce.conflictingObligations",
+        "theorem": "Wse.CommerceProofs.conflictingObligations",
+        "usesFunctions": [
+          "Wse.Commerce.directives"
+        ],
+        "usesTheorems": []
+      },
+      {
+        "axioms": [],
+        "target": "Wse.FrozenCommerce.changeReopens",
+        "theorem": "Wse.CommerceProofs.changeReopens",
+        "usesFunctions": [
+          "Wse.Commerce.unchanged"
+        ],
+        "usesTheorems": []
+      }
+    ]
+  },
+  "lean": "leanprover/lean4:v4.24.0",
+  "leanCommit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "lockControlsRejected": {
+    "changedModel": "changed frozen source engine/Wse/Commerce.lean",
+    "replacedManifest": "changed manifest",
+    "unreviewedProof": "unreviewed source engine/Wse/CommerceProofs.lean"
+  },
+  "moduleSha256": {
+    "CommerceMain.olean": "9fbb6e8d68d4c65138b955922d01c71959ba5a62628ba6143e34f5f4197fcfce",
+    "Wse/Commerce.olean": "d7f81a0c5c861e3624f3a9ab835aa3ea32a8ae2e2f9dc53d92438c7e3cd19dc9",
+    "Wse/CommerceProofs.olean": "46fa9d242ccbad054be70e618fa75121e6ce4eb278c66d465571e7355411ae03",
+    "Wse/CommerceTargets.olean": "92823dca0b8a3949633e8ebcebdf8a7656383d1ce7fffca46dba3d1ef8e6ddf8"
+  },
+  "proofControlsRejected": {
+    "alternateGoal": "changed theorem target",
+    "assumeConclusion": "changed theorem target",
+    "missingProof": "missing theorem",
+    "newAxiom": "declared axiom",
+    "sameNameFalseTarget": "kernel replay rejected declarations: (kernel) declaration type mismatch, 'Wse.CommerceProofs.mandatoryDominates'",
+    "substitutedDefinition": "kernel replay rejected declarations: (kernel) declaration type mismatch, '_private.Wse.CommerceProofs.0.Wse.CommerceProofs.forged'",
+    "unfinishedHelper": "transitive axiom at Wse.CommerceProofs.mandatoryDominates: #[sorryAx]",
+    "unusedAxiomDependency": "unused: #[propext]"
+  },
+  "pythonAdapter": {
+    "byCommand": {
+      "b": 200,
+      "d": 4,
+      "m": 493,
+      "r": 620,
+      "v": 32,
+      "w": 972
+    },
+    "faultsRejected": [
+      "missing-output",
+      "unknown-route",
+      "permission-bit",
+      "extra-row",
+      "error-channel",
+      "non-ascii",
+      "timeout",
+      "wrong-manifest",
+      "unavailable"
+    ],
+    "validRows": 2321,
+    "wrapperSha256": "336628d6146ebf9f1e18c867a2b1811dc14cfcab1e58d1b6ea74e98f0a6719ff"
+  },
+  "rebuiltExecutableSha256": "e422abf63658d1db3dc19980d8ea2ba53e782b6e40375b15e0cf26018b01e321",
+  "reviewedSha256": {
+    "engine/CommerceAudit.lean": "0108a75816432a88a72b00a3f8238bf60a567426ac744b06f061b0a0407f4ce2",
+    "engine/Wse/CommerceProofs.lean": "8ba1a8a7358daece1bbbdd2db13f9c418b1b77267c8b37e93a22e109b605c3ba"
+  },
+  "schema": "commerce-formal/1",
+  "wire": {
+    "byGroup": {
+      "boundaries": {
+        "block": 4,
+        "open": 2,
+        "supported": 3
+      },
+      "comparison": {
+        "0": 195,
+        "1": 5
+      },
+      "dates": {
+        "current": 100,
+        "expired": 80,
+        "later": 324,
+        "not-effective": 90,
+        "withdrawn": 378
+      },
+      "directives": {
+        "block": 1,
+        "conflict": 1,
+        "supported": 2
+      },
+      "money": {
+        "block": 162,
+        "open": 189,
+        "supported": 135
+      },
+      "reconciliation": {
+        "block": 4,
+        "conflict": 18,
+        "open": 9,
+        "supported": 1
+      },
+      "repetitions": {
+        "hold-proposal/0000": 2,
+        "human-review/0000": 1,
+        "seek-evidence/0000": 2
+      },
+      "route": {
+        "hold-proposal/0000": 6200,
+        "human-review/0000": 30,
+        "reassess/0000": 160,
+        "seek-evidence/0000": 130
+      }
+    },
+    "invalidBatchesRejected": [
+      "no-commands",
+      "too-many-commands",
+      "unknown-command",
+      "wrong-history",
+      "negative-gain",
+      "unrecognized-prior",
+      "unknown-finding",
+      "missing-date",
+      "bad-withdrawal",
+      "wrong-independent",
+      "negative-cash",
+      "bad-cost",
+      "unknown-amount",
+      "bad-forbidden",
+      "multiple-states",
+      "extra-field"
+    ],
+    "outputSha256": {
+      "interpreted": "cf778963f2f3178076bc10f8d33c271b800b161803071ef3226ff8e36e3beabc",
+      "native": "cf778963f2f3178076bc10f8d33c271b800b161803071ef3226ff8e36e3beabc"
+    },
+    "validRows": 8228,
+    "vectorsSha256": "8eddd925e7030974cdcacdd7d31b8084e48e1b90bf498ff1f074533f19806e16"
+  }
+}

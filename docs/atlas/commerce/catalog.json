@@ -1,0 +1,369 @@
+[
+  {
+    "id": "roles",
+    "status": "implemented",
+    "basis": [
+      "cases/commerce/export.json",
+      "wse/commerce/profile.py"
+    ],
+    "en": {
+      "title": "Who will use the hardware?",
+      "summary": "The proposal names East Pier as buyer, payer and consignee. Relay would operate the hardware for Horizon Compute. Verify the end user and access terms separately."
+    },
+    "zh": {
+      "title": "誰會使用這批硬體？",
+      "summary": "提案由 East Pier 下單、付款及收貨。Relay 將操作設備，供 Horizon Compute 使用。最終使用者和存取條件都要另行核實。"
+    }
+  },
+  {
+    "id": "flows",
+    "status": "implemented",
+    "basis": [
+      "wse/commerce/examples.py",
+      "wse/commerce/evidence.py",
+      "wse/commerce/obligations.py"
+    ],
+    "en": {
+      "title": "What does a receipt prove?",
+      "summary": "Harbor Storage received LOT-08. Estuary Finance proposes to lend against it. Internal custody records alone cannot settle whose claim comes first."
+    },
+    "zh": {
+      "title": "這張倉單能證明什麼？",
+      "summary": "Harbor Storage 已收存 LOT-08。Estuary Finance 擬以該批貨物為擔保提供融資。僅憑內部保管紀錄，無法判定債權順位。"
+    }
+  },
+  {
+    "id": "counterparty",
+    "status": "implemented",
+    "basis": [
+      "cases/commerce/advance.json",
+      "wse/commerce/profile.py",
+      "wse/commerce/obligations.py"
+    ],
+    "en": {
+      "title": "Who can collect the advance?",
+      "summary": "The invoice still matches. Naming Orchard Collections as payee reopens the checks tied to the recipient. Legal must establish collection rights and Treasury must confirm the account through a known contact."
+    },
+    "zh": {
+      "title": "改由關係企業收款能清償債務嗎？",
+      "summary": "發票仍與訂單相符。改由 Orchard Collections 收款，涉及收款人的佐證須重查。法務要確認收款權，財務須透過原有聯絡管道查證帳戶。"
+    }
+  },
+  {
+    "id": "regulation",
+    "status": "implemented",
+    "basis": [
+      "research/commerce/regimes/sources.json",
+      "wse/commerce/regulation.py"
+    ],
+    "en": {
+      "title": "Which rules apply on 19 Nov?",
+      "summary": "For this U.S. export to Singapore without a matching license, the selected EAR review is open on 18 November 2026. The 19 November edition produces a hold. An earlier cutoff leaves that change unresolved."
+    },
+    "zh": {
+      "title": "11 月 19 日適用哪些規定？",
+      "summary": "這筆美國出口至新加坡的提案缺少適用許可。依所選美國《出口管理條例》條文，2026 年 11 月 18 日仍待釐清，19 日版則須暫緩。若只掌握 18 日的資料，還無法判定新規的影響。"
+    }
+  },
+  {
+    "id": "evidence",
+    "status": "implemented",
+    "basis": [
+      "cases/commerce/advance.json",
+      "wse/commerce/evidence.py",
+      "engine/Wse/Commerce.lean"
+    ],
+    "en": {
+      "title": "Does a second record help?",
+      "summary": "For the same invoice, a copied confirmation leaves the check open. Independent agreement supports the invoice match. A conflicting verification stops the proposal until the records are reconciled."
+    },
+    "zh": {
+      "title": "第二份紀錄能補強佐證嗎？",
+      "summary": "就同一張發票而言，沿用同一來源仍待補證。獨立核對結果一致，才足以支持發票相符的判定。若佐證互相矛盾，須暫緩提案並查明原因。"
+    }
+  },
+  {
+    "id": "carbon",
+    "status": "experimental",
+    "basis": [
+      "research/commerce/operations/README.md",
+      "wse/freight.py"
+    ],
+    "en": {
+      "title": "Which route fits 220 kg CO₂e?",
+      "summary": "For one tonne, two different routes each yield 220 kg CO₂e. Freight emissions alone cannot identify the journey. Ask for carrier records and handoffs."
+    },
+    "zh": {
+      "title": "哪條路線的排放量是 220 公斤 CO₂e？",
+      "summary": "一公噸貨物走兩條不同路線，試算結果都是 220 公斤 CO₂e。單靠排放量無法判定實際路線，須調閱承運與交接紀錄。"
+    }
+  },
+  {
+    "id": "disclosure",
+    "status": "experimental",
+    "basis": [
+      "research/commerce/privacy/README.md",
+      "wse/commerce/privacy.py"
+    ],
+    "en": {
+      "title": "Can two replies reveal inventory?",
+      "summary": "If the buyer hears “at least 14 units” and the lender hears “fewer than 15”, sharing the answers reveals exactly 14. Withhold the second answer for all four remaining quantities."
+    },
+    "zh": {
+      "title": "兩個回答就能推算出存量嗎？",
+      "summary": "若存量可能是 10 至 17 件，買方得知至少有 14 件，貸方又得知不到 15 件，合併就能推知恰好有 14 件。對剩下四種可能存量，一律拒答第二題。"
+    }
+  },
+  {
+    "id": "exposure",
+    "status": "implemented",
+    "basis": [
+      "cases/commerce/advance.json",
+      "wse/commerce/economics.py",
+      "research/commerce/record/baseline.md"
+    ],
+    "en": {
+      "title": "Can we advance $40,000?",
+      "summary": "The $40,000 request fits the gross limit but leaves cash $5,000 below the reserve. At $35,000, recovery must take ten days or less. One extra cent breaches the reserve. An eleventh day breaks the supply limit."
+    },
+    "zh": {
+      "title": "能預付 4 萬美元嗎？",
+      "summary": "預付 4 萬美元未超過總曝險上限，但現金比底線少 5,000 美元。降到 35,000 美元並在十天內恢復供應，即符合本例資金條件。多一美分或多一天會分別觸及不同限制。"
+    }
+  },
+  {
+    "id": "reconsider",
+    "status": "experimental",
+    "basis": [
+      "wse/commerce/operations.py",
+      "research/commerce/operations/README.md"
+    ],
+    "en": {
+      "title": "Could this line make 800 units?",
+      "summary": "For the same 15 December decision, the 13 December file allows at most 799 accepted units. A meter correction on 14 December raises the ceiling to 800. Keep both assessments and verify actual output."
+    },
+    "zh": {
+      "title": "這條產線能生產全部 800 件嗎？",
+      "summary": "針對同一筆 12 月 15 日的決策，依 13 日資料最多只能有 799 件合格品。14 日更正電表紀錄後，上限提高到 800 件。保留兩次判定，另查實際產量。"
+    }
+  },
+  {
+    "id": "h20",
+    "status": "historical",
+    "basis": [
+      "research/commerce/precursor/README.md",
+      "research/commerce/nv-findings/ecosystem.json",
+      "research/commerce/nv-controls/ecosystem.json",
+      "research/commerce/nvidia/timeline.json",
+      "research/commerce/nvidia/README.md"
+    ],
+    "en": {
+      "title": "H20 before and after the notice",
+      "summary": "A CSIS analyst discussed a possible ban on H20 exports to China in December 2024. The 69 days run from the 30 January 2025 publication of a House request to the 9 April notice NVIDIA reported on 15 April. The early estimate was up to about $5.5 billion. On 28 May NVIDIA reported a $4,538 million Q1 charge. Any savings remain unknown."
+    },
+    "zh": {
+      "title": "H20 許可通知前後有何變化？",
+      "summary": "2024 年 12 月已有 CSIS 分析師討論 H20 可能禁售中國。2025 年 1 月 30 日美國眾院公布建議管制的信函，距 4 月 9 日 NVIDIA 收到許可要求通知相隔 69 天。4 月 15 日公司公開說明，預估費用最高約 55 億美元。5 月 28 日公布首季費用 45.38 億美元。提前審查可省多少仍未知。"
+    }
+  },
+  {
+    "id": "compute",
+    "status": "technical",
+    "basis": [
+      "research/commerce/nv-controls/ecosystem.json",
+      "research/commerce/nv-environment/SOURCES.md",
+      "research/commerce/experiments/README.md"
+    ],
+    "en": {
+      "title": "Who benefits from this GPU?",
+      "summary": "Check the device and site, then the contracts, then user access and the project beneficiary. NVIDIA’s August 2026 article lists three GPU families for Fleet Intelligence and two for its attestation feature. Device evidence alone cannot identify the beneficiary."
+    },
+    "zh": {
+      "title": "誰從這顆 GPU 的運算中受益？",
+      "summary": "分開查設備及場址、合約權利、使用者與專案受益人。NVIDIA 在 2026 年 8 月修訂的文章列出三個支援 Fleet Intelligence 的 GPU 系列，其中兩個列有機群驗證。僅憑設備紀錄無法確認受益人。"
+    }
+  },
+  {
+    "id": "receipt",
+    "status": "experimental",
+    "basis": [
+      "research/commerce/option/README.md",
+      "research/commerce/experiments/README.md",
+      "research/commerce/experiments/observations.json",
+      "wse/commerce/scenarios.py",
+      "wse/commerce/option.py"
+    ],
+    "en": {
+      "title": "When do three days matter?",
+      "summary": "In a fictional June 2025 order, C and D receive the record on 4 June. D can use it that day and C on 7 June. With the same response time, both can ask by 8 June at 0–1 days, only D at 2–4 days and neither at 5 days. A change requires consent. WSE and the worksheet agree on identical inputs."
+    },
+    "zh": {
+      "title": "多出三天，何時有用？",
+      "summary": "在 2025 年 6 月的虛構訂單中，C 與 D 都在 4 日收到紀錄，D 當天就能用，C 到 7 日才獲准使用。若兩者回應時間相同，需 0 至 1 天時都能在 8 日前或當天請求改約，需 2 至 4 天時僅 D 趕得及，需 5 天時都來不及。改約仍須對方同意。資料相同時，WSE 與檢核表的建議一致。"
+    }
+  },
+  {
+    "id": "ecosystem",
+    "status": "historical",
+    "basis": [
+      "research/commerce/nv-upstream/ecosystem.json",
+      "research/commerce/nv-downstream/ecosystem.json",
+      "research/commerce/nv-finance/ecosystem.json",
+      "wse/commerce/ecosystem.py"
+    ],
+    "en": {
+      "title": "Who does what around NVIDIA?",
+      "summary": "NVIDIA names TSMC and SK hynix as suppliers. System, distribution and cloud records identify separate roles. A different filing names MUFG Bank as agent and a lender to a CoreWeave subsidiary. These records trace no shipment."
+    },
+    "zh": {
+      "title": "NVIDIA 生態系中誰負責什麼？",
+      "summary": "NVIDIA 列出台積電與 SK hynix 為供應商。其他紀錄分別說明系統、經銷及雲端服務角色。另一份申報顯示，MUFG Bank 是 CoreWeave 子公司融資的行政代理行與貸款人之一。這些資料無法追蹤特定出貨。"
+    }
+  },
+  {
+    "id": "edgar",
+    "status": "historical",
+    "basis": [
+      "research/commerce/edgar-clock/README.md",
+      "research/commerce/edgar-clock/clock.json",
+      "research/commerce/edgar-clock/sources.json",
+      "research/commerce/nvidia/timeline.json"
+    ],
+    "en": {
+      "title": "When did EDGAR show both?",
+      "summary": "On 22 July 2025 SEC staff asked about other buyers or uses for H20. For the quarter ended 27 July NVIDIA reported about US$650m in H20 revenue from one unrestricted customer outside China and a US$180m inventory reserve release. On 31 July it told staff there was no H20 market outside China and minimal alternative use. The quarterly results appeared on EDGAR on 27 August. The letters appeared on 13 January 2026, 166 days after the reply and 139 days after the results. Lasting demand remains uncertain."
+    },
+    "zh": {
+      "title": "EDGAR 上何時能對照兩份資料？",
+      "summary": "2025 年 7 月 22 日，美國證交會（SEC）人員詢問 H20 能否另尋買家或用途。NVIDIA 申報，截至 7 月 27 日當季，來自中國境外一家未受限客戶的 H20 營收約 6.5 億美元，存貨備抵回轉 1.8 億美元。7 月 31 日，公司回覆稱 H20 在中國以外沒有市場，其他用途也極少。季度業績於 8 月 27 日在 EDGAR 公開，兩封信函則在 2026 年 1 月 13 日公開，距回函 166 天，距業績公布 139 天。需求能否持續仍未知。"
+    }
+  },
+  {
+    "id": "proxy",
+    "status": "historical",
+    "basis": [
+      "research/commerce/option-falsification/README.md",
+      "research/commerce/option-falsification/index.json",
+      "research/commerce/nvidia/timeline.json"
+    ],
+    "en": {
+      "title": "Did lower goals raise payouts?",
+      "summary": "NVIDIA’s March 2025 plan automatically lowered two FY2026 stretch goals if new H20 restrictions applied in the first half. The 9 April license notice met that condition. The 12 May 2026 proxy reports US$215.9bn revenue versus goals of US$190bn and US$160bn, and US$137.3bn non-GAAP operating income versus US$120bn and US$96bn. Either set of goals gives the same capped payout rates at those results."
+    },
+    "zh": {
+      "title": "調降目標後，獎酬增加了嗎？",
+      "summary": "2025 年 3 月，NVIDIA 薪酬委員會訂明，若上半財年新增 H20 管制，將自動調低 2026 財年兩項最高獎酬門檻。4 月 9 日的許可通知符合條件。2026 年 5 月 12 日的股東會委託書顯示，營收 2,159 億美元，高於原訂的 1,900 億及調降後的 1,600 億。非 GAAP 營業利益 1,373 億美元，也高於原訂的 1,200 億及調降後的 960 億。依此業績計算，兩套門檻的獎酬比率均達相同上限。"
+    }
+  },
+  {
+    "id": "balance",
+    "status": "experimental",
+    "basis": [
+      "research/commerce/record/balance.md",
+      "cases/commerce/export.json",
+      "wse/commerce/allocations.py",
+      "wse/commerce/balance.py"
+    ],
+    "en": {
+      "title": "Can one balance cover both?",
+      "summary": "A fictional AC-8 export line has strict internal limits of 1,200 units and US$6,000,000. Shipping 400 units worth US$2,000,000 leaves 800 units and US$4,000,000. A requests that entire balance. B requests one unit worth US$5,000. Either fits alone. Counting both and the earlier shipment gives 1,201 units and US$6,005,000. Pause the batch. Neither request has priority or shipping approval."
+    },
+    "zh": {
+      "title": "剩餘額度夠兩筆申請嗎？",
+      "summary": "虛構的 AC-8 出口案有兩項內部上限，分別為 1,200 台及 600 萬美元。已出貨 400 台、200 萬美元，剩餘 800 台、400 萬美元。A 申請全部餘額，B 申請 1 台、5,000 美元。兩筆分開看都未超額。已出貨與兩筆申請合計 1,201 台、6,005,000 美元，應暫緩整批申請。兩者沒有優先順序，也都未獲准出貨。"
+    }
+  },
+  {
+    "id": "postdraw",
+    "status": "experimental",
+    "basis": [
+      "research/commerce/record/borrowing.md",
+      "research/commerce/nv-downstream/sources.json",
+      "wse/commerce/draw.py",
+      "wse/commerce/draw_examples.py",
+      "wse/commerce/borrowing_examples.py"
+    ],
+    "en": {
+      "title": "Which record needs follow-up?",
+      "summary": "Assume a 4 June 2026 draw under the GPU cluster acceptance route, with the agent’s agreement to this smaller amount. As of 7 July, delivery of the data hall report due 6 July remains unverified. The separate delivery and power certificate arrived on 2 July. Rack serial numbers are due on 3 August. Check the report before drawing conclusions about default."
+    },
+    "zh": {
+      "title": "該追查哪份文件？",
+      "summary": "假設 2026 年 6 月 4 日依 GPU 叢集驗收條款動支，代理行同意較低金額。7 月 7 日檢視時，尚無法確認 7 月 6 日到期的機房報告是否送達。另一份交貨與供電證明已於 7 月 2 日送達。機櫃序號到 8 月 3 日才到期。應先查證報告是否送達，現有資料不足以認定違約。"
+    }
+  },
+  {
+    "id": "overlap",
+    "status": "experimental",
+    "basis": [
+      "research/commerce/net-benefit/README.md",
+      "research/commerce/net-benefit/results.json",
+      "research/commerce/net-benefit/study.py"
+    ],
+    "en": {
+      "title": "Is a second check worth it?",
+      "summary": "Assume 100,000 requests and 1,000 adverse cases. The current team protects 250. A second check could protect 400. If 250 overlap, only 150 are new and the net loss is US$111.68 per request. If none overlap, all 400 are new and the net gain is US$138.32. At a cost of US$261.68 per request, 262 additional successes are needed for a gain. These are fictional alternatives."
+    },
+    "zh": {
+      "title": "多查一次值得嗎？",
+      "summary": "假設 100,000 筆查詢中有 1,000 件異常。原團隊已成功補救 250 件，新增查核可望補救 400 件。若重疊 250 件，僅新增 150 件，平均每筆淨損 111.68 美元。若完全不重疊，新增 400 件，平均每筆淨得 138.32 美元。每筆成本 261.68 美元，至少要新增 262 件補救才有正效益。兩種情境均屬假設。"
+    }
+  },
+  {
+    "id": "minimum",
+    "status": "experimental",
+    "basis": [
+      "research/commerce/record/minimum.md",
+      "research/commerce/nv-downstream/sources.json",
+      "wse/commerce/borrowing.py",
+      "wse/commerce/borrowing_examples.py",
+      "wse/commerce/draw.py"
+    ],
+    "en": {
+      "title": "Can any loan amount fit?",
+      "summary": "In this fictional GPU loan, only the US$1 million cluster has written acceptance. With no extra costs, 90% of its price caps the draw at US$900,000. The ordinary minimum is US$1 million. Commitments of US$2 million remain and the agent has not agreed to this US$900,000 request. The US$100,000 gap leaves no amount within both ordinary limits. These two tests cannot establish loan availability."
+    },
+    "zh": {
+      "title": "有符合兩項條件的金額嗎？",
+      "summary": "這筆虛構的 GPU 貸款只有 100 萬美元的叢集取得書面驗收。假設沒有其他費用，按 90% 計，動支上限為 90 萬美元。一般申請下限是 100 萬美元。剩餘承諾額為 200 萬美元，代理行未同意本次 90 萬美元的申請。上下限相差 10 萬美元，沒有金額能同時符合兩者。這兩項檢查無法確認實際可貸額。"
+    }
+  },
+  {
+    "id": "wiretime",
+    "status": "experimental",
+    "basis": [
+      "research/commerce/wire-test/README.md",
+      "research/commerce/wire-test/notice.md",
+      "research/commerce/wire-test/passages.json",
+      "research/commerce/wire-test/lag.json",
+      "wse/commerce/lender.py",
+      "wse/commerce/lender_examples.py"
+    ],
+    "en": {
+      "title": "Could the lender stop the wire?",
+      "summary": "On 4 June 2026 in New York, the reviewer receives an insurance objection at 12:01. The lender has 59 minutes until the conditional 13:00 wire deadline. The reviewer cannot tell whether funds have been sent. At 13:10 a report reveals a 12:00 wire, assumed irreversible. The objection came one minute too late. Escalate the unresolved coverage issue. Effective notice to the agent and any right to suspend are unverified."
+    },
+    "zh": {
+      "title": "貸款人來得及攔下匯款嗎？",
+      "summary": "2026 年 6 月 4 日紐約時間 12:01，覆核人員收到保險反證，離附帶條件的 13:00 匯款期限還有 59 分鐘，當時匯款狀態不明。13:10 收到報告才知貸款人已於 12:00 匯款，假設款項無法撤回，則反證晚了 1 分鐘。保險仍有疑義，應立即提報。尚無證據顯示異議已有效送達代理行或貸款人有權暫停撥款。"
+    }
+  },
+  {
+    "id": "userights",
+    "status": "experimental",
+    "basis": [
+      "research/commerce/record/service.md",
+      "wse/commerce/service.py",
+      "wse/commerce/service_examples.py",
+      "research/commerce/device-bounds/README.md"
+    ],
+    "en": {
+      "title": "Does use prove exclusive rights?",
+      "summary": "Before a repeat order, review an earlier compute allocation for 1–8 December 2026. One customer was promised exclusive rights. Both files indicate that nobody else received service. In A, the rights records support exclusivity on all eight days. Refer for human review. In B, a reviewer reports that someone else held an unused right at some point from 2 to 5 December. The precise day is unknown. Pause the order. Neither file establishes diversion or authorizes shipment."
+    },
+    "zh": {
+      "title": "使用紀錄能證明專屬使用權嗎？",
+      "summary": "審查追加訂單前，先查 2026 年 12 月 1 至 8 日既有的算力配額。當時承諾由單一客戶專享。兩案都有佐證顯示未向其他人提供服務。甲案的專屬使用權佐證涵蓋八天，轉交人工覆核。乙案的覆核人員指出，12 月 2 至 5 日間另有人享有使用權但未使用，確切日期不明。暫緩追加訂單。兩案均未證實算力遭轉用，也都不授權出貨。"
+    }
+  }
+]

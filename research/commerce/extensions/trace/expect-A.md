@@ -1,0 +1,11 @@
+Independent generated probes. 17 December 2026, 14:55 UTC. Plan before testing these pairs. Tree 3b13fd455c83ee1b5585e422f1a00f0ba52e5d1b. No claim to prior blindness to code or analogous examples. All check the dated merchant/2 change report as supplied. All permissions false. An explicit but unresolved contradiction in the same observation under the same immutable event handle should prevent favorable handoff, in line with policies on continuity and preserving adverse records. A hold is my expected prudent route if no actual correction or withdrawal can be identified. At minimum an unresolved item must appear. Distinguish this expectation from the published merchant rules if ambiguous.
+
+A1. One synthetic export. Latest disputed receipt initially says seal 91 where preceding records say seal 8. The corrected packet silently changes seal 91 back to seal 8 with the very same receipt ID, issue clock and independent custody assertions unchanged. Current report plausibly supported in isolation. Expect A1 comparison to retain the prior hold as unresolved and preserve its adverse check.
+A2. Same problem on the last serial in receipt instead of seal. Same expected comparison.
+A3. Unchanged clean export except for a one-day-later cutoff still no later than action date. Expect referral in both files and comparison.
+A4. Current false in-scope end-user determination removed with no withdrawal or correction to return to original. Expect retained hold and listed history.
+A5. Missing prior adverse end-user identity reassessment, dropping the housing operator only from control facts and restoring original at later date with no new review. If adverse was tied to same entity, require independent action and retain unresolved history.
+A6. Changed licenseDenied from true to false by returning to old file with no later license check. Expect explicitly unresolved earlier adverse permission hold.
+A7. Issuer authority denied in an additional review-only current instruction for shipment dropped on the same day. Expect hold.
+A8. In a clean export silently replace a necessary user evidence relationship's verifier with a current same-source-dependent record. Expect seek-evidence.
+A9. Clean release, then one concrete prior sealing anomaly in a new on-time report with same order and lot. Hold.

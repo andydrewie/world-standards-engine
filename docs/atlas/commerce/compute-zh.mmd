@@ -1,0 +1,27 @@
+flowchart LR
+    accTitle: 誰從這顆 GPU 的運算中受益？
+    %% title: 誰從這顆 GPU 的<br/>運算中受益？
+    accDescr: 分開查設備及場址、合約權利、使用者與專案受益人。NVIDIA 在 2026 年 8 月修訂的文章列出三個支援 Fleet Intelligence 的 GPU 系列，其中兩個列有機群驗證。僅憑設備紀錄無法確認受益人。
+    %% topic: 設備與使用權
+    %% listing: NVIDIA Fleet Intelligence
+    %% revision: 文章修訂於 2026 年 8 月 14 日
+    %% family: GPU 系列
+    %% service: 服務支援
+    %% feature: 機群驗證
+    %% listed: 列入
+    %% absent: 未列
+    hardware["實體保管<br/>核對序號與場址<br/>現場是哪一部設備？"]
+    contract["合約權利<br/>核對租約與服務條款<br/>誰有權營運？"]
+    access["使用與受益<br/>查使用紀錄與委託書<br/>實際替誰運算？"]
+    hopper["Hopper"]
+    blackwell["Blackwell"]
+    rubin["Vera Rubin"]
+    service["支援服務"]
+    attest["機群驗證"]
+    action["分開確認使用者與受益人。<br/>即使設備已驗證，<br/>使用者也可能已經改變。"]
+    hopper & blackwell & rubin --> service
+    blackwell & rubin --> attest
+    service & attest -.-> hardware
+    hardware & contract & access --> action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class action ink

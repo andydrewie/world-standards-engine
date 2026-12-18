@@ -1,0 +1,718 @@
+[
+  {
+    "acceptedMinor": null,
+    "addedRecords": 0,
+    "baseSha256": "7dd1b89b74ccdce3fc824e3d897027a18b8fd2ed7651e08d53611f60c7eb3e3c",
+    "blocking": [],
+    "expanded": [],
+    "id": "W03-pairs-000",
+    "inputSha256": "7dd1b89b74ccdce3fc824e3d897027a18b8fd2ed7651e08d53611f60c7eb3e3c",
+    "maximumMinor": null,
+    "mode": "pairs-000",
+    "open": [
+      "exposure",
+      "priority",
+      "assignment",
+      "security-limit"
+    ],
+    "residualMinor": 3500000,
+    "route": "seek-evidence",
+    "statuses": {
+      "assignment": "open",
+      "exposure": "open",
+      "priority": "open",
+      "security-limit": "open"
+    },
+    "upperBoundMinor": 3500000
+  },
+  {
+    "acceptedMinor": null,
+    "addedRecords": 2,
+    "baseSha256": "7dd1b89b74ccdce3fc824e3d897027a18b8fd2ed7651e08d53611f60c7eb3e3c",
+    "blocking": [],
+    "expanded": [
+      "assignment"
+    ],
+    "id": "W03-pairs-001",
+    "inputSha256": "e60c9aa25c3cfb64f65746021de5cc8d9c30c4d284dfbadc838c8d13ea68e7c3",
+    "maximumMinor": null,
+    "mode": "pairs-001",
+    "open": [
+      "exposure",
+      "priority",
+      "security-limit"
+    ],
+    "residualMinor": 3500000,
+    "route": "seek-evidence",
+    "statuses": {
+      "assignment": "supported",
+      "exposure": "open",
+      "priority": "open",
+      "security-limit": "open"
+    },
+    "upperBoundMinor": 3500000
+  },
+  {
+    "acceptedMinor": null,
+    "addedRecords": 2,
+    "baseSha256": "7dd1b89b74ccdce3fc824e3d897027a18b8fd2ed7651e08d53611f60c7eb3e3c",
+    "blocking": [],
+    "expanded": [
+      "priority"
+    ],
+    "id": "W03-pairs-010",
+    "inputSha256": "045379d0b6662cb5f1fdde8f5e1e6d46d3bebad8d3d9ea11617dea8a217ce927",
+    "maximumMinor": null,
+    "mode": "pairs-010",
+    "open": [
+      "exposure",
+      "assignment",
+      "security-limit"
+    ],
+    "residualMinor": 3500000,
+    "route": "seek-evidence",
+    "statuses": {
+      "assignment": "open",
+      "exposure": "open",
+      "priority": "supported",
+      "security-limit": "open"
+    },
+    "upperBoundMinor": 3500000
+  },
+  {
+    "acceptedMinor": 3500000,
+    "addedRecords": 4,
+    "baseSha256": "7dd1b89b74ccdce3fc824e3d897027a18b8fd2ed7651e08d53611f60c7eb3e3c",
+    "blocking": [],
+    "expanded": [
+      "priority",
+      "assignment"
+    ],
+    "id": "W03-pairs-011",
+    "inputSha256": "7fd1ab2526fd9e30463f4d9c0374ca473086a98eba9458b4ea15ae158a551cd3",
+    "maximumMinor": 3500000,
+    "mode": "pairs-011",
+    "open": [
+      "exposure"
+    ],
+    "residualMinor": 3500000,
+    "route": "seek-evidence",
+    "statuses": {
+      "assignment": "supported",
+      "exposure": "open",
+      "priority": "supported",
+      "security-limit": "supported"
+    },
+    "upperBoundMinor": 3500000
+  },
+  {
+    "acceptedMinor": null,
+    "addedRecords": 2,
+    "baseSha256": "7dd1b89b74ccdce3fc824e3d897027a18b8fd2ed7651e08d53611f60c7eb3e3c",
+    "blocking": [],
+    "expanded": [
+      "exposure"
+    ],
+    "id": "W03-pairs-100",
+    "inputSha256": "1ed92cfc960860bd994ac49926a19eb609fadca615580e2ce785c897b62d3751",
+    "maximumMinor": null,
+    "mode": "pairs-100",
+    "open": [
+      "priority",
+      "assignment",
+      "security-limit"
+    ],
+    "residualMinor": 3500000,
+    "route": "seek-evidence",
+    "statuses": {
+      "assignment": "open",
+      "exposure": "supported",
+      "priority": "open",
+      "security-limit": "open"
+    },
+    "upperBoundMinor": 3500000
+  },
+  {
+    "acceptedMinor": null,
+    "addedRecords": 4,
+    "baseSha256": "7dd1b89b74ccdce3fc824e3d897027a18b8fd2ed7651e08d53611f60c7eb3e3c",
+    "blocking": [],
+    "expanded": [
+      "exposure",
+      "assignment"
+    ],
+    "id": "W03-pairs-101",
+    "inputSha256": "d15303a3a574ced6da515e02643b36bb13c707a7b94a368b60bc65df584e1b3a",
+    "maximumMinor": null,
+    "mode": "pairs-101",
+    "open": [
+      "priority",
+      "security-limit"
+    ],
+    "residualMinor": 3500000,
+    "route": "seek-evidence",
+    "statuses": {
+      "assignment": "supported",
+      "exposure": "supported",
+      "priority": "open",
+      "security-limit": "open"
+    },
+    "upperBoundMinor": 3500000
+  },
+  {
+    "acceptedMinor": null,
+    "addedRecords": 4,
+    "baseSha256": "7dd1b89b74ccdce3fc824e3d897027a18b8fd2ed7651e08d53611f60c7eb3e3c",
+    "blocking": [],
+    "expanded": [
+      "exposure",
+      "priority"
+    ],
+    "id": "W03-pairs-110",
+    "inputSha256": "a150566176f04552bc9c5c72f06f3fdde774ce2d18347246dc8c8a6a0fb17ae7",
+    "maximumMinor": null,
+    "mode": "pairs-110",
+    "open": [
+      "assignment",
+      "security-limit"
+    ],
+    "residualMinor": 3500000,
+    "route": "seek-evidence",
+    "statuses": {
+      "assignment": "open",
+      "exposure": "supported",
+      "priority": "supported",
+      "security-limit": "open"
+    },
+    "upperBoundMinor": 3500000
+  },
+  {
+    "acceptedMinor": 3500000,
+    "addedRecords": 6,
+    "baseSha256": "7dd1b89b74ccdce3fc824e3d897027a18b8fd2ed7651e08d53611f60c7eb3e3c",
+    "blocking": [],
+    "expanded": [
+      "exposure",
+      "priority",
+      "assignment"
+    ],
+    "id": "W03-pairs-111",
+    "inputSha256": "4bd4ccc0232e0d17f90e84281d33dadb79da50715fabde4ce34108658a403813",
+    "maximumMinor": 3500000,
+    "mode": "pairs-111",
+    "open": [],
+    "residualMinor": 3500000,
+    "route": "human-review",
+    "statuses": {
+      "assignment": "supported",
+      "exposure": "supported",
+      "priority": "supported",
+      "security-limit": "supported"
+    },
+    "upperBoundMinor": 3500000
+  },
+  {
+    "acceptedMinor": null,
+    "addedRecords": 0,
+    "baseSha256": "7dd1b89b74ccdce3fc824e3d897027a18b8fd2ed7651e08d53611f60c7eb3e3c",
+    "blocking": [],
+    "expanded": [
+      "exposure",
+      "priority",
+      "assignment"
+    ],
+    "id": "W03-headers",
+    "inputSha256": "a59749a185246df75373d293068f90e3632d208671306dd9aa42c452f35de7d6",
+    "maximumMinor": null,
+    "mode": "headers",
+    "open": [
+      "exposure",
+      "priority",
+      "assignment",
+      "security-limit"
+    ],
+    "residualMinor": 3500000,
+    "route": "seek-evidence",
+    "statuses": {
+      "assignment": "open",
+      "exposure": "open",
+      "priority": "open",
+      "security-limit": "open"
+    },
+    "upperBoundMinor": 3500000
+  },
+  {
+    "acceptedMinor": null,
+    "addedRecords": 3,
+    "baseSha256": "7dd1b89b74ccdce3fc824e3d897027a18b8fd2ed7651e08d53611f60c7eb3e3c",
+    "blocking": [],
+    "expanded": [
+      "exposure",
+      "priority",
+      "assignment"
+    ],
+    "id": "W03-claimants",
+    "inputSha256": "07af16e300d6a96a7505015c1074cbdcfec5f2021703e18f3bced6642e8dfda2",
+    "maximumMinor": null,
+    "mode": "claimants",
+    "open": [
+      "exposure",
+      "priority",
+      "assignment",
+      "security-limit"
+    ],
+    "residualMinor": 3500000,
+    "route": "seek-evidence",
+    "statuses": {
+      "assignment": "open",
+      "exposure": "open",
+      "priority": "open",
+      "security-limit": "open"
+    },
+    "upperBoundMinor": 3500000
+  },
+  {
+    "acceptedMinor": null,
+    "addedRecords": 6,
+    "baseSha256": "7dd1b89b74ccdce3fc824e3d897027a18b8fd2ed7651e08d53611f60c7eb3e3c",
+    "blocking": [],
+    "expanded": [
+      "exposure",
+      "priority",
+      "assignment"
+    ],
+    "id": "W03-dependent",
+    "inputSha256": "8e1ff68268f2de0a3e8eb653cccea66c6a5bf37622c932f923b3f91425d0da11",
+    "maximumMinor": null,
+    "mode": "dependent",
+    "open": [
+      "exposure",
+      "priority",
+      "assignment",
+      "security-limit"
+    ],
+    "residualMinor": 3500000,
+    "route": "seek-evidence",
+    "statuses": {
+      "assignment": "open",
+      "exposure": "open",
+      "priority": "open",
+      "security-limit": "open"
+    },
+    "upperBoundMinor": 3500000
+  },
+  {
+    "acceptedMinor": null,
+    "addedRecords": 6,
+    "baseSha256": "7dd1b89b74ccdce3fc824e3d897027a18b8fd2ed7651e08d53611f60c7eb3e3c",
+    "blocking": [
+      "priority"
+    ],
+    "expanded": [
+      "exposure",
+      "priority",
+      "assignment"
+    ],
+    "id": "W03-adverse",
+    "inputSha256": "b8d69fdd970d165ddca95ad40e2905dd46b7793289ccd3df2151ff01cb7859d0",
+    "maximumMinor": null,
+    "mode": "adverse",
+    "open": [
+      "security-limit"
+    ],
+    "residualMinor": 3500000,
+    "route": "hold-proposal",
+    "statuses": {
+      "assignment": "supported",
+      "exposure": "supported",
+      "priority": "conflict",
+      "security-limit": "open"
+    },
+    "upperBoundMinor": 3500000
+  },
+  {
+    "acceptedMinor": null,
+    "addedRecords": 0,
+    "baseSha256": "4754f0eb3a90c9571de2a29dd95564af6a4b21bed6a639e714068dd64b4b5e8a",
+    "blocking": [],
+    "expanded": [],
+    "id": "W06-pairs-000",
+    "inputSha256": "4754f0eb3a90c9571de2a29dd95564af6a4b21bed6a639e714068dd64b4b5e8a",
+    "maximumMinor": null,
+    "mode": "pairs-000",
+    "open": [
+      "exposure",
+      "priority",
+      "assignment",
+      "security-limit"
+    ],
+    "residualMinor": 4250000,
+    "route": "seek-evidence",
+    "statuses": {
+      "assignment": "open",
+      "exposure": "open",
+      "priority": "open",
+      "security-limit": "open"
+    },
+    "upperBoundMinor": 3500000
+  },
+  {
+    "acceptedMinor": null,
+    "addedRecords": 2,
+    "baseSha256": "4754f0eb3a90c9571de2a29dd95564af6a4b21bed6a639e714068dd64b4b5e8a",
+    "blocking": [],
+    "expanded": [
+      "assignment"
+    ],
+    "id": "W06-pairs-001",
+    "inputSha256": "4d24a1f9529a58e71fdc27eb0794c01b68826473a06b476acc93a7145e49718d",
+    "maximumMinor": null,
+    "mode": "pairs-001",
+    "open": [
+      "exposure",
+      "priority",
+      "security-limit"
+    ],
+    "residualMinor": 4250000,
+    "route": "seek-evidence",
+    "statuses": {
+      "assignment": "supported",
+      "exposure": "open",
+      "priority": "open",
+      "security-limit": "open"
+    },
+    "upperBoundMinor": 3500000
+  },
+  {
+    "acceptedMinor": null,
+    "addedRecords": 2,
+    "baseSha256": "4754f0eb3a90c9571de2a29dd95564af6a4b21bed6a639e714068dd64b4b5e8a",
+    "blocking": [],
+    "expanded": [
+      "priority"
+    ],
+    "id": "W06-pairs-010",
+    "inputSha256": "45f7ecfb7b59b6ad72563541a70ab3803869a1357bf38952ee8d9e0d5c16d743",
+    "maximumMinor": null,
+    "mode": "pairs-010",
+    "open": [
+      "exposure",
+      "assignment",
+      "security-limit"
+    ],
+    "residualMinor": 4250000,
+    "route": "seek-evidence",
+    "statuses": {
+      "assignment": "open",
+      "exposure": "open",
+      "priority": "supported",
+      "security-limit": "open"
+    },
+    "upperBoundMinor": 3500000
+  },
+  {
+    "acceptedMinor": 4250000,
+    "addedRecords": 4,
+    "baseSha256": "4754f0eb3a90c9571de2a29dd95564af6a4b21bed6a639e714068dd64b4b5e8a",
+    "blocking": [],
+    "expanded": [
+      "priority",
+      "assignment"
+    ],
+    "id": "W06-pairs-011",
+    "inputSha256": "a727aa93d817ae31efde419553107f1ae22bbfabea9b1b1d4aa81a1553b27884",
+    "maximumMinor": 3500000,
+    "mode": "pairs-011",
+    "open": [
+      "exposure"
+    ],
+    "residualMinor": 4250000,
+    "route": "seek-evidence",
+    "statuses": {
+      "assignment": "supported",
+      "exposure": "open",
+      "priority": "supported",
+      "security-limit": "supported"
+    },
+    "upperBoundMinor": 3500000
+  },
+  {
+    "acceptedMinor": null,
+    "addedRecords": 2,
+    "baseSha256": "4754f0eb3a90c9571de2a29dd95564af6a4b21bed6a639e714068dd64b4b5e8a",
+    "blocking": [],
+    "expanded": [
+      "exposure"
+    ],
+    "id": "W06-pairs-100",
+    "inputSha256": "12ab45fdf1846fd00649722ce8eeac95ed08adc4ca5413ffb59e82cc8a39f233",
+    "maximumMinor": null,
+    "mode": "pairs-100",
+    "open": [
+      "priority",
+      "assignment",
+      "security-limit"
+    ],
+    "residualMinor": 4250000,
+    "route": "seek-evidence",
+    "statuses": {
+      "assignment": "open",
+      "exposure": "supported",
+      "priority": "open",
+      "security-limit": "open"
+    },
+    "upperBoundMinor": 3500000
+  },
+  {
+    "acceptedMinor": null,
+    "addedRecords": 4,
+    "baseSha256": "4754f0eb3a90c9571de2a29dd95564af6a4b21bed6a639e714068dd64b4b5e8a",
+    "blocking": [],
+    "expanded": [
+      "exposure",
+      "assignment"
+    ],
+    "id": "W06-pairs-101",
+    "inputSha256": "d47879a9016bfbb3d29ef459bc013e9b3efdc4a5916acdecc5a2e644d2509e8e",
+    "maximumMinor": null,
+    "mode": "pairs-101",
+    "open": [
+      "priority",
+      "security-limit"
+    ],
+    "residualMinor": 4250000,
+    "route": "seek-evidence",
+    "statuses": {
+      "assignment": "supported",
+      "exposure": "supported",
+      "priority": "open",
+      "security-limit": "open"
+    },
+    "upperBoundMinor": 3500000
+  },
+  {
+    "acceptedMinor": null,
+    "addedRecords": 4,
+    "baseSha256": "4754f0eb3a90c9571de2a29dd95564af6a4b21bed6a639e714068dd64b4b5e8a",
+    "blocking": [],
+    "expanded": [
+      "exposure",
+      "priority"
+    ],
+    "id": "W06-pairs-110",
+    "inputSha256": "42c4ae7df18af5dc28581ed95431ca1d1eceba0926b36c8f3f9f600b326b5c69",
+    "maximumMinor": null,
+    "mode": "pairs-110",
+    "open": [
+      "assignment",
+      "security-limit"
+    ],
+    "residualMinor": 4250000,
+    "route": "seek-evidence",
+    "statuses": {
+      "assignment": "open",
+      "exposure": "supported",
+      "priority": "supported",
+      "security-limit": "open"
+    },
+    "upperBoundMinor": 3500000
+  },
+  {
+    "acceptedMinor": 4250000,
+    "addedRecords": 6,
+    "baseSha256": "4754f0eb3a90c9571de2a29dd95564af6a4b21bed6a639e714068dd64b4b5e8a",
+    "blocking": [],
+    "expanded": [
+      "exposure",
+      "priority",
+      "assignment"
+    ],
+    "id": "W06-pairs-111",
+    "inputSha256": "f09909eb5674da29512a7db087bc618d04206e69882d243e048a563e38b0879b",
+    "maximumMinor": 3500000,
+    "mode": "pairs-111",
+    "open": [],
+    "residualMinor": 4250000,
+    "route": "human-review",
+    "statuses": {
+      "assignment": "supported",
+      "exposure": "supported",
+      "priority": "supported",
+      "security-limit": "supported"
+    },
+    "upperBoundMinor": 3500000
+  },
+  {
+    "acceptedMinor": null,
+    "addedRecords": 0,
+    "baseSha256": "4754f0eb3a90c9571de2a29dd95564af6a4b21bed6a639e714068dd64b4b5e8a",
+    "blocking": [],
+    "expanded": [
+      "exposure",
+      "priority",
+      "assignment"
+    ],
+    "id": "W06-headers",
+    "inputSha256": "2aba4c776d7a04e6fa8fd26effec3959e8b7c97f7f5d10c89ed32af58ef60499",
+    "maximumMinor": null,
+    "mode": "headers",
+    "open": [
+      "exposure",
+      "priority",
+      "assignment",
+      "security-limit"
+    ],
+    "residualMinor": 4250000,
+    "route": "seek-evidence",
+    "statuses": {
+      "assignment": "open",
+      "exposure": "open",
+      "priority": "open",
+      "security-limit": "open"
+    },
+    "upperBoundMinor": 3500000
+  },
+  {
+    "acceptedMinor": null,
+    "addedRecords": 3,
+    "baseSha256": "4754f0eb3a90c9571de2a29dd95564af6a4b21bed6a639e714068dd64b4b5e8a",
+    "blocking": [],
+    "expanded": [
+      "exposure",
+      "priority",
+      "assignment"
+    ],
+    "id": "W06-claimants",
+    "inputSha256": "7ed8f39f99f45bde4cd0424964e40ecafbe54ec06d1e8596995a1aea31c084e9",
+    "maximumMinor": null,
+    "mode": "claimants",
+    "open": [
+      "exposure",
+      "priority",
+      "assignment",
+      "security-limit"
+    ],
+    "residualMinor": 4250000,
+    "route": "seek-evidence",
+    "statuses": {
+      "assignment": "open",
+      "exposure": "open",
+      "priority": "open",
+      "security-limit": "open"
+    },
+    "upperBoundMinor": 3500000
+  },
+  {
+    "acceptedMinor": null,
+    "addedRecords": 6,
+    "baseSha256": "4754f0eb3a90c9571de2a29dd95564af6a4b21bed6a639e714068dd64b4b5e8a",
+    "blocking": [],
+    "expanded": [
+      "exposure",
+      "priority",
+      "assignment"
+    ],
+    "id": "W06-dependent",
+    "inputSha256": "f90f59182ebbcea60dc48d2655ddc1479796934bd1a6c5234ad04aac1c4f35aa",
+    "maximumMinor": null,
+    "mode": "dependent",
+    "open": [
+      "exposure",
+      "priority",
+      "assignment",
+      "security-limit"
+    ],
+    "residualMinor": 4250000,
+    "route": "seek-evidence",
+    "statuses": {
+      "assignment": "open",
+      "exposure": "open",
+      "priority": "open",
+      "security-limit": "open"
+    },
+    "upperBoundMinor": 3500000
+  },
+  {
+    "acceptedMinor": null,
+    "addedRecords": 6,
+    "baseSha256": "4754f0eb3a90c9571de2a29dd95564af6a4b21bed6a639e714068dd64b4b5e8a",
+    "blocking": [
+      "priority"
+    ],
+    "expanded": [
+      "exposure",
+      "priority",
+      "assignment"
+    ],
+    "id": "W06-adverse",
+    "inputSha256": "3d99f24c259459d0be225c648334dab67b7806f4eb61d477aa7f45afea603575",
+    "maximumMinor": null,
+    "mode": "adverse",
+    "open": [
+      "security-limit"
+    ],
+    "residualMinor": 4250000,
+    "route": "hold-proposal",
+    "statuses": {
+      "assignment": "supported",
+      "exposure": "supported",
+      "priority": "conflict",
+      "security-limit": "open"
+    },
+    "upperBoundMinor": 3500000
+  },
+  {
+    "acceptedMinor": null,
+    "addedRecords": 6,
+    "baseSha256": "e361f4f952ade4e3e08cbfbbd64f60f65605b18d817ab705c366008f7bc4597c",
+    "blocking": [
+      "security-limit"
+    ],
+    "expanded": [
+      "exposure",
+      "priority",
+      "assignment"
+    ],
+    "id": "W01-pairs-111",
+    "inputSha256": "294549c04b14c4ede8a5668e01be425412878a78247b90acf581fc332aa0e496",
+    "maximumMinor": null,
+    "mode": "pairs-111",
+    "open": [],
+    "residualMinor": null,
+    "route": "hold-proposal",
+    "statuses": {
+      "assignment": "supported",
+      "exposure": "supported",
+      "priority": "supported",
+      "security-limit": "block"
+    },
+    "upperBoundMinor": 3499999
+  },
+  {
+    "acceptedMinor": null,
+    "addedRecords": 6,
+    "baseSha256": "50b8329f74c8fe804124aaf74bf8e0b9c5fa6c5e5097adba4f44e83810b64820",
+    "blocking": [],
+    "expanded": [
+      "exposure",
+      "priority",
+      "assignment"
+    ],
+    "id": "W02-pairs-111",
+    "inputSha256": "60048924b09faec687dcc9e1e829a19e545dac61ce9256536244ac60e4cd8af0",
+    "maximumMinor": null,
+    "mode": "pairs-111",
+    "open": [
+      "security-limit"
+    ],
+    "residualMinor": null,
+    "route": "seek-evidence",
+    "statuses": {
+      "assignment": "supported",
+      "exposure": "supported",
+      "priority": "supported",
+      "security-limit": "open"
+    },
+    "upperBoundMinor": 3500000
+  }
+]

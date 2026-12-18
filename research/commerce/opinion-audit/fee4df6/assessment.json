@@ -1,0 +1,486 @@
+{
+  "scored": 30,
+  "before": {
+    "human-review": 13,
+    "hold-proposal": 6,
+    "seek-evidence": 11
+  },
+  "after": {
+    "human-review": 5,
+    "hold-proposal": 17,
+    "seek-evidence": 8
+  },
+  "earlierDisagreements": [
+    "intake",
+    "package",
+    "resource-client",
+    "billed",
+    "tier50",
+    "tierAggregate",
+    "atReceipt",
+    "question",
+    "missingOpinion",
+    "bisLicense",
+    "expiredClear"
+  ],
+  "diagnostics": [
+    "unscopedGrant",
+    "unknownGrant"
+  ],
+  "matchingSlotsAcrossAllCases": {
+    "reported": 17,
+    "derived": 2
+  },
+  "records": [
+    {
+      "case": "base",
+      "expected": "human-review",
+      "before": "human-review",
+      "after": "human-review",
+      "matches": [],
+      "inputSha256": "8f5c3cbae84445f95860e48b71b2b6a79b1a1700529ae1041aed813d4eda171a",
+      "roleSha256": "e8324c583c92b58e04c97d9f73cd5caa8ed08c8862069635236ab683a0d96fda",
+      "principalSha256": "81efcdec208fe9d5a81c30019cf361f06d3f202eab9d22cc174e06224cc29e51"
+    },
+    {
+      "case": "reseller",
+      "expected": "hold-proposal",
+      "before": "hold-proposal",
+      "after": "hold-proposal",
+      "matches": [
+        [
+          "cash.remitter",
+          "field-cash.remitter",
+          "reseller",
+          0
+        ],
+        [
+          "invoice.billTo",
+          "field-invoice.billTo",
+          "reseller",
+          0
+        ],
+        [
+          "move.consignee",
+          "field-move.consignee",
+          "reseller",
+          0
+        ],
+        [
+          "sale.buyer",
+          "field-sale.buyer",
+          "reseller",
+          0
+        ]
+      ],
+      "inputSha256": "7f019816555259e347aae6ea5389979a09934cab6d2389827c878236d535c1b8",
+      "roleSha256": "526530d75351648d7fe8b9c76ee072dd78509b9cd0e2d3d8d5e2b7b119fa4831",
+      "principalSha256": "4a0687dfbe3931818b1c98ab694bb24a585fbeca50549cf7d3de6954b9409077"
+    },
+    {
+      "case": "operator",
+      "expected": "hold-proposal",
+      "before": "hold-proposal",
+      "after": "hold-proposal",
+      "matches": [
+        [
+          "site.operator",
+          "field-site.operator",
+          "operator",
+          0
+        ]
+      ],
+      "inputSha256": "5f5d816f84206a105096ebdb749286e58dfcc8d5827223152603ce28cadb9bdd",
+      "roleSha256": "62f95845d0ea8995597a03a678173a92a496bc974acce08ba68823d20afc28e0",
+      "principalSha256": "bdfc80bdffd9c4edc0741a1f41d84734ede395e56c6bd26220515cf91bfa7833"
+    },
+    {
+      "case": "depot",
+      "expected": "seek-evidence",
+      "before": "seek-evidence",
+      "after": "seek-evidence",
+      "matches": [],
+      "inputSha256": "f332e95b78f8f0c350fd19a121a83c14766cc42188c717f7474528579d29a5a8",
+      "roleSha256": "6e2a851170a863d4b5d7a2f41818b6203583befe53faeed03f2d90a8af66f501",
+      "principalSha256": "cc41371b7e1963fd3aabfdc36b6a9d7fd392b1cc443629ca48d3ae3d460ebf7f"
+    },
+    {
+      "case": "intake",
+      "expected": "hold-proposal",
+      "before": "human-review",
+      "after": "hold-proposal",
+      "matches": [
+        [
+          "move.deliverTo",
+          "field-move.deliverTo",
+          "intake",
+          0
+        ]
+      ],
+      "inputSha256": "eba2008eaa9808ed28f60ccadaee104b9bd6e1f7f1b5dd1b14de7125c6ba1df5",
+      "roleSha256": "0eed93e87f8a76a2f8f6c443af24b2deb40f091ab29fb57935261b75791d7326",
+      "principalSha256": "80b0cd21a0c732e8d81656b816f929abcc095322654e5418cf11e0eec26dca78"
+    },
+    {
+      "case": "package",
+      "expected": "hold-proposal",
+      "before": "human-review",
+      "after": "hold-proposal",
+      "matches": [
+        [
+          "work.processor",
+          "field-work.processor",
+          "package",
+          0
+        ]
+      ],
+      "inputSha256": "2bb57a3bb8d193b4820f54bfe254d3e0463b43d5bd6042692ab9fed37762ee18",
+      "roleSha256": "d2e94a65213404dc9b5d96bfd89fba877417916c294451427489f86b08789c68",
+      "principalSha256": "4359e0a10a4579e6c295682b0967bf65f6332aaebd18b29c46e9fc0651ead677"
+    },
+    {
+      "case": "resource-client",
+      "expected": "hold-proposal",
+      "before": "human-review",
+      "after": "hold-proposal",
+      "matches": [
+        [
+          "benefit.recipient",
+          "field-benefit.recipient",
+          "resource-client",
+          0
+        ]
+      ],
+      "inputSha256": "09bea16d385288bf5537808168e9a188255a25e21160cfae0ed0d888f84baa1f",
+      "roleSha256": "b589a499dfe6df180d579c10a8758e03552523e327b0c28b28582545137c3404",
+      "principalSha256": "e5c6217d00cb817c3efdc9cc0fec20a3ce89748c9d14f54935842c387ade0983"
+    },
+    {
+      "case": "billed",
+      "expected": "hold-proposal",
+      "before": "human-review",
+      "after": "hold-proposal",
+      "matches": [
+        [
+          "invoice.billTo",
+          "field-invoice.billTo",
+          "buyer",
+          0
+        ]
+      ],
+      "inputSha256": "3464a5c7afe7ff6604631d0bf795a011a2c8ab7bea3b5d3a094826ae9b1d1d25",
+      "roleSha256": "8779809c024ac8aa82ea7adbb00514d8eebc42e013e7eca4d23b27d79540cde7",
+      "principalSha256": "941ac632ceec0164da4ea2c43e46dac5214165a26de45f39be5460c4be802075"
+    },
+    {
+      "case": "tier50",
+      "expected": "hold-proposal",
+      "before": "human-review",
+      "after": "hold-proposal",
+      "matches": [
+        [
+          "move.deliverTo",
+          "field-move.deliverTo",
+          "intake",
+          1
+        ]
+      ],
+      "inputSha256": "87481c93139fb963f54ba7d62ebca7e99c81a2389e54d465f1c41f80d4b4b22a",
+      "roleSha256": "84e0cae9658089717523d25a25560207b48c5f7164d7ad909349796e198d73f4",
+      "principalSha256": "c7b81256eb6efe88704655bfa41084668e8937712e3e7fdb3f8673a1f17b9d63"
+    },
+    {
+      "case": "tier4999",
+      "expected": "human-review",
+      "before": "human-review",
+      "after": "human-review",
+      "matches": [],
+      "inputSha256": "d1d4cb0b522e8ebda231a32367adfe0ab0d70d6fb190c35df252ef6767419f50",
+      "roleSha256": "0a8dfe1f2bca5c8d18dc9a7693784cc2fb007f69a9c19ba79512d773dd437eb4",
+      "principalSha256": "645ab191d0e904848d721918de5d51671d2060fedae68d58c20187d69402d2f2"
+    },
+    {
+      "case": "tierAggregate",
+      "expected": "hold-proposal",
+      "before": "human-review",
+      "after": "hold-proposal",
+      "matches": [
+        [
+          "work.processor",
+          "field-work.processor",
+          "package",
+          1
+        ]
+      ],
+      "inputSha256": "1ad064cc62b226b1e4ba2b730648fb42bd562a071146e192efa3d46a21f22eff",
+      "roleSha256": "aae74b5756ac078b11b2e52858f36a894e23fa93614959381bca0412f3972084",
+      "principalSha256": "389f5a4596b64fd03fdc2296459a48df3bf7c81cc12b0c0bd1f5495c33b6450b"
+    },
+    {
+      "case": "controlConcern",
+      "expected": "seek-evidence",
+      "before": "seek-evidence",
+      "after": "seek-evidence",
+      "matches": [],
+      "inputSha256": "047fcbadcd2a14da70ad4dec4d4f4fe4657143d22d3581d93574d638fe0e66d5",
+      "roleSha256": "656871fc941fe6044bf4a44c586cf6acf075e3e47116023863a86a00b3a627dd",
+      "principalSha256": "b229ee5d010d06f97140c024f07ddc013f1638787a8a89835e9a8e91369a620a"
+    },
+    {
+      "case": "nameOnly",
+      "expected": "human-review",
+      "before": "human-review",
+      "after": "human-review",
+      "matches": [],
+      "inputSha256": "2943fb3315af50bcad0f86b260797eb35bfb595fea156056bcc72156a6eb50d3",
+      "roleSha256": "273bea8f52bf687383d98e191d1d28998550ecfda8c1667af684bca46d1e5919",
+      "principalSha256": "e41abcbb1d849fcfce0b048855487bed85c2d9ce3bf57c163a3a5e359425d5ab"
+    },
+    {
+      "case": "newIdentity",
+      "expected": "seek-evidence",
+      "before": "seek-evidence",
+      "after": "seek-evidence",
+      "matches": [],
+      "inputSha256": "048f98046468a4b2a29bf157ad6905cf27cba70288e8a231b3d1b46e3d9179ba",
+      "roleSha256": "b13c902fc5ce72ed6e4eaac6e5ff222aaa9e4b4f7cd5a3896b2ca0a15fa383a4",
+      "principalSha256": "72736dd10c7000beef76f5eb271e09d87874308c867679736c041615b0b47a42"
+    },
+    {
+      "case": "nullParty",
+      "expected": "seek-evidence",
+      "before": "seek-evidence",
+      "after": "seek-evidence",
+      "matches": [],
+      "inputSha256": "b9805b3566540319f9c7215f4a705c08779489ad1390e5ba14b066d1ba3f2c3d",
+      "roleSha256": "f436b16e533cf83c4bc8b5d5c49e0670e03ff1ee14e265929fe000dae598ca16",
+      "principalSha256": "3e38ec3da4199ada0b85796f9a3823ea011bb231a1136b0d85726cf367466c59"
+    },
+    {
+      "case": "wrongOrder",
+      "expected": "seek-evidence",
+      "before": "seek-evidence",
+      "after": "seek-evidence",
+      "matches": [],
+      "inputSha256": "ef869c1efad861075e17aa8f2f278cf3c56b813ece3d629fafea1de93d1a8b9c",
+      "roleSha256": "5cafb0e1b1df24f82bace574f736f782a11cc9c1152d1a9b94cb5cf41a60414e",
+      "principalSha256": "1c758c3cdf28e1aaee65ba68fa2f74803a58b3faa2f91bc14b99ff58b79f4e8b"
+    },
+    {
+      "case": "inactiveOnly",
+      "expected": "seek-evidence",
+      "before": "seek-evidence",
+      "after": "seek-evidence",
+      "matches": [],
+      "inputSha256": "8feca19637dbe627654e704cb2f956e710c8c33f928c673811a96bb84c2e51d7",
+      "roleSha256": "92d02afbc614fb1f6b492c564e7ed499a7aec4bc9a090c57c3513b7b6e8f9fec",
+      "principalSha256": "c5e95688502d028f744630808aac0bdfa55f814b7ff28199c8f1eeb7995216a6"
+    },
+    {
+      "case": "futureOnly",
+      "expected": "seek-evidence",
+      "before": "seek-evidence",
+      "after": "seek-evidence",
+      "matches": [],
+      "inputSha256": "0b7d42629d5b933916b64b44e9c1d59cd1f2c1b35025f0d35d52e395f81f8fda",
+      "roleSha256": "51fc78f82afb8d419fc719699e2550edba9235a288b54f83e0a7008901568a0f",
+      "principalSha256": "28f3d5281f88097bcc92f0356f01b441bb5bc9e9585d490136afa6b5227289e5"
+    },
+    {
+      "case": "atReceipt",
+      "expected": "hold-proposal",
+      "before": "human-review",
+      "after": "hold-proposal",
+      "matches": [
+        [
+          "move.deliverTo",
+          "field-move.deliverTo",
+          "intake",
+          0
+        ]
+      ],
+      "inputSha256": "6a4e74631ac4978e286c72824e9431e5ce716fdea9f4907aa10c9515f5e32f2c",
+      "roleSha256": "fc6dd08f22645521e2af03eda9c424c5aeab5ad1c930d34a0c70be844137c616",
+      "principalSha256": "1d45e96ad218339897db917044cdef64a2171f9f912188eef592f8b79517e1f6"
+    },
+    {
+      "case": "survivor",
+      "expected": "human-review",
+      "before": "human-review",
+      "after": "human-review",
+      "matches": [],
+      "inputSha256": "202793e3ec1765b76366db0b96aa3bcc0ef6d4722b479a325a4a74d8ee1318c5",
+      "roleSha256": "1d883ee63b09ea92ab4299921d80ac25a1627bd5d8176dc2b71752e02b0a2cfb",
+      "principalSha256": "ac78d44fe0a7e55e1ea4f14ecee30863e233fb9dc62de57056778f7a10171787"
+    },
+    {
+      "case": "conflict",
+      "expected": "hold-proposal",
+      "before": "hold-proposal",
+      "after": "hold-proposal",
+      "matches": [
+        [
+          "move.deliverTo",
+          "field-move.deliverTo",
+          "intake",
+          0
+        ]
+      ],
+      "inputSha256": "a162c75f40a078aec2f7a9df565996b1b569b3714441bc51a57b60797114db79",
+      "roleSha256": "70bb0d4b9eb21a6cc45d5e4a57b0fb13e5a5cf8f442eaaa7a6a0d151ce25a6d2",
+      "principalSha256": "9068fdc769b9da96fcab05fbde98bf2f7953fb41cb2a85446734cf4a18b9d11f"
+    },
+    {
+      "case": "question",
+      "expected": "hold-proposal",
+      "before": "seek-evidence",
+      "after": "hold-proposal",
+      "matches": [
+        [
+          "move.deliverTo",
+          "field-move.deliverTo",
+          "intake",
+          0
+        ]
+      ],
+      "inputSha256": "75a5ec9d2a205c60f2d8c25898b061cc2e7cfe485abce545994a9fd65eba0a87",
+      "roleSha256": "80c6f2e2449b4254dbcebd914af1e8c98dceb9a78a39c172eba395157368245a",
+      "principalSha256": "ba585bf4d7865bc3e9a3526787af66538acc0bafb4af2fcddda7c4eb76bbc73d"
+    },
+    {
+      "case": "missingOpinion",
+      "expected": "hold-proposal",
+      "before": "seek-evidence",
+      "after": "hold-proposal",
+      "matches": [
+        [
+          "move.deliverTo",
+          "field-move.deliverTo",
+          "intake",
+          0
+        ]
+      ],
+      "inputSha256": "4a4dfe39ba2c9378592bb367ba436b3db71abae848c487f0a9e818d148d95198",
+      "roleSha256": "39f488f57b6ef8edb2131d49c3924b1b4a334c8e9d02d8590bbdf4ffcbc69ef3",
+      "principalSha256": "ba585bf4d7865bc3e9a3526787af66538acc0bafb4af2fcddda7c4eb76bbc73d"
+    },
+    {
+      "case": "otherHold",
+      "expected": "hold-proposal",
+      "before": "hold-proposal",
+      "after": "hold-proposal",
+      "matches": [],
+      "inputSha256": "9383f4bf239d459c7f2ef4826298a3f87de1479659705aa788ea8c82993ea079",
+      "roleSha256": "0077fe6b11d839310aa6b807056637e3ab315c7401e8751d98173859d936eb9f",
+      "principalSha256": "8b52c934dedc4966762af9736cf686b745f869e18de0b21af3950e29e72489d4"
+    },
+    {
+      "case": "bisLicense",
+      "expected": "hold-proposal",
+      "before": "human-review",
+      "after": "hold-proposal",
+      "matches": [
+        [
+          "move.deliverTo",
+          "field-move.deliverTo",
+          "intake",
+          0
+        ]
+      ],
+      "inputSha256": "901c3632cf738c4a298bf99771c8638183db5e0bb5a61c09db77e6ceb9ad9c76",
+      "roleSha256": "13b8d24c630f7b15d19a82171eace7d9319f06e101bff8e53588bc4ec6c4526d",
+      "principalSha256": "af3f496586953a2ddb92da8523ac09d35fc6a08e824e40d1f1609ac99e2182de"
+    },
+    {
+      "case": "ofacCustomer",
+      "expected": "human-review",
+      "before": "human-review",
+      "after": "human-review",
+      "matches": [],
+      "inputSha256": "8f15489f31ca23b6261fe376cf143511df1cfb74b66d0dc942a9e0de3c6a67ae",
+      "roleSha256": "7f2adcb2f8edb971fb33e2b1272f3d55c7926c3ffb5a6531a4bda3ed9b227cf2",
+      "principalSha256": "442b30a7f2ca334034fa458e6f84d076896b483886a7f2683064636c37c857e4"
+    },
+    {
+      "case": "customerNoLicense",
+      "expected": "hold-proposal",
+      "before": "hold-proposal",
+      "after": "hold-proposal",
+      "matches": [],
+      "inputSha256": "1e7b1964708bf412367cb982b917306d6a5de0c90882a165d24804657d5399bf",
+      "roleSha256": "7af49ecd77e4bc37a7a683385e647e48ea9d6c24b5de5947837b0ed54b333b2b",
+      "principalSha256": "54303d26b932a0b2d274e2ac58a79f47f5c987e9a9a8a553f17ae2f2d290d637"
+    },
+    {
+      "case": "unscopedGrant",
+      "expected": "review-scope",
+      "before": "human-review",
+      "after": "hold-proposal",
+      "matches": [
+        [
+          "benefit.recipient",
+          "field-benefit.recipient",
+          "resource-client",
+          0
+        ]
+      ],
+      "inputSha256": "b993e6f49b9a06f11ff17bc4e0e7362c49cdb4ee18a3fef128346dddd6e4617a",
+      "roleSha256": "ecb77caeba3cd0062394b4f08b0f506d9c89300395f54ebb806ae07cd38b0574",
+      "principalSha256": "df299da75a398cd462066ac9807aba2e87c36ccba4c9107be7cd163ca36af462"
+    },
+    {
+      "case": "unknownGrant",
+      "expected": "review-scope",
+      "before": "human-review",
+      "after": "hold-proposal",
+      "matches": [
+        [
+          "work.processor",
+          "field-work.processor",
+          "package",
+          0
+        ]
+      ],
+      "inputSha256": "632d780e692f514be4563ff13f9504e493671b3b8fcea27c69afbcd9a722a7b5",
+      "roleSha256": "2ad0874cbaf650f4c70e570d1759ddd224f502d3d0b1710912c7938a8d2f40c5",
+      "principalSha256": "4661a229b11cd0de51380ea0014581f10f95b31c36f441a42d43e251dfe0d61b"
+    },
+    {
+      "case": "expiredClear",
+      "expected": "hold-proposal",
+      "before": "seek-evidence",
+      "after": "hold-proposal",
+      "matches": [
+        [
+          "move.deliverTo",
+          "field-move.deliverTo",
+          "intake",
+          0
+        ]
+      ],
+      "inputSha256": "f5a56abf2ba22a9867a28003a3c0bc29c28548b0b657d49537a89564a1c476c8",
+      "roleSha256": "bcf53f62d313c2148b5a631c5e0b8be8ac9e8e3066c7ced2bda6eb3c427c6282",
+      "principalSha256": "ba585bf4d7865bc3e9a3526787af66538acc0bafb4af2fcddda7c4eb76bbc73d"
+    },
+    {
+      "case": "notYetEffective",
+      "expected": "seek-evidence",
+      "before": "seek-evidence",
+      "after": "seek-evidence",
+      "matches": [],
+      "inputSha256": "48d91907948c8e20940aca7a01d76ff94009828e398119f2cc4c3e4c278b69e9",
+      "roleSha256": "bc2033cc37d700097858adae2a31a642c50d742bef0530aaa5e1d6eb47e61777",
+      "principalSha256": "890fd3a2a1a23c8e2fa7339c9c09b6bbe4e82bfd58426a4abca7f839b3b02fc8"
+    },
+    {
+      "case": "currentStop",
+      "expected": "hold-proposal",
+      "before": "hold-proposal",
+      "after": "hold-proposal",
+      "matches": [],
+      "inputSha256": "29c674cd6e4f3a166a835947ce343edd4ee0d5ce44ecc099f2ee6878734377f2",
+      "roleSha256": "df334cf162d17ae2c558ab256c7590033a3b91d216fdbb058dd8dd1471da713a",
+      "principalSha256": "3e46caa39a78e34aa9c48013d0b7219279561109771ffe8d504d0b633bfd1b13"
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+{
+  "scope": "Selected NVIDIA DCGM Exporter and Fleet Intelligence host agent releases. Public GitHub metadata, tag and documentation lookups on 2026-12-17 via the GitHub connector. Release text SHA-256 covers the exact UTF-8 release body string, not REST serialization. Git refs are mutable. Commit references and file hashes identify the inspected version. Release timestamps do not establish public visibility or deployment. Raw documentation and release bodies are not included.",
+  "records": [
+    {
+      "key": "C0",
+      "repo": "NVIDIA/dcgm-exporter",
+      "id": 149662780,
+      "html_url": "https://github.com/NVIDIA/dcgm-exporter/releases/tag/3.3.5-3.4.1",
+      "tag_name": "3.3.5-3.4.1",
+      "published_at": "2024-04-03T20:55:59Z",
+      "updated_at": "2024-04-03T20:55:59Z",
+      "draft": false,
+      "prerelease": false,
+      "tagObject": "5121ded837c8ddbc5284c8d396ea58a37e1a5480",
+      "commit": "5121ded837c8ddbc5284c8d396ea58a37e1a5480",
+      "release_text_sha256": "224dee6895410ba825e666ce4f19f29851d8775442701ff2f8bd2f513c48412c",
+      "release_text_bytes": 246,
+      "explicit_hpc_or_attribution": [],
+      "documents": [
+        {
+          "id": "C0R",
+          "url": "https://github.com/NVIDIA/dcgm-exporter/blob/5121ded837c8ddbc5284c8d396ea58a37e1a5480/README.md",
+          "bytes": 7650,
+          "sha256": "dc644c568fa18b9a0bbcb168f6085408634129fa24a87e17f44ca8b54810aa6f",
+          "gitBlob": "b366ef424e45406e9ab584cfbb0c43f6c86f4aef",
+          "retrieved": "2026-12-17T18:01:09Z"
+        }
+      ]
+    },
+    {
+      "key": "C1",
+      "repo": "NVIDIA/dcgm-exporter",
+      "id": 156573521,
+      "html_url": "https://github.com/NVIDIA/dcgm-exporter/releases/tag/3.3.6-3.4.2",
+      "tag_name": "3.3.6-3.4.2",
+      "published_at": "2024-05-20T20:06:26Z",
+      "updated_at": "2024-05-20T20:06:26Z",
+      "draft": false,
+      "prerelease": false,
+      "tagObject": "dd3001a700452c0340bdc1942eb600fd59acc296",
+      "commit": "dd3001a700452c0340bdc1942eb600fd59acc296",
+      "release_text_sha256": "6f03282d032ff860632b69907eb5dd26f4ae3adb94be2679f3342e8ee4246f51",
+      "release_text_bytes": 130,
+      "explicit_hpc_or_attribution": [
+        1
+      ],
+      "documents": [
+        {
+          "id": "C1R",
+          "url": "https://github.com/NVIDIA/dcgm-exporter/blob/dd3001a700452c0340bdc1942eb600fd59acc296/README.md",
+          "bytes": 8540,
+          "sha256": "d8e5e2890a2a86efaf3f077faf14a59fdc5019bb18acda842405fdcc538b010f",
+          "gitBlob": "ea6060eae75769bb60335df54cda56ff42576881",
+          "retrieved": "2026-12-17T18:01:09Z"
+        }
+      ]
+    },
+    {
+      "key": "D3rc3",
+      "repo": "dsx-ai-factory/fleet-intelligence-agent",
+      "id": 328177901,
+      "html_url": "https://github.com/dsx-ai-factory/fleet-intelligence-agent/releases/tag/v1.3.0-rc.3",
+      "tag_name": "v1.3.0-rc.3",
+      "published_at": "2026-05-22T23:05:55Z",
+      "updated_at": "2026-05-22T23:05:55Z",
+      "draft": false,
+      "prerelease": true,
+      "tagObject": "022201fc5badb9ae977215fbf7bc3ca7d5217df0",
+      "commit": "022201fc5badb9ae977215fbf7bc3ca7d5217df0",
+      "release_text_sha256": "a3136b9f90dbab89af15804209f45b732eca6eeb815e2aa27abb5adc170e912b",
+      "release_text_bytes": 1379,
+      "explicit_hpc_or_attribution": [],
+      "documents": [
+        {
+          "id": "D3rc3R",
+          "url": "https://github.com/dsx-ai-factory/fleet-intelligence-agent/blob/022201fc5badb9ae977215fbf7bc3ca7d5217df0/README.md",
+          "bytes": 2461,
+          "sha256": "5bab67d4969a080234fd82ec95daef9188bf25e7f4db58aa00632744c31342f3",
+          "gitBlob": "609db62fc5d36aa098786de023dd5686bd268163",
+          "retrieved": "2026-12-17T18:09:53Z"
+        },
+        {
+          "id": "D3rc3I",
+          "url": "https://github.com/dsx-ai-factory/fleet-intelligence-agent/blob/022201fc5badb9ae977215fbf7bc3ca7d5217df0/docs/install-deb.md",
+          "bytes": 3326,
+          "sha256": "3287df1fe9e5d1a9f6ad0436bd857e483af8d284f53142ebe6f89e6e826df7fd",
+          "gitBlob": "6aa9fb0438e598f0d17dc274b83f83677dcd1dab",
+          "retrieved": "2026-12-17T18:09:53Z"
+        }
+      ]
+    },
+    {
+      "key": "D3rc4",
+      "repo": "dsx-ai-factory/fleet-intelligence-agent",
+      "id": 329716925,
+      "html_url": "https://github.com/dsx-ai-factory/fleet-intelligence-agent/releases/tag/v1.3.0-rc.4",
+      "tag_name": "v1.3.0-rc.4",
+      "published_at": "2026-05-26T21:33:12Z",
+      "updated_at": "2026-05-26T21:33:12Z",
+      "draft": false,
+      "prerelease": true,
+      "tagObject": "039c90896ec874b7894ac4622e62b01c10de43dc",
+      "commit": "039c90896ec874b7894ac4622e62b01c10de43dc",
+      "release_text_sha256": "1608a82f363758f57412d481a6594fcd1301c5110460f5449ff93bdb68ef43f5",
+      "release_text_bytes": 1006,
+      "explicit_hpc_or_attribution": [],
+      "documents": [
+        {
+          "id": "D3rc4R",
+          "url": "https://github.com/dsx-ai-factory/fleet-intelligence-agent/blob/039c90896ec874b7894ac4622e62b01c10de43dc/README.md",
+          "bytes": 2648,
+          "sha256": "261c93b30566f3a71db6a0165a3b5c60b5bd4daeb3b7cdd6ef5dd675a7fe69e3",
+          "gitBlob": "9d0d3e9488c8008091fe8f3b73b0e5dcfe805be4",
+          "retrieved": "2026-12-17T18:09:53Z"
+        },
+        {
+          "id": "D3rc4I",
+          "url": "https://github.com/dsx-ai-factory/fleet-intelligence-agent/blob/039c90896ec874b7894ac4622e62b01c10de43dc/docs/install-deb.md",
+          "bytes": 3326,
+          "sha256": "3287df1fe9e5d1a9f6ad0436bd857e483af8d284f53142ebe6f89e6e826df7fd",
+          "gitBlob": "6aa9fb0438e598f0d17dc274b83f83677dcd1dab",
+          "retrieved": "2026-12-17T18:09:53Z"
+        }
+      ]
+    },
+    {
+      "key": "D3",
+      "repo": "dsx-ai-factory/fleet-intelligence-agent",
+      "id": 334541663,
+      "html_url": "https://github.com/dsx-ai-factory/fleet-intelligence-agent/releases/tag/v1.3.0",
+      "tag_name": "v1.3.0",
+      "published_at": "2026-06-04T18:56:12Z",
+      "updated_at": "2026-06-04T22:57:41Z",
+      "draft": false,
+      "prerelease": false,
+      "tagObject": "db1b1b7bd400e0b1a2ecf96468251e072a351744",
+      "commit": "db1b1b7bd400e0b1a2ecf96468251e072a351744",
+      "release_text_sha256": "1bf38a242bb8ef50e14b1ae0729c6f5ce66a9d26b21e7d610e8e93fca124435f",
+      "release_text_bytes": 3403,
+      "explicit_hpc_or_attribution": [],
+      "documents": [
+        {
+          "id": "D3R",
+          "url": "https://github.com/dsx-ai-factory/fleet-intelligence-agent/blob/db1b1b7bd400e0b1a2ecf96468251e072a351744/README.md",
+          "bytes": 2648,
+          "sha256": "261c93b30566f3a71db6a0165a3b5c60b5bd4daeb3b7cdd6ef5dd675a7fe69e3",
+          "gitBlob": "9d0d3e9488c8008091fe8f3b73b0e5dcfe805be4",
+          "retrieved": "2026-12-17T18:09:53Z"
+        },
+        {
+          "id": "D3I",
+          "url": "https://github.com/dsx-ai-factory/fleet-intelligence-agent/blob/db1b1b7bd400e0b1a2ecf96468251e072a351744/docs/install-deb.md",
+          "bytes": 3326,
+          "sha256": "3287df1fe9e5d1a9f6ad0436bd857e483af8d284f53142ebe6f89e6e826df7fd",
+          "gitBlob": "6aa9fb0438e598f0d17dc274b83f83677dcd1dab",
+          "retrieved": "2026-12-17T18:09:53Z"
+        }
+      ]
+    },
+    {
+      "key": "DR",
+      "repo": "dsx-ai-factory/fleet-intelligence-agent",
+      "id": 405087878,
+      "html_url": "https://github.com/dsx-ai-factory/fleet-intelligence-agent/releases/tag/v1.6.0-rc.1",
+      "tag_name": "v1.6.0-rc.1",
+      "published_at": "2026-10-06T20:06:24Z",
+      "updated_at": "2026-10-06T20:06:24Z",
+      "draft": false,
+      "prerelease": true,
+      "tagObject": "34ef7932cd147294a7ab3710b70d518aa4cad1eb",
+      "commit": "6eace17c3c19adf1524ba71c9cbd0450266a61f1",
+      "release_text_sha256": "c05b174e9ace8ff42c30c7b913d01ed552f750b1d0f2b616ccbb6dfde55da8e1",
+      "release_text_bytes": 3284,
+      "explicit_hpc_or_attribution": [
+        18
+      ],
+      "documents": [
+        {
+          "id": "DRR",
+          "url": "https://github.com/dsx-ai-factory/fleet-intelligence-agent/blob/6eace17c3c19adf1524ba71c9cbd0450266a61f1/README.md",
+          "bytes": 6658,
+          "sha256": "c3655387b43491c59feb530b266714858e996e96719e029e680a4a148bdfb8b6",
+          "gitBlob": "068a17933ee96537df9b17457de1e1f488a9d111",
+          "retrieved": "2026-12-17T17:57:53Z"
+        },
+        {
+          "id": "DRI",
+          "url": "https://github.com/dsx-ai-factory/fleet-intelligence-agent/blob/6eace17c3c19adf1524ba71c9cbd0450266a61f1/docs/install-deb.md",
+          "bytes": 4287,
+          "sha256": "6547308cbdddd7d1d47524b6d0ae7ed4a2e33aba82785b6364b80cc4740c5da6",
+          "gitBlob": "3d14ee4a14a648c626181061a5a02749de01295c",
+          "retrieved": "2026-12-17T17:57:53Z"
+        }
+      ]
+    },
+    {
+      "key": "D5",
+      "repo": "dsx-ai-factory/fleet-intelligence-agent",
+      "id": 422262995,
+      "html_url": "https://github.com/dsx-ai-factory/fleet-intelligence-agent/releases/tag/v1.5.1",
+      "tag_name": "v1.5.1",
+      "published_at": "2026-10-23T20:19:51Z",
+      "updated_at": "2026-10-23T20:19:51Z",
+      "draft": false,
+      "prerelease": false,
+      "tagObject": "9db307d1ce090c6cd1f174eea31ebf6e69094315",
+      "commit": "067b40ab3bfcc79c79fa34d8a268594513ef0580",
+      "release_text_sha256": "ef7f0f0e82a69616f38c753eaed638f91610f848417f66f84ab4e18ae8029b36",
+      "release_text_bytes": 1186,
+      "explicit_hpc_or_attribution": [],
+      "documents": [
+        {
+          "id": "D5R",
+          "url": "https://github.com/dsx-ai-factory/fleet-intelligence-agent/blob/067b40ab3bfcc79c79fa34d8a268594513ef0580/README.md",
+          "bytes": 2949,
+          "sha256": "615bb7796c2c955125041cc0dabc394379236eb6517de55daf28a61c6ff8c494",
+          "gitBlob": "8a2888c4150a5b0d69fdc08ad403ba13c7557b51",
+          "retrieved": "2026-12-17T17:57:53Z"
+        },
+        {
+          "id": "D5I",
+          "url": "https://github.com/dsx-ai-factory/fleet-intelligence-agent/blob/067b40ab3bfcc79c79fa34d8a268594513ef0580/docs/install-deb.md",
+          "bytes": 4178,
+          "sha256": "ef528eb7c83d19ad875555893e969747357ef8131e4e4850d9843e2dfcb81b6a",
+          "gitBlob": "1a1e86ade2923fe92ff671ddedb05b9c36bf9a85",
+          "retrieved": "2026-12-17T17:57:53Z"
+        }
+      ]
+    },
+    {
+      "key": "D6",
+      "repo": "dsx-ai-factory/fleet-intelligence-agent",
+      "id": 436785708,
+      "html_url": "https://github.com/dsx-ai-factory/fleet-intelligence-agent/releases/tag/v1.6.0",
+      "tag_name": "v1.6.0",
+      "published_at": "2026-11-10T21:11:27Z",
+      "updated_at": "2026-11-10T21:11:27Z",
+      "draft": false,
+      "prerelease": false,
+      "tagObject": "3f58dda2f36667ba9223a6f5e2eb7538c5c00db3",
+      "commit": "3f58dda2f36667ba9223a6f5e2eb7538c5c00db3",
+      "release_text_sha256": "dc6a00640001071330365fd34770197947a03db54fc80f019605235185e45db7",
+      "release_text_bytes": 6713,
+      "explicit_hpc_or_attribution": [
+        49
+      ],
+      "documents": [
+        {
+          "id": "D6R",
+          "url": "https://github.com/dsx-ai-factory/fleet-intelligence-agent/blob/3f58dda2f36667ba9223a6f5e2eb7538c5c00db3/README.md",
+          "bytes": 6658,
+          "sha256": "c3655387b43491c59feb530b266714858e996e96719e029e680a4a148bdfb8b6",
+          "gitBlob": "068a17933ee96537df9b17457de1e1f488a9d111",
+          "retrieved": "2026-12-17T17:57:53Z"
+        },
+        {
+          "id": "D6I",
+          "url": "https://github.com/dsx-ai-factory/fleet-intelligence-agent/blob/3f58dda2f36667ba9223a6f5e2eb7538c5c00db3/docs/install-deb.md",
+          "bytes": 4287,
+          "sha256": "6547308cbdddd7d1d47524b6d0ae7ed4a2e33aba82785b6364b80cc4740c5da6",
+          "gitBlob": "3d14ee4a14a648c626181061a5a02749de01295c",
+          "retrieved": "2026-12-17T17:57:53Z"
+        }
+      ]
+    },
+    {
+      "key": "D61",
+      "repo": "dsx-ai-factory/fleet-intelligence-agent",
+      "id": 466942327,
+      "html_url": "https://github.com/dsx-ai-factory/fleet-intelligence-agent/releases/tag/v1.6.1",
+      "tag_name": "v1.6.1",
+      "published_at": "2026-12-02T23:52:41Z",
+      "updated_at": "2026-12-02T23:52:41Z",
+      "draft": false,
+      "prerelease": false,
+      "tagObject": "7094483a72cb78b598657aa50d7ae3d8a437c1dc",
+      "commit": "7094483a72cb78b598657aa50d7ae3d8a437c1dc",
+      "release_text_sha256": "b3b10add3ae773253be191f5020f06ca6f494170ee705468f543fc399887c288",
+      "release_text_bytes": 1925,
+      "explicit_hpc_or_attribution": [],
+      "documents": [
+        {
+          "id": "D61R",
+          "url": "https://github.com/dsx-ai-factory/fleet-intelligence-agent/blob/7094483a72cb78b598657aa50d7ae3d8a437c1dc/README.md",
+          "bytes": 6658,
+          "sha256": "c3655387b43491c59feb530b266714858e996e96719e029e680a4a148bdfb8b6",
+          "gitBlob": "068a17933ee96537df9b17457de1e1f488a9d111",
+          "retrieved": "2026-12-17T17:57:53Z"
+        },
+        {
+          "id": "D61I",
+          "url": "https://github.com/dsx-ai-factory/fleet-intelligence-agent/blob/7094483a72cb78b598657aa50d7ae3d8a437c1dc/docs/install-deb.md",
+          "bytes": 4287,
+          "sha256": "6547308cbdddd7d1d47524b6d0ae7ed4a2e33aba82785b6364b80cc4740c5da6",
+          "gitBlob": "3d14ee4a14a648c626181061a5a02749de01295c",
+          "retrieved": "2026-12-17T17:57:53Z"
+        }
+      ]
+    }
+  ]
+}

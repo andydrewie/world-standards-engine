@@ -1,0 +1,31 @@
+--- regulation.py
++++ regulation.py
+@@ -19,3 +19,2 @@
+-_ACCESS_FAQ = "2026-12-01"
+-_EDITIONS = (_START, _REMOTE, "2026-11-20", _ACCESS_FAQ, "2026-12-10", _END)
+-_PROFILE = "wse-commerce-regimes/2"
++_EDITIONS = (_START, _REMOTE, "2026-11-20", "2026-12-10", _END)
++_PROFILE = "wse-commerce-regimes/1"
+@@ -315,4 +314 @@
+-        # The earlier §744.23(a)(3)(i)(A) omitted .a, but the worldwide
+-        # §742.6 text and BIS's June guidance still require a headquarters
+-        # assessment. Do not infer a negative from the old subparagraph.
+-        rs, hq, cloud = True, concern, False
++        rs, hq, cloud = True, False, False
+@@ -336,2 +332,2 @@
+-    rs_sources = "ear7426 ear740s1" + (" frRemote ear74310" if post else " frAID bisNotice bisMayFAQ" if legacy else "")
+-    rs_reason = ("The worldwide provision, BIS non-enforcement statement and later headquarters guidance require separate review."
++    rs_sources = "ear7426 ear740s1" + (" frRemote ear74310" if post else " frAID bisNotice" if legacy else "")
++    rs_reason = ("The published worldwide 3A090.a provision coexisted with a BIS non-enforcement instruction."
+@@ -344,2 +340,2 @@
+-    hq_sources = "ear74423 ear740s1" + (" frRemote" if post else " ear7426 bisMayFAQ" if legacy else "")
+-    duty("ear.hq", hq, hq_sources, (*_ITEM_FIELDS, "userHQ", "parentHQ"),
++    duty("ear.hq", hq, "ear74423 ear740s1" + (" frRemote" if post else ""),
++         (*_ITEM_FIELDS, "userHQ", "parentHQ"),
+@@ -347,2 +343 @@
+-         if not legacy else "The earlier §744.23 paragraph omitted 3A090.a. Check §742.6 and the June BIS enforcement FAQ.",
+-         old=legacy)
++         if not legacy else "The earlier selected headquarters paragraph did not include 3A090.a.")
+@@ -350,2 +344,0 @@
+-    if post and profile >= _ACCESS_FAQ:
+-        cloud_sources += " bisRemoteFAQ"

@@ -1,0 +1,21 @@
+{
+  "version": "upstream-advance/1",
+  "parent": "e75975f00ec5d8fa40a8335fe64fe534d1eba09770212cb15f0d1bda66582543",
+  "purpose": "Post-inspection scenario. Test a single supplier's approval to keep the earliest fictional capacity credit alive. The January letter is a public reason to review risk, never an export bar or a forecast with a known outcome.",
+  "assumption": "The firm already has the four reservations and their deadlines at the review date. A fictional option extends the 7 April 2025 cutoff through 14 April if a qualification dossier is accepted on time. The firm can request it without representing that a license is required. No right to cancel, ship, expedite or change destination is introduced. In worlds without this option the incremental gross return is zero.",
+  "anchors": ["us-jan-date", "nv25", "company-notice", "nv-8k25"],
+  "workDaysCalendar": [0, 40, 41, 60, 65, 66, 67, 68],
+  "precheckDays": [0, 2, 7],
+  "response": "A precheck reveals supplier willingness for the earliest slot perfectly, without revealing future legal coverage. The optional check precedes dossier work. A late response carries no right. A planner abstains from precheck when its known duration plus the work would already miss. Test supplier refusal by setting all incremental rights to zero.",
+  "strategies": {
+    "public": "No private schedule or authority, no dossier.",
+    "calendar": "Open a dossier on the earliest slot without precheck if still feasible. Any firm with the schedule can do this.",
+    "precheck": "Seek the supplier's answer, then open a dossier only on a positive response.",
+    "selective": "Seek the answer and open the dossier only when positive and the line belongs to a two-line commercial watchlist fixed before the shock. All six lists are tested, with no use of future legal labels to select a list."
+  },
+  "amounts": "Fictional USD per portfolio. Dossier and precheck costs paid even with no subsequent shock. A positive response alone has no economic effect if the affected demand is absent. No historical pricing or willingness is inferred.",
+  "dossier": 1500,
+  "precheck": 200,
+  "baseline": "Existing three later opportunities unchanged. All successful extensions require real documentation of affected demand and valid election after notice by day +5. Face value capped at the amount on that single slot. The reported result is incremental only.",
+  "expect": {"days": [67, 40, -2, -8], "allDossiers": 288, "conditionalDossiers": 144, "possibleCredits": 72, "lists": 6}
+}

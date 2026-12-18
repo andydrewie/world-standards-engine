@@ -1,0 +1,29 @@
+flowchart TB
+    accTitle: 該追查哪份文件？
+    %% title: 該追查<br/>哪份文件？
+    accDescr: 假設 2026 年 6 月 4 日依 GPU 叢集驗收條款動支，代理行同意較低金額。7 月 7 日檢視時，尚無法確認 7 月 6 日到期的機房報告是否送達。另一份交貨與供電證明已於 7 月 2 日送達。機櫃序號到 8 月 3 日才到期。應先查證報告是否送達，現有資料不足以認定違約。
+    %% topic: GPU 貸款 · 2026 年 7 月 7 日
+    route["§1.01 · 依驗收條款動支"]
+    accept["列入計算的每個叢集<br/>均已書面驗收"]
+    testing["代理行已收到<br/>測試證明"]
+    loan["假設動支日<br/>6 月 4 日<br/>代理行同意較低金額"]
+    early["30 天 · §5.29<br/>7 月 6 日到期<br/>7 月 4 日為週六"]
+    report["機房報告<br/>尚未確認送達"]
+    completion["交貨與供電<br/>證明<br/>7 月 2 日已送達"]
+    later["60 天 · §5.22(a)<br/>8 月 3 日到期"]
+    rack["機櫃序號<br/>尚有 27 天"]
+    action["先查機房報告是否送達。<br/>僅憑 2026 年 7 月 7 日<br/>的資料不足以認定違約。"]
+    accept & testing --- route
+    route --- loan
+    loan --> early & later
+    early --> report & completion
+    later --> rack
+    report & completion & rack --> action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class action ink
+    classDef urgent fill:#ffead4,color:#792e11,stroke:#923f1c
+    class report urgent
+    classDef pending fill:#dcebed,color:#205477,stroke:#205477
+    class rack pending
+    classDef timely fill:#dcefe3,color:#09685d,stroke:#09685d
+    class completion timely

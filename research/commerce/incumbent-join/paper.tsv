@@ -1,0 +1,33 @@
+id	customer	paper	facts	purpose
+01	A	RRRR	0O0u. 0I0u 1L1	clean ordinary case
+02	A	RRRR	0O0v. 0I0v 1L1 2O1v. 2I1v	complete orderly revision
+03	A	RHHH	0O0p+ 0I0p 1L1	correct role before rule update
+04	A	RHHR	0O0p+ 0I0p 1L1 3G0A13	late receipt of existing grant
+05	A	RHRR	0O0p+ 0I0p 1L1 2G0A13	grant received at cutoff
+06	A	RHHH	0O0p+ 0I0p 1L1 2G0B13	grant for different customer
+07	B	RHRR	0O0p+ 0I0p 1L1 2G0B13	matched second customer
+08	A	RRHH	0O0p+ 0I0p 1L1 1G0A11	grant expires
+09	A	RHRR	0O0p+ 0I0p 1L1 1G0A23	known but prospective grant
+10	A	HHHH	0O0u+ 0I0p 1L1	processor behind site flag
+11	A	HHHH	0O0u. 0I0p 1L1	processor not suggested by site
+12	A	HHHH	0O0u. 0I0v 1L1	two different ordinary parties
+13	A	HHHH	0O0u+ 0I0p 1L1 1G0A13	grant does not repair role mismatch
+14	A	QQHH	0O0u+ 1L1 2I0p	late instruction before cutoff
+15	A	QQQH	0O0u+ 1L1 3I0p	instruction after cutoff
+16	A	QQQQ	0O0u. 1L1	instruction unavailable
+17	A	RQQQ	0O0u+ 0I0u 1L1	shared site unresolved
+18	A	RQRR	0O0u+ 0I0u 1L1 2D0	scoped nonmatch
+19	A	RQQR	0O0u+ 0I0u 1L1 3D0	late nonmatch
+20	A	RQQQ	0O0u+ 0I0u 0D0 1L1	review before live list
+21	A	RRQR	0O0u+ 0I0u 1L1 1D0 2O1u+ 2I1u 3D1	new order invalidates nonmatch
+22	A	RRHR	0O0p+ 0I0p 1L1 1G0A13 2O1p+ 2I1p 3G1A13	new order invalidates authority
+23	A	HHRR	0O0u+ 0I0p 1L1 2O1p+ 2I1p 2G1A13	role repaired with matching authority
+24	A	HHQR	0O0u+ 0I0p 1L1 2O1p+ 2G1A13 3I1p	correction missing fresh instruction
+25	A	RQHH	0O0p+ 0I0p 2L1	list reaches desk late
+26	A	RHRR	0O0p+ 0I0p 1L1 2L2	unrelated list removal control
+27	A	HHHH	0O0u+ 0I0p 1L1 2L2	removal leaves conflict
+28	A	QQQQ	1L1	public only underlying clean
+29	A	QQQQ	1L1	public only underlying adverse
+30	A	QHHH	0O0?? 0I0p 1L1	confirmed stop without site or named receiver
+31	A	QQQQ	0O0u? 0I0u 1L1	missing site only
+32	A	QQQQ	0O0u+ 1L1 1D0 2I0u	opinion predates instruction

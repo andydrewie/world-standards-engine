@@ -1,0 +1,12 @@
+# Direct Python dependencies of the independent and inherited review groups.
+# Use Python 3.12 on Linux. See VERIFY.md for non-Python tools and edition notes.
+-r ../../requirements.txt
+cryptography==50.0.0
+pymupdf==1.26.6
+Pillow==13.0.0
+playwright==1.62.0
+XlsxWriter==3.2.9
+openpyxl==3.1.5
+pocketsphinx==5.0.4
+fonttools==4.61.1
+lxml==6.2.1

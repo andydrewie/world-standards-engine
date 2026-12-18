@@ -32,6 +32,8 @@ def markdown(lang):
         f"[{t('繁體中文','English')}]({GUIDES[1-lang]}) · "
         f"[{t('Open the interactive Atlas','開啟互動圖解')}]({LIVE}{PAGES[lang]}) · "
         f"[{t('How to edit these diagrams','圖解編輯方式')}](EDITING.md)",
+        t("[**Commerce edition**](commerce/README.md) · Trace the parties, financing and evidence behind a semiconductor order.",
+          "[**商務研究版**](commerce/README.zh-Hant.md) · 追查半導體訂單中的交易角色、融資與佐證。"),
         t("Start with **who decides**. Follow the cases to see what WSE can check. The final group asks how institutions could learn from decisions over time.",
           "先看**誰來做決定**，再從案例了解 WSE 能查核什麼。最後一組探討機構如何從歷次決策中學習。"),
         t("[Decision architecture](#architecture) · [Two mandates](#mandates) · [Four ambitions](#philosophy) · [Institutional memory](#memory)",

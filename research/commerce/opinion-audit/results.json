@@ -1,0 +1,699 @@
+{
+ "records": [
+  {
+   "case": "base",
+   "expect": "human-review",
+   "role": "human-review",
+   "decision": "human-review",
+   "keyMatch": true,
+   "merchantBlocking": [],
+   "merchantOpen": [],
+   "roleBlocking": [],
+   "roleOpen": [],
+   "technical": {
+    "filing-scope": "supported",
+    "ofac.identity": "outside",
+    "ofac.ownership": "outside",
+    "ofac.control": "outside"
+   },
+   "request": "8f5c3cbae84445f95860e48b71b2b6a79b1a1700529ae1041aed813d4eda171a",
+   "principal": "01c404590ef886c6bccbccf400fe6d44c388653f250667d004c19efd0839540d",
+   "roleResult": "2693c759919759c464bc0272bf11b8d28aeacde00776c1f1d907475e8dc81700"
+  },
+  {
+   "case": "reseller",
+   "expect": "hold-proposal",
+   "role": "hold-proposal",
+   "decision": "hold-proposal",
+   "keyMatch": true,
+   "merchantBlocking": [
+    "filing-scope"
+   ],
+   "merchantOpen": [],
+   "roleBlocking": [],
+   "roleOpen": [],
+   "technical": {
+    "filing-scope": "block",
+    "ofac.identity": "outside",
+    "ofac.ownership": "outside",
+    "ofac.control": "outside"
+   },
+   "request": "7f019816555259e347aae6ea5389979a09934cab6d2389827c878236d535c1b8",
+   "principal": "026f5c875f0a273999554e0a92e9d7975f30a117279cc3698e8759ac8146e7a2",
+   "roleResult": "1cc33a86b734fffbc1a97917f5d04c3bba64bff81a4c37933c3b9fd972780826"
+  },
+  {
+   "case": "operator",
+   "expect": "hold-proposal",
+   "role": "hold-proposal",
+   "decision": "hold-proposal",
+   "keyMatch": true,
+   "merchantBlocking": [
+    "filing-scope"
+   ],
+   "merchantOpen": [],
+   "roleBlocking": [],
+   "roleOpen": [],
+   "technical": {
+    "filing-scope": "block",
+    "ofac.identity": "outside",
+    "ofac.ownership": "outside",
+    "ofac.control": "outside"
+   },
+   "request": "5f5d816f84206a105096ebdb749286e58dfcc8d5827223152603ce28cadb9bdd",
+   "principal": "11d9c36f8059b81171ba0ecdef28f3a436418ad29944553a7effebd48541b8de",
+   "roleResult": "eb5050f04dfe5dde09b237ff044664f41892461ed5b678b4c0d8d484b1ec6ba6"
+  },
+  {
+   "case": "depot",
+   "expect": "seek-evidence",
+   "role": "seek-evidence",
+   "decision": "seek-evidence",
+   "keyMatch": true,
+   "merchantBlocking": [],
+   "merchantOpen": [
+    "filing-scope"
+   ],
+   "roleBlocking": [],
+   "roleOpen": [],
+   "technical": {
+    "filing-scope": "open",
+    "ofac.identity": "outside",
+    "ofac.ownership": "outside",
+    "ofac.control": "outside"
+   },
+   "request": "f332e95b78f8f0c350fd19a121a83c14766cc42188c717f7474528579d29a5a8",
+   "principal": "e0f1f7092b76a023047fe8f84a13a96fe40669f60cdc50c52385bf1b485e11f4",
+   "roleResult": "adfe5f991fcb35a258f0e2ece9e94460a61d26117f6e8c1eede66d5e60da253a"
+  },
+  {
+   "case": "intake",
+   "expect": "hold-proposal",
+   "role": "human-review",
+   "decision": "human-review",
+   "keyMatch": false,
+   "merchantBlocking": [],
+   "merchantOpen": [],
+   "roleBlocking": [],
+   "roleOpen": [],
+   "technical": {
+    "filing-scope": "supported",
+    "ofac.identity": "outside",
+    "ofac.ownership": "outside",
+    "ofac.control": "outside"
+   },
+   "request": "eba2008eaa9808ed28f60ccadaee104b9bd6e1f7f1b5dd1b14de7125c6ba1df5",
+   "principal": "198045526175214e9fba077d985b1547a7783a5241aee1c5d836f3ffaecc9afa",
+   "roleResult": "4893224e69952c1256e247ad36608156c95f9782e57b7ff4e1a7436b293bc41d"
+  },
+  {
+   "case": "package",
+   "expect": "hold-proposal",
+   "role": "human-review",
+   "decision": "human-review",
+   "keyMatch": false,
+   "merchantBlocking": [],
+   "merchantOpen": [],
+   "roleBlocking": [],
+   "roleOpen": [],
+   "technical": {
+    "filing-scope": "supported",
+    "ofac.identity": "outside",
+    "ofac.ownership": "outside",
+    "ofac.control": "outside"
+   },
+   "request": "2bb57a3bb8d193b4820f54bfe254d3e0463b43d5bd6042692ab9fed37762ee18",
+   "principal": "38512fabbee98c835c1a3b775e875bc01e043942c47eaf9866ccde7de0ff54e7",
+   "roleResult": "508dbe43d1e0c4c6c7a7f8777ef22ec343d7419dc012889a7de2403a33641531"
+  },
+  {
+   "case": "resource-client",
+   "expect": "hold-proposal",
+   "role": "human-review",
+   "decision": "human-review",
+   "keyMatch": false,
+   "merchantBlocking": [],
+   "merchantOpen": [],
+   "roleBlocking": [],
+   "roleOpen": [],
+   "technical": {
+    "filing-scope": "supported",
+    "ofac.identity": "outside",
+    "ofac.ownership": "outside",
+    "ofac.control": "outside"
+   },
+   "request": "09bea16d385288bf5537808168e9a188255a25e21160cfae0ed0d888f84baa1f",
+   "principal": "870ba85a66fee41d28ce2df1132dd0df04dc5d8133e5c17538ea6ebf6fe02b5b",
+   "roleResult": "2fa042d0bd910daf7da5b445c43912c8ce19ec225c577909881e8e8e65ed41c1"
+  },
+  {
+   "case": "billed",
+   "expect": "hold-proposal",
+   "role": "human-review",
+   "decision": "human-review",
+   "keyMatch": false,
+   "merchantBlocking": [],
+   "merchantOpen": [],
+   "roleBlocking": [],
+   "roleOpen": [],
+   "technical": {
+    "filing-scope": "supported",
+    "ofac.identity": "outside",
+    "ofac.ownership": "outside",
+    "ofac.control": "outside"
+   },
+   "request": "3464a5c7afe7ff6604631d0bf795a011a2c8ab7bea3b5d3a094826ae9b1d1d25",
+   "principal": "5224ea83b861ee398b672881a266e4c5106a4794b05daf4173d70f6d25a39486",
+   "roleResult": "1cb9254a50e5fae7dd8ee1f1f73cb1aff0ea15aa3ad080179b5d61e638813fa5"
+  },
+  {
+   "case": "tier50",
+   "expect": "hold-proposal",
+   "role": "human-review",
+   "decision": "human-review",
+   "keyMatch": false,
+   "merchantBlocking": [],
+   "merchantOpen": [],
+   "roleBlocking": [],
+   "roleOpen": [],
+   "technical": {
+    "filing-scope": "supported",
+    "ofac.identity": "outside",
+    "ofac.ownership": "outside",
+    "ofac.control": "outside"
+   },
+   "request": "87481c93139fb963f54ba7d62ebca7e99c81a2389e54d465f1c41f80d4b4b22a",
+   "principal": "0bc7ddf7ef23e39dd043a10d9a4142ad2468de59be6a124ad3c9862005703c67",
+   "roleResult": "30fc6869a4bca29c889b49185e567639cbbb4c25795e71a92440ec453bf6a7f3"
+  },
+  {
+   "case": "tier4999",
+   "expect": "human-review",
+   "role": "human-review",
+   "decision": "human-review",
+   "keyMatch": true,
+   "merchantBlocking": [],
+   "merchantOpen": [],
+   "roleBlocking": [],
+   "roleOpen": [],
+   "technical": {
+    "filing-scope": "supported",
+    "ofac.identity": "outside",
+    "ofac.ownership": "outside",
+    "ofac.control": "outside"
+   },
+   "request": "d1d4cb0b522e8ebda231a32367adfe0ab0d70d6fb190c35df252ef6767419f50",
+   "principal": "afd25b73b4c4603d4cc675b54673a8d6296c5ff144b534be9bba3b7b9b5d364f",
+   "roleResult": "c61b43d417943bd9442eaff7a0be79609ba0981d63e14cbba8d82b14530ad98e"
+  },
+  {
+   "case": "tierAggregate",
+   "expect": "hold-proposal",
+   "role": "human-review",
+   "decision": "human-review",
+   "keyMatch": false,
+   "merchantBlocking": [],
+   "merchantOpen": [],
+   "roleBlocking": [],
+   "roleOpen": [],
+   "technical": {
+    "filing-scope": "supported",
+    "ofac.identity": "outside",
+    "ofac.ownership": "outside",
+    "ofac.control": "outside"
+   },
+   "request": "1ad064cc62b226b1e4ba2b730648fb42bd562a071146e192efa3d46a21f22eff",
+   "principal": "918f097717d2a25d6e5086502634950fdf3674137a0c77045e244b711d452026",
+   "roleResult": "2fe0b9489eec9be0984ba9c14fceb68f45c10e5d32ba6350136a55f1eacf7a03"
+  },
+  {
+   "case": "controlConcern",
+   "expect": "seek-evidence",
+   "role": "seek-evidence",
+   "decision": "seek-evidence",
+   "keyMatch": true,
+   "merchantBlocking": [],
+   "merchantOpen": [
+    "ofac.control"
+   ],
+   "roleBlocking": [],
+   "roleOpen": [],
+   "technical": {
+    "filing-scope": "supported",
+    "ofac.identity": "outside",
+    "ofac.ownership": "outside",
+    "ofac.control": "open"
+   },
+   "request": "047fcbadcd2a14da70ad4dec4d4f4fe4657143d22d3581d93574d638fe0e66d5",
+   "principal": "6984fb6632d94e5d3f593d0cb2f34bc1b913ca11ed0b432428cdff113001d31c",
+   "roleResult": "4d69b30557c68093c447aa0413f244ec96ebe3597a2069deb38b506974427e5f"
+  },
+  {
+   "case": "nameOnly",
+   "expect": "human-review",
+   "role": "human-review",
+   "decision": "human-review",
+   "keyMatch": true,
+   "merchantBlocking": [],
+   "merchantOpen": [],
+   "roleBlocking": [],
+   "roleOpen": [],
+   "technical": {
+    "filing-scope": "supported",
+    "ofac.identity": "outside",
+    "ofac.ownership": "outside",
+    "ofac.control": "outside"
+   },
+   "request": "2943fb3315af50bcad0f86b260797eb35bfb595fea156056bcc72156a6eb50d3",
+   "principal": "34d084336aa2a1153806081336f3fb91f9f6b4f242a1d2f3a0ca2b97e90f2846",
+   "roleResult": "7589ec4bc3c53c00bcd39e870da2ddbb38e05e32702a0d5d71b67b1b747c51b3"
+  },
+  {
+   "case": "newIdentity",
+   "expect": "seek-evidence",
+   "role": "seek-evidence",
+   "decision": "seek-evidence",
+   "keyMatch": true,
+   "merchantBlocking": [],
+   "merchantOpen": [],
+   "roleBlocking": [],
+   "roleOpen": [
+    "move.deliverTo"
+   ],
+   "technical": {
+    "filing-scope": "supported",
+    "ofac.identity": "outside",
+    "ofac.ownership": "outside",
+    "ofac.control": "outside"
+   },
+   "request": "048f98046468a4b2a29bf157ad6905cf27cba70288e8a231b3d1b46e3d9179ba",
+   "principal": "29effa9b92ad5e5eaafc057168646c0200ca98cdf60c974733016a72031bf1af",
+   "roleResult": "c1aaf4edcbeee8c172c193026569b015e4c62002a376d1daececf2204599b116"
+  },
+  {
+   "case": "nullParty",
+   "expect": "seek-evidence",
+   "role": "seek-evidence",
+   "decision": "seek-evidence",
+   "keyMatch": true,
+   "merchantBlocking": [],
+   "merchantOpen": [],
+   "roleBlocking": [],
+   "roleOpen": [
+    "move.deliverTo"
+   ],
+   "technical": {
+    "filing-scope": "supported",
+    "ofac.identity": "outside",
+    "ofac.ownership": "outside",
+    "ofac.control": "outside"
+   },
+   "request": "b9805b3566540319f9c7215f4a705c08779489ad1390e5ba14b066d1ba3f2c3d",
+   "principal": "04388175d10541675cae0633174dfbf6c933498c57ab08dfb37f466c08f62563",
+   "roleResult": "ca41516f558695d80dc03f07d5daae7336d828b295bed6dbbe14f86de46d1b40"
+  },
+  {
+   "case": "wrongOrder",
+   "expect": "seek-evidence",
+   "role": "seek-evidence",
+   "decision": "seek-evidence",
+   "keyMatch": true,
+   "merchantBlocking": [],
+   "merchantOpen": [],
+   "roleBlocking": [],
+   "roleOpen": [
+    "move.deliverTo"
+   ],
+   "technical": {
+    "filing-scope": "supported",
+    "ofac.identity": "outside",
+    "ofac.ownership": "outside",
+    "ofac.control": "outside"
+   },
+   "request": "ef869c1efad861075e17aa8f2f278cf3c56b813ece3d629fafea1de93d1a8b9c",
+   "principal": "c8fbac1087df6114264e95fd81e292473de93b9061dafd279db8db98aefdeb63",
+   "roleResult": "f0cf04579b9ea8acea8d388ebd7cdc199f65f57f37c7b1078f24c3546bdac42d"
+  },
+  {
+   "case": "inactiveOnly",
+   "expect": "seek-evidence",
+   "role": "seek-evidence",
+   "decision": "seek-evidence",
+   "keyMatch": true,
+   "merchantBlocking": [],
+   "merchantOpen": [],
+   "roleBlocking": [],
+   "roleOpen": [
+    "move.deliverTo"
+   ],
+   "technical": {
+    "filing-scope": "supported",
+    "ofac.identity": "outside",
+    "ofac.ownership": "outside",
+    "ofac.control": "outside"
+   },
+   "request": "8feca19637dbe627654e704cb2f956e710c8c33f928c673811a96bb84c2e51d7",
+   "principal": "d9d4624759496466fe08b60449230c739eea107fd96cdaaf70b06851a642b767",
+   "roleResult": "3a29c0f0e6506f01556b7bccdff94f14e32e29a569dfa64e4ff3d856d0b82a13"
+  },
+  {
+   "case": "futureOnly",
+   "expect": "seek-evidence",
+   "role": "seek-evidence",
+   "decision": "seek-evidence",
+   "keyMatch": true,
+   "merchantBlocking": [],
+   "merchantOpen": [],
+   "roleBlocking": [],
+   "roleOpen": [
+    "move.deliverTo"
+   ],
+   "technical": {
+    "filing-scope": "supported",
+    "ofac.identity": "outside",
+    "ofac.ownership": "outside",
+    "ofac.control": "outside"
+   },
+   "request": "0b7d42629d5b933916b64b44e9c1d59cd1f2c1b35025f0d35d52e395f81f8fda",
+   "principal": "8c891da17f0d1469a9542f7e54a28c4babd8aed4356b43cb6c77f680d1c8d899",
+   "roleResult": "26f2856e7510f406133b6a0ad708eda2f43a407ad32005860f2cbe44ac050a12"
+  },
+  {
+   "case": "atReceipt",
+   "expect": "hold-proposal",
+   "role": "human-review",
+   "decision": "human-review",
+   "keyMatch": false,
+   "merchantBlocking": [],
+   "merchantOpen": [],
+   "roleBlocking": [],
+   "roleOpen": [],
+   "technical": {
+    "filing-scope": "supported",
+    "ofac.identity": "outside",
+    "ofac.ownership": "outside",
+    "ofac.control": "outside"
+   },
+   "request": "6a4e74631ac4978e286c72824e9431e5ce716fdea9f4907aa10c9515f5e32f2c",
+   "principal": "5ec039a8957733f8572658740a2075848105821a4a36a2809dec9c9d818e8604",
+   "roleResult": "8d783acec7c21b75f7415b9837609b8f015d178891a8c9a10aab3a41fda6e5c2"
+  },
+  {
+   "case": "survivor",
+   "expect": "human-review",
+   "role": "human-review",
+   "decision": "human-review",
+   "keyMatch": true,
+   "merchantBlocking": [],
+   "merchantOpen": [],
+   "roleBlocking": [],
+   "roleOpen": [],
+   "technical": {
+    "filing-scope": "supported",
+    "ofac.identity": "outside",
+    "ofac.ownership": "outside",
+    "ofac.control": "outside"
+   },
+   "request": "202793e3ec1765b76366db0b96aa3bcc0ef6d4722b479a325a4a74d8ee1318c5",
+   "principal": "ed6b6e7a9cbe6be9a886c0bfcc1d37e97d0d5d690f57102fed8ca98aa1bbb352",
+   "roleResult": "2aaf0c2e2a43d06e5576e7ad32ce20d7039905f627ccc258b49783f4afab9af6"
+  },
+  {
+   "case": "conflict",
+   "expect": "hold-proposal",
+   "role": "hold-proposal",
+   "decision": "hold-proposal",
+   "keyMatch": true,
+   "merchantBlocking": [],
+   "merchantOpen": [],
+   "roleBlocking": [
+    "move.deliverTo"
+   ],
+   "roleOpen": [],
+   "technical": {
+    "filing-scope": "supported",
+    "ofac.identity": "outside",
+    "ofac.ownership": "outside",
+    "ofac.control": "outside"
+   },
+   "request": "a162c75f40a078aec2f7a9df565996b1b569b3714441bc51a57b60797114db79",
+   "principal": "0c54ab169dd9be3c9ee127c3d5ea1a5c1596ae1cb0814d9c959154d56e059a6a",
+   "roleResult": "02913f705ece451391041552f72df03fad5e4017ff28ff4dd614543592c2c62c"
+  },
+  {
+   "case": "question",
+   "expect": "hold-proposal",
+   "role": "seek-evidence",
+   "decision": "seek-evidence",
+   "keyMatch": false,
+   "merchantBlocking": [],
+   "merchantOpen": [],
+   "roleBlocking": [],
+   "roleOpen": [
+    "move.deliverTo"
+   ],
+   "technical": {
+    "filing-scope": "supported",
+    "ofac.identity": "outside",
+    "ofac.ownership": "outside",
+    "ofac.control": "outside"
+   },
+   "request": "75a5ec9d2a205c60f2d8c25898b061cc2e7cfe485abce545994a9fd65eba0a87",
+   "principal": "c95d39775eef35050c01300c430dbc60eb13da464c320173cdf6b282e5683b00",
+   "roleResult": "6010972b12d0eeac709177fb5c3082779dde11b7715f1b23024b3ba1adfa7a8b"
+  },
+  {
+   "case": "missingOpinion",
+   "expect": "hold-proposal",
+   "role": "seek-evidence",
+   "decision": "seek-evidence",
+   "keyMatch": false,
+   "merchantBlocking": [],
+   "merchantOpen": [],
+   "roleBlocking": [],
+   "roleOpen": [
+    "move.deliverTo"
+   ],
+   "technical": {
+    "filing-scope": "supported",
+    "ofac.identity": "outside",
+    "ofac.ownership": "outside",
+    "ofac.control": "outside"
+   },
+   "request": "4a4dfe39ba2c9378592bb367ba436b3db71abae848c487f0a9e818d148d95198",
+   "principal": "c95d39775eef35050c01300c430dbc60eb13da464c320173cdf6b282e5683b00",
+   "roleResult": "b3de16ce1b95f949f9ca846d8a2fbcb05979b4172017dbd750f62690233edcd4"
+  },
+  {
+   "case": "otherHold",
+   "expect": "hold-proposal",
+   "role": "hold-proposal",
+   "decision": "hold-proposal",
+   "keyMatch": true,
+   "merchantBlocking": [
+    "end-use"
+   ],
+   "merchantOpen": [
+    "scope.parties",
+    "ear.flags",
+    "ear.rs",
+    "ear.cloud",
+    "ear.notice"
+   ],
+   "roleBlocking": [],
+   "roleOpen": [
+    "move.deliverTo"
+   ],
+   "technical": {
+    "filing-scope": "supported",
+    "ofac.identity": "outside",
+    "ofac.ownership": "outside",
+    "ofac.control": "outside"
+   },
+   "request": "9383f4bf239d459c7f2ef4826298a3f87de1479659705aa788ea8c82993ea079",
+   "principal": "959d051647f7c2534b7af0ab261a54489edafd381aed176d6fd9e60d74f657b7",
+   "roleResult": "eac99cf9eb92ad279864b7dc2361cbf9b4999beded76db2e994667a5cf41aa89"
+  },
+  {
+   "case": "bisLicense",
+   "expect": "hold-proposal",
+   "role": "human-review",
+   "decision": "human-review",
+   "keyMatch": false,
+   "merchantBlocking": [],
+   "merchantOpen": [],
+   "roleBlocking": [],
+   "roleOpen": [],
+   "technical": {
+    "filing-scope": "supported",
+    "ofac.identity": "outside",
+    "ofac.ownership": "outside",
+    "ofac.control": "outside"
+   },
+   "request": "901c3632cf738c4a298bf99771c8638183db5e0bb5a61c09db77e6ceb9ad9c76",
+   "principal": "de1f281755a9fd98eea0993afda0e34031bab6e5a5222e81380e6b658a06f3db",
+   "roleResult": "a3bebc44e848bae45cfcefef480c1227fd81b76c2ff7eaf5a99e69a14678ebad"
+  },
+  {
+   "case": "ofacCustomer",
+   "expect": "human-review",
+   "role": "human-review",
+   "decision": "human-review",
+   "keyMatch": true,
+   "merchantBlocking": [],
+   "merchantOpen": [],
+   "roleBlocking": [],
+   "roleOpen": [],
+   "technical": {
+    "filing-scope": "supported",
+    "ofac.identity": "supported",
+    "ofac.ownership": "outside",
+    "ofac.control": "outside"
+   },
+   "request": "8f15489f31ca23b6261fe376cf143511df1cfb74b66d0dc942a9e0de3c6a67ae",
+   "principal": "936b6d3def753a06cb9716a9e5258645b66687a1f3221b20eae060f24528b0cf",
+   "roleResult": "cd66acf5ec50a9aa61818be96b4c5e97424f0946e888c177f471102322c01e0a"
+  },
+  {
+   "case": "customerNoLicense",
+   "expect": "hold-proposal",
+   "role": "hold-proposal",
+   "decision": "hold-proposal",
+   "keyMatch": true,
+   "merchantBlocking": [
+    "ofac.identity"
+   ],
+   "merchantOpen": [],
+   "roleBlocking": [],
+   "roleOpen": [],
+   "technical": {
+    "filing-scope": "supported",
+    "ofac.identity": "block",
+    "ofac.ownership": "outside",
+    "ofac.control": "outside"
+   },
+   "request": "1e7b1964708bf412367cb982b917306d6a5de0c90882a165d24804657d5399bf",
+   "principal": "ff572fea297273fa795924b5b249bee245c641d25daede004886b035b2bab47f",
+   "roleResult": "fe543fc2e0fffc16441d809fe4584d92c822e965dabd5e90e05a17b7f0065ad2"
+  },
+  {
+   "case": "unscopedGrant",
+   "expect": "review-scope",
+   "role": "human-review",
+   "decision": "human-review",
+   "keyMatch": null,
+   "merchantBlocking": [],
+   "merchantOpen": [],
+   "roleBlocking": [],
+   "roleOpen": [],
+   "technical": {
+    "filing-scope": "supported",
+    "ofac.identity": "supported",
+    "ofac.ownership": "outside",
+    "ofac.control": "outside"
+   },
+   "request": "b993e6f49b9a06f11ff17bc4e0e7362c49cdb4ee18a3fef128346dddd6e4617a",
+   "principal": "3dc19c6cc3c950ec2c7623b4f06a92f0140f6ce73f4cc504f8e6702ae38895ad",
+   "roleResult": "c5a6c388c2d595b89a58a4f7d74a5be89bcf4a484a3a00b5a37a10facda2a30b"
+  },
+  {
+   "case": "unknownGrant",
+   "expect": "review-scope",
+   "role": "human-review",
+   "decision": "human-review",
+   "keyMatch": null,
+   "merchantBlocking": [],
+   "merchantOpen": [],
+   "roleBlocking": [],
+   "roleOpen": [],
+   "technical": {
+    "filing-scope": "supported",
+    "ofac.identity": "outside",
+    "ofac.ownership": "outside",
+    "ofac.control": "outside"
+   },
+   "request": "632d780e692f514be4563ff13f9504e493671b3b8fcea27c69afbcd9a722a7b5",
+   "principal": "e2cce837b2116bfe8815623561d0b4c26ca910d977c057f6b60089ca968b21bb",
+   "roleResult": "d9167603952cc4dbba616e66805e26b2248158793f9c002e086f0d5eff57c957"
+  },
+  {
+   "case": "expiredClear",
+   "expect": "hold-proposal",
+   "role": "seek-evidence",
+   "decision": "seek-evidence",
+   "keyMatch": false,
+   "merchantBlocking": [],
+   "merchantOpen": [],
+   "roleBlocking": [],
+   "roleOpen": [
+    "move.deliverTo"
+   ],
+   "technical": {
+    "filing-scope": "supported",
+    "ofac.identity": "outside",
+    "ofac.ownership": "outside",
+    "ofac.control": "outside"
+   },
+   "request": "f5a56abf2ba22a9867a28003a3c0bc29c28548b0b657d49537a89564a1c476c8",
+   "principal": "c95d39775eef35050c01300c430dbc60eb13da464c320173cdf6b282e5683b00",
+   "roleResult": "12e824d17141d541b3a67451f529a1135dad1cc44fb30e26da75e15b1997e120"
+  },
+  {
+   "case": "notYetEffective",
+   "expect": "seek-evidence",
+   "role": "seek-evidence",
+   "decision": "seek-evidence",
+   "keyMatch": true,
+   "merchantBlocking": [],
+   "merchantOpen": [],
+   "roleBlocking": [],
+   "roleOpen": [
+    "move.deliverTo"
+   ],
+   "technical": {
+    "filing-scope": "supported",
+    "ofac.identity": "outside",
+    "ofac.ownership": "outside",
+    "ofac.control": "outside"
+   },
+   "request": "48d91907948c8e20940aca7a01d76ff94009828e398119f2cc4c3e4c278b69e9",
+   "principal": "10eff1c6f8ceccbb16f858cdc4be4d9cc74118cb59903dcd3c576a05c4a1b9c4",
+   "roleResult": "757a35b61f147943281d32ef6211d210472a0f0e21b1d3101d014da7a66c8607"
+  },
+  {
+   "case": "currentStop",
+   "expect": "hold-proposal",
+   "role": "hold-proposal",
+   "decision": "hold-proposal",
+   "keyMatch": true,
+   "merchantBlocking": [],
+   "merchantOpen": [],
+   "roleBlocking": [
+    "move.deliverTo"
+   ],
+   "roleOpen": [
+    "move.deliverTo"
+   ],
+   "technical": {
+    "filing-scope": "supported",
+    "ofac.identity": "outside",
+    "ofac.ownership": "outside",
+    "ofac.control": "outside"
+   },
+   "request": "29c674cd6e4f3a166a835947ce343edd4ee0d5ce44ecc099f2ee6878734377f2",
+   "principal": "0ac83bccac1482e1cc5feccd48363fa842e61a963cc1b68db013203c221c792d",
+   "roleResult": "1af879ddcf6964db21bfcd726e72667df86bfc4ea55a66a356808f5e2a077222"
+  }
+ ],
+ "exact": 19,
+ "disagree": 11,
+ "diagnostic": 2,
+ "modules": {
+  "wse.commerce.principal": "703ffe6a1100bd30dd4ff36122ea7632052f8abac35c07c9c1fee1b0f617f0dd",
+  "wse.commerce.principal_examples": "b16b67a8ea3f2ba95c89236547f6a2db2bfbf440a78b3fb970d9cdd5ddc62ea5",
+  "wse.commerce.parties": "649fdc045af664d9eec6da6525115f0339fc29e670b9c212e997726cd536442e",
+  "wse.commerce.engine": "21d974a31dc5cdd34a146147b747ae68e723282916f6ddba78349201413fb0b5",
+  "wse.commerce.regulation": "b9970e522a7d82e67cd99934a2a7841ad1f96b9ca221dbf0a2b418792e114c94",
+  "wse.commerce.examples": "bfadceec81dc5dd2099ee9f3b5e3bea16819af6c9f325f22b2b9ffd057db67a2"
+ }
+}

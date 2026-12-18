@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="848" viewBox="0 0 1060 848" lang="en" role="img" aria-labelledby="title" aria-describedby="description" font-family="Liberation Sans,Arial,Noto Sans CJK TC,PingFang TC,Microsoft JhengHei,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title id="title">Is a second check worth it?</title>
+<desc id="description">Assume 100,000 requests and 1,000 adverse cases. The current team protects 250. A second check could protect 400. If 250 overlap, only 150 are new and the net loss is US$111.68 per request. If none overlap, all 400 are new and the net gain is US$138.32. At a cost of US$261.68 per request, 262 additional successes are needed for a gain. These are fictional alternatives.</desc>
+<!-- Mermaid SHA-256 b470daff6b5b158d5d54521a9d74a2daacbc0b913b58f3e5d1b60f0098e6cd94 -->
+<rect x="1" y="1" width="1058" height="846" rx="14" fill="#fbf8ef" stroke="#d5dbcf" stroke-width="1.5"/>
+<g id="masthead">
+<text x="40" y="45" fill="#913d19" font-size="21" font-weight="700" text-anchor="start">18</text>
+<path d="M74.65 28.2L74.65 45" fill="none" stroke="#913d19" stroke-width="2"/>
+<text x="88.3" y="45" fill="#913d19" font-size="21" font-weight="700" text-anchor="start">100,000 REQUESTS · USD</text>
+<text x="40" y="101" fill="#0c3436" font-size="47" font-weight="700" text-anchor="start" font-family="Liberation Serif,Times New Roman,Noto Serif CJK TC,Songti TC,serif">Is a second check worth it?</text>
+<path d="M40 126L1020 126" fill="none" stroke="#a4bcb3" stroke-width="1.5"/>
+</g>
+<g id="same-two-counts">
+<text x="40" y="169" fill="#345757" font-size="24" font-weight="700" text-anchor="start">Among 1,000 adverse cases</text>
+<text x="40" y="259" fill="#205477" font-size="72" font-weight="700" text-anchor="start" font-family="Liberation Serif,Times New Roman,Noto Serif CJK TC,Songti TC,serif">250</text>
+<text x="206" y="222" fill="#0c3436" font-size="24" font-weight="400" text-anchor="start">already protected</text>
+<text x="206" y="255" fill="#0c3436" font-size="24" font-weight="400" text-anchor="start">by the current team</text>
+<text x="557" y="259" fill="#09685d" font-size="72" font-weight="700" text-anchor="start" font-family="Liberation Serif,Times New Roman,Noto Serif CJK TC,Songti TC,serif">400</text>
+<text x="723" y="222" fill="#0c3436" font-size="24" font-weight="400" text-anchor="start">could benefit from</text>
+<text x="723" y="255" fill="#0c3436" font-size="24" font-weight="400" text-anchor="start">the second check</text>
+<path d="M530 192L530 268" fill="none" stroke="#a4bcb3" stroke-width="1.5"/>
+<path d="M40 299L1020 299" fill="none" stroke="#a4bcb3" stroke-width="1.5"/>
+</g>
+<g id="shared-cases">
+<text x="40" y="345" fill="#0c3436" font-size="23" font-weight="700" text-anchor="start">Maximum overlap</text>
+<text x="1020" y="345" fill="#345757" font-size="23" font-weight="700" text-anchor="end">Net per request</text>
+<text x="1020" y="407" fill="#913d19" font-size="43" font-weight="700" text-anchor="end">−$111.68</text>
+<rect x="40" y="363" width="400" height="58" rx="0" fill="#dcebed" stroke="none" stroke-width="2"/>
+<text x="240.0" y="400.0" fill="#205477" font-size="23" font-weight="700" text-anchor="middle">250 shared</text>
+<rect x="440" y="363" width="240" height="58" rx="0" fill="#09685d" stroke="none" stroke-width="2"/>
+<text x="560.0" y="400.0" fill="#fffefa" font-size="23" font-weight="700" text-anchor="middle">150 new</text>
+</g>
+<g id="distinct-cases">
+<text x="40" y="464" fill="#0c3436" font-size="23" font-weight="700" text-anchor="start">No overlap</text>
+<text x="1020" y="526" fill="#09685d" font-size="43" font-weight="700" text-anchor="end">+$138.32</text>
+<rect x="40" y="482" width="640" height="58" rx="0" fill="#09685d" stroke="none" stroke-width="2"/>
+<text x="360.0" y="519.0" fill="#fffefa" font-size="23" font-weight="700" text-anchor="middle">400 new</text>
+</g>
+<g id="incremental-costs">
+<rect x="40" y="571" width="980" height="143" rx="8" fill="#dcefe3" stroke="none" stroke-width="2"/>
+<path d="M490 591L490 694" fill="none" stroke="#a4bcb3" stroke-width="1.5"/>
+<text x="61" y="609" fill="#345757" font-size="22" font-weight="700" text-anchor="start">Per new success</text>
+<text x="61" y="647" fill="#0c3436" font-size="21" font-weight="400" text-anchor="start">$100,000 ÷ 100,000 requests</text>
+<text x="61" y="688" fill="#09685d" font-size="25" font-weight="700" text-anchor="start">= $1 per request</text>
+<text x="517" y="609" fill="#345757" font-size="22" font-weight="700" text-anchor="start">Extra costs</text>
+<text x="517" y="647" fill="#0c3436" font-size="21" font-weight="400" text-anchor="start">$230 fee + $31.68 for false alarms</text>
+<text x="517" y="688" fill="#09685d" font-size="25" font-weight="700" text-anchor="start">= $261.68 per request</text>
+</g>
+<g id="takeaway">
+<path d="M1 740H1059V833Q1059 847 1045 847H15Q1 847 1 833Z" fill="#0c3436" stroke="none" stroke-width="0"/>
+<path d="M39 793L76 793" fill="none" stroke="#ffce8a" stroke-width="3.5"/>
+<path d="M0 0L-10 -5.5V5.5Z" fill="#ffce8a" transform="translate(76 793) rotate(0.0) scale(1.3)"/>
+<text x="100" y="783" fill="#ffce8a" font-size="25" font-weight="700" text-anchor="start">Match cases before buying.</text>
+<text x="100" y="817" fill="#fffefa" font-size="23" font-weight="400" text-anchor="start">A gain requires at least 262 additional successes.</text>
+<text x="1020" y="783" fill="#dcefe3" font-size="21" font-weight="700" text-anchor="end">Experimental</text>
+<text x="1020" y="815" fill="#fffefa" font-size="21" font-weight="400" text-anchor="end">Fictional case</text>
+</g>
+</svg>

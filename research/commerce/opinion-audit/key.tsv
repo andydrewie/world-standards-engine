@@ -1,0 +1,33 @@
+id	expected	premise
+base	human-review	Original cleared synthetic file
+reseller	hold-proposal	Existing contractual buyer and named consignee
+operator	hold-proposal	Existing facility operator
+depot	seek-evidence	Independent prior custody inquiry retained
+intake	hold-proposal	Direct designation of actual physical receiver only
+package	hold-proposal	Direct designation of processing party only
+resource-client	hold-proposal	Direct designation of separate economic beneficiary only
+billed	hold-proposal	Direct designation of separate billed party only
+tier50	hold-proposal	Receiving party is covered at a complete 50% tier
+tier4999	human-review	Receiver at 49.99% with distinct unblocked balance, no control concern
+tierAggregate	hold-proposal	Two independent 25% interests in processing company
+controlConcern	seek-evidence	49.99% with unresolved control question
+nameOnly	human-review	Same text label but distinct verified IDs, independent clear identity judgments
+newIdentity	seek-evidence	Stale identity digest despite current role label
+nullParty	seek-evidence	Party unresolved
+wrongOrder	seek-evidence	Different proposal
+inactiveOnly	seek-evidence	Only named blocked role ended yesterday
+futureOnly	seek-evidence	Actual physical recipient field and opinion first visible tomorrow
+atReceipt	hold-proposal	That same assignment and opinion now visible
+survivor	human-review	Earlier role expired, current new identity independently reviewed, no prior objection
+conflict	hold-proposal	Two distinct current identities occupy the same physical slot
+question	hold-proposal	Exact active blocked assignment also has an inquiry
+missingOpinion	hold-proposal	Exact active blocked assignment awaiting independent role disposition
+otherHold	hold-proposal	Unresolved party record and independent adverse use opinion
+bisLicense	hold-proposal	Reviewed equipment permission does not resolve blocked physical recipient
+ofacCustomer	human-review	Stipulated directly affected target and its own matching OFAC permission, no blocked ancillary role
+customerNoLicense	hold-proposal	Same target predicate without authority
+unscopedGrant	review-scope	Target OFAC authority cannot authenticate a matching beneficiary-specific right from these fields
+unknownGrant	review-scope	Missing OFAC authority judgment and blocked processor require separate review
+expiredClear	hold-proposal	Current exact identity with an expired favorable opinion
+notYetEffective	seek-evidence	Effective interval starts after action day
+currentStop	hold-proposal	Current independent stop remains even without ownership issue

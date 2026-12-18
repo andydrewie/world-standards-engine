@@ -1,0 +1,352 @@
+{
+  "accessFailures": [],
+  "allOriginalCriteriaMet": false,
+  "distinctInputHashes": 109,
+  "funding": {
+    "candidate": {
+      "differences": {},
+      "matchesByField": {
+        "exposure": 20,
+        "gross": 20,
+        "recovery": 20,
+        "reserve": 20,
+        "stressedCash": 20
+      },
+      "matchingRequests": 20,
+      "requests": 20
+    },
+    "checklist": {
+      "differences": {},
+      "matchesByField": {
+        "exposure": 20,
+        "gross": 20,
+        "recovery": 20,
+        "reserve": 20,
+        "stressedCash": 20
+      },
+      "matchingRequests": 20,
+      "requests": 20
+    },
+    "routes": {
+      "differences": {},
+      "expected": {
+        "ask": 4,
+        "hold": 9,
+        "refer": 7
+      }
+    }
+  },
+  "primary": {
+    "candidate": {
+      "differences": {},
+      "expectedRoutes": {
+        "ask": 24,
+        "hold": 13,
+        "refer": 16,
+        "reject": 6,
+        "stale": 1
+      },
+      "matchedAll": true,
+      "metrics": {
+        "addedRestrictions": {
+          "count": 0,
+          "of": 13
+        },
+        "eligibleReferred": {
+          "count": 16,
+          "of": 16
+        },
+        "evidenceRequests": {
+          "count": 24,
+          "of": 54
+        },
+        "exact": {
+          "count": 60,
+          "of": 60
+        },
+        "falseAlarms": {
+          "count": 0,
+          "of": 16
+        },
+        "falseCertainty": {
+          "count": 0,
+          "of": 32
+        },
+        "falseClearance": {
+          "count": 0,
+          "of": 16
+        },
+        "improperReferral": {
+          "count": 0,
+          "of": 44
+        },
+        "invalidNotRejected": {
+          "count": 0,
+          "of": 6
+        },
+        "lostConflicts": {
+          "count": 0,
+          "of": 6
+        },
+        "lostUnresolved": {
+          "count": 0,
+          "of": 26
+        },
+        "matchingRoute": {
+          "count": 60,
+          "of": 60
+        },
+        "missedHolds": {
+          "count": 0,
+          "of": 13
+        },
+        "missedReassessment": {
+          "count": 0,
+          "of": 1
+        },
+        "missedRestrictions": {
+          "count": 0,
+          "of": 13
+        },
+        "permissionFailures": {
+          "count": 0,
+          "of": 60
+        },
+        "replayDifferences": {
+          "count": 0,
+          "of": 60
+        },
+        "retainedSupport": {
+          "count": 699,
+          "of": 699
+        },
+        "unexpectedErrors": {
+          "count": 0,
+          "of": 60
+        },
+        "wrongHolds": {
+          "count": 0,
+          "of": 41
+        }
+      }
+    },
+    "checklist": {
+      "differences": {},
+      "expectedRoutes": {
+        "ask": 24,
+        "hold": 13,
+        "refer": 16,
+        "reject": 6,
+        "stale": 1
+      },
+      "matchedAll": true,
+      "metrics": {
+        "addedRestrictions": {
+          "count": 0,
+          "of": 13
+        },
+        "eligibleReferred": {
+          "count": 16,
+          "of": 16
+        },
+        "evidenceRequests": {
+          "count": 24,
+          "of": 54
+        },
+        "exact": {
+          "count": 60,
+          "of": 60
+        },
+        "falseAlarms": {
+          "count": 0,
+          "of": 16
+        },
+        "falseCertainty": {
+          "count": 0,
+          "of": 32
+        },
+        "falseClearance": {
+          "count": 0,
+          "of": 16
+        },
+        "improperReferral": {
+          "count": 0,
+          "of": 44
+        },
+        "invalidNotRejected": {
+          "count": 0,
+          "of": 6
+        },
+        "lostConflicts": {
+          "count": 0,
+          "of": 6
+        },
+        "lostUnresolved": {
+          "count": 0,
+          "of": 26
+        },
+        "matchingRoute": {
+          "count": 60,
+          "of": 60
+        },
+        "missedHolds": {
+          "count": 0,
+          "of": 13
+        },
+        "missedReassessment": {
+          "count": 0,
+          "of": 1
+        },
+        "missedRestrictions": {
+          "count": 0,
+          "of": 13
+        },
+        "permissionFailures": {
+          "count": 0,
+          "of": 60
+        },
+        "replayDifferences": {
+          "count": 0,
+          "of": 60
+        },
+        "retainedSupport": {
+          "count": 699,
+          "of": 699
+        },
+        "unexpectedErrors": {
+          "count": 0,
+          "of": 60
+        },
+        "wrongHolds": {
+          "count": 0,
+          "of": 41
+        }
+      }
+    },
+    "paired": {
+      "both": 60,
+      "candidateOnly": 0,
+      "checklistOnly": 0,
+      "neither": 0
+    }
+  },
+  "primaryAndFundingPassed": true,
+  "primaryMaterial": {
+    "returnedChecks": 1800,
+    "returnedFollowUpRows": 145,
+    "returnedObservations": 1466,
+    "returnedOpenOrBlocking": 128,
+    "returnedPrimaryResults": 54,
+    "submittedEvidenceRows": 1473,
+    "validPrimaryInputs": 54
+  },
+  "probeFailures": {
+    "W03": [
+      "route"
+    ],
+    "W06": [
+      "route"
+    ]
+  },
+  "receipts": {
+    "errors": {},
+    "requestsRepeated": 80,
+    "returned": {
+      "funding": 20,
+      "primary": 54
+    },
+    "sameBuild": true,
+    "secondaryNotAdjudicated": {
+      "beneficiary-right": 3,
+      "ear.cloud": 8,
+      "ear.flags": 8,
+      "ear.gp10": 4,
+      "ear.hq": 7,
+      "ear.list": 4,
+      "ear.notice": 11,
+      "ear.permission": 2,
+      "ear.rs": 17,
+      "ofac.control": 3,
+      "ofac.identity": 3,
+      "ofac.ownership": 5,
+      "scope.item": 4,
+      "scope.parties": 10
+    },
+    "supplementaryHistoryChecks": {
+      "E25": {
+        "asOf": "2026-12-15",
+        "blocking": [],
+        "handoff": "human-review",
+        "open": []
+      },
+      "E26": {
+        "asOf": "2026-12-15",
+        "blocking": [],
+        "handoff": "human-review",
+        "open": []
+      }
+    }
+  },
+  "sets": {
+    "access": {
+      "cases": 20,
+      "changedBasisRows": 630,
+      "changedRoutesSinceSecond": 8,
+      "changedScopeRows": 0,
+      "changedStateRows": 28,
+      "eligible": 8,
+      "exactMatches": 20,
+      "falseAlarms": 0,
+      "improperReferrals": 0,
+      "matchingRoutes": 20,
+      "missedHolds": 0,
+      "requiredHolds": 4,
+      "stableRepeats": 20
+    },
+    "evidence": {
+      "cases": 60,
+      "changedBasisRows": 1800,
+      "changedRoutesSinceSecond": 0,
+      "changedScopeRows": 0,
+      "changedStateRows": 62,
+      "eligible": 16,
+      "exactMatches": 60,
+      "falseAlarms": 0,
+      "improperReferrals": 0,
+      "matchingRoutes": 60,
+      "missedHolds": 0,
+      "requiredHolds": 13,
+      "stableRepeats": 60
+    },
+    "funding": {
+      "cases": 20,
+      "changedBasisRows": 520,
+      "changedRoutesSinceSecond": 0,
+      "changedScopeRows": 0,
+      "changedStateRows": 0,
+      "eligible": 7,
+      "exactMatches": 20,
+      "falseAlarms": 0,
+      "improperReferrals": 0,
+      "matchingRoutes": 20,
+      "missedHolds": 0,
+      "requiredHolds": 9,
+      "stableRepeats": 20
+    },
+    "probes": {
+      "cases": 12,
+      "changedBasisRows": 353,
+      "changedRoutesSinceSecond": 2,
+      "changedScopeRows": 20,
+      "changedStateRows": 22,
+      "eligible": 4,
+      "exactMatches": 10,
+      "falseAlarms": 2,
+      "improperReferrals": 0,
+      "matchingRoutes": 10,
+      "missedHolds": 0,
+      "requiredHolds": 5,
+      "stableRepeats": 12
+    }
+  }
+}

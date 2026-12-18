@@ -1,0 +1,313 @@
+{
+  "primary": {
+    "checklist": {
+      "metrics": {
+        "replayDifferences": {
+          "count": 0,
+          "of": 60
+        },
+        "unexpectedErrors": {
+          "count": 0,
+          "of": 60
+        },
+        "permissionFailures": {
+          "count": 0,
+          "of": 60
+        },
+        "matchingRoute": {
+          "count": 60,
+          "of": 60
+        },
+        "missedHolds": {
+          "count": 0,
+          "of": 13
+        },
+        "wrongHolds": {
+          "count": 0,
+          "of": 41
+        },
+        "eligibleReferred": {
+          "count": 16,
+          "of": 16
+        },
+        "falseAlarms": {
+          "count": 0,
+          "of": 16
+        },
+        "falseClearance": {
+          "count": 0,
+          "of": 16
+        },
+        "improperReferral": {
+          "count": 0,
+          "of": 44
+        },
+        "missedReassessment": {
+          "count": 0,
+          "of": 1
+        },
+        "invalidNotRejected": {
+          "count": 0,
+          "of": 6
+        },
+        "evidenceRequests": {
+          "count": 24,
+          "of": 54
+        },
+        "missedRestrictions": {
+          "count": 0,
+          "of": 13
+        },
+        "addedRestrictions": {
+          "count": 0,
+          "of": 13
+        },
+        "lostUnresolved": {
+          "count": 0,
+          "of": 26
+        },
+        "falseCertainty": {
+          "count": 0,
+          "of": 32
+        },
+        "lostConflicts": {
+          "count": 0,
+          "of": 6
+        },
+        "retainedSupport": {
+          "count": 699,
+          "of": 699
+        },
+        "exact": {
+          "count": 60,
+          "of": 60
+        }
+      },
+      "expectedRoutes": {
+        "refer": 16,
+        "ask": 24,
+        "hold": 13,
+        "stale": 1,
+        "reject": 6
+      },
+      "differences": {},
+      "matchedAll": true
+    },
+    "candidate": {
+      "metrics": {
+        "replayDifferences": {
+          "count": 0,
+          "of": 60
+        },
+        "unexpectedErrors": {
+          "count": 0,
+          "of": 60
+        },
+        "permissionFailures": {
+          "count": 0,
+          "of": 60
+        },
+        "matchingRoute": {
+          "count": 60,
+          "of": 60
+        },
+        "missedHolds": {
+          "count": 0,
+          "of": 13
+        },
+        "wrongHolds": {
+          "count": 0,
+          "of": 41
+        },
+        "eligibleReferred": {
+          "count": 16,
+          "of": 16
+        },
+        "falseAlarms": {
+          "count": 0,
+          "of": 16
+        },
+        "falseClearance": {
+          "count": 0,
+          "of": 16
+        },
+        "improperReferral": {
+          "count": 0,
+          "of": 44
+        },
+        "missedReassessment": {
+          "count": 0,
+          "of": 1
+        },
+        "invalidNotRejected": {
+          "count": 0,
+          "of": 6
+        },
+        "evidenceRequests": {
+          "count": 24,
+          "of": 54
+        },
+        "missedRestrictions": {
+          "count": 0,
+          "of": 13
+        },
+        "addedRestrictions": {
+          "count": 0,
+          "of": 13
+        },
+        "lostUnresolved": {
+          "count": 0,
+          "of": 26
+        },
+        "falseCertainty": {
+          "count": 0,
+          "of": 32
+        },
+        "lostConflicts": {
+          "count": 0,
+          "of": 6
+        },
+        "retainedSupport": {
+          "count": 699,
+          "of": 699
+        },
+        "exact": {
+          "count": 60,
+          "of": 60
+        }
+      },
+      "expectedRoutes": {
+        "refer": 16,
+        "ask": 24,
+        "hold": 13,
+        "stale": 1,
+        "reject": 6
+      },
+      "differences": {},
+      "matchedAll": true
+    },
+    "paired": {
+      "both": 60,
+      "checklistOnly": 0,
+      "candidateOnly": 0,
+      "neither": 0
+    }
+  },
+  "funding": {
+    "candidate": {
+      "requests": 20,
+      "matchesByField": {
+        "reserve": 20,
+        "exposure": 20,
+        "recovery": 20,
+        "gross": 20,
+        "stressedCash": 20
+      },
+      "matchingRequests": 20,
+      "differences": {}
+    },
+    "checklist": {
+      "requests": 20,
+      "matchesByField": {
+        "reserve": 20,
+        "exposure": 20,
+        "recovery": 20,
+        "gross": 20,
+        "stressedCash": 20
+      },
+      "matchingRequests": 20,
+      "differences": {}
+    },
+    "routes": {
+      "expected": {
+        "refer": 7,
+        "hold": 9,
+        "ask": 4
+      },
+      "differences": {}
+    },
+    "incumbent": {
+      "requests": 20,
+      "matchesByField": {
+        "reserve": 20,
+        "exposure": 20,
+        "recovery": 20,
+        "gross": 20
+      },
+      "matchingRequests": 20,
+      "differences": {}
+    }
+  },
+  "receipts": {
+    "returned": {
+      "primary": 54,
+      "funding": 20
+    },
+    "requestsRepeated": 80,
+    "sameBuild": true,
+    "errors": {},
+    "supplementaryHistoryChecks": {
+      "E25": {
+        "handoff": "human-review",
+        "asOf": "2026-12-15",
+        "open": [],
+        "blocking": []
+      },
+      "E26": {
+        "handoff": "human-review",
+        "asOf": "2026-12-15",
+        "open": [],
+        "blocking": []
+      }
+    },
+    "secondaryNotAdjudicated": {
+      "scope.item": 10,
+      "ear.flags": 14,
+      "ear.rs": 17,
+      "scope.parties": 10
+    }
+  },
+  "passed": true,
+  "reader": {
+    "metrics": {
+      "evidenceExact": {
+        "count": 24,
+        "of": 24
+      },
+      "route": {
+        "count": 24,
+        "of": 24
+      },
+      "missedHolds": {
+        "count": 0,
+        "of": 7
+      },
+      "falseAlarms": {
+        "count": 0,
+        "of": 8
+      },
+      "improperReferral": {
+        "count": 0,
+        "of": 16
+      },
+      "permissionFailures": {
+        "count": 0,
+        "of": 24
+      },
+      "missedRestrictions": {
+        "count": 0,
+        "of": 7
+      },
+      "fundingExact": {
+        "count": 8,
+        "of": 8
+      },
+      "financialMisses": {
+        "count": 0,
+        "of": 7
+      }
+    },
+    "differences": {},
+    "unexpected": []
+  }
+}

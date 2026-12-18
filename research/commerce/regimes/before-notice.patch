@@ -1,0 +1,71 @@
+--- regulation.py
++++ regulation.py
+@@ -21 +21 @@
+-_PROFILE = "wse-commerce-regimes/3"
++_PROFILE = "wse-commerce-regimes/2"
+@@ -228,2 +228 @@
+-    def add(key, status, sources, fields, reason, follow, kind="rule", owner="Trade compliance",
+-            *, relies_on_file=False):
++    def add(key, status, sources, fields, reason, follow, kind="rule", owner="Trade compliance"):
+@@ -234 +232,0 @@
+-            **({"reliesOnLicenseFile": True} if relies_on_file else {}),
+@@ -291,2 +289 @@
+-    def duty(key, trigger, sources, fields, explanation, *, exceptions=True, old=False, policy=False,
+-             relies_on_file=False):
++    def duty(key, trigger, sources, fields, explanation, *, exceptions=True, old=False, policy=False):
+@@ -306 +303 @@
+-            "rule-and-policy" if policy or old else "rule", relies_on_file=relies_on_file)
++            "rule-and-policy" if policy or old else "rule")
+@@ -343,2 +340 @@
+-    reporting = post and scoped and rs is False and dest == "SG"
+-    if reporting:
++    if post and rs is False and dest == "SG":
+@@ -347 +343 @@
+-         rs_reason, old=legacy, relies_on_file=reporting)
++         rs_reason, old=legacy)
+@@ -366,26 +362,4 @@
+-    # §744.24(e) turns on the basis for proceeding without authorization.
+-    # Note 1 can remove the destination trigger but is not a BIS license.
+-    # Distinguish old or incomplete evidence from a reviewed absence of coverage.
+-    notice, relies = "outside", False
+-    notice_sources = cloud_sources
+-    reason = "The later recipient notice is not applied in this view."
+-    if not dated or (post and subject is not False and not scoped):
+-        notice, reason = "open", "Resolve the applicable edition, item and movement before assessing notice."
+-    elif post and scoped:
+-        bases = (rs, hq, None if claimed else cloud, listed)
+-        notice_sources += " ear7426 ear74423 ear74411" + (" ear74310" if reporting else "")
+-        if True in bases:
+-            reason = "A separate modeled license requirement applies. Resolve that requirement before proceeding."
+-        elif f["licenseMatches"] is True:
+-            # Reuse the same coverage test as each positive license trigger.
+-            standing, detail = _permit(f, action)
+-            notice_sources += " ear7362 ear7507 ear7508"
+-            if standing == "supported":
+-                relies = True
+-                reason = "The reviewed action proceeds under a current matching license. Check its own notice terms."
+-            else:
+-                notice = "open"
+-                reason = detail + " Reassess the authorization route and recipient notice independently."
+-        elif (None in bases or f["licenseMatches"] is None or f["savingsClaimed"] is not False
+-              or f["exceptionClaimed"] is not False):
+-            notice, reason = "open", "Confirm the reason for proceeding without authorization and the notice duty."
++    notice = "outside"
++    if post and scoped and f["licenseMatches"] is False and all(x is False for x in (rs, hq, cloud, listed)):
++        if f["savingsClaimed"] is not False or f["exceptionClaimed"] is not False:
++            notice = "open"
+@@ -394,3 +368,3 @@
+-            notice_sources += " ear7622"
+-            reason = "Check the recipient's change-of-use notice, including authorization and diligence duties."
+-    add("ear.notice", notice, notice_sources,
++    elif not dated or (post and subject is not False and (not scoped or f["licenseMatches"] is None)):
++        notice = "open"
++    add("ear.notice", notice, cloud_sources,
+@@ -398,3 +372,4 @@
+-         *_LICENSE_FIELDS, *_RELIEF_FIELDS, "reportPlan", "noticeGiven"), reason,
+-        "Retain the authorization or recipient notice and reassess any later transfer or change of use.",
+-        "rule-and-policy", relies_on_file=relies)
++         "licenseMatches", *_RELIEF_FIELDS, "reportPlan", "noticeGiven"),
++        "Check change-of-use notice on the selected unlicensed route, including authorization and diligence duties."
++        if post else "The later recipient notice is not applied in this view.",
++        "Retain the recipient notice and reassess any subsequent transfer or change of use.", "rule-and-policy")

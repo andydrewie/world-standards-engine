@@ -1,0 +1,110 @@
+{
+  "binarySha256": "e422abf63658d1db3dc19980d8ea2ba53e782b6e40375b15e0cf26018b01e321",
+  "results": {
+    "ambiguous-order": {
+      "checks": {
+        "custody": [
+          "supported",
+          "corroborated"
+        ],
+        "custody-chain": [
+          "open",
+          "ambiguous-order"
+        ]
+      },
+      "handoff": "seek-evidence",
+      "inputSha256": "a4f7d647b764b3053988a20c0640f72decb83d907bae6b9b0e7d4ec69f72495a",
+      "permissions": {
+        "approve": false,
+        "authorize": false,
+        "execute": false,
+        "publish": false
+      },
+      "resultDigest": "904dfbfe5f0df39a49595e1bb28ccd331494db81870a6147b3e41dcc3ac68d1f"
+    },
+    "pre-observation": {
+      "checks": {
+        "custody": [
+          "open",
+          "predates-event"
+        ],
+        "custody-chain": [
+          "supported",
+          "reconciled"
+        ]
+      },
+      "handoff": "seek-evidence",
+      "inputSha256": "4b5f6cf642405712014865ee268278be101f7877405611927842e43bd0d0b76b",
+      "permissions": {
+        "approve": false,
+        "authorize": false,
+        "execute": false,
+        "publish": false
+      },
+      "resultDigest": "0427e84f6d53af037765c2862cce678110d178149f2a977753599162c14ebe02"
+    },
+    "restricted-event": {
+      "checks": {
+        "custody": [
+          "supported",
+          "corroborated"
+        ],
+        "custody-chain": [
+          "open",
+          "restricted-event"
+        ]
+      },
+      "handoff": "seek-evidence",
+      "inputSha256": "d9be9b8d98ec9c20319f2e92cb69224462e7cd574af6d4d7918d021ccc0133f7",
+      "permissions": {
+        "approve": false,
+        "authorize": false,
+        "execute": false,
+        "publish": false
+      },
+      "resultDigest": "2fbd58c67135fb27c99469ec8d1ab38da2341980781d2051eea2f29b6dea8202"
+    },
+    "restricted-verification": {
+      "checks": {
+        "custody": [
+          "open",
+          "restricted"
+        ],
+        "custody-chain": [
+          "supported",
+          "reconciled"
+        ]
+      },
+      "handoff": "seek-evidence",
+      "inputSha256": "fd8949c2cb83456b954378c15c4a9e8208ba4b400867f7f1217bc9959879f0c2",
+      "permissions": {
+        "approve": false,
+        "authorize": false,
+        "execute": false,
+        "publish": false
+      },
+      "resultDigest": "0381e43e2f224a1081d123ddea032e6f654df5132e30cf10b933a04acff36567"
+    },
+    "unobserved-move": {
+      "checks": {
+        "custody": [
+          "supported",
+          "corroborated"
+        ],
+        "custody-chain": [
+          "open",
+          "unobserved-move"
+        ]
+      },
+      "handoff": "seek-evidence",
+      "inputSha256": "59416c59a7bcc1b2e9b0db1f948e7fc0baab8904bc63bfe0c05bc3bfd4e6630b",
+      "permissions": {
+        "approve": false,
+        "authorize": false,
+        "execute": false,
+        "publish": false
+      },
+      "resultDigest": "f34d1c931c26513fd1870bad1af3c19f2a443d0263d33e540a967e5a970a2e5c"
+    }
+  }
+}

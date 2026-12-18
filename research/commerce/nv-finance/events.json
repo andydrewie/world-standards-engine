@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "firm",
+    "period": "FY2022",
+    "known": "2022-03-18",
+    "anchors": [
+      "start-supply"
+    ],
+    "classification": "issuer practice",
+    "observation": "NVIDIA describes premiums, deposits and some early noncancellable orders.",
+    "limit": "No line-specific right, threshold or date."
+  },
+  {
+    "id": "prelim",
+    "period": "FY2023 Q2",
+    "known": "2022-08-08",
+    "anchors": [
+      "prelim"
+    ],
+    "classification": "preliminary",
+    "observation": "Lower expected demand and prior commitments motivate estimated charges primarily for inventory and related reserves.",
+    "limit": "Preliminary estimate is broader than inventory alone.",
+    "values": {
+      "estimatedTotalUSDm": 1320
+    }
+  },
+  {
+    "id": "prior",
+    "period": "FY2023 Q2",
+    "known": "2022-08-24",
+    "anchors": [
+      "prior-charge"
+    ],
+    "classification": "reported charge",
+    "observation": "Revision to demand expectations, mainly Data Center and Gaming.",
+    "limit": "Warranty reserve is separate. Rounded amounts.",
+    "values": {
+      "totalUSDm": 1340,
+      "inventoryUSDm": 1220,
+      "onHandUSDm": 570,
+      "ordersUSDm": 650,
+      "warrantyUSDm": 122
+    }
+  },
+  {
+    "id": "terms22",
+    "period": "FY2023 Q2",
+    "known": "2022-08-31",
+    "anchors": [
+      "pull-forward"
+    ],
+    "classification": "reported revenue",
+    "observation": "Certain Data Center orders moved mostly from Q3 into Q2 with extended terms. Other deliveries moved the other way.",
+    "limit": "Product and licensing status remain unspecified.",
+    "values": {
+      "shiftedRevenueUSDm": 287
+    }
+  },
+  {
+    "id": "outlook22",
+    "period": "2022-08-26",
+    "known": "2022-08-31",
+    "anchors": [
+      "potential-sales"
+    ],
+    "classification": "potential sales",
+    "observation": "Issuer reports immediate license requirement, alternative demand search and potential sales to China within the August outlook.",
+    "limit": "No transaction-specific charge, license outcome or permanent loss.",
+    "values": {
+      "potentialUSDm": 400
+    }
+  },
+  {
+    "id": "support22",
+    "period": "2022-08-31",
+    "known": "2022-09-01",
+    "anchors": [
+      "authorization"
+    ],
+    "classification": "reported authorization",
+    "observation": "Development, support for US customers and Hong Kong logistics have specified scopes.",
+    "limit": "Not a general sales license.",
+    "values": {
+      "supportThrough": "2023-03-01",
+      "logisticsThrough": "2023-09-01"
+    }
+  },
+  {
+    "id": "demand22",
+    "period": "FY2023 Q3",
+    "known": "2022-11-16",
+    "anchors": [
+      "demand"
+    ],
+    "classification": "reported charge",
+    "observation": "Lower China Data Center demand accounts for much of a $702m inventory charge, according to management.",
+    "limit": "No isolated fraction caused by regulation.",
+    "values": {
+      "totalUSDm": 702,
+      "onHandUSDm": 354,
+      "ordersUSDm": 348
+    }
+  },
+  {
+    "id": "full22",
+    "period": "FY2023",
+    "known": "2023-02-22",
+    "anchors": [
+      "year-charge"
+    ],
+    "classification": "reported charge",
+    "observation": "Full-year inventory charges mainly related to Ampere Gaming and Data Center supply versus demand.",
+    "limit": "Includes prior quarters. Rounded.",
+    "values": {
+      "totalUSDm": 2170
+    }
+  },
+  {
+    "id": "indirect23",
+    "period": "FY2024 Q2",
+    "known": "2023-08-28",
+    "anchors": [
+      "indirect"
+    ],
+    "classification": "reported and estimated concentration",
+    "observation": "Distributor percentage and estimated indirect cloud service provider percentage.",
+    "limit": "Potential overlap across layers.",
+    "values": {
+      "distributorPct": 17,
+      "indirectCspPct": 22
+    }
+  },
+  {
+    "id": "initial23",
+    "period": "2023-10-17",
+    "known": "2023-10-17",
+    "anchors": [
+      "oct23"
+    ],
+    "classification": "issuer expectation",
+    "observation": "Announcement discusses affected products, parent nexus and anticipated effective period.",
+    "limit": "No financial amount. Recheck before relying on a shipping window."
+  },
+  {
+    "id": "accelerated23",
+    "period": "2023-10-23",
+    "known": "2023-10-24",
+    "anchors": [
+      "acceleration"
+    ],
+    "classification": "issuer expectation",
+    "observation": "NVIDIA reports acceleration for a specified subset, with no meaningful near-term financial impact expected given global demand.",
+    "limit": "Neither a realized result nor a durable demand guarantee."
+  },
+  {
+    "id": "oa24",
+    "period": "2024-10-03",
+    "known": "2024-10-03",
+    "anchors": [
+      "oa-bank"
+    ],
+    "classification": "announced revolver",
+    "observation": "OpenAI says banks provided an undrawn revolver.",
+    "limit": "Not evidence of borrowing to purchase NVIDIA products.",
+    "values": {
+      "facilityUSDm": 4000,
+      "drawnAtCloseUSDm": 0
+    }
+  },
+  {
+    "id": "ramp24",
+    "period": "FY2025 Q3",
+    "known": "2024-11-20",
+    "anchors": [
+      "china-ramp"
+    ],
+    "classification": "issuer practice",
+    "observation": "NVIDIA reported ramping China-specific products then outside the export license requirement.",
+    "limit": "No model-specific sales or terms."
+  },
+  {
+    "id": "diff25",
+    "period": "2025-01-13",
+    "known": "2025-01-17",
+    "anchors": [
+      "diffusion"
+    ],
+    "classification": "issuer expectation",
+    "observation": "NVIDIA discusses the AI Diffusion framework as announced.",
+    "limit": "Check the actual product scope and implementation date."
+  },
+  {
+    "id": "basis25",
+    "period": "2025-01-26",
+    "known": "2025-02-26",
+    "anchors": [
+      "balance-FY2025",
+      "commit25",
+      "policy",
+      "audit",
+      "lock"
+    ],
+    "classification": "exposure pool",
+    "observation": "Mixed purchase obligations include but exceed supply and capacity. Selected contracts can change before firm orders at potential cost.",
+    "limit": "Schedule covers the mixed total. Supplier-specific flexibility, deposits, priority and product mix unknown.",
+    "values": {
+      "mixedUSDm": [
+        35727,
+        3666,
+        2992,
+        2054,
+        422,
+        218
+      ],
+      "fiscalLabels": [
+        "2026",
+        "2027",
+        "2028",
+        "2029",
+        "2030",
+        "2031+"
+      ],
+      "supplyUSDm": 30800,
+      "prepaidUSDm": 5100
+    }
+  },
+  {
+    "id": "cw24",
+    "period": "2024-12-31",
+    "known": "2025-03-03",
+    "anchors": [
+      "early-form",
+      "revolver",
+      "cw1-draw",
+      "cw2-draw"
+    ],
+    "classification": "registrant financing",
+    "observation": "CoreWeave described DDTL 1.0 fully drawn, 2.0 partly drawn and the revolver undrawn.",
+    "limit": "Report became available in 2025. Drawn and outstanding after repayment need not coincide.",
+    "values": {
+      "ddtl1LimitUSDm": 2300,
+      "ddtl1OutstandingUSDm": 2000,
+      "ddtl2LimitUSDm": 7600,
+      "ddtl2DrawnUSDm": 3800,
+      "revolverUSDm": 650,
+      "lcSublimitUSDm": 175,
+      "revolverDrawnUSDm": 0
+    }
+  },
+  {
+    "id": "h20",
+    "period": "2025-04-09 / 2025-04-14",
+    "known": "2025-04-15",
+    "anchors": [
+      "h20-notice"
+    ],
+    "classification": "issuer estimate",
+    "observation": "NVIDIA reports April 9 notice and April 14 indefinite duration, with estimated Q1 charges up to about $5.5bn.",
+    "limit": "The public date is April 15. The reported earlier notices are issuer knowledge only at those times.",
+    "values": {
+      "estimateCeilingApproxUSDm": 5500,
+      "notice": "2025-04-09",
+      "durationUpdate": "2025-04-14"
+    }
+  },
+  {
+    "id": "h20q1",
+    "period": "FY2026 Q1",
+    "known": "2025-05-28",
+    "anchors": [
+      "h20-stock",
+      "h20-orders",
+      "h20-bridge",
+      "h20-all",
+      "h20-ship",
+      "q2-outlook"
+    ],
+    "classification": "reported results and outlook",
+    "observation": "H20 inventory and excess orders, some material reuse, prior sales, unshipped amount and a separately stated Q2 outlook reduction.",
+    "limit": "Exact total comes from a reconciliation. Components are rounded and the outlook already embeds its assumption.",
+    "values": {
+      "netChargeUSDm": 4538,
+      "onHandRoundedUSDm": 1900,
+      "ordersRoundedUSDm": 2600,
+      "allProvisionsRoundedUSDm": 5300,
+      "otherAdjustmentsUSDm": 190,
+      "adjustedProfitUSDm": 31396,
+      "preNoticeSalesUSDm": 4600,
+      "unshippedUSDm": 2500,
+      "q2OutlookUSDm": 45000,
+      "q2BandPct": 2,
+      "q2EmbeddedReductionUSDm": 8000
+    }
+  },
+  {
+    "id": "h20h1",
+    "period": "FY2026 H1",
+    "known": "2025-08-27",
+    "anchors": [
+      "h20-sale",
+      "h20-half",
+      "h20-resale",
+      "h20-releases"
+    ],
+    "classification": "reported release",
+    "observation": "Release on sale of H20 to an unrestricted customer outside China.",
+    "limit": "Revenue, release and settlement are different. The release sits inside the all-products amount.",
+    "values": {
+      "h1NetUSDm": 4358,
+      "q2ReleaseUSDm": 180,
+      "q2SaleApproxUSDm": 650,
+      "allQ2ReleaseUSDm": 501,
+      "allH1ReleaseUSDm": 937
+    }
+  },
+  {
+    "id": "mixed26",
+    "period": "2025-07-27",
+    "known": "2025-08-27",
+    "anchors": [
+      "mixed26q2"
+    ],
+    "classification": "exposure pool",
+    "observation": "This table includes non-inventory obligations.",
+    "limit": "No independent supply-only split in this table.",
+    "values": {
+      "fiscalLabels": [
+        "2026H2",
+        "2027",
+        "2028",
+        "2029",
+        "2030",
+        "2031+"
+      ],
+      "mixedUSDm": [
+        30930,
+        6573,
+        3915,
+        2736,
+        1402,
+        218
+      ]
+    }
+  },
+  {
+    "id": "residual",
+    "period": "2025-09-09",
+    "known": "2025-09-15",
+    "anchors": [
+      "residual"
+    ],
+    "classification": "order summary",
+    "observation": "NVIDIA must purchase residual unsold capacity subject to service delivery, availability and termination terms, per CoreWeave.",
+    "limit": "Initial value does not establish utilization, amount now due or an allocation to later aggregates.",
+    "values": {
+      "initialUSDm": 6300,
+      "through": "2032-04-13",
+      "breachNoticeDaysInSummary": 30,
+      "insolvencyDismissalDaysInSummary": 90
+    }
+  },
+  {
+    "id": "intent",
+    "period": "2025-09-22",
+    "known": "2025-09-22",
+    "anchors": [
+      "loi"
+    ],
+    "classification": "letter of intent",
+    "observation": "NVIDIA stated an intention to invest progressively as systems deploy.",
+    "limit": "No evidence of disbursement or an additive obligation on this record.",
+    "values": {
+      "upToUSDm": 100000,
+      "targetAtLeastGW": 10
+    }
+  },
+  {
+    "id": "terms",
+    "period": "2023-04-10",
+    "known": "2025-09-25",
+    "anchors": [
+      "sanctions",
+      "termination",
+      "fees",
+      "priority"
+    ],
+    "classification": "filed master agreement",
+    "observation": "The body addresses OFAC, cause, cure, delivered fees, payments and contracting hierarchy.",
+    "limit": "Order Form prevails. Critical intervals redacted. Check amendments, mandatory law and the operative version."
+  },
+  {
+    "id": "geo",
+    "period": "FY2026 Q3",
+    "known": "2025-11-19",
+    "anchors": [
+      "geo-switch",
+      "geo26q1",
+      "geo26q2"
+    ],
+    "classification": "measurement change",
+    "observation": "Headquarters replaced billing location and comparatives were recast.",
+    "limit": "Do not assign the residual difference to a specific country pair, individual customer or diversion.",
+    "values": {
+      "nineMonthsHQUSDm": {
+        "US": 97759,
+        "TW": 30301,
+        "CN_HK": 16617,
+        "Other": 3134
+      },
+      "nineMonthsTotalUSDm": 147811
+    }
+  },
+  {
+    "id": "insignificant",
+    "period": "FY2026 Q3",
+    "known": "2025-11-19",
+    "anchors": [
+      "h20-later"
+    ],
+    "classification": "qualitative",
+    "observation": "Management describes an insignificant net H20 adjustment for Q3.",
+    "limit": "An exact zero has not been established."
+  },
+  {
+    "id": "equity",
+    "period": "2026-01-23",
+    "known": "2026-01-26",
+    "anchors": [
+      "placement",
+      "equity-partner"
+    ],
+    "classification": "cash equity issuance",
+    "observation": "CoreWeave reported completed issuance to NVIDIA at a stated per-share price.",
+    "limit": "No trace to use for a given equipment purchase.",
+    "values": {
+      "shares": 22935780,
+      "priceUSD": "87.20",
+      "aggregateRoundedUSDm": 2000
+    }
+  },
+  {
+    "id": "h200",
+    "period": "February 2026",
+    "known": "2026-02-25",
+    "anchors": [
+      "h200-grant"
+    ],
+    "classification": "issuer status",
+    "observation": "NVIDIA reported limited H200 license, required US inspection, 25% tariff and uncertainty on import to China.",
+    "limit": "License postdates fiscal year end. No program revenue to date.",
+    "values": {
+      "programRevenueUSDm": 0,
+      "tariffPct": 25
+    }
+  },
+  {
+    "id": "annual26",
+    "period": "2026-01-25",
+    "known": "2026-02-25",
+    "anchors": [
+      "cp-rise",
+      "h20-end",
+      "oai-status",
+      "terms26"
+    ],
+    "classification": "issuer status",
+    "observation": "Commercial paper limit increased, no amount outstanding. Management characterized Q3 and Q4 H20 net charges/releases as insignificant. OpenAI agreement under finalization. NVIDIA distinguished commercial support from requested customer financing arrangements that it said it had not entered.",
+    "limit": "No committed bank line or confirmed closing from this filing.",
+    "values": {
+      "oldLimitUSDm": 575,
+      "newLimitUSDm": 25000,
+      "outstandingUSDm": 0
+    }
+  },
+  {
+    "id": "round",
+    "period": "2026-02-27",
+    "known": "2026-02-27",
+    "anchors": [
+      "oa-announce"
+    ],
+    "classification": "recipient announcement",
+    "observation": "OpenAI described a new round including investment from NVIDIA.",
+    "limit": "No inference of cash date or addition to a deployment letter.",
+    "values": {
+      "roundUSDm": 110000,
+      "nvidiaUSDm": 30000
+    }
+  },
+  {
+    "id": "round-close",
+    "period": "2026-03-31",
+    "known": "2026-03-31",
+    "anchors": [
+      "oa-close"
+    ],
+    "classification": "recipient announcement",
+    "observation": "OpenAI reported closing a funding round in committed capital and expanding a revolver, undrawn at close.",
+    "limit": "No payment schedule or bank allocations. The closing updates the prior announcement.",
+    "values": {
+      "committedUSDm": 122000,
+      "revolverApproxUSDm": 4700,
+      "revolverDrawnUSDm": 0
+    }
+  },
+  {
+    "id": "loan40",
+    "period": "2026-03-30",
+    "known": "2026-03-31",
+    "anchors": [
+      "ddtl40",
+      "bank40"
+    ],
+    "classification": "loan agreement",
+    "observation": "CoreWeave Compute Acquisition Co. VIII, LLC, delayed draw with collateral, limited parent recourse and fixed and floating components.",
+    "limit": "Facility limit is not a draw. Rates require a contractual base and hedge review.",
+    "values": {
+      "limitUSDm": 8500,
+      "floatingMarginBp": 225,
+      "fixedMarginBp": 200,
+      "undrawnBp": 50,
+      "maturity": "2032-03-31"
+    }
+  },
+  {
+    "id": "no-program-sales",
+    "period": "2026-05-20",
+    "known": "2026-05-20",
+    "anchors": [
+      "h200-no-revenue"
+    ],
+    "classification": "issuer status",
+    "observation": "No H200 license program revenue reported to date.",
+    "limit": "No assurance on timing of imports.",
+    "values": {
+      "programRevenueUSDm": 0
+    }
+  },
+  {
+    "id": "price26",
+    "period": "2026-06-15",
+    "known": "2026-06-15",
+    "anchors": [
+      "pricing"
+    ],
+    "classification": "pricing",
+    "observation": "Trade-date amounts by series. Benchmark Treasury yields are those referenced at pricing.",
+    "limit": "No secondary market spread, PD or financed trade is established.",
+    "values": {
+      "year": [
+        2028,
+        2029,
+        2031,
+        2033,
+        2036,
+        2046,
+        2056
+      ],
+      "principalUSDm": [
+        3500,
+        3500,
+        4000,
+        3500,
+        4000,
+        3000,
+        3500
+      ],
+      "couponPct": [
+        "4.250",
+        "4.350",
+        "4.500",
+        "4.750",
+        "4.950",
+        "5.550",
+        "5.625"
+      ],
+      "publicPricePct": [
+        "99.957",
+        "99.953",
+        "99.810",
+        "99.847",
+        "99.821",
+        "99.630",
+        "99.957"
+      ],
+      "yieldPct": [
+        "4.273",
+        "4.367",
+        "4.543",
+        "4.776",
+        "4.973",
+        "5.581",
+        "5.628"
+      ],
+      "benchmarkPct": [
+        "4.073",
+        "4.117",
+        "4.193",
+        "4.326",
+        "4.473",
+        "4.981",
+        "4.978"
+      ],
+      "spreadBp": [
+        20,
+        25,
+        35,
+        45,
+        50,
+        60,
+        65
+      ],
+      "netBeforeExpensesUSDm": "24916.780"
+    }
+  },
+  {
+    "id": "offer26",
+    "period": "2026-06-15",
+    "known": "2026-06-17",
+    "anchors": [
+      "allocation",
+      "expense",
+      "proceeds"
+    ],
+    "classification": "prospectus",
+    "observation": "Several conditional underwriting obligations by maturity. Other estimated expenses are subject to certain underwriter reimbursements. General corporate use including possible repayment and refinancing.",
+    "limit": "No ultimate bondholder list or invoice earmark.",
+    "values": {
+      "estimatedOtherExpensesUSDm": "44.7",
+      "netApproxUSDm": 24900,
+      "faceUSDm": {
+        "Goldman Sachs & Co. LLC": [
+          "1015",
+          "1015",
+          "1160",
+          "1015",
+          "1160",
+          "870",
+          "1015"
+        ],
+        "J.P. Morgan Securities LLC": [
+          "980",
+          "980",
+          "1120",
+          "980",
+          "1120",
+          "840",
+          "980"
+        ],
+        "Morgan Stanley & Co. LLC": [
+          "980",
+          "980",
+          "1120",
+          "980",
+          "1120",
+          "840",
+          "980"
+        ],
+        "Citigroup Global Markets Inc.": [
+          "262.5",
+          "262.5",
+          "300",
+          "262.5",
+          "300",
+          "225",
+          "262.5"
+        ],
+        "HSBC Securities (USA) Inc.": [
+          "262.5",
+          "262.5",
+          "300",
+          "262.5",
+          "300",
+          "225",
+          "262.5"
+        ]
+      }
+    }
+  },
+  {
+    "id": "close26",
+    "period": "2026-06-18",
+    "known": "2026-06-18",
+    "anchors": [
+      "issue",
+      "allocation-terms",
+      "several",
+      "closing-conditions"
+    ],
+    "classification": "completed offering",
+    "observation": "Issuer reported completion, with Computershare as trustee succeeding Wells Fargo.",
+    "limit": "Issuer purchase prices precede other expenses. Trustee status does not establish a loan.",
+    "values": {
+      "underwriterPricePct": [
+        "99.877",
+        "99.853",
+        "99.690",
+        "99.697",
+        "99.621",
+        "99.330",
+        "99.557"
+      ]
+    }
+  },
+  {
+    "id": "loan55",
+    "period": "2026-08-07",
+    "known": "2026-08-10",
+    "anchors": [
+      "ddtl55",
+      "bank55"
+    ],
+    "classification": "loan agreement",
+    "observation": "CoreWeave Financing DDTL V-V, LLC obtained a facility with an unconditional parent guarantee.",
+    "limit": "Separate from DDTL 4.0. Verify eligible assets and agent consents.",
+    "values": {
+      "limitUSDm": 2600,
+      "termSofrMarginBp": 550,
+      "undrawnBp": 50,
+      "maturity": "2031-09-01"
+    }
+  },
+  {
+    "id": "platform",
+    "period": "2026-08-10",
+    "known": "2026-08-10",
+    "anchors": [
+      "mou"
+    ],
+    "classification": "memoranda",
+    "observation": "Six firms named in plans for independent financing platforms to mobilize third-party capital over time.",
+    "limit": "Combined goal subject to definitive agreements. No facility draw established.",
+    "values": {
+      "targetMoreThanUSDm": 500000
+    }
+  },
+  {
+    "id": "ports",
+    "period": "2026-08-17",
+    "known": "2026-08-17",
+    "anchors": [
+      "support"
+    ],
+    "classification": "guarantee summary",
+    "observation": "NVIDIA agreed to initial credit support capped cumulatively under agreements with SB Energy in connection with leases for an OpenAI affiliate.",
+    "limit": "Conditional and includes remedies. Additional capacity at NVIDIA discretion.",
+    "values": {
+      "capUSDm": 105000,
+      "initialGW": "4.25",
+      "optionalGW": "3.8"
+    }
+  },
+  {
+    "id": "ports-form",
+    "period": "filed 2026-08-26",
+    "known": "2026-08-26",
+    "anchors": [
+      "trigger",
+      "gmv",
+      "postpone"
+    ],
+    "classification": "redacted form",
+    "observation": "The form describes readiness, notice, verification and options including deferral at a cost.",
+    "limit": "Redactions, pre-service terms, lease details and indemnity collectability prevent an expected loss estimate.",
+    "values": {
+      "maxDeferralYears": 1
+    }
+  },
+  {
+    "id": "credit27",
+    "period": "2026-07-26",
+    "known": "2026-08-26",
+    "anchors": [
+      "credit27q2",
+      "credit-flow",
+      "financing27"
+    ],
+    "classification": "trade credit",
+    "observation": "Payment usually shortly after delivery. NVIDIA describes financing arrangements including longer terms for certain investment-grade purchases for large builds.",
+    "limit": "No obligor-level aging, price concession or insured share.",
+    "values": {
+      "extendedLowDays": 90,
+      "extendedHighYears": 1
+    }
+  },
+  {
+    "id": "debt-july",
+    "period": "2026-07-26",
+    "known": "2026-08-26",
+    "anchors": [
+      "proceeds27",
+      "debt27q2",
+      "principal"
+    ],
+    "classification": "debt",
+    "observation": "Net issuance proceeds for first half, debt principal, carrying value and estimated fair value.",
+    "limit": "These measures cannot be summed.",
+    "values": {
+      "principalUSDm": 33500,
+      "discountAndCostUSDm": 134,
+      "fairValueRoundedUSDm": 31400,
+      "netIssuanceUSDm": 24896
+    }
+  },
+  {
+    "id": "h200-h1",
+    "period": "FY2027 H1",
+    "known": "2026-08-26",
+    "anchors": [
+      "h200-partial",
+      "hopper-cap"
+    ],
+    "classification": "reported status",
+    "observation": "Partial shipments after recording a H200 charge. Issuer could not pass through tariff costs.",
+    "limit": "Less than 1% of Q2 Data Center revenue. Neither an exact volume nor a legal assessment.",
+    "values": {
+      "chargeRoundedUSDm": 400,
+      "tariffPct": 25,
+      "reportedPassThroughPct": 0
+    }
+  },
+  {
+    "id": "commit-july",
+    "period": "2026-07-26, guarantee update includes August 17",
+    "known": "2026-08-26",
+    "anchors": [
+      "buckets-FY2027Q2",
+      "july-gross",
+      "supply27q2"
+    ],
+    "classification": "commitment schedule",
+    "observation": "Mixed future commitments, additional AI cloud and third-party lease rows, and separately reported maximum gross guarantees.",
+    "limit": "Includes post-balance-sheet SB Energy in the guarantee comparison. Leases for third parties are outside the July headline.",
+    "values": {
+      "fiscalLabels": [
+        "2027 remainder",
+        "2028",
+        "2029",
+        "2030",
+        "2031",
+        "2032+"
+      ],
+      "supplyUSDb": [
+        92,
+        87,
+        88,
+        6,
+        5,
+        1
+      ],
+      "cloudUSDb": [
+        3,
+        8,
+        7,
+        6,
+        4,
+        1
+      ],
+      "leasesUSDb": [
+        0,
+        1,
+        1,
+        2,
+        1,
+        20
+      ],
+      "equityUSDb": [
+        18,
+        3,
+        2,
+        2,
+        0,
+        0
+      ],
+      "capexUSDb": [
+        7,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "headlineUSDb": [
+        120,
+        100,
+        98,
+        16,
+        10,
+        22
+      ],
+      "totalUSDb": 366,
+      "additionalCloudUSDb": [
+        0,
+        6,
+        8,
+        7,
+        6,
+        9
+      ],
+      "separateLeaseUSDb": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        17
+      ],
+      "grossGuaranteesUSDm": [
+        3500,
+        105000
+      ]
+    }
+  },
+  {
+    "id": "cw27",
+    "period": "2026-09-30",
+    "known": "2026-11-12",
+    "anchors": [
+      "cw-balance",
+      "cw-economics"
+    ],
+    "classification": "borrower balances",
+    "observation": "DDTL 4.0 secured by borrower’s assets and an equity pledge. Parent recourse exceptions apply. DDTL 5.5 separately recourse.",
+    "limit": "Rounded collateral categories are not market liquidation proceeds. Hedge coverage is a requirement after the specified trigger.",
+    "values": {
+      "ddtl40DebtUSDm": 4583,
+      "floatingRoundedUSDm": 2200,
+      "fixedRoundedUSDm": 2400,
+      "noncurrentRoundedUSDm": 5200,
+      "currentUSDm": 233,
+      "hedgeAtLeastPct": 95,
+      "ddtl55DebtUSDm": 1555
+    }
+  },
+  {
+    "id": "commit-oct",
+    "period": "2026-10-25",
+    "known": "2026-11-17",
+    "anchors": [
+      "buckets-FY2027Q3"
+    ],
+    "classification": "commitment schedule",
+    "observation": "Headline categories and separate maximum conditional neocloud commitments. Management compares $102bn cloud and lease aggregate with $74bn in July.",
+    "limit": "No cumulative cash demand inferred from undated triggers. Guarantees separately capped.",
+    "values": {
+      "fiscalLabels": [
+        "2027 remainder",
+        "2028",
+        "2029",
+        "2030",
+        "2031",
+        "2032+"
+      ],
+      "supplyUSDb": [
+        69,
+        203,
+        92,
+        10,
+        8,
+        8
+      ],
+      "cloudUSDb": [
+        2,
+        7,
+        7,
+        6,
+        4,
+        2
+      ],
+      "leasesUSDb": [
+        0,
+        1,
+        2,
+        4,
+        4,
+        63
+      ],
+      "equityUSDb": [
+        5,
+        11,
+        2,
+        2,
+        0,
+        0
+      ],
+      "capexUSDb": [
+        6,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "headlineUSDb": [
+        82,
+        222,
+        103,
+        22,
+        16,
+        73
+      ],
+      "totalUSDb": 518,
+      "additionalCloudUSDb": [
+        0,
+        6,
+        7,
+        6,
+        5,
+        8
+      ],
+      "grossGuaranteesUSDm": [
+        3500,
+        105000,
+        9500
+      ],
+      "cloudAndLeasePriorUSDb": 74,
+      "cloudAndLeaseUSDb": 102,
+      "guaranteePaymentsUSDm": 0
+    }
+  },
+  {
+    "id": "hopper",
+    "period": "FY2027 Q3",
+    "known": "2026-11-17",
+    "anchors": [
+      "hopper-shipped",
+      "h20-nine"
+    ],
+    "classification": "reported shipments and comparative net charge",
+    "observation": "Hopper shipments to China and the separate prior-year nine-month H20 net measure.",
+    "limit": "Chip family is broader than H200. The H20 comparative is rounded, with insignificant quarterly adjustment.",
+    "values": {
+      "shipmentsRoundedUSDm": 2400,
+      "h20FY26NineMonthsRoundedUSDm": 4300
+    }
+  },
+  {
+    "id": "nonreliance",
+    "period": "2026-12-03",
+    "known": "2026-12-04",
+    "anchors": [
+      "late"
+    ],
+    "classification": "control warning",
+    "observation": "Late notice identifies prior control conclusions no longer reliable and ongoing reviews.",
+    "limit": "Issuer distinguished historical statements from control conclusions. No violation established."
+  },
+  {
+    "id": "h200-nine",
+    "period": "FY2027 nine months",
+    "known": "2026-12-09",
+    "anchors": [
+      "h200-stop"
+    ],
+    "classification": "reported status",
+    "observation": "H200 charge to date. Issuer reports November announcement of shipment stop and no current pursuit of a successor license there.",
+    "limit": "Nine months includes first half. No independent date for cessation inferred.",
+    "values": {
+      "chargeRoundedUSDm": 400,
+      "hopperChinaQ3RoundedUSDm": 2400
+    }
+  },
+  {
+    "id": "obligations-oct",
+    "period": "2026-10-25",
+    "known": "2026-12-09",
+    "anchors": [
+      "obligations",
+      "neocloud",
+      "caps",
+      "derivative",
+      "leases"
+    ],
+    "classification": "financial statement note",
+    "observation": "NVIDIA confirms financing arrangements for select customers. Supplier prepayments, conditional cloud commitments, leases and guarantees have different triggers and measurement bases.",
+    "limit": "Escrow relates to the neocloud subset. Level 3 derivative asset and gross exposure are not additive. Liability described as not significant.",
+    "values": {
+      "prepaidSupplierRoundedUSDm": 8000,
+      "escrowUSDm": 712,
+      "creditDerivativeAssetUSDm": 450,
+      "leaseNominalUSDm": 8433,
+      "imputedInterestUSDm": 2091,
+      "leasePvUSDm": 6342,
+      "shortPortionUSDm": 565,
+      "longPortionUSDm": 5777
+    }
+  },
+  {
+    "id": "equity-oct",
+    "period": "2026-10-25",
+    "known": "2026-12-09",
+    "anchors": [
+      "equity",
+      "lockups",
+      "private",
+      "platforms-update",
+      "warrant"
+    ],
+    "classification": "investment positions",
+    "observation": "Marketable and non-marketable securities, long-term restricted public equity and derivative notionals use different bases.",
+    "limit": "Cross-foot to rounded management equity figure is an analyst comparison. Do not add equity method holdings twice.",
+    "values": {
+      "nonmarketableUSDm": 65528,
+      "privateUSDm": 61650,
+      "otherAssetsPublicEquityUSDm": 4669,
+      "shortLockupsRoundedUSDm": 21000,
+      "equityMethodRoundedUSDm": 3900,
+      "vieMaximumRoundedUSDm": 4700,
+      "reportedRoundedUSDm": 114000,
+      "warrantNotionalUSDm": 4800
+    }
+  },
+  {
+    "id": "debt-oct",
+    "period": "2026-10-25",
+    "known": "2026-12-09",
+    "anchors": [
+      "debt27"
+    ],
+    "classification": "debt",
+    "observation": "A $1bn note matured in the third quarter. The commercial paper authorization remained unused at quarter-end.",
+    "limit": "Principal, accounting carrying amount and estimated fair value differ.",
+    "values": {
+      "maturityUSDm": 1000,
+      "discountAndCostUSDm": 129,
+      "fairValueRoundedUSDm": 29400,
+      "cpCapacityUSDm": 25000,
+      "cpOutstandingUSDm": 0
+    }
+  },
+  {
+    "id": "advances",
+    "period": "FY2027 nine months",
+    "known": "2026-12-09",
+    "anchors": [
+      "stock27",
+      "advance27",
+      "rpo"
+    ],
+    "classification": "customer funding",
+    "observation": "Advances included in deferred revenue movements, with a much smaller current balance of advances at period end.",
+    "limit": "Customer advances, total deferred revenue and remaining performance obligations differ.",
+    "values": {
+      "advanceStartUSDm": 160,
+      "advanceEndUSDm": 264,
+      "advanceAddsRoundedUSDm": 28500,
+      "advanceRevenueRoundedUSDm": 28400,
+      "deferredAddsUSDm": 32251,
+      "deferredRecognizedUSDm": 29911,
+      "deferredEndUSDm": 4912,
+      "longContractsRPORoundedUSDm": 3900
+    }
+  },
+  {
+    "id": "geo27",
+    "period": "FY2027 Q3",
+    "known": "2026-12-09",
+    "anchors": [
+      "geo27",
+      "indirect27"
+    ],
+    "classification": "concentration",
+    "observation": "Top five within the respective headquarters buckets. US row includes a non-top-five customer with a restricted parent.",
+    "limit": "No names, sanctions judgment, physical endpoint or link to transactions under review.",
+    "values": {
+      "topFiveWithinRegionPct": {
+        "US": 76,
+        "TW": 91,
+        "CN_HK": 77
+      }
+    }
+  },
+  {
+    "id": "review",
+    "period": "2026-12-09",
+    "known": "2026-12-09",
+    "anchors": [
+      "taiwan",
+      "control-state"
+    ],
+    "classification": "unquantified contingency",
+    "observation": "Issuer was reviewing certain Taiwan deliveries involving one customer. Potential fines and penalties described as reasonably possible and potentially material.",
+    "limit": "Issuer could not estimate loss or range. No identified customer or finding of breach."
+  },
+  {
+    "id": "loan45",
+    "period": "2026-12-11",
+    "known": "2026-12-14",
+    "anchors": [
+      "ddtl45",
+      "bank45"
+    ],
+    "classification": "loan agreement",
+    "observation": "CoreWeave Financing DDTL IV-V, LLC entered into a separate facility with limited parent recourse.",
+    "limit": "Not a balance as of September or a lender allocation.",
+    "values": {
+      "limitUSDm": 4347,
+      "dailySofrMarginBp": 300,
+      "maturity": "2032-12-11"
+    }
+  }
+]

@@ -1,0 +1,31 @@
+flowchart TB
+    accTitle: Can any loan amount fit?
+    %% title: Can any loan<br/>amount fit?
+    accDescr: In this fictional GPU loan, only the US$1 million cluster has written acceptance. With no extra costs, 90% of its price caps the draw at US$900,000. The ordinary minimum is US$1 million. Commitments of US$2 million remain and the agent has not agreed to this US$900,000 request. The US$100,000 gap leaves no amount within both ordinary limits. These two tests cannot establish loan availability.
+    %% topic: GPU loan · USD
+    basis["Written acceptance · §1.01"]
+    floor["Request rule · §2.03(b)"]
+    accepted["A · Accepted<br/>$1,000,000"]
+    excluded["B · Unaccepted<br/>$600,000"]
+    remaining["Commitments left<br/>$2,000,000"]
+    agreement["No agent agreement for<br/>this $900,000 request"]
+    ceiling["90% of A · No other costs<br/>§4.02(j) · Loan cap<br/>$900,000"]
+    minimum["Ordinary minimum<br/>$1,000,000"]
+    exceptions["Exceptions to the minimum<br/>Agent agrees to this sum.<br/>Less than $1,000,000 remains<br/>and the borrower asks for it all."]
+    gap["$100,000 gap"]
+    action["No ordinary amount fits.<br/>Recheck the terms before<br/>requesting funds."]
+    basis --- accepted & excluded
+    floor --- remaining & agreement
+    accepted & excluded --> ceiling
+    remaining & agreement --> minimum
+    exceptions -.-> minimum
+    ceiling & minimum --> gap
+    gap --> action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class action ink
+    classDef risk fill:#ffead4,color:#792e11,stroke:#923f1c
+    class gap risk
+    classDef upper fill:#dcefe3,color:#09685d,stroke:#09685d
+    class ceiling upper
+    classDef lower fill:#dcebed,color:#205477,stroke:#205477
+    class minimum lower

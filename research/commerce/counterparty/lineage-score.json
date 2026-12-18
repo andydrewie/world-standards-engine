@@ -1,0 +1,564 @@
+{
+  "controls": [
+    {
+      "passed": true,
+      "test": "claimant-id"
+    },
+    {
+      "passed": true,
+      "test": "claimant-issuer"
+    },
+    {
+      "passed": true,
+      "test": "claimant-source"
+    },
+    {
+      "passed": true,
+      "test": "claimant-origin"
+    },
+    {
+      "passed": true,
+      "test": "verifier-id"
+    },
+    {
+      "passed": true,
+      "test": "verifier-issuer"
+    },
+    {
+      "passed": true,
+      "test": "verifier-source"
+    },
+    {
+      "passed": true,
+      "test": "verifier-origin"
+    },
+    {
+      "passed": true,
+      "test": "malformed-0"
+    },
+    {
+      "passed": true,
+      "test": "malformed-1"
+    },
+    {
+      "passed": true,
+      "test": "malformed-2"
+    },
+    {
+      "passed": true,
+      "test": "malformed-3"
+    }
+  ],
+  "counts": {
+    "digestOnly": {
+      "missedDependence": 30,
+      "unnecessaryQuestions": 0
+    },
+    "disjoint": 12,
+    "explicitRoots": {
+      "missedDependence": 0,
+      "unnecessaryQuestions": 0
+    },
+    "overlap": 37,
+    "pairs": 49,
+    "sharedClass": {
+      "missedDependence": 0,
+      "unnecessaryQuestions": 12
+    }
+  },
+  "expectationSha256": "6a01293a6db1d6a17777f5dda75b163f1d6570139314437e984e8a8ae1661f75",
+  "failures": [],
+  "outcomes": [
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": false,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "A",
+      "right": "A"
+    },
+    {
+      "disjoint": true,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": true,
+        "sharedClass": false
+      },
+      "left": "A",
+      "right": "B"
+    },
+    {
+      "disjoint": true,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": true,
+        "sharedClass": false
+      },
+      "left": "A",
+      "right": "C"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "A",
+      "right": "AB"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "A",
+      "right": "AC"
+    },
+    {
+      "disjoint": true,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": true,
+        "sharedClass": false
+      },
+      "left": "A",
+      "right": "BC"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "A",
+      "right": "ABC"
+    },
+    {
+      "disjoint": true,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": true,
+        "sharedClass": false
+      },
+      "left": "B",
+      "right": "A"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": false,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "B",
+      "right": "B"
+    },
+    {
+      "disjoint": true,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": true,
+        "sharedClass": false
+      },
+      "left": "B",
+      "right": "C"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "B",
+      "right": "AB"
+    },
+    {
+      "disjoint": true,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": true,
+        "sharedClass": false
+      },
+      "left": "B",
+      "right": "AC"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "B",
+      "right": "BC"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "B",
+      "right": "ABC"
+    },
+    {
+      "disjoint": true,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": true,
+        "sharedClass": false
+      },
+      "left": "C",
+      "right": "A"
+    },
+    {
+      "disjoint": true,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": true,
+        "sharedClass": false
+      },
+      "left": "C",
+      "right": "B"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": false,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "C",
+      "right": "C"
+    },
+    {
+      "disjoint": true,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": true,
+        "sharedClass": false
+      },
+      "left": "C",
+      "right": "AB"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "C",
+      "right": "AC"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "C",
+      "right": "BC"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "C",
+      "right": "ABC"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "AB",
+      "right": "A"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "AB",
+      "right": "B"
+    },
+    {
+      "disjoint": true,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": true,
+        "sharedClass": false
+      },
+      "left": "AB",
+      "right": "C"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": false,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "AB",
+      "right": "AB"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "AB",
+      "right": "AC"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "AB",
+      "right": "BC"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "AB",
+      "right": "ABC"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "AC",
+      "right": "A"
+    },
+    {
+      "disjoint": true,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": true,
+        "sharedClass": false
+      },
+      "left": "AC",
+      "right": "B"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "AC",
+      "right": "C"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "AC",
+      "right": "AB"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": false,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "AC",
+      "right": "AC"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "AC",
+      "right": "BC"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "AC",
+      "right": "ABC"
+    },
+    {
+      "disjoint": true,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": true,
+        "sharedClass": false
+      },
+      "left": "BC",
+      "right": "A"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "BC",
+      "right": "B"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "BC",
+      "right": "C"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "BC",
+      "right": "AB"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "BC",
+      "right": "AC"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": false,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "BC",
+      "right": "BC"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "BC",
+      "right": "ABC"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "ABC",
+      "right": "A"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "ABC",
+      "right": "B"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "ABC",
+      "right": "C"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "ABC",
+      "right": "AB"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "ABC",
+      "right": "AC"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": true,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "ABC",
+      "right": "BC"
+    },
+    {
+      "disjoint": false,
+      "humanReview": {
+        "digestOnly": false,
+        "explicitRoots": false,
+        "sharedClass": false
+      },
+      "left": "ABC",
+      "right": "ABC"
+    }
+  ],
+  "version": "origin-overlap-results/1"
+}

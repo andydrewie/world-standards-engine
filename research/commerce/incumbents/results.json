@@ -1,0 +1,363 @@
+{
+  "actualBenefitMinor": null,
+  "archive": {
+    "deadlineReferrals": {
+      "docket": 8,
+      "register": 8,
+      "sent": 28
+    },
+    "deadlineViews": 42,
+    "fixedWorksheetPairs": 324,
+    "identicalDocketViews": 630,
+    "matchedDailyViews": 4152
+  },
+  "asOf": "2025-06-08",
+  "comparisons": {
+    "all-upgrades": {
+      "baseline": "CCC-2-1",
+      "candidate": "DDD-2-1",
+      "rangeMinor": [
+        -24000,
+        19976000
+      ]
+    },
+    "extra-officer": {
+      "baseline": "DDD-2-2",
+      "candidate": "DDD-1-1",
+      "rangeMinor": [
+        0,
+        0
+      ]
+    },
+    "one-day-method": {
+      "baseline": "DDD-2-1",
+      "candidate": "DDD-1-1",
+      "rangeMinor": [
+        0,
+        10000000
+      ]
+    },
+    "one-day-queue": {
+      "baseline": "CCC-1-1",
+      "candidate": "DDD-1-1",
+      "rangeMinor": [
+        -24000,
+        19976000
+      ]
+    },
+    "same-file": {
+      "baseline": "DDD-2-1",
+      "candidate": "DDD-2-1",
+      "rangeMinor": [
+        0,
+        0
+      ]
+    },
+    "slower-method": {
+      "baseline": "DDD-1-1",
+      "candidate": "DDD-2-1",
+      "rangeMinor": [
+        -10000000,
+        0
+      ]
+    },
+    "versus-one": {
+      "baseline": "DCC-2-1",
+      "candidate": "DDD-2-1",
+      "rangeMinor": [
+        -16000,
+        9984000
+      ]
+    },
+    "versus-two": {
+      "baseline": "DDC-2-1",
+      "candidate": "DDD-2-1",
+      "rangeMinor": [
+        -8000,
+        -8000
+      ]
+    }
+  },
+  "independentOrders": 3,
+  "operationalAuthority": false,
+  "primary": {
+    "addedThroughApril9": [
+      "BILL"
+    ],
+    "availableByJanuary30": [
+      "AS2",
+      "LIST",
+      "VERSION",
+      "DES",
+      "SAP",
+      "TFR",
+      "FDX",
+      "SCAN",
+      "PEG",
+      "PLAN",
+      "WEIGHT",
+      "MAIL",
+      "POIN",
+      "POOUT"
+    ],
+    "originalsChecked": 0,
+    "passages": 31,
+    "sources": 22
+  },
+  "referenceCount": 4,
+  "rows": 192,
+  "schedules": {
+    "CCC-1-1": {
+      "canRequestOn": {
+        "one": "2025-06-08"
+      },
+      "lookupMinor": 45000
+    },
+    "CCC-1-2": {
+      "canRequestOn": {
+        "one": "2025-06-08",
+        "two": "2025-06-08"
+      },
+      "lookupMinor": 45000
+    },
+    "CCC-2-1": {
+      "canRequestOn": {},
+      "lookupMinor": 45000
+    },
+    "CCC-2-2": {
+      "canRequestOn": {},
+      "lookupMinor": 45000
+    },
+    "CCC-3-1": {
+      "canRequestOn": {},
+      "lookupMinor": 45000
+    },
+    "CCC-3-2": {
+      "canRequestOn": {},
+      "lookupMinor": 45000
+    },
+    "CCC-4-1": {
+      "canRequestOn": {},
+      "lookupMinor": 45000
+    },
+    "CCC-4-2": {
+      "canRequestOn": {},
+      "lookupMinor": 45000
+    },
+    "CCC-5-1": {
+      "canRequestOn": {},
+      "lookupMinor": 45000
+    },
+    "CCC-5-2": {
+      "canRequestOn": {},
+      "lookupMinor": 45000
+    },
+    "DCC-1-1": {
+      "canRequestOn": {
+        "one": "2025-06-05",
+        "two": "2025-06-08"
+      },
+      "lookupMinor": 53000
+    },
+    "DCC-1-2": {
+      "canRequestOn": {
+        "one": "2025-06-05",
+        "three": "2025-06-08",
+        "two": "2025-06-08"
+      },
+      "lookupMinor": 53000
+    },
+    "DCC-2-1": {
+      "canRequestOn": {
+        "one": "2025-06-06"
+      },
+      "lookupMinor": 53000
+    },
+    "DCC-2-2": {
+      "canRequestOn": {
+        "one": "2025-06-06"
+      },
+      "lookupMinor": 53000
+    },
+    "DCC-3-1": {
+      "canRequestOn": {
+        "one": "2025-06-07"
+      },
+      "lookupMinor": 53000
+    },
+    "DCC-3-2": {
+      "canRequestOn": {
+        "one": "2025-06-07"
+      },
+      "lookupMinor": 53000
+    },
+    "DCC-4-1": {
+      "canRequestOn": {
+        "one": "2025-06-08"
+      },
+      "lookupMinor": 53000
+    },
+    "DCC-4-2": {
+      "canRequestOn": {
+        "one": "2025-06-08"
+      },
+      "lookupMinor": 53000
+    },
+    "DCC-5-1": {
+      "canRequestOn": {},
+      "lookupMinor": 53000
+    },
+    "DCC-5-2": {
+      "canRequestOn": {},
+      "lookupMinor": 53000
+    },
+    "DDC-1-1": {
+      "canRequestOn": {
+        "one": "2025-06-05",
+        "three": "2025-06-08",
+        "two": "2025-06-06"
+      },
+      "lookupMinor": 61000
+    },
+    "DDC-1-2": {
+      "canRequestOn": {
+        "one": "2025-06-05",
+        "three": "2025-06-08",
+        "two": "2025-06-05"
+      },
+      "lookupMinor": 61000
+    },
+    "DDC-2-1": {
+      "canRequestOn": {
+        "one": "2025-06-06",
+        "two": "2025-06-08"
+      },
+      "lookupMinor": 61000
+    },
+    "DDC-2-2": {
+      "canRequestOn": {
+        "one": "2025-06-06",
+        "two": "2025-06-06"
+      },
+      "lookupMinor": 61000
+    },
+    "DDC-3-1": {
+      "canRequestOn": {
+        "one": "2025-06-07"
+      },
+      "lookupMinor": 61000
+    },
+    "DDC-3-2": {
+      "canRequestOn": {
+        "one": "2025-06-07",
+        "two": "2025-06-07"
+      },
+      "lookupMinor": 61000
+    },
+    "DDC-4-1": {
+      "canRequestOn": {
+        "one": "2025-06-08"
+      },
+      "lookupMinor": 61000
+    },
+    "DDC-4-2": {
+      "canRequestOn": {
+        "one": "2025-06-08",
+        "two": "2025-06-08"
+      },
+      "lookupMinor": 61000
+    },
+    "DDC-5-1": {
+      "canRequestOn": {},
+      "lookupMinor": 61000
+    },
+    "DDC-5-2": {
+      "canRequestOn": {},
+      "lookupMinor": 61000
+    },
+    "DDD-1-1": {
+      "canRequestOn": {
+        "one": "2025-06-05",
+        "three": "2025-06-07",
+        "two": "2025-06-06"
+      },
+      "lookupMinor": 69000
+    },
+    "DDD-1-2": {
+      "canRequestOn": {
+        "one": "2025-06-05",
+        "three": "2025-06-06",
+        "two": "2025-06-05"
+      },
+      "lookupMinor": 69000
+    },
+    "DDD-2-1": {
+      "canRequestOn": {
+        "one": "2025-06-06",
+        "two": "2025-06-08"
+      },
+      "lookupMinor": 69000
+    },
+    "DDD-2-2": {
+      "canRequestOn": {
+        "one": "2025-06-06",
+        "three": "2025-06-08",
+        "two": "2025-06-06"
+      },
+      "lookupMinor": 69000
+    },
+    "DDD-3-1": {
+      "canRequestOn": {
+        "one": "2025-06-07"
+      },
+      "lookupMinor": 69000
+    },
+    "DDD-3-2": {
+      "canRequestOn": {
+        "one": "2025-06-07",
+        "two": "2025-06-07"
+      },
+      "lookupMinor": 69000
+    },
+    "DDD-4-1": {
+      "canRequestOn": {
+        "one": "2025-06-08"
+      },
+      "lookupMinor": 69000
+    },
+    "DDD-4-2": {
+      "canRequestOn": {
+        "one": "2025-06-08",
+        "two": "2025-06-08"
+      },
+      "lookupMinor": 69000
+    },
+    "DDD-5-1": {
+      "canRequestOn": {},
+      "lookupMinor": 69000
+    },
+    "DDD-5-2": {
+      "canRequestOn": {},
+      "lookupMinor": 69000
+    }
+  },
+  "scope": "Invented sensitivity only. No customer, adoption, software speed, prices, authority, outcome frequencies or exercise rights observed.",
+  "singleOrder": {
+    "access": {
+      "C": {
+        "feeMinor": 15000,
+        "first": "2025-06-07"
+      },
+      "D": {
+        "feeMinor": 23000,
+        "first": "2025-06-04"
+      }
+    },
+    "asOf": "2025-06-08",
+    "endpointMinor": 10000000,
+    "journal": "9cd663d1b6a3aed90eb93da92aba5d985262ebd093244f664ceb928752a49e35",
+    "leadDays": 3,
+    "optionVersion": "amendment-window/1"
+  },
+  "version": "incumbent-queue/1"
+}

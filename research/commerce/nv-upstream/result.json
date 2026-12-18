@@ -1,0 +1,978 @@
+{
+  "AtoCInteraction": 7500,
+  "affected": 576,
+  "anonymousBound": {
+    "possible": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "rules": [
+      {
+        "marked": [],
+        "maximumExtra": 0,
+        "maximumMiss": 2
+      },
+      {
+        "marked": [
+          0
+        ],
+        "maximumExtra": 1,
+        "maximumMiss": 2
+      },
+      {
+        "marked": [
+          1
+        ],
+        "maximumExtra": 1,
+        "maximumMiss": 2
+      },
+      {
+        "marked": [
+          2
+        ],
+        "maximumExtra": 1,
+        "maximumMiss": 2
+      },
+      {
+        "marked": [
+          3
+        ],
+        "maximumExtra": 1,
+        "maximumMiss": 2
+      },
+      {
+        "marked": [
+          0,
+          1
+        ],
+        "maximumExtra": 2,
+        "maximumMiss": 2
+      },
+      {
+        "marked": [
+          0,
+          2
+        ],
+        "maximumExtra": 2,
+        "maximumMiss": 2
+      },
+      {
+        "marked": [
+          0,
+          3
+        ],
+        "maximumExtra": 2,
+        "maximumMiss": 2
+      },
+      {
+        "marked": [
+          1,
+          2
+        ],
+        "maximumExtra": 2,
+        "maximumMiss": 2
+      },
+      {
+        "marked": [
+          1,
+          3
+        ],
+        "maximumExtra": 2,
+        "maximumMiss": 2
+      },
+      {
+        "marked": [
+          2,
+          3
+        ],
+        "maximumExtra": 2,
+        "maximumMiss": 2
+      },
+      {
+        "marked": [
+          0,
+          1,
+          2
+        ],
+        "maximumExtra": 2,
+        "maximumMiss": 1
+      },
+      {
+        "marked": [
+          0,
+          1,
+          3
+        ],
+        "maximumExtra": 2,
+        "maximumMiss": 1
+      },
+      {
+        "marked": [
+          0,
+          2,
+          3
+        ],
+        "maximumExtra": 2,
+        "maximumMiss": 1
+      },
+      {
+        "marked": [
+          1,
+          2,
+          3
+        ],
+        "maximumExtra": 2,
+        "maximumMiss": 1
+      },
+      {
+        "marked": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "maximumExtra": 2,
+        "maximumMiss": 0
+      }
+    ]
+  },
+  "closed": {
+    "A": {
+      "conditional": 1600,
+      "creditsPerWorld": 0,
+      "lineDaysPerWorld": 4,
+      "preparation": 0,
+      "residualPerWorld": 200000,
+      "shockBenefit": -3000,
+      "totals": {
+        "correctStops": 288,
+        "creditCount": 0,
+        "credits": 0,
+        "falseAdverse": 0,
+        "lineDays": 1152,
+        "missed": 0,
+        "pending": 576,
+        "residual": 57600000,
+        "unnecessaryDeferrals": 288
+      },
+      "worldsByCredits": {
+        "0": 288
+      }
+    },
+    "A-faster-hq": {
+      "creditsPerWorld": 0,
+      "lineDaysPerWorld": 1,
+      "residualPerWorld": 200000,
+      "totals": {
+        "correctStops": 288,
+        "creditCount": 0,
+        "credits": 0,
+        "falseAdverse": 0,
+        "lineDays": 288,
+        "missed": 0,
+        "pending": 576,
+        "residual": 57600000,
+        "unnecessaryDeferrals": 288
+      },
+      "worldsByCredits": {
+        "0": 288
+      }
+    },
+    "A-faster-offer": {
+      "creditsPerWorld": 0,
+      "lineDaysPerWorld": 4,
+      "residualPerWorld": 200000,
+      "totals": {
+        "correctStops": 288,
+        "creditCount": 0,
+        "credits": 0,
+        "falseAdverse": 0,
+        "lineDays": 1152,
+        "missed": 0,
+        "pending": 576,
+        "residual": 57600000,
+        "unnecessaryDeferrals": 288
+      },
+      "worldsByCredits": {
+        "0": 288
+      }
+    },
+    "A-plus-public": {
+      "conditional": 1600,
+      "creditsPerWorld": 0,
+      "lineDaysPerWorld": 4,
+      "preparation": 0,
+      "residualPerWorld": 200000,
+      "shockBenefit": -3000,
+      "totals": {
+        "correctStops": 288,
+        "creditCount": 0,
+        "credits": 0,
+        "falseAdverse": 0,
+        "lineDays": 1152,
+        "missed": 0,
+        "pending": 576,
+        "residual": 57600000,
+        "unnecessaryDeferrals": 288
+      },
+      "worldsByCredits": {
+        "0": 288
+      }
+    },
+    "C": {
+      "conditional": 1200,
+      "creditsPerWorld": 0,
+      "lineDaysPerWorld": 1,
+      "preparation": 2100,
+      "residualPerWorld": 200000,
+      "shockBenefit": -1550,
+      "totals": {
+        "correctStops": 288,
+        "creditCount": 0,
+        "credits": 0,
+        "falseAdverse": 0,
+        "lineDays": 288,
+        "missed": 0,
+        "pending": 576,
+        "residual": 57600000,
+        "unnecessaryDeferrals": 288
+      },
+      "worldsByCredits": {
+        "0": 288
+      }
+    },
+    "D": {
+      "conditional": 800,
+      "creditsPerWorld": 0,
+      "lineDaysPerWorld": 0,
+      "preparation": 7500,
+      "residualPerWorld": 200000,
+      "shockBenefit": -800,
+      "totals": {
+        "correctStops": 576,
+        "creditCount": 0,
+        "credits": 0,
+        "falseAdverse": 0,
+        "lineDays": 0,
+        "missed": 0,
+        "pending": 0,
+        "residual": 57600000,
+        "unnecessaryDeferrals": 0
+      },
+      "worldsByCredits": {
+        "0": 288
+      }
+    },
+    "D-late-network": {
+      "creditsPerWorld": 0,
+      "lineDaysPerWorld": 5,
+      "residualPerWorld": 200000,
+      "totals": {
+        "correctStops": 288,
+        "creditCount": 0,
+        "credits": 0,
+        "falseAdverse": 0,
+        "lineDays": 1440,
+        "missed": 0,
+        "pending": 576,
+        "residual": 57600000,
+        "unnecessaryDeferrals": 288
+      },
+      "worldsByCredits": {
+        "0": 288
+      }
+    },
+    "D-neither": {
+      "creditsPerWorld": 0,
+      "lineDaysPerWorld": 4,
+      "residualPerWorld": 200000,
+      "totals": {
+        "correctStops": 288,
+        "creditCount": 0,
+        "credits": 0,
+        "falseAdverse": 0,
+        "lineDays": 1152,
+        "missed": 0,
+        "pending": 576,
+        "residual": 57600000,
+        "unnecessaryDeferrals": 288
+      },
+      "worldsByCredits": {
+        "0": 288
+      }
+    },
+    "D-without-hq": {
+      "creditsPerWorld": 0,
+      "lineDaysPerWorld": 4,
+      "residualPerWorld": 200000,
+      "totals": {
+        "correctStops": 288,
+        "creditCount": 0,
+        "credits": 0,
+        "falseAdverse": 0,
+        "lineDays": 1152,
+        "missed": 0,
+        "pending": 576,
+        "residual": 57600000,
+        "unnecessaryDeferrals": 288
+      },
+      "worldsByCredits": {
+        "0": 288
+      }
+    },
+    "D-without-offer": {
+      "creditsPerWorld": 0,
+      "lineDaysPerWorld": 0,
+      "residualPerWorld": 200000,
+      "totals": {
+        "correctStops": 576,
+        "creditCount": 0,
+        "credits": 0,
+        "falseAdverse": 0,
+        "lineDays": 0,
+        "missed": 0,
+        "pending": 0,
+        "residual": 57600000,
+        "unnecessaryDeferrals": 0
+      },
+      "worldsByCredits": {
+        "0": 288
+      }
+    },
+    "same-C-spreadsheet": {
+      "creditsPerWorld": 0,
+      "lineDaysPerWorld": 1,
+      "residualPerWorld": 200000,
+      "totals": {
+        "correctStops": 288,
+        "creditCount": 0,
+        "credits": 0,
+        "falseAdverse": 0,
+        "lineDays": 288,
+        "missed": 0,
+        "pending": 576,
+        "residual": 57600000,
+        "unnecessaryDeferrals": 288
+      },
+      "worldsByCredits": {
+        "0": 288
+      }
+    },
+    "same-D-spreadsheet": {
+      "creditsPerWorld": 0,
+      "lineDaysPerWorld": 0,
+      "residualPerWorld": 200000,
+      "totals": {
+        "correctStops": 576,
+        "creditCount": 0,
+        "credits": 0,
+        "falseAdverse": 0,
+        "lineDays": 0,
+        "missed": 0,
+        "pending": 0,
+        "residual": 57600000,
+        "unnecessaryDeferrals": 0
+      },
+      "worldsByCredits": {
+        "0": 288
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "base": "A",
+      "breakEven": "6/47",
+      "change": "C",
+      "incrementalConditional": 16450,
+      "incrementalPreparation": 2100,
+      "worldsByAdditionalCredits": {
+        "0": 216,
+        "1": 72
+      }
+    },
+    {
+      "base": "A",
+      "breakEven": "75/322",
+      "change": "D",
+      "incrementalConditional": 32200,
+      "incrementalPreparation": 7500,
+      "worldsByAdditionalCredits": {
+        "0": 152,
+        "1": 128,
+        "2": 8
+      }
+    },
+    {
+      "base": "C",
+      "breakEven": "12/35",
+      "change": "D",
+      "incrementalConditional": 15750,
+      "incrementalPreparation": 5400,
+      "worldsByAdditionalCredits": {
+        "0": 216,
+        "1": 72
+      }
+    }
+  ],
+  "free-preservation": {
+    "A": {
+      "conditional": 1600,
+      "creditsPerWorld": 45000,
+      "lineDaysPerWorld": 4,
+      "preparation": 0,
+      "residualPerWorld": 155000,
+      "shockBenefit": 42000,
+      "totals": {
+        "correctStops": 288,
+        "creditCount": 216,
+        "credits": 12960000,
+        "falseAdverse": 0,
+        "lineDays": 1152,
+        "missed": 0,
+        "pending": 576,
+        "residual": 44640000,
+        "unnecessaryDeferrals": 288
+      },
+      "worldsByCredits": {
+        "0": 96,
+        "1": 168,
+        "2": 24
+      }
+    },
+    "A-faster-hq": {
+      "creditsPerWorld": 45000,
+      "lineDaysPerWorld": 1,
+      "residualPerWorld": 155000,
+      "totals": {
+        "correctStops": 288,
+        "creditCount": 216,
+        "credits": 12960000,
+        "falseAdverse": 0,
+        "lineDays": 288,
+        "missed": 0,
+        "pending": 576,
+        "residual": 44640000,
+        "unnecessaryDeferrals": 288
+      },
+      "worldsByCredits": {
+        "0": 96,
+        "1": 168,
+        "2": 24
+      }
+    },
+    "A-faster-offer": {
+      "creditsPerWorld": 45000,
+      "lineDaysPerWorld": 4,
+      "residualPerWorld": 155000,
+      "totals": {
+        "correctStops": 288,
+        "creditCount": 216,
+        "credits": 12960000,
+        "falseAdverse": 0,
+        "lineDays": 1152,
+        "missed": 0,
+        "pending": 576,
+        "residual": 44640000,
+        "unnecessaryDeferrals": 288
+      },
+      "worldsByCredits": {
+        "0": 96,
+        "1": 168,
+        "2": 24
+      }
+    },
+    "A-plus-public": {
+      "conditional": 1600,
+      "creditsPerWorld": 45000,
+      "lineDaysPerWorld": 4,
+      "preparation": 0,
+      "residualPerWorld": 155000,
+      "shockBenefit": 42000,
+      "totals": {
+        "correctStops": 288,
+        "creditCount": 216,
+        "credits": 12960000,
+        "falseAdverse": 0,
+        "lineDays": 1152,
+        "missed": 0,
+        "pending": 576,
+        "residual": 44640000,
+        "unnecessaryDeferrals": 288
+      },
+      "worldsByCredits": {
+        "0": 96,
+        "1": 168,
+        "2": 24
+      }
+    },
+    "C": {
+      "conditional": 1200,
+      "creditsPerWorld": 45000,
+      "lineDaysPerWorld": 1,
+      "preparation": 2100,
+      "residualPerWorld": 155000,
+      "shockBenefit": 43450,
+      "totals": {
+        "correctStops": 288,
+        "creditCount": 216,
+        "credits": 12960000,
+        "falseAdverse": 0,
+        "lineDays": 288,
+        "missed": 0,
+        "pending": 576,
+        "residual": 44640000,
+        "unnecessaryDeferrals": 288
+      },
+      "worldsByCredits": {
+        "0": 96,
+        "1": 168,
+        "2": 24
+      }
+    },
+    "D": {
+      "conditional": 800,
+      "creditsPerWorld": 45000,
+      "lineDaysPerWorld": 0,
+      "preparation": 7500,
+      "residualPerWorld": 155000,
+      "shockBenefit": 44200,
+      "totals": {
+        "correctStops": 576,
+        "creditCount": 216,
+        "credits": 12960000,
+        "falseAdverse": 0,
+        "lineDays": 0,
+        "missed": 0,
+        "pending": 0,
+        "residual": 44640000,
+        "unnecessaryDeferrals": 0
+      },
+      "worldsByCredits": {
+        "0": 96,
+        "1": 168,
+        "2": 24
+      }
+    },
+    "D-late-network": {
+      "creditsPerWorld": 45000,
+      "lineDaysPerWorld": 5,
+      "residualPerWorld": 155000,
+      "totals": {
+        "correctStops": 288,
+        "creditCount": 216,
+        "credits": 12960000,
+        "falseAdverse": 0,
+        "lineDays": 1440,
+        "missed": 0,
+        "pending": 576,
+        "residual": 44640000,
+        "unnecessaryDeferrals": 288
+      },
+      "worldsByCredits": {
+        "0": 96,
+        "1": 168,
+        "2": 24
+      }
+    },
+    "D-neither": {
+      "creditsPerWorld": 45000,
+      "lineDaysPerWorld": 4,
+      "residualPerWorld": 155000,
+      "totals": {
+        "correctStops": 288,
+        "creditCount": 216,
+        "credits": 12960000,
+        "falseAdverse": 0,
+        "lineDays": 1152,
+        "missed": 0,
+        "pending": 576,
+        "residual": 44640000,
+        "unnecessaryDeferrals": 288
+      },
+      "worldsByCredits": {
+        "0": 96,
+        "1": 168,
+        "2": 24
+      }
+    },
+    "D-without-hq": {
+      "creditsPerWorld": 45000,
+      "lineDaysPerWorld": 4,
+      "residualPerWorld": 155000,
+      "totals": {
+        "correctStops": 288,
+        "creditCount": 216,
+        "credits": 12960000,
+        "falseAdverse": 0,
+        "lineDays": 1152,
+        "missed": 0,
+        "pending": 576,
+        "residual": 44640000,
+        "unnecessaryDeferrals": 288
+      },
+      "worldsByCredits": {
+        "0": 96,
+        "1": 168,
+        "2": 24
+      }
+    },
+    "D-without-offer": {
+      "creditsPerWorld": 45000,
+      "lineDaysPerWorld": 0,
+      "residualPerWorld": 155000,
+      "totals": {
+        "correctStops": 576,
+        "creditCount": 216,
+        "credits": 12960000,
+        "falseAdverse": 0,
+        "lineDays": 0,
+        "missed": 0,
+        "pending": 0,
+        "residual": 44640000,
+        "unnecessaryDeferrals": 0
+      },
+      "worldsByCredits": {
+        "0": 96,
+        "1": 168,
+        "2": 24
+      }
+    },
+    "same-C-spreadsheet": {
+      "creditsPerWorld": 45000,
+      "lineDaysPerWorld": 1,
+      "residualPerWorld": 155000,
+      "totals": {
+        "correctStops": 288,
+        "creditCount": 216,
+        "credits": 12960000,
+        "falseAdverse": 0,
+        "lineDays": 288,
+        "missed": 0,
+        "pending": 576,
+        "residual": 44640000,
+        "unnecessaryDeferrals": 288
+      },
+      "worldsByCredits": {
+        "0": 96,
+        "1": 168,
+        "2": 24
+      }
+    },
+    "same-D-spreadsheet": {
+      "creditsPerWorld": 45000,
+      "lineDaysPerWorld": 0,
+      "residualPerWorld": 155000,
+      "totals": {
+        "correctStops": 576,
+        "creditCount": 216,
+        "credits": 12960000,
+        "falseAdverse": 0,
+        "lineDays": 0,
+        "missed": 0,
+        "pending": 0,
+        "residual": 44640000,
+        "unnecessaryDeferrals": 0
+      },
+      "worldsByCredits": {
+        "0": 96,
+        "1": 168,
+        "2": 24
+      }
+    }
+  },
+  "lineReviews": 1152,
+  "main": {
+    "A": {
+      "conditional": 1600,
+      "creditsPerWorld": 15000,
+      "lineDaysPerWorld": 4,
+      "preparation": 0,
+      "residualPerWorld": 185000,
+      "shockBenefit": 12000,
+      "totals": {
+        "correctStops": 288,
+        "creditCount": 72,
+        "credits": 4320000,
+        "falseAdverse": 0,
+        "lineDays": 1152,
+        "missed": 0,
+        "pending": 576,
+        "residual": 53280000,
+        "unnecessaryDeferrals": 288
+      },
+      "worldsByCredits": {
+        "0": 216,
+        "1": 72
+      }
+    },
+    "A-faster-hq": {
+      "creditsPerWorld": 15000,
+      "lineDaysPerWorld": 1,
+      "residualPerWorld": 185000,
+      "totals": {
+        "correctStops": 288,
+        "creditCount": 72,
+        "credits": 4320000,
+        "falseAdverse": 0,
+        "lineDays": 288,
+        "missed": 0,
+        "pending": 576,
+        "residual": 53280000,
+        "unnecessaryDeferrals": 288
+      },
+      "worldsByCredits": {
+        "0": 216,
+        "1": 72
+      }
+    },
+    "A-faster-offer": {
+      "creditsPerWorld": 22500,
+      "lineDaysPerWorld": 4,
+      "residualPerWorld": 177500,
+      "totals": {
+        "correctStops": 288,
+        "creditCount": 108,
+        "credits": 6480000,
+        "falseAdverse": 0,
+        "lineDays": 1152,
+        "missed": 0,
+        "pending": 576,
+        "residual": 51120000,
+        "unnecessaryDeferrals": 288
+      },
+      "worldsByCredits": {
+        "0": 184,
+        "1": 100,
+        "2": 4
+      }
+    },
+    "A-plus-public": {
+      "conditional": 1600,
+      "creditsPerWorld": 15000,
+      "lineDaysPerWorld": 4,
+      "preparation": 0,
+      "residualPerWorld": 185000,
+      "shockBenefit": 12000,
+      "totals": {
+        "correctStops": 288,
+        "creditCount": 72,
+        "credits": 4320000,
+        "falseAdverse": 0,
+        "lineDays": 1152,
+        "missed": 0,
+        "pending": 576,
+        "residual": 53280000,
+        "unnecessaryDeferrals": 288
+      },
+      "worldsByCredits": {
+        "0": 216,
+        "1": 72
+      }
+    },
+    "C": {
+      "conditional": 1200,
+      "creditsPerWorld": 30000,
+      "lineDaysPerWorld": 1,
+      "preparation": 2100,
+      "residualPerWorld": 170000,
+      "shockBenefit": 28450,
+      "totals": {
+        "correctStops": 288,
+        "creditCount": 144,
+        "credits": 8640000,
+        "falseAdverse": 0,
+        "lineDays": 288,
+        "missed": 0,
+        "pending": 576,
+        "residual": 48960000,
+        "unnecessaryDeferrals": 288
+      },
+      "worldsByCredits": {
+        "0": 152,
+        "1": 128,
+        "2": 8
+      }
+    },
+    "D": {
+      "conditional": 800,
+      "creditsPerWorld": 45000,
+      "lineDaysPerWorld": 0,
+      "preparation": 7500,
+      "residualPerWorld": 155000,
+      "shockBenefit": 44200,
+      "totals": {
+        "correctStops": 576,
+        "creditCount": 216,
+        "credits": 12960000,
+        "falseAdverse": 0,
+        "lineDays": 0,
+        "missed": 0,
+        "pending": 0,
+        "residual": 44640000,
+        "unnecessaryDeferrals": 0
+      },
+      "worldsByCredits": {
+        "0": 96,
+        "1": 168,
+        "2": 24
+      }
+    },
+    "D-late-network": {
+      "creditsPerWorld": 15000,
+      "lineDaysPerWorld": 5,
+      "residualPerWorld": 185000,
+      "totals": {
+        "correctStops": 288,
+        "creditCount": 72,
+        "credits": 4320000,
+        "falseAdverse": 0,
+        "lineDays": 1440,
+        "missed": 0,
+        "pending": 576,
+        "residual": 53280000,
+        "unnecessaryDeferrals": 288
+      },
+      "worldsByCredits": {
+        "0": 216,
+        "1": 72
+      }
+    },
+    "D-neither": {
+      "creditsPerWorld": 15000,
+      "lineDaysPerWorld": 4,
+      "residualPerWorld": 185000,
+      "totals": {
+        "correctStops": 288,
+        "creditCount": 72,
+        "credits": 4320000,
+        "falseAdverse": 0,
+        "lineDays": 1152,
+        "missed": 0,
+        "pending": 576,
+        "residual": 53280000,
+        "unnecessaryDeferrals": 288
+      },
+      "worldsByCredits": {
+        "0": 216,
+        "1": 72
+      }
+    },
+    "D-without-hq": {
+      "creditsPerWorld": 30000,
+      "lineDaysPerWorld": 4,
+      "residualPerWorld": 170000,
+      "totals": {
+        "correctStops": 288,
+        "creditCount": 144,
+        "credits": 8640000,
+        "falseAdverse": 0,
+        "lineDays": 1152,
+        "missed": 0,
+        "pending": 576,
+        "residual": 48960000,
+        "unnecessaryDeferrals": 288
+      },
+      "worldsByCredits": {
+        "0": 152,
+        "1": 128,
+        "2": 8
+      }
+    },
+    "D-without-offer": {
+      "creditsPerWorld": 15000,
+      "lineDaysPerWorld": 0,
+      "residualPerWorld": 185000,
+      "totals": {
+        "correctStops": 576,
+        "creditCount": 72,
+        "credits": 4320000,
+        "falseAdverse": 0,
+        "lineDays": 0,
+        "missed": 0,
+        "pending": 0,
+        "residual": 53280000,
+        "unnecessaryDeferrals": 0
+      },
+      "worldsByCredits": {
+        "0": 216,
+        "1": 72
+      }
+    },
+    "same-C-spreadsheet": {
+      "creditsPerWorld": 30000,
+      "lineDaysPerWorld": 1,
+      "residualPerWorld": 170000,
+      "totals": {
+        "correctStops": 288,
+        "creditCount": 144,
+        "credits": 8640000,
+        "falseAdverse": 0,
+        "lineDays": 288,
+        "missed": 0,
+        "pending": 576,
+        "residual": 48960000,
+        "unnecessaryDeferrals": 288
+      },
+      "worldsByCredits": {
+        "0": 152,
+        "1": 128,
+        "2": 8
+      }
+    },
+    "same-D-spreadsheet": {
+      "creditsPerWorld": 45000,
+      "lineDaysPerWorld": 0,
+      "residualPerWorld": 155000,
+      "totals": {
+        "correctStops": 576,
+        "creditCount": 216,
+        "credits": 12960000,
+        "falseAdverse": 0,
+        "lineDays": 0,
+        "missed": 0,
+        "pending": 0,
+        "residual": 44640000,
+        "unnecessaryDeferrals": 0
+      },
+      "worldsByCredits": {
+        "0": 96,
+        "1": 168,
+        "2": 24
+      }
+    }
+  },
+  "observerAlertDay": 6,
+  "observerMissedWindowDays": 5,
+  "permission": false,
+  "slotDates": [
+    "2025-04-07",
+    "2025-04-10",
+    "2025-04-12",
+    "2025-04-16"
+  ],
+  "specification": "e75975f00ec5d8fa40a8335fe64fe534d1eba09770212cb15f0d1bda66582543",
+  "version": "upstream-options-results/1",
+  "worlds": 288
+}

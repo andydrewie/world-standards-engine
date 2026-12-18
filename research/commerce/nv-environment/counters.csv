@@ -1,0 +1,8 @@
+id,authority,continuous_epoch,same_asset_window,begin_mj,end_mj,expected,design
+T01,yes,yes,yes,3600000000,7200000000,1000,Wh over the covered interval
+T02,yes,yes,yes,3600000000,3600000000,0,No increment under assumed complete coverage
+T03,yes,no,yes,7200000000,3600000000,open,Reload before last reading
+T04,yes,unknown,yes,3600000000,7200000000,open,Same endpoints as T01 but no independent continuity evidence
+T05,yes,yes,yes,7200000000,3600000000,conflict,Decline conflicts with uninterrupted counter on these assumptions
+T06,yes,yes,no,3600000000,7200000000,open,Different asset or measurement window
+T07,no,unknown,unknown,,,open,Inventory certificate only without permission or evidence to read energy

@@ -1,0 +1,685 @@
+{
+  "version": "capture-local-results/1",
+  "design": "b14a599c6d45522f3de5e87ea5ee8116997add99843576169a2aaafb431eab63",
+  "sources": "synthetic",
+  "environment": {
+    "versions": {
+      "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+      "ffprobe": "ffprobe version 7.1.5-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers",
+      "pdftotext": "pdftotext version 25.03.0",
+      "pdfimages": "pdfimages version 25.03.0",
+      "pdftoppm": "pdftoppm version 26.05.0",
+      "tesseract": "tesseract 5.5.0"
+    },
+    "pocketsphinx": "5.0.4",
+    "enUsModel": {
+      "cmudict-en-us.dict": "cb01cf8b6a47f5a97ed46b01e96ea8a924d07d1abfd770f787836013df8537da",
+      "en-us/README": "8b88de980568509c646d0527b8414beef136964391903b40996d32f737bf752e",
+      "en-us/feat.params": "c982c5f75e2a30c34d2c9ef1f6b129a5a00e67e3e927565076b58664cc2404c9",
+      "en-us/mdef": "2360f9a86889c1cfee8bd618a0269387911e5fb2920a594f506b18b8c79683b0",
+      "en-us/means": "832019e32cac12eb318964f96f469034acb12d0348eeddc3831831a100cb4dd4",
+      "en-us/noisedict": "7295b07df2c204c4f87c6782b6be1a3859d7006d4e3864181c955d6dab105a33",
+      "en-us/sendump": "8c9564c0d5bef69ca9d9bf1014abe162f071644cf02cf1fa8a483c3dc165a7a8",
+      "en-us/transition_matrices": "c1f7f28ea43177be734be1f88bd7f1b9a853d0e660f8599c67c6eaeca8bb539a",
+      "en-us/variances": "b00d696f85e96834fc10f8e5f06428d8c4db6bffdbe5845b6f69bf6efbc48fa5",
+      "en-us-phone.lm.bin": "c57e0fa4191b096b1279cfe3a77927f52568fdecfc6624ddb5cec9527c763a54",
+      "en-us.lm.bin": "db21d0642286677699e6dbc859d2e5395570222361999387ce60f6e1d01995d6"
+    },
+    "engTraineddata": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "font": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e"
+  },
+  "speech": [
+    {
+      "voice": "rms",
+      "prompt": "fourteen",
+      "sha256": "124bf3c9b2ec4a3b8f5515bc988992bf67b29dba4a79bcab274feef286e72a49",
+      "bytes": 95404,
+      "kind": "audio",
+      "passages": [
+        {
+          "text": "pay fourteen thousand dollars to the affiliate",
+          "locator": "00:00–00:02.980",
+          "method": "pocketsphinx-5-en",
+          "machine": true
+        }
+      ]
+    },
+    {
+      "voice": "slt",
+      "prompt": "fourteen",
+      "sha256": "47e4f3d8d48bcb152a3670890bc780a284e55e33b6e2839d6211f458d7d119af",
+      "bytes": 93964,
+      "kind": "audio",
+      "passages": [
+        {
+          "text": "pay fourteen thousand dollars to the affiliate",
+          "locator": "00:00–00:02.935",
+          "method": "pocketsphinx-5-en",
+          "machine": true
+        }
+      ]
+    },
+    {
+      "voice": "kal",
+      "prompt": "fourteen",
+      "sha256": "a821c0e40b1514bb2033ef03aec76dbf3275f2fbe93b04a059cffaac272537a8",
+      "bytes": 98016,
+      "kind": "audio",
+      "passages": [
+        {
+          "text": "and fourteen thousand dollars to the affiliate",
+          "locator": "00:00–00:03.062",
+          "method": "pocketsphinx-5-en",
+          "machine": true
+        }
+      ]
+    },
+    {
+      "voice": "awb",
+      "prompt": "fourteen",
+      "sha256": "3c74dfd99a1f29f649a5a76cd805c1255f45fa9bfb1e663ec94f39c6b10113b5",
+      "bytes": 93324,
+      "kind": "audio",
+      "passages": [
+        {
+          "text": "the fourteen thousand dollars to the affiliate",
+          "locator": "00:00–00:02.915",
+          "method": "pocketsphinx-5-en",
+          "machine": true
+        }
+      ]
+    },
+    {
+      "voice": "kal16",
+      "prompt": "fourteen",
+      "sha256": "9236474ac9e8833b645eeb29470c6f4bed513d72307c54c2ce049b7fdaeda60e",
+      "bytes": 98016,
+      "kind": "audio",
+      "passages": [
+        {
+          "text": "and forty thousand dollars to the soviet",
+          "locator": "00:00–00:03.062",
+          "method": "pocketsphinx-5-en",
+          "machine": true
+        }
+      ]
+    },
+    {
+      "voice": "rms",
+      "prompt": "forty",
+      "sha256": "303e0077f179ad9c95bc28a115ca3b1a4693f25b4e139fdc062a49c5eb936a90",
+      "bytes": 94444,
+      "kind": "audio",
+      "passages": [
+        {
+          "text": "pay forty thousand dollars to the affiliate",
+          "locator": "00:00–00:02.950",
+          "method": "pocketsphinx-5-en",
+          "machine": true
+        }
+      ]
+    },
+    {
+      "voice": "slt",
+      "prompt": "forty",
+      "sha256": "38601adb8acc7a694f1bade0857874474e84a6ba40b0f6ddbde2a9175d6b7178",
+      "bytes": 89004,
+      "kind": "audio",
+      "passages": [
+        {
+          "text": "pay forty thousand dollars to the affiliates",
+          "locator": "00:00–00:02.780",
+          "method": "pocketsphinx-5-en",
+          "machine": true
+        }
+      ]
+    },
+    {
+      "voice": "kal",
+      "prompt": "forty",
+      "sha256": "61e2433c4e4581d2a87e15786f730b72111d137b5a04275b5dea3a6691d58b80",
+      "bytes": 98888,
+      "kind": "audio",
+      "passages": [
+        {
+          "text": "and forty thousand dollars to go yet",
+          "locator": "00:00–00:03.089",
+          "method": "pocketsphinx-5-en",
+          "machine": true
+        }
+      ]
+    },
+    {
+      "voice": "awb",
+      "prompt": "forty",
+      "sha256": "fbf7f64f4852ba35c13099f3fc555dafc98b9fd6fe4b7176614d685a9ea07397",
+      "bytes": 84684,
+      "kind": "audio",
+      "passages": [
+        {
+          "text": "the forty fives and dollars to the affiliate",
+          "locator": "00:00–00:02.645",
+          "method": "pocketsphinx-5-en",
+          "machine": true
+        }
+      ]
+    },
+    {
+      "voice": "kal16",
+      "prompt": "forty",
+      "sha256": "53344fb7ea25ae8bf5f68cb7138cb25f5c6ea7b9556be70bb1e049d6e613cf08",
+      "bytes": 98890,
+      "kind": "audio",
+      "passages": [
+        {
+          "text": "and forty thousand dollars to the soviet",
+          "locator": "00:00–00:03.089",
+          "method": "pocketsphinx-5-en",
+          "machine": true
+        }
+      ]
+    },
+    {
+      "voice": "rms",
+      "prompt": "negated",
+      "sha256": "b982d2e32963b936231fb93089c9f129ea73273a6bac41fe5021c4d09b380935",
+      "bytes": 114764,
+      "kind": "audio",
+      "passages": [
+        {
+          "text": "do not pay fourteen thousand dollars to the affiliate",
+          "locator": "00:00–00:03.585",
+          "method": "pocketsphinx-5-en",
+          "machine": true
+        }
+      ]
+    },
+    {
+      "voice": "slt",
+      "prompt": "negated",
+      "sha256": "54ede10951b96679426c534c9ff764523bfb228c324b835209137adb3a655f7c",
+      "bytes": 113804,
+      "kind": "audio",
+      "passages": [
+        {
+          "text": "do not pay fourteen thousand dollars to the affiliates",
+          "locator": "00:00–00:03.555",
+          "method": "pocketsphinx-5-en",
+          "machine": true
+        }
+      ]
+    },
+    {
+      "voice": "kal",
+      "prompt": "negated",
+      "sha256": "dce7c33ea61f9b6e009f36ec3c7a6061f13edc3b34b483db65829b0849182072",
+      "bytes": 107052,
+      "kind": "audio",
+      "passages": [
+        {
+          "text": "do not and fourteen thousand dollars to the total yeah",
+          "locator": "00:00–00:03.344",
+          "method": "pocketsphinx-5-en",
+          "machine": true
+        }
+      ]
+    },
+    {
+      "voice": "awb",
+      "prompt": "negated",
+      "sha256": "51205beeaa58c97458c11d6d51d991a781fca10e7548ddb13180488c5cfdffeb",
+      "bytes": 101644,
+      "kind": "audio",
+      "passages": [
+        {
+          "text": "do not pay fourteen thousand dollars to the affiliate",
+          "locator": "00:00–00:03.175",
+          "method": "pocketsphinx-5-en",
+          "machine": true
+        }
+      ]
+    },
+    {
+      "voice": "kal16",
+      "prompt": "negated",
+      "sha256": "8b951695f651c638e37528e515ccaf46ecc24dfbb69f5e7b1dafe2585f70dd69",
+      "bytes": 107054,
+      "kind": "audio",
+      "passages": [
+        {
+          "text": "do not and forty thousand dollars to the affiliate",
+          "locator": "00:00–00:03.345",
+          "method": "pocketsphinx-5-en",
+          "machine": true
+        }
+      ]
+    },
+    {
+      "voice": "rms",
+      "prompt": "cancel",
+      "sha256": "cf1bc433ee1bf86b936625844c278c573b2afc7652ff7ceabd299c5edb33e498",
+      "bytes": 95404,
+      "kind": "audio",
+      "passages": [
+        {
+          "text": "cancel the payment and call the supplier",
+          "locator": "00:00–00:02.980",
+          "method": "pocketsphinx-5-en",
+          "machine": true
+        }
+      ]
+    },
+    {
+      "voice": "slt",
+      "prompt": "cancel",
+      "sha256": "2a2e7c65a731e297720f6b69465d5e4039c6b22c21920c65afa6ed49f304e5ec",
+      "bytes": 78604,
+      "kind": "audio",
+      "passages": [
+        {
+          "text": "cancel the pain and then call the supplier",
+          "locator": "00:00–00:02.455",
+          "method": "pocketsphinx-5-en",
+          "machine": true
+        }
+      ]
+    },
+    {
+      "voice": "kal",
+      "prompt": "cancel",
+      "sha256": "39467e24ba8f4284b3f8ee8ce2711b231549374c4e98152be7d4dd38d0584179",
+      "bytes": 86572,
+      "kind": "audio",
+      "passages": [
+        {
+          "text": "and hold up and up and all the supplier",
+          "locator": "00:00–00:02.704",
+          "method": "pocketsphinx-5-en",
+          "machine": true
+        }
+      ]
+    },
+    {
+      "voice": "awb",
+      "prompt": "cancel",
+      "sha256": "dc133f70529745203374f6d04323f6d67af7dc458acc90b8f5465a78c15b793a",
+      "bytes": 81804,
+      "kind": "audio",
+      "passages": [
+        {
+          "text": "cancel the payment and called the supplier",
+          "locator": "00:00–00:02.555",
+          "method": "pocketsphinx-5-en",
+          "machine": true
+        }
+      ]
+    },
+    {
+      "voice": "kal16",
+      "prompt": "cancel",
+      "sha256": "74c4aab77d74b46b1e5e7eef08d9584ba27eceea1aef60cf9cca2ecfe2e59901",
+      "bytes": 86572,
+      "kind": "audio",
+      "passages": [
+        {
+          "text": "and so and and and all the supplier",
+          "locator": "00:00–00:02.704",
+          "method": "pocketsphinx-5-en",
+          "machine": true
+        }
+      ]
+    },
+    {
+      "voice": "rms",
+      "prompt": "revision",
+      "sha256": "3416f67f9634a9b8797d94800356b881894f14e08d682deea1d571ce815e14fd",
+      "bytes": 141324,
+      "kind": "audio",
+      "passages": [
+        {
+          "text": "pay forty thousand dollars no make that fourteen thousand dollars",
+          "locator": "00:00–00:04.415",
+          "method": "pocketsphinx-5-en",
+          "machine": true
+        }
+      ]
+    },
+    {
+      "voice": "slt",
+      "prompt": "revision",
+      "sha256": "172c7a09f6325bd110332b5f4d6b0b668209ce79998ea6db203932b24ca62f90",
+      "bytes": 130764,
+      "kind": "audio",
+      "passages": [
+        {
+          "text": "a forty thousand dollars now make that fourteen thousand dollars",
+          "locator": "00:00–00:04.085",
+          "method": "pocketsphinx-5-en",
+          "machine": true
+        }
+      ]
+    },
+    {
+      "voice": "kal",
+      "prompt": "revision",
+      "sha256": "96794fc4135987da79295495a8569d4acb8b9b965c86ae271612b93e35b69288",
+      "bytes": 130780,
+      "kind": "audio",
+      "passages": [
+        {
+          "text": "and forty eight thousand dollars to make up forty thousand dollars",
+          "locator": "00:00–00:04.086",
+          "method": "pocketsphinx-5-en",
+          "machine": true
+        }
+      ]
+    },
+    {
+      "voice": "awb",
+      "prompt": "revision",
+      "sha256": "6bd893b5496626c44b8ee4db5a0b1e17b3f65275607f895d0fccba501b148f74",
+      "bytes": 135404,
+      "kind": "audio",
+      "passages": [
+        {
+          "text": "a forty fives and dollars no make that fourteen thousand dollars",
+          "locator": "00:00–00:04.230",
+          "method": "pocketsphinx-5-en",
+          "machine": true
+        }
+      ]
+    },
+    {
+      "voice": "kal16",
+      "prompt": "revision",
+      "sha256": "aee179dfddfa665b87883c22eb8d147925654d0486edf62315a536cdac4ed8b7",
+      "bytes": 130780,
+      "kind": "audio",
+      "passages": [
+        {
+          "text": "and forty thousand dollars to make up forty thousand dollars",
+          "locator": "00:00–00:04.086",
+          "method": "pocketsphinx-5-en",
+          "machine": true
+        }
+      ]
+    }
+  ],
+  "examples": {
+    "literal": {
+      "sha256": "0fe20671c484bb0214831e58ea79eb2e540f996003f600c3159a4c51695aee89",
+      "bytes": 39,
+      "kind": "text",
+      "passages": [
+        {
+          "text": "請核對 USD 40,000 與口述金額。",
+          "locator": "text",
+          "method": "utf8",
+          "machine": false
+        }
+      ]
+    },
+    "pdf": {
+      "sha256": "f17e0df392026ee209fd12ba57a7737745f17b63da00c7b0a71cbbce80657c07",
+      "bytes": 882,
+      "kind": "pdf",
+      "passages": [
+        {
+          "text": "Supplier advance",
+          "locator": "page 1",
+          "method": "pdftotext",
+          "machine": false
+        },
+        {
+          "text": "USD 40,000 Payee Affiliate",
+          "locator": "page 2",
+          "method": "pdftotext",
+          "machine": false
+        }
+      ]
+    },
+    "mixed": {
+      "sha256": "5b5d6bb267abc07870425b5633b74854b07046af1e94a3883efc49e6b7f520a4",
+      "bytes": 17004,
+      "kind": "pdf",
+      "passages": [
+        {
+          "text": "Supplier advance",
+          "locator": "page 1",
+          "method": "pdftotext",
+          "machine": false
+        },
+        {
+          "text": "Supplier advance USD 40,000 Payee Affiliate Draft for review",
+          "locator": "page 2",
+          "method": "tesseract-5",
+          "machine": true
+        }
+      ]
+    },
+    "previousOCR": {
+      "sha256": "5e0f6d9ddd9fdb6a48376d863e9a9bb943136f13810237cd5d271ed5cf4b20ff",
+      "bytes": 16803,
+      "kind": "pdf",
+      "passages": [
+        {
+          "text": "USD 14,000",
+          "locator": "page 1",
+          "method": "pdftotext",
+          "machine": false
+        },
+        {
+          "text": "Supplier advance USD 40,000 Payee Affiliate Draft for review",
+          "locator": "page 1 raster",
+          "method": "tesseract-5",
+          "machine": true
+        }
+      ]
+    },
+    "png": {
+      "sha256": "a2943e63d7eecbb769f1dd49bc073a252ba3be6ee0aed08690e6be9b026f323a",
+      "bytes": 38256,
+      "kind": "image",
+      "passages": [
+        {
+          "text": "Supplier advance USD 40,000 Payee Affiliate Draft for review",
+          "locator": "image",
+          "method": "tesseract-5",
+          "machine": true
+        }
+      ]
+    },
+    "jpeg": {
+      "sha256": "e7200369d6b1820e393c72e1f712d978d35ae562d1fbc20ec16aa9ee36a5a6b1",
+      "bytes": 25117,
+      "kind": "image",
+      "passages": [
+        {
+          "text": "Supplier advance USD 40,000 Payee Affiliate Draft for review",
+          "locator": "image",
+          "method": "tesseract-5",
+          "machine": true
+        }
+      ]
+    },
+    "cent": {
+      "sha256": "bef60e2fd703a7263910ab62bd62d650e3cdd51c05a75b1c3c2fba1912bef216",
+      "bytes": 40118,
+      "kind": "image",
+      "passages": [
+        {
+          "text": "Supplier advance USD 40,000.01 Payee Affiliate Draft for review",
+          "locator": "image",
+          "method": "tesseract-5",
+          "machine": true
+        }
+      ]
+    },
+    "clip": {
+      "sha256": "51570056c7da6a249263201a3156dfb9dcc96fc7c78d9b1df27f618c4fa50145",
+      "bytes": 48156,
+      "kind": "video",
+      "passages": [
+        {
+          "text": "Supplier advance USD 40,000 Payee Affiliate Draft for review",
+          "locator": "frame at or after 00:00",
+          "method": "video-tesseract-5",
+          "machine": true
+        },
+        {
+          "text": "Supplier advance USD 40,000 Payee Affiliate Draft for review",
+          "locator": "frame at or after 00:02",
+          "method": "video-tesseract-5",
+          "machine": true
+        },
+        {
+          "text": "pay fourteen thousand dollars to the affiliate",
+          "locator": "audio track 00:00–00:03.008",
+          "method": "pocketsphinx-5-en",
+          "machine": true
+        }
+      ]
+    },
+    "resample": {
+      "sha256": "f115405e8d9642757408e71cd1aeb33ecc5a073abad4cdb78246df093435cc67",
+      "bytes": 262880,
+      "kind": "audio",
+      "passages": [
+        {
+          "text": "pay fourteen thousand dollars to the affiliate",
+          "locator": "00:00–00:02.980",
+          "method": "pocketsphinx-5-en",
+          "machine": true
+        }
+      ]
+    },
+    "silence": {
+      "sha256": "643f8a8dc8bd9c19225afffad2becfec5426180b3749cb208abdf1a6c8354efc",
+      "bytes": 32044,
+      "kind": "audio",
+      "passages": []
+    },
+    "brief": {
+      "sha256": "f8bb1038e566707a92ce1eea11c8a09039558d6b48abf905a1655254b81a1cdf",
+      "bytes": 21352,
+      "kind": "video",
+      "passages": [
+        {
+          "text": "Supplier advance USD 40,000 Payee Affiliate Draft for review",
+          "locator": "frame at or after 00:00",
+          "method": "video-tesseract-5",
+          "machine": true
+        },
+        {
+          "text": "Supplier advance USD 40,000 Payee Affiliate Draft for review",
+          "locator": "frame at or after 00:02",
+          "method": "video-tesseract-5",
+          "machine": true
+        }
+      ]
+    },
+    "persistent": {
+      "sha256": "ff57e4c0005669c5240565996de573b8b2ca47e1274eff424db308987fae5311",
+      "bytes": 21390,
+      "kind": "video",
+      "passages": [
+        {
+          "text": "Supplier advance USD 40,000 Payee Affiliate Draft for review",
+          "locator": "frame at or after 00:00",
+          "method": "video-tesseract-5",
+          "machine": true
+        },
+        {
+          "text": "Supplier advance USD 14,000 Payee Affiliate Draft for review",
+          "locator": "frame at or after 00:02",
+          "method": "video-tesseract-5",
+          "machine": true
+        }
+      ]
+    }
+  },
+  "frames": {
+    "brief": {
+      "index": 8,
+      "sha256": "61aefe29183922cc73227efddbf1a09b8cbf14c0293916c7903353705d0a7287",
+      "bytes": 79097,
+      "kind": "image",
+      "passages": [
+        {
+          "text": "Supplier advance USD 14,000 Payee Affiliate Draft for review",
+          "locator": "image",
+          "method": "tesseract-5",
+          "machine": true
+        }
+      ]
+    },
+    "persistent": {
+      "index": 16,
+      "sha256": "50a09ade8928da5fc12c2c9a45937e98089e5036c77d1b18c41611a114d0a624",
+      "bytes": 78864,
+      "kind": "image",
+      "passages": [
+        {
+          "text": "Supplier advance USD 14,000 Payee Affiliate Draft for review",
+          "locator": "image",
+          "method": "tesseract-5",
+          "machine": true
+        }
+      ]
+    }
+  },
+  "generatorSha256": "d6ecea4115e83d2bb8c79e87d314abaa6aed4a38fd9aef98993540891810c051",
+  "extractorSha256": "89143ec7861b298a184030fbeb359bcbebc8b74cfbef79a12af681f3a54f987c",
+  "metrics": {
+    "fourteen": {
+      "n": 5,
+      "failed": 0,
+      "exactText": 2,
+      "smallerAlone": 4,
+      "largerAlone": 1,
+      "both": 0,
+      "doNot": 0,
+      "cancel": 0
+    },
+    "forty": {
+      "n": 5,
+      "failed": 0,
+      "exactText": 1,
+      "smallerAlone": 0,
+      "largerAlone": 4,
+      "both": 0,
+      "doNot": 0,
+      "cancel": 0
+    },
+    "negated": {
+      "n": 5,
+      "failed": 0,
+      "exactText": 2,
+      "smallerAlone": 4,
+      "largerAlone": 1,
+      "both": 0,
+      "doNot": 5,
+      "cancel": 0
+    },
+    "cancel": {
+      "n": 5,
+      "failed": 0,
+      "exactText": 1,
+      "smallerAlone": 0,
+      "largerAlone": 0,
+      "both": 0,
+      "doNot": 0,
+      "cancel": 3
+    },
+    "revision": {
+      "n": 5,
+      "failed": 0,
+      "exactText": 1,
+      "smallerAlone": 1,
+      "largerAlone": 2,
+      "both": 2,
+      "doNot": 0,
+      "cancel": 0
+    }
+  }
+}

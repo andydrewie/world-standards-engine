@@ -1,0 +1,178 @@
+{
+  "sourceDigest": "03f4435011f3e4a8a6e3fc5887e05fd663b110817f887d9cae5c8b6c92c4d68b",
+  "equalProjections": {
+    "hidden-site vs other-hidden-site": true,
+    "supplied-file vs revocation-tomorrow": true
+  },
+  "cases": {
+    "former-audience": {
+      "input": "cd57d68e90e6b557fd235268e90b6ce4ca8c66e2a2f603fd8243ab2793806f4c",
+      "date": "2025-06-04",
+      "condition": "C",
+      "matchedWorksheet": true,
+      "digest": "ee04eaf7aab8aea22cbc3f9a75fcf5abac07775dbd5d8f6e15c1e7e64f72893a",
+      "handoff": "seek-evidence",
+      "blocked": [],
+      "open": [
+        "user"
+      ],
+      "exposureMinor": 6500
+    },
+    "new-audience-backdated": {
+      "input": "d65312ad1a5babdc689901d33274cb56b39f563d82c1cd0555ab60faf4ed9d2b",
+      "date": "2025-06-04",
+      "condition": "C",
+      "matchedWorksheet": true,
+      "digest": "023d148bd46a224efb102841bed4126e442d5c2ea4a623ff709749124a2d6ded",
+      "handoff": "human-review",
+      "blocked": [],
+      "open": [],
+      "exposureMinor": 6500
+    },
+    "per-recipient-receipt-before": {
+      "input": "db9aeb685318e12badc79901f14902cfc3905f7f21a3b29d7b349967a88e4e37",
+      "date": "2025-06-04",
+      "condition": "C",
+      "matchedWorksheet": true,
+      "digest": "ee04eaf7aab8aea22cbc3f9a75fcf5abac07775dbd5d8f6e15c1e7e64f72893a",
+      "handoff": "seek-evidence",
+      "blocked": [],
+      "open": [
+        "user"
+      ],
+      "exposureMinor": 6500
+    },
+    "per-recipient-receipt-after": {
+      "input": "50ea59927ced2b3f2c591bd16896f249a09aa058227f0e5f28a749588951d051",
+      "date": "2025-06-07",
+      "condition": "C",
+      "matchedWorksheet": true,
+      "digest": "b8e42f7309b2f0240b9fc211d687ef87ff9be90a0b737191802c3d3511f49e85",
+      "handoff": "human-review",
+      "blocked": [],
+      "open": [],
+      "exposureMinor": 6500
+    },
+    "supplied-file": {
+      "input": "6334deff05dea0d058d94a70530fe2e897b440e5b156df64ef820e3eb263040c",
+      "date": "2025-06-08",
+      "condition": "A",
+      "matchedWorksheet": true,
+      "digest": "ef36fe790188d5df85964d8633a9d117185469e648cd3ccbc34a7418027a488a",
+      "handoff": "human-review",
+      "blocked": [],
+      "open": [],
+      "exposureMinor": 6500
+    },
+    "reassigned-envelope": {
+      "input": "f5fdef541f3164c8c2bef4c96aa5dbc6b8f8c32f9acddba69b6addc5c0e468b8",
+      "date": "2025-06-08",
+      "condition": "A",
+      "matchedWorksheet": true,
+      "digest": "90c49a76de883e454817a7de9aba10cf0d92c6e95afc96f3f4d8841a53451941",
+      "handoff": "human-review",
+      "blocked": [],
+      "open": [],
+      "exposureMinor": 6500
+    },
+    "explicit-revision": {
+      "input": "2f75222d524b720c257d9fb22f401561b647303b7cf906005934fa700785659d",
+      "date": "2025-06-08",
+      "condition": "A",
+      "matchedWorksheet": true,
+      "digest": "5522693c5aefd502984e63169ee184aaddce19d0f557a62b944c78ccb60968f9",
+      "handoff": "seek-evidence",
+      "blocked": [],
+      "open": [
+        "beneficialOwner",
+        "beneficiary",
+        "billedTo",
+        "buyer",
+        "operator",
+        "owner",
+        "permission",
+        "recipient",
+        "restriction",
+        "serial",
+        "site",
+        "use",
+        "user"
+      ],
+      "exposureMinor": 6500
+    },
+    "optimistic-recovery": {
+      "input": "e0a3e50552a81954e633e8391df312d44e1578404af595d69ee28f4fbaec0cd8",
+      "date": "2025-06-08",
+      "condition": "A",
+      "matchedWorksheet": true,
+      "digest": "bb33c98ce6a55dffba0d037502b629d6d1ecee64aeffde090ee7c99b9596ff41",
+      "handoff": "human-review",
+      "blocked": [],
+      "open": [],
+      "exposureMinor": 2000
+    },
+    "no-recovery": {
+      "input": "6d0ce1b95d26877a6a55ff7452357ee4a9f0f9befbaa0a5ee98410be2164ba8e",
+      "date": "2025-06-08",
+      "condition": "A",
+      "matchedWorksheet": true,
+      "digest": "c3d9de95740013153b403173a84c018f772642d0ca2890cd4d84c890346b3534",
+      "handoff": "hold-proposal",
+      "blocked": [
+        "exposure"
+      ],
+      "open": [],
+      "exposureMinor": 90000
+    },
+    "hidden-site": {
+      "input": "8d8108170c54923f09ce9d1e71dab9347c97737ad267587413be3badba205b4a",
+      "date": "2025-06-08",
+      "condition": "D",
+      "matchedWorksheet": true,
+      "digest": "7e300fc033533be63b424d10896f652dc0e00b1e309d3fcf67de395b9bacb21e",
+      "handoff": "seek-evidence",
+      "blocked": [],
+      "open": [
+        "site"
+      ],
+      "exposureMinor": 6500
+    },
+    "other-hidden-site": {
+      "input": "2245b50a53b6a6d1d2f05c3e79d34a5387102edc8addc642906701426c0cfba5",
+      "date": "2025-06-08",
+      "condition": "D",
+      "matchedWorksheet": true,
+      "digest": "7e300fc033533be63b424d10896f652dc0e00b1e309d3fcf67de395b9bacb21e",
+      "handoff": "seek-evidence",
+      "blocked": [],
+      "open": [
+        "site"
+      ],
+      "exposureMinor": 6500
+    },
+    "revocation-tomorrow": {
+      "input": "736646a57e1a1db36f2eda41581b84fff23fe51f7ca4d0b8859e1b0ab49f8aa2",
+      "date": "2025-06-08",
+      "condition": "A",
+      "matchedWorksheet": true,
+      "digest": "ef36fe790188d5df85964d8633a9d117185469e648cd3ccbc34a7418027a488a",
+      "handoff": "human-review",
+      "blocked": [],
+      "open": [],
+      "exposureMinor": 6500
+    },
+    "revocation-today": {
+      "input": "76f4a3ac61d84065dab7b3b7a61da9c17867fece5570344b7dda31456feb9062",
+      "date": "2025-06-09",
+      "condition": "A",
+      "matchedWorksheet": true,
+      "digest": "a0bd2d014c39f1d0c868f92ea7a4b823730d0838877462529bccff2338b1136d",
+      "handoff": "seek-evidence",
+      "blocked": [],
+      "open": [
+        "site"
+      ],
+      "exposureMinor": 6500
+    }
+  }
+}

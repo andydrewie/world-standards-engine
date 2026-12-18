@@ -1,0 +1,110 @@
+{
+  "cases": {
+    "complete": {
+      "accepted": true,
+      "afterWithdrawal": false,
+      "agreement": "human-review",
+      "digest": "32b6a6e58fb73962f42112b0f84df912e7e87b637d08ac3912114bd00ad1c4c1",
+      "merchant": "human-review",
+      "replay": false,
+      "status": "admitted-once",
+      "withdrawal": true
+    },
+    "corrected": {
+      "accepted": true,
+      "afterWithdrawal": false,
+      "agreement": "human-review",
+      "digest": "a9faae43081d73e12cf60cc911f8317a94b705e3f2774803cf9338505acdbd5e",
+      "merchant": "human-review",
+      "replay": false,
+      "status": "admitted-once",
+      "withdrawal": true
+    },
+    "delivered": {
+      "accepted": true,
+      "afterWithdrawal": false,
+      "agreement": "hold-proposal",
+      "digest": "672e405507a694720f7796e2044910d6df8258e41f7c22b5715a679b38f566c9",
+      "merchant": "human-review",
+      "replay": false,
+      "status": "admitted-once",
+      "withdrawal": true
+    },
+    "hidden": {
+      "accepted": true,
+      "afterWithdrawal": false,
+      "agreement": "human-review",
+      "digest": "32b6a6e58fb73962f42112b0f84df912e7e87b637d08ac3912114bd00ad1c4c1",
+      "merchant": "human-review",
+      "replay": false,
+      "status": "admitted-once",
+      "withdrawal": true
+    },
+    "hidden-withdrawal": {
+      "accepted": true,
+      "afterWithdrawal": false,
+      "agreement": "human-review",
+      "digest": "32b6a6e58fb73962f42112b0f84df912e7e87b637d08ac3912114bd00ad1c4c1",
+      "merchant": "human-review",
+      "replay": false,
+      "status": "admitted-once",
+      "withdrawal": true
+    },
+    "merchant-hold": {
+      "accepted": true,
+      "afterWithdrawal": false,
+      "agreement": "hold-proposal",
+      "digest": "d736ce5048d191c9feb697073dddf3ceb9637570aa77bf1c8fcb717dc670f1f4",
+      "merchant": "hold-proposal",
+      "replay": false,
+      "status": "admitted-once",
+      "withdrawal": true
+    },
+    "revoked": {
+      "accepted": false,
+      "afterWithdrawal": false,
+      "agreement": "seek-evidence",
+      "digest": "9e671e5c78efa238582f1aa49b8ac40b233bce8c629e2a22c3226613294670aa",
+      "merchant": "human-review",
+      "replay": false,
+      "status": "withheld",
+      "withdrawal": false
+    },
+    "sent": {
+      "accepted": false,
+      "afterWithdrawal": false,
+      "agreement": "seek-evidence",
+      "digest": "9e671e5c78efa238582f1aa49b8ac40b233bce8c629e2a22c3226613294670aa",
+      "merchant": "human-review",
+      "replay": false,
+      "status": "withheld",
+      "withdrawal": false
+    }
+  },
+  "observations": {
+    "admission": {
+      "missingStore": false,
+      "priorCopy": true,
+      "reopened": false,
+      "retryAfterInvalid": false,
+      "simultaneous": [
+        false,
+        true
+      ],
+      "unsigned": false
+    },
+    "publicCorrespondence": {
+      "afterHistoryLoss": true,
+      "copied": true,
+      "spent": false
+    }
+  },
+  "sourceSha256": {
+    "research/commerce/notice/pins.json": "778f34b450d4e138b9fd37517db7ed6c69105407d65efde0828fcd1b25dde1d6",
+    "research/commerce/receiver/verify.py": "fd66042d991aeafb38a0b55dc29c38adb0f6fa3c45d64e67a50dc54d13f0c29e",
+    "tests/commerce/test_receiver.py": "5ad90ecee0dcd736b29fddb9d1af6639241ca5ae850ebb5a4203200a82b8b0e0",
+    "wse/commerce/notice.py": "b3d1a6ed31889d929778d18a559089addfea3eb255551ed7eee880d27a19b5e2",
+    "wse/commerce/receiver.py": "aee22e8de0d920a64619137fd594bc4a289c549a59bcd0c75369305c1c0e270c"
+  },
+  "version": "distribution-admission/1"
+}

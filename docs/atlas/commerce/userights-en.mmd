@@ -1,0 +1,31 @@
+flowchart TB
+    accTitle: Does use prove exclusive rights?
+    %% title: Does use prove<br/>exclusive rights?
+    accDescr: Before a repeat order, review an earlier compute allocation for 1–8 December 2026. One customer was promised exclusive rights. Both files indicate that nobody else received service. In A, the rights records support exclusivity on all eight days. Refer for human review. In B, a reviewer reports that someone else held an unused right at some point from 2 to 5 December. The precise day is unknown. Pause the order. Neither file establishes diversion or authorizes shipment.
+    %% topic: Repeat order
+    scope["Prior compute allocation<br/>1–8 Dec 2026"]
+    promise["Exclusive rights promised"]
+    use["Same service records<br/>Nobody else was served."]
+    only["Rights review A<br/>Exclusivity supported"]
+    extra["Rights review B<br/>Someone else held<br/>an unused right"]
+    allDays["All 8 days"]
+    uncertain["2–5 Dec<br/>Exact day unknown"]
+    refer["Refer for human review"]
+    hold["Pause the repeat order"]
+    action["Check unused rights, too.<br/>No diversion established.<br/>Neither file clears shipment."]
+    scope --- promise
+    promise --- use
+    use --> only & extra
+    only --- allDays
+    extra --- uncertain
+    allDays --> refer
+    uncertain --> hold
+    refer & hold --- action
+    classDef shared fill:#dcebed,color:#205477,stroke:#205477
+    class use shared
+    classDef referred fill:#dcefe3,color:#09685d,stroke:#09685d
+    class refer referred
+    classDef paused fill:#ffead4,color:#792e11,stroke:#923f1c
+    class hold paused
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class action ink

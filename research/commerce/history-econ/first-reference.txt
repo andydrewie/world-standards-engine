@@ -1,0 +1,78 @@
+{
+  "methods": {
+    "current": {
+      "miss": [
+        "B2",
+        "C3",
+        "A3",
+        "C4",
+        "A6",
+        "C5",
+        "C6",
+        "C8",
+        "C9",
+        "B6",
+        "B7",
+        "C10"
+      ],
+      "excess": []
+    },
+    "two": {
+      "miss": [
+        "C4",
+        "A6",
+        "C6",
+        "B6"
+      ],
+      "excess": [
+        "B3",
+        "A5",
+        "B5"
+      ]
+    },
+    "permanent": {
+      "miss": [],
+      "excess": [
+        "B3",
+        "A5",
+        "B5",
+        "A7",
+        "C7",
+        "C11",
+        "B8"
+      ]
+    },
+    "replay": {
+      "miss": [],
+      "excess": []
+    }
+  },
+  "events": {
+    "OPEN": 3,
+    "DRAW": 2,
+    "CHANGE": 6,
+    "NOTICE": 3,
+    "CALL": 4,
+    "RESTORE": 1,
+    "CLEAR": 3,
+    "CANCEL": 2,
+    "CORRECT": 1,
+    "RIGHT": 2,
+    "MEMO": 1
+  },
+  "reviews": 29,
+  "ok": 11,
+  "label_errors": []
+}
+short C3 STOP STOP
+backdate A6 STOP STOP
+cross_subject A5 STOP STOP
+over_return A5 STOP STOP
+same_draw_twice A7 STOP STOP
+wrong_claimant C4 STOP STOP
+second_release C5 STOP STOP
+wrong_route C7 STOP STOP
+duplicate_proof A7 STOP STOP
+later_correction_ignored A6 BL BL
+missing_feed_and_count B6 OK OK
+false_clear C3 OK OK

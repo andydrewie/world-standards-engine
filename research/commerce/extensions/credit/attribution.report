@@ -1,0 +1,7 @@
+advance hold-proposal ['beneficiary-right'] collateral:INV-8 [] {} []
+reserve hold-proposal ['beneficiary-right'] collateral:INV-8 ['competing-claims'] {'competing-claims': 'supported'} []
+inventory hold-proposal ['beneficiary-right'] collateral:INV-8 ['competing-claims'] {'competing-claims': 'supported'} []
+po hold-proposal ['beneficiary-right'] collateral:INV-8 ['competing-claims'] {'competing-claims': 'supported'} []
+factor hold-proposal ['beneficiary-right', 'competing-claims'] collateral:INV-8 ['competing-claims'] {'competing-claims': 'conflict'} ['competing-claims']
+credit hold-proposal ['bank-role'] organization:maker ['undertaking', 'presentation-match', 'bank-exception'] {'undertaking': 'supported', 'presentation-match': 'supported', 'bank-exception': 'supported'} []
+guarantee hold-proposal ['bank-role'] organization:maker ['undertaking', 'presentation-match', 'bank-exception'] {'undertaking': 'supported', 'presentation-match': 'supported', 'bank-exception': 'supported'} []

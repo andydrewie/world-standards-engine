@@ -1,0 +1,21 @@
+flowchart TB
+    accTitle: 兩個回答就能推算出存量嗎？
+    %% title: 兩個回答就能<br/>推算出存量嗎？
+    accDescr: 若存量可能是 10 至 17 件，買方得知至少有 14 件，貸方又得知不到 15 件，合併就能推知恰好有 14 件。對剩下四種可能存量，一律拒答第二題。
+    %% topic: 揭露風險
+    menu["可能存量<br/>10 至 17 件"]
+    buyer["買方問<br/>至少 14 件？<br/>是"]
+    lender["貸方問<br/>至少 15 件？<br/>否"]
+    first["14、15、16、17"]
+    second["10、11、12、13、14"]
+    match["合併兩個回答<br/>只剩 14 件"]
+    action["剩下四種存量都拒答第二題。<br/>只在特定情形拒答，<br/>也可能洩漏答案。"]
+    menu --> buyer & lender
+    buyer --> first
+    lender --> second
+    first & second --> match
+    first -.-> action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class action ink
+    classDef risk fill:#ffead4,color:#792e11,stroke:#923f1c
+    class match risk

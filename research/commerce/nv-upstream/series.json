@@ -1,0 +1,473 @@
+{
+  "drivers": [
+    {
+      "known": "2024-01-16",
+      "source": "drv-535-154-05",
+      "subdeviceIds": [],
+      "version": "535.154.05"
+    },
+    {
+      "known": "2024-02-22",
+      "member": "./usr/share/doc/nvidia-driver-535/html/supportedchips.html",
+      "memberHash": "b4e982020dedcdbf46b1be7df438e0b827b2fb7dedba7f7de9e4ffa68f9dd32c",
+      "memberMtimeUtc": "2024-02-17T23:05:17+00:00",
+      "package": "nv-doc535",
+      "source": "nv-535",
+      "subdeviceIds": [
+        "198B",
+        "198C"
+      ],
+      "version": "535.161.07"
+    },
+    {
+      "known": "2024-02-23",
+      "member": "./usr/share/doc/nvidia-driver-550/html/supportedchips.html",
+      "memberHash": "28e95eaf41ebd523914c2f62377e30f35a9e4dfb0ba6c26e936ae28a20ade0af",
+      "memberMtimeUtc": "2024-02-22T01:23:26+00:00",
+      "package": "nv-doc550",
+      "source": "drv-550-54-14",
+      "subdeviceIds": [
+        "198B",
+        "198C"
+      ],
+      "version": "550.54.14"
+    },
+    {
+      "known": "2024-06-06",
+      "source": "drv-550-90-07",
+      "subdeviceIds": [
+        "198B",
+        "198C"
+      ],
+      "version": "550.90.07"
+    }
+  ],
+  "manufacturing": [
+    {
+      "h20Token": false,
+      "issuer": "NVIDIA",
+      "known": "2021-02-26",
+      "reportedInManufacturing": [
+        "wafers",
+        "memory",
+        "substrates",
+        "amkor",
+        "spil",
+        "kyec"
+      ],
+      "samsungMemory": "Samsung Semiconductor, Inc.",
+      "section": {
+        "sha256": "96fd873ad795ddec519a5305cc333996e560416369550bfec351d895608c5808",
+        "start": 39260,
+        "stop": 42121
+      },
+      "source": "nv21",
+      "year": 2021
+    },
+    {
+      "h20Token": false,
+      "issuer": "NVIDIA",
+      "known": "2022-03-18",
+      "leadTimeSpan": {
+        "sha256": "d1f4045055a5d9a71ff77747b8df3489d010146c5238704544ad2338ed1ab779",
+        "start": 70003,
+        "stop": 70072
+      },
+      "reportedInManufacturing": [
+        "wafers",
+        "memory",
+        "consign",
+        "substrates",
+        "equipment",
+        "amkor",
+        "spil",
+        "kyec"
+      ],
+      "samsungMemory": "Samsung Semiconductor, Inc.",
+      "section": {
+        "sha256": "dd842082a607dbad717b5fd9209350ed5ca86d2f3a981fb3e3199449782baf88",
+        "start": 38096,
+        "stop": 41051
+      },
+      "source": "nv22",
+      "year": 2022
+    },
+    {
+      "h20Token": false,
+      "issuer": "NVIDIA",
+      "known": "2023-02-24",
+      "leadTimeSpan": {
+        "sha256": "ed70394d81d7fd809a5e962bb506d7142cac406d3c3eb083aa30a58600f0f0da",
+        "start": 74831,
+        "stop": 74863
+      },
+      "reportedInManufacturing": [
+        "wafers",
+        "memory",
+        "consign",
+        "substrates",
+        "equipment",
+        "amkor",
+        "spil",
+        "kyec"
+      ],
+      "samsungMemory": "Samsung Semiconductor, Inc.",
+      "section": {
+        "sha256": "01e1cba6a8304c5a0f1c7457dbb0b0f915070b4d9cc208bb575db4777a26b0c1",
+        "start": 38164,
+        "stop": 41332
+      },
+      "source": "nv23",
+      "year": 2023
+    },
+    {
+      "h20Token": false,
+      "issuer": "NVIDIA",
+      "known": "2024-02-21",
+      "leadTimeSpan": {
+        "sha256": "ed70394d81d7fd809a5e962bb506d7142cac406d3c3eb083aa30a58600f0f0da",
+        "start": 73382,
+        "stop": 73414
+      },
+      "reportedInManufacturing": [
+        "wafers",
+        "memory",
+        "cowos"
+      ],
+      "samsungMemory": "Samsung Electronics",
+      "section": {
+        "sha256": "5ec614e0759eab8c3e45c22d3a717aa8a0540d314000e67d8e14d8054a8a2048",
+        "start": 36373,
+        "stop": 38354
+      },
+      "source": "nv24",
+      "year": 2024
+    },
+    {
+      "h20Token": false,
+      "issuer": "NVIDIA",
+      "known": "2025-02-26",
+      "leadTimeSpan": {
+        "sha256": "ed70394d81d7fd809a5e962bb506d7142cac406d3c3eb083aa30a58600f0f0da",
+        "start": 75321,
+        "stop": 75353
+      },
+      "reportedInManufacturing": [
+        "wafers",
+        "memory",
+        "cowos"
+      ],
+      "samsungMemory": "Samsung Electronics",
+      "section": {
+        "sha256": "f3529ebd6f7210c709c8880a16b880766bd2d7da5cc164f9ae407f4523222a4c",
+        "start": 38027,
+        "stop": 40015
+      },
+      "source": "nv25",
+      "year": 2025
+    },
+    {
+      "h20Token": true,
+      "issuer": "NVIDIA",
+      "known": "2026-02-25",
+      "leadTimeSpan": {
+        "sha256": "ed70394d81d7fd809a5e962bb506d7142cac406d3c3eb083aa30a58600f0f0da",
+        "start": 69518,
+        "stop": 69550
+      },
+      "reportedInManufacturing": [
+        "wafers",
+        "memory",
+        "cowos"
+      ],
+      "samsungMemory": "Samsung Electronics",
+      "section": {
+        "sha256": "04bb44c68c059fe56b00d2332780edfe3d5f17a3c241da1792c9055d8ca9d6c3",
+        "start": 36062,
+        "stop": 38077
+      },
+      "source": "nv26",
+      "year": 2026
+    }
+  ],
+  "minerals": [
+    {
+      "active": 9,
+      "asOf": "2022-05-04",
+      "compliant": 227,
+      "countSpan": {
+        "sha256": "0d5dd5e5a4e96d4f199c15763b7182fb4c865c13c090e69a5fb70ec08a486186",
+        "start": 17351,
+        "stop": 17474
+      },
+      "inactiveOrReclassified": 18,
+      "incompleteOriginSpan": {
+        "sha256": "26f86ed2de76fcc42662dea68aa31329c743536736c935b87244d4df5ac1183c",
+        "start": 19449,
+        "stop": 19599
+      },
+      "known": "2022-05-31",
+      "responsePct": null,
+      "source": "nv-sd22ex",
+      "unauditedOrUncertified": 1,
+      "underReview": 10,
+      "upTo": 265,
+      "year": 2021
+    },
+    {
+      "active": 9,
+      "asOf": "2023-03-31",
+      "compliant": 218,
+      "countSpan": {
+        "sha256": "a19d6a16e41d8be42d709c0ff7e80e70d2937baefae51443a3d39e4f34fed156",
+        "start": 18025,
+        "stop": 18151
+      },
+      "inactiveOrReclassified": 13,
+      "incompleteOriginSpan": {
+        "sha256": "26f86ed2de76fcc42662dea68aa31329c743536736c935b87244d4df5ac1183c",
+        "start": 19989,
+        "stop": 20139
+      },
+      "known": "2023-04-26",
+      "responsePct": null,
+      "source": "nv-sd23ex",
+      "unauditedOrUncertified": 0,
+      "underReview": 19,
+      "upTo": 259,
+      "year": 2022
+    },
+    {
+      "active": 3,
+      "asOf": "2024-03-29",
+      "compliant": 220,
+      "countSpan": {
+        "sha256": "291bcf431a855dde08266dc8818cc4bcf2e9772504205579a699be67d6b32d37",
+        "start": 15563,
+        "stop": 15689
+      },
+      "inactiveOrReclassified": 7,
+      "incompleteOriginSpan": {
+        "sha256": "26f86ed2de76fcc42662dea68aa31329c743536736c935b87244d4df5ac1183c",
+        "start": 17300,
+        "stop": 17450
+      },
+      "known": "2024-05-23",
+      "responsePct": null,
+      "source": "nv-sd24ex",
+      "unauditedOrUncertified": 0,
+      "underReview": 7,
+      "upTo": 237,
+      "year": 2023
+    },
+    {
+      "active": 3,
+      "asOf": "2025-03-28",
+      "compliant": 211,
+      "countSpan": {
+        "sha256": "e318a637be263956b66104b24e89c68f791eec420c79fe4b377168b58f448a00",
+        "start": 13381,
+        "stop": 13507
+      },
+      "inactiveOrReclassified": 27,
+      "incompleteOriginSpan": {
+        "sha256": "43e6b6ee1610bc9837676b387c1c235578ccb725a977a1a8c2840558141348de",
+        "start": 14934,
+        "stop": 15074
+      },
+      "known": "2025-06-02",
+      "responsePct": 100,
+      "source": "nv-sd25ex",
+      "unauditedOrUncertified": 0,
+      "underReview": 5,
+      "upTo": 246,
+      "year": 2024
+    },
+    {
+      "active": 5,
+      "asOf": "2026-03-27",
+      "compliant": 206,
+      "countSpan": {
+        "sha256": "b52c395bd09335e9504c42eea0f4674876c8cc4d6348ee04ec0e9174742e811b",
+        "start": 12933,
+        "stop": 13059
+      },
+      "inactiveOrReclassified": 25,
+      "incompleteOriginSpan": {
+        "sha256": "7bb6c6863aba97542fb3528cf5a3991a57bd8cabc7f8e561a0c5864a12259331",
+        "start": 14775,
+        "stop": 14866
+      },
+      "known": "2026-05-15",
+      "responsePct": 100,
+      "source": "nv-sd26ex",
+      "unauditedOrUncertified": 1,
+      "underReview": 9,
+      "upTo": 246,
+      "year": 2025
+    }
+  ],
+  "version": "upstream-observations/1",
+  "wafer": [
+    {
+      "capacityK": 14000,
+      "capacityRelation": "approximately",
+      "capexNtdM": 839196,
+      "known": "2022-04-14",
+      "namedInParagraph": true,
+      "shippedK": 14179,
+      "source": "ts21",
+      "spans": {
+        "capacity": {
+          "sha256": "c0a939cbf503e679759e85454c3eb5f84a1594eef121a46158b59480d439b42b",
+          "start": 74329,
+          "stop": 74415
+        },
+        "capex": {
+          "sha256": "f97ed5b3f6281647db49f3f443013949c94e7b01d177c884b2885f66a7ef7fd3",
+          "start": 74992,
+          "stop": 75106
+        },
+        "customer": {
+          "sha256": "6705f233dea132d307fab11ddbdbb8509a1105a83546b6a7f7937b4537075986",
+          "start": 69615,
+          "stop": 70062
+        },
+        "volume": {
+          "sha256": "30a3078ad5e39cdf644abb40eee351988dfa7915482ca08f7e144b99f27b3fe4",
+          "start": 132851,
+          "stop": 132939
+        }
+      },
+      "year": 2021
+    },
+    {
+      "capacityK": 15000,
+      "capacityRelation": "approximately",
+      "capexNtdM": 1082672,
+      "known": "2023-04-20",
+      "namedInParagraph": true,
+      "shippedK": 15253,
+      "source": "ts22",
+      "spans": {
+        "capacity": {
+          "sha256": "49b1a3217f57db5be2c34de7adace4999cf184816fe49dc2af04509c5332d083",
+          "start": 78136,
+          "stop": 78222
+        },
+        "capex": {
+          "sha256": "e453bda5a979628443664d3b062a85ff0af4dd146d2beb149c4a776cd24d678c",
+          "start": 78820,
+          "stop": 78936
+        },
+        "customer": {
+          "sha256": "9551c4f456c8f37f5afa0fdd7cde26ef94aabed523ee92f164f15806e8c2785a",
+          "start": 73148,
+          "stop": 73681
+        },
+        "volume": {
+          "sha256": "8ba2d8ed43c73a38aa3938b6a58f0cc2ad971e17e47e92abd6e33952b365be57",
+          "start": 136871,
+          "stop": 136959
+        }
+      },
+      "year": 2022
+    },
+    {
+      "capacityK": 16000,
+      "capacityRelation": "approximately",
+      "capexNtdM": 949817,
+      "known": "2024-04-18",
+      "namedInParagraph": true,
+      "shippedK": 12002,
+      "source": "ts23",
+      "spans": {
+        "capacity": {
+          "sha256": "5f663be0ced7afbffa55814478434af2c9ea44f4a7b69b25ae65720818b7962f",
+          "start": 77975,
+          "stop": 78061
+        },
+        "capex": {
+          "sha256": "3dea3c59bfe4e87b1a55ac908b80b7679e7bdd6b9c035e16e1500437315a27b4",
+          "start": 78638,
+          "stop": 78754
+        },
+        "customer": {
+          "sha256": "7fdd89d6aab644d56634bdc7c1f49ac1ebd4755a3c960adb1c68b12f9ca240d8",
+          "start": 72722,
+          "stop": 73203
+        },
+        "volume": {
+          "sha256": "efef1379c0bd85d7ae96a15ca0d07abbf8fe592dcf29d9ff703bd6e808e9d252",
+          "start": 139337,
+          "stop": 139425
+        }
+      },
+      "year": 2023
+    },
+    {
+      "capacityK": 17000,
+      "capacityRelation": "approximately",
+      "capexNtdM": 956007,
+      "known": "2025-04-17",
+      "namedInParagraph": true,
+      "shippedK": 12910,
+      "source": "ts24",
+      "spans": {
+        "capacity": {
+          "sha256": "bc492c200c195b0c672bbc98d6f4a40b864e817684a9120589024c9e2aa7f99c",
+          "start": 83927,
+          "stop": 84013
+        },
+        "capex": {
+          "sha256": "9d2457d8f475ba2f6ded1e95d4e71bec06ad2a81297636c22b65c707b1224111",
+          "start": 84590,
+          "stop": 84706
+        },
+        "customer": {
+          "sha256": "22e392c726fe68ac7a491769de271d18a00b5f3e91c859729a0dc4fec4c20784",
+          "start": 78688,
+          "stop": 79172
+        },
+        "volume": {
+          "sha256": "020de6ff2449fd118c8527559b3096b098abbc93561fdf3e19f12d46b19197de",
+          "start": 146729,
+          "stop": 146817
+        }
+      },
+      "year": 2024
+    },
+    {
+      "capacityK": 17000,
+      "capacityRelation": "above",
+      "capexNtdM": 1272411,
+      "known": "2026-04-16",
+      "namedInParagraph": false,
+      "shippedK": 15022,
+      "source": "ts25",
+      "spans": {
+        "capacity": {
+          "sha256": "d4642a392f817ecd118a531b902c4847ce2a701a682f51afa9efc6afe357b0c3",
+          "start": 83661,
+          "stop": 83738
+        },
+        "capex": {
+          "sha256": "72aede446d2d0c2240dc82d9ed5924431f9e4d1504241ab90749aa3ddf7ae375",
+          "start": 84300,
+          "stop": 84420
+        },
+        "customer": {
+          "sha256": "3a3e147c017c93a49a1e61bcc53ae871c7c34346f3278a39ab91dd4bb5349001",
+          "start": 78687,
+          "stop": 78896
+        },
+        "volume": {
+          "sha256": "3046906489d7808d843a09472e6ac8e0655c972fa5e06e725d233f3d81ae55bd",
+          "start": 145758,
+          "stop": 145845
+        }
+      },
+      "year": 2025
+    }
+  ]
+}

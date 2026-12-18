@@ -1,5 +1,13 @@
 # Execution status
 
+## Verifiable global commerce · Phase II research
+
+**For research review only. Four cases still fail the original acceptance criteria.** [What we found](research/commerce/ASSESSMENT.md) · [執行摘要](research/commerce/ASSESSMENT.zh-Hant.md) · [NVIDIA investigation](research/commerce/NVIDIA.md) · [Acceptance results](research/commerce/ACCEPTANCE.md)
+
+[Findings and limitations](research/commerce/README.md) · [Local guide](docs/COMMERCE.md) · [Test record](research/commerce/VERIFY.md) · [Acceptance gates](research/commerce/record/acceptance.md) · [Work log](research/commerce/record/work.md)
+
+The commerce evaluator runs locally. The hosted site and approved film are unchanged. The evaluator supports a human review. All transaction examples are synthetic. Documented corporate relationships alone cannot locate a chip or identify its user. The historical reconstruction establishes no avoided loss.
+
 ## Who should review a changed payee? · 15 December 2026
 
 [Compare ten fictional payments](https://andydrewie.github.io/world-standards-engine/treasury/) · [WSE Visual Atlas](docs/atlas/README.md) · [Public research and verification](research/treasury/publication.md)

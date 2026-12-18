@@ -1,0 +1,25 @@
+flowchart TB
+    accTitle: 調降目標後，獎酬增加了嗎？
+    %% title: 調降目標後，<br/>獎酬增加了嗎？
+    accDescr: 2025 年 3 月，NVIDIA 薪酬委員會訂明，若上半財年新增 H20 管制，將自動調低 2026 財年兩項最高獎酬門檻。4 月 9 日的許可通知符合條件。2026 年 5 月 12 日的股東會委託書顯示，營收 2,159 億美元，高於原訂的 1,900 億及調降後的 1,600 億。非 GAAP 營業利益 1,373 億美元，也高於原訂的 1,200 億及調降後的 960 億。依此業績計算，兩套門檻的獎酬比率均達相同上限。
+    %% topic: NVIDIA · 2026 財年獎酬
+    %% units: 十億美元
+    %% legend: 調整後<br/>原目標<br/>實績
+    plan["2025 年 3 月<br/>委員會訂明，若上半財年<br/>加強 H20 管制便調降目標。"]
+    trigger["2025 年 4 月 9 日<br/>H20 許可通知符合條件，<br/>目標自動調降。"]
+    disclosure["2026 年 5 月 12 日<br/>股東會委託書揭露<br/>兩套目標及實績。"]
+    revenue["營收<br/>浮動現金獎酬<br/>十億美元<br/>原目標 190<br/>調整後 160<br/>實績 215.9"]
+    income["非 GAAP 營業利益<br/>單年度績效股票單位<br/>十億美元<br/>原目標 120<br/>調整後 96<br/>實績 137.3"]
+    cash["現金占目標額比率<br/>200%"]
+    shares["可歸屬股數占目標股數比率<br/>執行長 150%<br/>其他列名主管 200%"]
+    action["按當年實績，獎酬比率相同。<br/>業績超過兩套最高獎酬門檻，<br/>兩項獎酬比率都已達上限。"]
+    plan --> trigger
+    trigger --> disclosure
+    disclosure --> revenue & income
+    revenue --> cash
+    income --> shares
+    cash & shares --> action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class action ink
+    classDef result fill:#dcefe3,color:#09685d,stroke:#09685d
+    class revenue,income result

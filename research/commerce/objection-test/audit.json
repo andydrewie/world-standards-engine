@@ -1,0 +1,89 @@
+{
+  "current_files": 7,
+  "distinct_current_digests": 6,
+  "error_shapes": 24,
+  "exact_success_bytes": {
+    "assumption": 5,
+    "disclosure": 24,
+    "main": 73,
+    "reserve": 48
+  },
+  "intake": {
+    "compact_event_bytes": 143,
+    "opening_fields": [
+      "act",
+      "actor",
+      "binding",
+      "day",
+      "seq",
+      "target",
+      "ticket"
+    ],
+    "refused": [
+      "no-current-stop",
+      "no-register-or-grant",
+      "no-permission",
+      "expired",
+      "wrong-checkpoint",
+      "full",
+      "defective"
+    ],
+    "steps": {
+      "accepted": [
+        "human-review",
+        "clear",
+        "human-review"
+      ],
+      "both-rolled-back": [
+        "human-review",
+        "clear",
+        "human-review"
+      ],
+      "challenged": [
+        "human-review",
+        "outstanding",
+        "hold-proposal"
+      ],
+      "duplicate-intake-close-one": [
+        "human-review",
+        "outstanding",
+        "hold-proposal"
+      ],
+      "observed": [
+        "hold-proposal",
+        "clear",
+        "hold-proposal"
+      ],
+      "pending": [
+        "human-review",
+        "outstanding",
+        "hold-proposal"
+      ],
+      "recorded": [
+        "hold-proposal",
+        "outstanding",
+        "hold-proposal"
+      ],
+      "source-removed": [
+        "human-review",
+        "outstanding",
+        "hold-proposal"
+      ],
+      "stale-register": [
+        "human-review",
+        "unavailable",
+        "seek-evidence"
+      ],
+      "use-denied": [
+        "human-review",
+        "unavailable",
+        "seek-evidence"
+      ]
+    }
+  },
+  "provenance": {
+    "implementationSha256": "ab516084d25d60ccbd654ebcef4fc0173c6b433de7825b4fa7ce16fc12968c52",
+    "kernelLock": "6296082a8e6a5eda04d53057de6316da4d49bccd36b29bc1eddb9dda0849567d",
+    "policySha256": "cb1b84183b447b0985d5b797ad4bcf233634183ce12ef1ac0665c6ad77681c7b"
+  }
+}

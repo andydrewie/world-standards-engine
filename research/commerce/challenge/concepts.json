@@ -1,0 +1,22 @@
+{
+  "version": "concepts/1",
+  "baseline": "3370492ac3ec1ea408214b467b5d4751bc7934c0",
+  "scope": "20 conceptual pairs before interface and detailed policy. These are design hypotheses. The executable cases have their own lock and opportunity counts.",
+  "author": "Independent machine assessor in the same workspace. No practitioner participated.",
+  "custody": "Times are local file modification times observed on capture. The integration owner received the three digests before supplying the policy. No third-party timestamp service was used.",
+  "capturedUtc": "2026-12-17T10:35:03Z",
+  "files": {
+    "prior.md": {
+      "sha256": "1088f2e16e4c01eabd34622c367384e4a74db4bb41598385d431f0d61e9f2b21",
+      "writtenUtc": "2026-12-17T10:30:48Z"
+    },
+    "design.md": {
+      "sha256": "f6b85224de50f06663ef1e517a743d1810c7d1932b9bb4e4a78b785de52dedf2",
+      "writtenUtc": "2026-12-17T10:30:48Z"
+    },
+    "scenarios.tsv": {
+      "sha256": "79e0dff05192b9cc0b4662ba3d278d50b5a1cf826ce8673cc061269b3da5e23a",
+      "writtenUtc": "2026-12-17T10:32:18Z"
+    }
+  }
+}

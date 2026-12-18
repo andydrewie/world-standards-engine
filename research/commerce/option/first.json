@@ -1,0 +1,284 @@
+{
+  "implementationSha256": "48e8780a7ba0d8e1efe1347c8e233e9836c7334465b3a516ba95346291a3ed08",
+  "recordedUtc": "2026-12-17T13:21:36+00:00",
+  "result": {
+    "cases": 16,
+    "failed": [],
+    "fieldsPerRow": 12,
+    "lockSha256": "2bf9c3d5d6c6a682981771c5c41dee7b55cba1bed8852775aac3672369f690fd",
+    "rows": {
+      "Q01": {
+        "differences": {},
+        "observed": {
+          "additionalRecords": 1,
+          "baselineTimely": false,
+          "breakEvenMinor": 23017,
+          "breakEvenRule": "at-least",
+          "candidateTimely": true,
+          "extraUnreadyDays": 0,
+          "incrementalCostMinor": 23017,
+          "netIfEffectiveMinor": 0,
+          "netIfLegitimateMinor": -23017,
+          "netIfNoRemedyMinor": -23017,
+          "sameRecordLeadDays": null,
+          "status": "conditional"
+        }
+      },
+      "Q02": {
+        "differences": {},
+        "observed": {
+          "additionalRecords": 1,
+          "baselineTimely": false,
+          "breakEvenMinor": 23017,
+          "breakEvenRule": "at-least",
+          "candidateTimely": true,
+          "extraUnreadyDays": 0,
+          "incrementalCostMinor": 23017,
+          "netIfEffectiveMinor": 1,
+          "netIfLegitimateMinor": -23017,
+          "netIfNoRemedyMinor": -23017,
+          "sameRecordLeadDays": null,
+          "status": "conditional"
+        }
+      },
+      "Q03": {
+        "differences": {},
+        "observed": {
+          "additionalRecords": 1,
+          "baselineTimely": false,
+          "breakEvenMinor": 23017,
+          "breakEvenRule": "at-least",
+          "candidateTimely": true,
+          "extraUnreadyDays": 0,
+          "incrementalCostMinor": 23017,
+          "netIfEffectiveMinor": -1,
+          "netIfLegitimateMinor": -23017,
+          "netIfNoRemedyMinor": -23017,
+          "sameRecordLeadDays": null,
+          "status": "conditional"
+        }
+      },
+      "Q04": {
+        "differences": {},
+        "observed": {
+          "additionalRecords": 0,
+          "baselineTimely": true,
+          "breakEvenMinor": null,
+          "breakEvenRule": "never",
+          "candidateTimely": true,
+          "extraUnreadyDays": 0,
+          "incrementalCostMinor": 8125,
+          "netIfEffectiveMinor": -8125,
+          "netIfLegitimateMinor": -8125,
+          "netIfNoRemedyMinor": -8125,
+          "sameRecordLeadDays": 3,
+          "status": "conditional"
+        }
+      },
+      "Q05": {
+        "differences": {},
+        "observed": {
+          "additionalRecords": 0,
+          "baselineTimely": false,
+          "breakEvenMinor": 8125,
+          "breakEvenRule": "at-least",
+          "candidateTimely": true,
+          "extraUnreadyDays": 0,
+          "incrementalCostMinor": 8125,
+          "netIfEffectiveMinor": 25,
+          "netIfLegitimateMinor": -8125,
+          "netIfNoRemedyMinor": -8125,
+          "sameRecordLeadDays": 3,
+          "status": "conditional"
+        }
+      },
+      "Q06": {
+        "differences": {},
+        "observed": {
+          "additionalRecords": 0,
+          "baselineTimely": true,
+          "breakEvenMinor": null,
+          "breakEvenRule": "never",
+          "candidateTimely": false,
+          "extraUnreadyDays": 0,
+          "incrementalCostMinor": 8125,
+          "netIfEffectiveMinor": -16275,
+          "netIfLegitimateMinor": -8125,
+          "netIfNoRemedyMinor": -8125,
+          "sameRecordLeadDays": 3,
+          "status": "conditional"
+        }
+      },
+      "Q07": {
+        "differences": {},
+        "observed": {
+          "additionalRecords": 0,
+          "baselineTimely": true,
+          "breakEvenMinor": 7900,
+          "breakEvenRule": "at-most",
+          "candidateTimely": false,
+          "extraUnreadyDays": 0,
+          "incrementalCostMinor": -7900,
+          "netIfEffectiveMinor": -1,
+          "netIfLegitimateMinor": 7900,
+          "netIfNoRemedyMinor": 7900,
+          "sameRecordLeadDays": -3,
+          "status": "conditional"
+        }
+      },
+      "Q08": {
+        "differences": {},
+        "observed": {
+          "additionalRecords": 0,
+          "baselineTimely": false,
+          "breakEvenMinor": 46001,
+          "breakEvenRule": "at-least",
+          "candidateTimely": true,
+          "extraUnreadyDays": 2,
+          "incrementalCostMinor": 46001,
+          "netIfEffectiveMinor": 53999,
+          "netIfLegitimateMinor": -58001,
+          "netIfNoRemedyMinor": -46001,
+          "sameRecordLeadDays": 5,
+          "status": "conditional"
+        }
+      },
+      "Q09": {
+        "differences": {},
+        "observed": {
+          "additionalRecords": 0,
+          "baselineTimely": true,
+          "breakEvenMinor": null,
+          "breakEvenRule": "never",
+          "candidateTimely": true,
+          "extraUnreadyDays": 0,
+          "incrementalCostMinor": 501,
+          "netIfEffectiveMinor": -501,
+          "netIfLegitimateMinor": -501,
+          "netIfNoRemedyMinor": -501,
+          "sameRecordLeadDays": 0,
+          "status": "conditional"
+        }
+      },
+      "Q10": {
+        "differences": {},
+        "observed": {
+          "additionalRecords": 0,
+          "baselineTimely": false,
+          "breakEvenMinor": null,
+          "breakEvenRule": "never",
+          "candidateTimely": false,
+          "extraUnreadyDays": 2,
+          "incrementalCostMinor": 23101,
+          "netIfEffectiveMinor": -23101,
+          "netIfLegitimateMinor": -333283,
+          "netIfNoRemedyMinor": -23101,
+          "sameRecordLeadDays": 0,
+          "status": "conditional"
+        }
+      },
+      "Q11": {
+        "differences": {},
+        "observed": {
+          "additionalRecords": 1,
+          "baselineTimely": false,
+          "breakEvenMinor": null,
+          "breakEvenRule": "never",
+          "candidateTimely": false,
+          "extraUnreadyDays": -2,
+          "incrementalCostMinor": 15901,
+          "netIfEffectiveMinor": -15901,
+          "netIfLegitimateMinor": 10099,
+          "netIfNoRemedyMinor": -15901,
+          "sameRecordLeadDays": null,
+          "status": "conditional"
+        }
+      },
+      "Q12": {
+        "differences": {},
+        "observed": {
+          "additionalRecords": 0,
+          "baselineTimely": false,
+          "breakEvenMinor": 8002,
+          "breakEvenRule": "at-least",
+          "candidateTimely": true,
+          "extraUnreadyDays": 0,
+          "incrementalCostMinor": 8002,
+          "netIfEffectiveMinor": 41998,
+          "netIfLegitimateMinor": -8002,
+          "netIfNoRemedyMinor": -8002,
+          "sameRecordLeadDays": 4,
+          "status": "conditional"
+        }
+      },
+      "Q13": {
+        "differences": {},
+        "observed": {
+          "additionalRecords": 0,
+          "baselineTimely": true,
+          "breakEvenMinor": null,
+          "breakEvenRule": "never",
+          "candidateTimely": false,
+          "extraUnreadyDays": 0,
+          "incrementalCostMinor": 8002,
+          "netIfEffectiveMinor": -58002,
+          "netIfLegitimateMinor": -8002,
+          "netIfNoRemedyMinor": -8002,
+          "sameRecordLeadDays": 4,
+          "status": "conditional"
+        }
+      },
+      "Q14": {
+        "differences": {},
+        "observed": {
+          "additionalRecords": 1,
+          "baselineTimely": null,
+          "breakEvenMinor": null,
+          "breakEvenRule": null,
+          "candidateTimely": null,
+          "extraUnreadyDays": null,
+          "incrementalCostMinor": 23019,
+          "netIfEffectiveMinor": null,
+          "netIfLegitimateMinor": null,
+          "netIfNoRemedyMinor": null,
+          "sameRecordLeadDays": null,
+          "status": "before-deadline"
+        }
+      },
+      "Q15": {
+        "differences": {},
+        "observed": {
+          "additionalRecords": 0,
+          "baselineTimely": null,
+          "breakEvenMinor": null,
+          "breakEvenRule": null,
+          "candidateTimely": null,
+          "extraUnreadyDays": null,
+          "incrementalCostMinor": 999,
+          "netIfEffectiveMinor": null,
+          "netIfLegitimateMinor": null,
+          "netIfNoRemedyMinor": null,
+          "sameRecordLeadDays": 0,
+          "status": "valuation-missing"
+        }
+      },
+      "Q16": {
+        "differences": {},
+        "observed": {
+          "additionalRecords": 0,
+          "baselineTimely": true,
+          "breakEvenMinor": null,
+          "breakEvenRule": "never",
+          "candidateTimely": false,
+          "extraUnreadyDays": 0,
+          "incrementalCostMinor": 77,
+          "netIfEffectiveMinor": -40078,
+          "netIfLegitimateMinor": -77,
+          "netIfNoRemedyMinor": -77,
+          "sameRecordLeadDays": 0,
+          "status": "conditional"
+        }
+      }
+    }
+  }
+}

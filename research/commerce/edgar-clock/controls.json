@@ -1,0 +1,58 @@
+{
+  "scope": "Timing cross-check, current daily snapshots and 2025 point-in-time regulations. No exhaustive search of intervening daily files. October 8 is a control date 20 weekdays after September 10, never an inferred agency deadline.",
+  "negativeDays": {
+    "adj12": "2026-01-12",
+    "adj14": "2026-01-14",
+    "cal20": "2025-10-08"
+  },
+  "sameEdition": {
+    "may100": "g100",
+    "aug100": "g100",
+    "may101": "g101",
+    "aug101": "g101"
+  },
+  "source": {
+    "adj12": {
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR1/master.20260112.idx",
+      "sha256": "fbf666d4c008b0b380ba3504223231d7d360c4deef853029118a617f4cb36ecb",
+      "bytes": 348204,
+      "observedUtc": "2026-12-17T15:45:02+00:00"
+    },
+    "adj14": {
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR1/master.20260114.idx",
+      "sha256": "f056649cc4a4a6ce711d11938af438f9342d0ca9ea3b3831f820bd29aa7f3996",
+      "bytes": 300980,
+      "observedUtc": "2026-12-17T15:45:02+00:00"
+    },
+    "cal20": {
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2025/QTR4/master.20251008.idx",
+      "sha256": "f05b59562a5fead2905d1d1b3005ba05be0d2d626439089cedf939da88abef0d",
+      "bytes": 243611,
+      "observedUtc": "2026-12-17T15:45:03+00:00"
+    },
+    "may100": {
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-05-28/title-17.xml?section=244.100",
+      "sha256": "ea0d98f653d8fba3b5a3df8dcaeb9d5a05202516c7edbc82e9abc09c2fb7223b",
+      "bytes": 4388,
+      "observedUtc": "2026-12-17T15:45:04+00:00"
+    },
+    "may101": {
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-05-28/title-17.xml?section=244.101",
+      "sha256": "3ab5fde2b63dac3147c8b434290933da7b1580973a702038c177f3de0404c755",
+      "bytes": 3020,
+      "observedUtc": "2026-12-17T15:45:04+00:00"
+    },
+    "aug100": {
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-08-27/title-17.xml?section=244.100",
+      "sha256": "ea0d98f653d8fba3b5a3df8dcaeb9d5a05202516c7edbc82e9abc09c2fb7223b",
+      "bytes": 4388,
+      "observedUtc": "2026-12-17T15:45:09+00:00"
+    },
+    "aug101": {
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-08-27/title-17.xml?section=244.101",
+      "sha256": "3ab5fde2b63dac3147c8b434290933da7b1580973a702038c177f3de0404c755",
+      "bytes": 3020,
+      "observedUtc": "2026-12-17T15:45:10+00:00"
+    }
+  }
+}

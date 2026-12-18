@@ -1,0 +1,755 @@
+{
+  "schema": "commerce.finance.timeline.v1",
+  "asOf": "2026-12-17",
+  "dateConvention": "Use on or inclusive from-through for the event or measurement. availableBy is the latest record date of supporting sources here. It does not assert the first possible disclosure. No intraday use.",
+  "unitConvention": "Amounts are unsigned decimal strings at stated scale. _usd and _usd_per_share are dollars and dollars per share, _usd_m and _usd_bn are millions and billions of USD, _jpy_m millions of JPY, _pct percentage points, _shares nominal counts. Loss, paid, outflow and discount fields are positive magnitudes.",
+  "events": [
+    {
+      "id": "sign",
+      "entity": "Wolfspeed",
+      "event": "Supply strategy and financing",
+      "on": "2023-07-05",
+      "availableBy": "2023-07-05",
+      "sources": [
+        "W-SIGN",
+        "W-LAUNCH",
+        "W-CRD"
+      ],
+      "kind": "contract",
+      "record": "Separate wafer purchase and NY-law unsecured customer loan. USD ceiling includes both tranches. No subsidiary guarantor at entry.",
+      "review": "Resolve the wafer counterparty against the executed supply contract. Confirm conditions, default and actual draws.",
+      "values": {
+        "ceiling_usd": "2000000000",
+        "firstCommitted_usd": "1000000000",
+        "optionalCap_usd": "1000000000",
+        "base_pct": "6.0",
+        "materialShortage_pct": "10.0",
+        "criticalShortage_pct": "15.0"
+      }
+    },
+    {
+      "id": "draw1",
+      "entity": "Wolfspeed",
+      "event": "Initial deposit received",
+      "from": "2023-07-05",
+      "through": "2023-08-23",
+      "availableBy": "2023-08-23",
+      "sources": [
+        "W-FY23"
+      ],
+      "kind": "receipt bounded",
+      "record": "Issuer acknowledges receipt in subsequent events. These bounds use signing and filing dates.",
+      "review": "Do not assume a bank value date from a minimum notice period.",
+      "values": {
+        "funded_usd": "1000000000"
+      }
+    },
+    {
+      "id": "q124",
+      "entity": "Wolfspeed",
+      "event": "First quarterly confirmation",
+      "on": "2023-09-24",
+      "availableBy": "2023-11-02",
+      "sources": [
+        "W-Q124"
+      ],
+      "kind": "balance",
+      "record": "First deposit outstanding. The remaining facility is conditional.",
+      "review": "Confirm availability, continuing representations and treatment of deferred issue costs.",
+      "values": {
+        "principal_usd": "1000000000"
+      }
+    },
+    {
+      "id": "draw2",
+      "entity": "Wolfspeed",
+      "event": "Additional deposit",
+      "on": "2024-02-27",
+      "availableBy": "2024-03-04",
+      "sources": [
+        "W-DRAW2"
+      ],
+      "kind": "receipt",
+      "record": "Issuer reports completion of second draw.",
+      "review": "Confirm request, authorizations and payment records before committing the balance.",
+      "values": {
+        "funded_usd": "500000000"
+      }
+    },
+    {
+      "id": "r23",
+      "entity": "Renesas",
+      "event": "FY2023 loan captions",
+      "on": "2023-12-31",
+      "availableBy": "2024-03-28",
+      "sources": [
+        "R-23"
+      ],
+      "kind": "group context",
+      "record": "Group investment cash outflow for long-term loans and year-end Level 3 loan receivable. MD&A names Wolfspeed as a loan recipient.",
+      "review": "Do not attribute all group totals to this instrument or divide to infer transaction FX.",
+      "values": {
+        "groupLoanOutflow_jpy_m": "144150",
+        "groupLevel3Loan_jpy_m": "144093"
+      }
+    },
+    {
+      "id": "r23a",
+      "entity": "Renesas",
+      "event": "FY2023 amendment",
+      "on": "2024-05-09",
+      "availableBy": "2024-05-09",
+      "sources": [
+        "R-23A"
+      ],
+      "kind": "filing",
+      "record": "Subsidiary information corrected.",
+      "review": "Recheck affected rows before use. This amendment supplies no deposit amount."
+    },
+    {
+      "id": "draw1month",
+      "entity": "Wolfspeed",
+      "event": "Later clarification of first deposit month",
+      "from": "2023-07-05",
+      "through": "2023-07-31",
+      "availableBy": "2024-08-21",
+      "sources": [
+        "W-FY24REL",
+        "W-FY23"
+      ],
+      "kind": "retrospective",
+      "record": "Issuer links receipt to July 2023 in a cost amortization explanation.",
+      "review": "Do not count another draw or infer a day."
+    },
+    {
+      "id": "draw3",
+      "entity": "Wolfspeed",
+      "event": "Final deposit",
+      "on": "2024-06-26",
+      "availableBy": "2024-08-22",
+      "sources": [
+        "W-FY24"
+      ],
+      "kind": "receipt",
+      "record": "Issuer reports final draw and corroborates the second.",
+      "review": "Reconcile to the outstanding principal and verify conditions separately.",
+      "values": {
+        "funded_usd": "500000000"
+      }
+    },
+    {
+      "id": "fy24",
+      "entity": "Wolfspeed",
+      "event": "Year end",
+      "on": "2024-06-30",
+      "availableBy": "2024-08-22",
+      "sources": [
+        "W-FY24"
+      ],
+      "kind": "balance",
+      "record": "Full cash principal outstanding. Fair value rounded to tenths of USD billions, Level 3.",
+      "review": "Review credit, ranking and liquidity. Do not infer tradeable value.",
+      "values": {
+        "principal_usd_m": "2000.0",
+        "fairRounded_usd_bn": "1.1"
+      }
+    },
+    {
+      "id": "amend",
+      "entity": "Wolfspeed",
+      "event": "Amendment No. 1",
+      "on": "2024-10-15",
+      "availableBy": "2024-10-16",
+      "sources": [
+        "W-CHANGE",
+        "W-AMEND"
+      ],
+      "kind": "contract",
+      "record": "PIK terms for last business days in December 2024 and June 2025. Special rate on the resulting amounts.",
+      "review": "Reopen cash yield, liens, recovery and opportunity cost. Separate from supply shortage terms.",
+      "values": {
+        "pikRate_pct": "15.0"
+      }
+    },
+    {
+      "id": "fy24comparative",
+      "entity": "Wolfspeed",
+      "event": "Separate June comparative in later table",
+      "on": "2024-06-30",
+      "availableBy": "2024-11-07",
+      "sources": [
+        "W-Q125"
+      ],
+      "kind": "retrospective",
+      "record": "CRD carrying amount separately tabulated in the later quarter.",
+      "review": "Do not infer earlier availability from the comparative.",
+      "values": {
+        "principal_usd_m": "2000.0",
+        "discount_usd_m": "43.5",
+        "net_usd_m": "1956.5"
+      }
+    },
+    {
+      "id": "q225",
+      "entity": "Wolfspeed",
+      "event": "Balance before December interest date",
+      "on": "2024-12-29",
+      "availableBy": "2025-01-30",
+      "sources": [
+        "W-Q225"
+      ],
+      "kind": "balance",
+      "record": "Quarter ended before the last December business day.",
+      "review": "Obtain the interest ledger and next report.",
+      "values": {
+        "principal_usd_m": "2000.0",
+        "discount_usd_m": "41.7",
+        "net_usd_m": "1958.3"
+      }
+    },
+    {
+      "id": "hd24",
+      "entity": "The Home Depot",
+      "event": "Supplier finance rollforward",
+      "on": "2025-02-02",
+      "availableBy": "2025-03-20",
+      "sources": [
+        "HD24"
+      ],
+      "kind": "program",
+      "record": "Confirmed amounts. Buyer settles on the originally agreed dates.",
+      "review": "Missing funded subset. No universal classification rule.",
+      "values": {
+        "begin_usd_m": "514",
+        "confirmed_usd_m": "5140",
+        "paid_usd_m": "5056",
+        "end_usd_m": "598"
+      }
+    },
+    {
+      "id": "r24",
+      "entity": "Renesas",
+      "event": "FY2024 loan captions",
+      "on": "2024-12-31",
+      "availableBy": "2025-03-26",
+      "sources": [
+        "R-24"
+      ],
+      "kind": "group context",
+      "record": "Group long-term loan cash outflow for FY2024 and closing Level 3 loan receivable.",
+      "review": "Request counterparty subledger, FX and noncash movements.",
+      "values": {
+        "groupLoanOutflow_jpy_m": "155220",
+        "groupLevel3Loan_jpy_m": "327973"
+      }
+    },
+    {
+      "id": "q325",
+      "entity": "Wolfspeed",
+      "event": "Principal after December PIK",
+      "on": "2025-03-30",
+      "availableBy": "2025-05-09",
+      "sources": [
+        "W-Q325"
+      ],
+      "kind": "balance",
+      "record": "CRD principal exceeds cash funding. Issuer reports quarter-end covenant compliance.",
+      "review": "Reconcile capitalized amounts. Continue to test future compliance and the going concern disclosure.",
+      "values": {
+        "principal_usd_m": "2062.0",
+        "discount_usd_m": "39.5",
+        "net_usd_m": "2022.5"
+      }
+    },
+    {
+      "id": "warning",
+      "entity": "Wolfspeed",
+      "event": "Going concern and service comparison",
+      "on": "2025-05-09",
+      "availableBy": "2025-05-09",
+      "sources": [
+        "W-Q325"
+      ],
+      "kind": "issuer warning",
+      "record": "At filing, substantial doubt despite the near-term liquidity comparison. Liquid resources at 30 March, issuer comparison to scheduled amounts over 12 months. Separate tax amount planned.",
+      "review": "Do not count possible refunds as receipts. Model burn, restrictions and minimum cash before using any surplus.",
+      "values": {
+        "resources_usd_m": "1329.6",
+        "debtRepayment_usd_m": "575",
+        "serviceCosts_usd_m": "322",
+        "plannedTaxRefund_usd_m": "600"
+      }
+    },
+    {
+      "id": "grace",
+      "entity": "Wolfspeed",
+      "event": "Interest grace period intention",
+      "on": "2025-05-23",
+      "availableBy": "2025-05-23",
+      "sources": [
+        "W-GRACE"
+      ],
+      "kind": "issuer warning",
+      "record": "Intends to enter a 30-day grace period for a 2 June interest payment.",
+      "review": "Identify affected debt. Check grace, cure, cross-default and reporting implications separately."
+    },
+    {
+      "id": "rsa",
+      "entity": "Wolfspeed",
+      "event": "Restructuring support agreement",
+      "on": "2025-06-22",
+      "availableBy": "2025-06-23",
+      "sources": [
+        "W-RSA",
+        "W-RSA8"
+      ],
+      "kind": "proposal",
+      "record": "Principal in the signed agreement. Prospective new package subject to reconciliation, dilution and approvals. Warrant percentage assumes conversions.",
+      "review": "No actual issuance yet. Check dilution bases and mutually exclusive contingencies.",
+      "values": {
+        "principal_usd": "2062000000",
+        "expectedNotes_usd_m": "204",
+        "expectedEquity_pct": "38.7",
+        "warrantBasis_pct": "5"
+      }
+    },
+    {
+      "id": "solicitation",
+      "entity": "Wolfspeed",
+      "event": "Disclosure statement",
+      "on": "2025-06-27",
+      "availableBy": "2025-07-01",
+      "sources": [
+        "W-DS"
+      ],
+      "kind": "debtor estimate",
+      "record": "Impaired Class 5 estimated plan range before applicable incentive dilution and entirely different hypothetical liquidation outcomes.",
+      "review": "Check estimate basis and modifications. No scenario probabilities or realized loss inferred.",
+      "values": {
+        "estimatedClaim_usd_m": "2127",
+        "planLow_pct": "27",
+        "planHigh_pct": "29",
+        "liquidationLow_pct": "0",
+        "liquidationHigh_pct": "3.8"
+      }
+    },
+    {
+      "id": "petition",
+      "entity": "Wolfspeed",
+      "event": "Chapter 11 filing",
+      "on": "2025-06-30",
+      "availableBy": "2025-07-01",
+      "sources": [
+        "W-PET"
+      ],
+      "kind": "proceeding",
+      "record": "Wolfspeed, Inc. and Wolfspeed Texas LLC file in the Southern District of Texas. Acceleration and stay reported.",
+      "review": "Identify debtor and specific action. Inspect exceptions and orders. Review claims, cure and performance separately."
+    },
+    {
+      "id": "rh125",
+      "entity": "Renesas",
+      "event": "Interim loss",
+      "on": "2025-06-30",
+      "availableBy": "2025-07-25",
+      "sources": [
+        "R-25H1"
+      ],
+      "kind": "income",
+      "record": "Q2 and first half each include the same finance cost. Renesas describes 23 June as the RSA date.",
+      "review": "Keep both date conventions. Do not double count overlapping periods or infer cash settlement.",
+      "values": {
+        "halfLoss_jpy_m": "234978"
+      }
+    },
+    {
+      "id": "fy25",
+      "entity": "Wolfspeed",
+      "event": "Pre-petition year end",
+      "on": "2025-06-29",
+      "availableBy": "2025-08-26",
+      "sources": [
+        "W-FY25"
+      ],
+      "kind": "balance",
+      "record": "Principal, unamortized amount and net carrying value. Level 3 fair value rounded to tenths of USD billions. Default under CRD and 2029 notes reported at year-end.",
+      "review": "The filing came after the petition. Do not backfill earlier reviews.",
+      "values": {
+        "principal_usd_m": "2062.0",
+        "discount_usd_m": "37.3",
+        "net_usd_m": "2024.7",
+        "fairRounded_usd_bn": "0.6"
+      }
+    },
+    {
+      "id": "confirm",
+      "entity": "Wolfspeed",
+      "event": "Court confirmation",
+      "on": "2025-09-08",
+      "availableBy": "2025-09-10",
+      "sources": [
+        "W-CONFIRM",
+        "W-ORDER",
+        "W-PLAN"
+      ],
+      "kind": "court",
+      "record": "Court order signed and reported entered 8 September. Class 5 impaired. General unsecured Class 6 treated separately.",
+      "review": "Confirmation precedes plan effectiveness. Check operative schedule, releases, exceptions and any later order."
+    },
+    {
+      "id": "petitionClaim",
+      "entity": "Wolfspeed",
+      "event": "Plan definition measured at petition",
+      "on": "2025-06-30",
+      "availableBy": "2025-09-10",
+      "sources": [
+        "W-PLAN"
+      ],
+      "kind": "defined amount",
+      "record": "The CRD Loans definition includes accrued and unpaid interest at petition. Broader allowance language in §4.5.",
+      "review": "Obtain actual account statement and any additional allowed items before asserting final claim.",
+      "values": {
+        "loansIncludingInterest_usd": "2127009166.67"
+      }
+    },
+    {
+      "id": "exit",
+      "entity": "Wolfspeed",
+      "event": "Plan effective and old debt terminated",
+      "on": "2025-09-29",
+      "availableBy": "2025-09-30",
+      "sources": [
+        "W-EXIT",
+        "W-PLAN",
+        "W-NOTE",
+        "W-RIGHTS",
+        "W-WARRANT"
+      ],
+      "kind": "exchange",
+      "record": "Convertible second lien note, conditional equity and warrant terms. Warrant deemed issued only for tax purposes pending approvals.",
+      "review": "Check issued certificate, ranking, voting limits, anti-dilution, deadlines, fallback and approvals before valuing.",
+      "values": {
+        "newPrincipal_usd": "203599000",
+        "coupon_pct": "2.5",
+        "warrantUnderlying_shares": "4943555",
+        "strike_usd_per_share": "23.95",
+        "votingCap_pct": "9.9",
+        "conversionCap_pct": "39.9"
+      }
+    },
+    {
+      "id": "rq325",
+      "entity": "Renesas",
+      "event": "Quarter gain and cumulative loss",
+      "on": "2025-09-30",
+      "availableBy": "2025-10-30",
+      "sources": [
+        "R-25Q3"
+      ],
+      "kind": "income",
+      "record": "Third-quarter remeasurement gain. Nine-month loss includes FX. Reports 18 September court approval.",
+      "review": "Conflict with signed order. Request full FX bridge and check whether another event was meant.",
+      "values": {
+        "quarterGain_jpy_m": "44504",
+        "nineMonthLoss_jpy_m": "188594"
+      }
+    },
+    {
+      "id": "compromise",
+      "entity": "Wolfspeed",
+      "event": "Liabilities subject to compromise",
+      "on": "2025-09-28",
+      "availableBy": "2025-11-07",
+      "sources": [
+        "W-Q126"
+      ],
+      "kind": "balance",
+      "record": "Predecessor liability before emergence, rounded to USD 0.1 million.",
+      "review": "Reconcile the claim once. Keep successor balances separate.",
+      "values": {
+        "compromise_usd_m": "2127.0"
+      }
+    },
+    {
+      "id": "couponConflict",
+      "entity": "Wolfspeed",
+      "event": "First note narrative conflict in these records",
+      "on": "2025-09-29",
+      "availableBy": "2025-11-07",
+      "sources": [
+        "W-Q126",
+        "W-NOTE"
+      ],
+      "kind": "conflict",
+      "record": "The 2L payment months in the quarterly disclosure differ from the indenture.",
+      "review": "Obtain certificate, later amendments and paying agent schedule. Do not automate deadlines."
+    },
+    {
+      "id": "clear",
+      "entity": "Wolfspeed",
+      "event": "Regulatory approvals and share issuance",
+      "on": "2026-01-29",
+      "availableBy": "2026-01-30",
+      "sources": [
+        "W-CLEAR"
+      ],
+      "kind": "issuance",
+      "record": "Wolfspeed reports all approvals including CFIUS, issuance of common shares and ability to exercise warrants and convert notes.",
+      "review": "Obtain actual clearance conditions and confirm rights. Conversion capacity is distinct from conversion.",
+      "values": {
+        "issued_shares": "16852372",
+        "warrantUnderlying_shares": "4943555"
+      }
+    },
+    {
+      "id": "board",
+      "entity": "Wolfspeed",
+      "event": "Board designation announced",
+      "on": "2026-01-30",
+      "availableBy": "2026-01-30",
+      "sources": [
+        "W-CLEAR"
+      ],
+      "kind": "governance",
+      "record": "Appointment announced with 2 February 2026 effective date.",
+      "review": "Check actual board rights, ownership and applicable consolidation tests. No control inference."
+    },
+    {
+      "id": "r25early",
+      "entity": "Renesas",
+      "event": "Annual results",
+      "on": "2025-12-31",
+      "availableBy": "2026-02-05",
+      "sources": [
+        "R-25ARCH",
+        "R-25DATE",
+        "R-25RESULT"
+      ],
+      "kind": "income",
+      "record": "Full-year finance cost including FX. Use dated archive and web release because PDF cover year is inconsistent.",
+      "review": "Confirm annual filing and investigate the cover discrepancy. Do not duplicate the annual figure.",
+      "values": {
+        "annualLoss_jpy_m": "236600"
+      }
+    },
+    {
+      "id": "q226",
+      "entity": "Wolfspeed",
+      "event": "Successor balance before regulatory clearance",
+      "on": "2025-12-28",
+      "availableBy": "2026-02-06",
+      "sources": [
+        "W-Q226"
+      ],
+      "kind": "balance",
+      "record": "Closing carrying amount includes a derivative liability. Interest dates in the narrative still need confirmation.",
+      "review": "Obtain the option valuation and avoid adding it twice.",
+      "values": {
+        "principal_usd_m": "203.6",
+        "discount_usd_m": "79.3",
+        "derivative_usd_m": "103.5",
+        "net_usd_m": "227.8",
+        "effective_pct": "12.3",
+        "fair_usd_m": "215.8"
+      }
+    },
+    {
+      "id": "fy25comparative",
+      "entity": "Wolfspeed",
+      "event": "Later comparative for FY2025",
+      "on": "2025-06-29",
+      "availableBy": "2026-02-06",
+      "sources": [
+        "W-Q226"
+      ],
+      "kind": "retrospective",
+      "record": "More precise predecessor Level 3 fair value in a subsequent annual report.",
+      "review": "This precision is unavailable from the earlier rounded statement alone.",
+      "values": {
+        "fair_usd_m": "556.7"
+      }
+    },
+    {
+      "id": "issueFV",
+      "entity": "Wolfspeed",
+      "event": "Successor issuance measure at emergence",
+      "on": "2025-09-29",
+      "availableBy": "2026-02-06",
+      "sources": [
+        "W-Q226"
+      ],
+      "kind": "retrospective",
+      "record": "Fresh-start measure of the new Renesas convertible note.",
+      "review": "No cash inflow to the investor inferred.",
+      "values": {
+        "issueFair_usd_m": "216.3"
+      }
+    },
+    {
+      "id": "r25",
+      "entity": "Renesas",
+      "event": "Annual securities report",
+      "on": "2025-12-31",
+      "availableBy": "2026-03-19",
+      "sources": [
+        "R-25J",
+        "R-25"
+      ],
+      "kind": "income",
+      "record": "Same full-year amount. Note 39 retains 18 September date.",
+      "review": "Use original-language disclosure alongside the court order. Seek correction or distinct event.",
+      "values": {
+        "annualLoss_jpy_m": "236600"
+      }
+    },
+    {
+      "id": "rsub",
+      "entity": "Renesas",
+      "event": "Subsequent event disclosed in annual report",
+      "on": "2026-01-29",
+      "availableBy": "2026-03-19",
+      "sources": [
+        "R-25J",
+        "R-25"
+      ],
+      "kind": "issuance",
+      "record": "Japanese Note 40 distinguishes prior receipt of notes from ability to convert after clearance.",
+      "review": "Review translation and custody records. Do not count another allocation.",
+      "values": {
+        "issued_shares": "16852372",
+        "warrantUnderlying_shares": "4943555"
+      }
+    },
+    {
+      "id": "priority",
+      "entity": "Wolfspeed",
+      "event": "Intervening lien financing",
+      "on": "2026-03-26",
+      "availableBy": "2026-03-26",
+      "sources": [
+        "W-NEWDEBT",
+        "W-SUPPL"
+      ],
+      "kind": "contract",
+      "record": "Issuer reports 1.5 lien financing and amendment to a covenant in the Renesas note indenture.",
+      "review": "Reopen recovery waterfall. Check debt outstanding, liens, collateral perimeter, guarantees and intercreditor terms.",
+      "values": {
+        "interveningPrincipal_usd": "379000000"
+      }
+    },
+    {
+      "id": "q326",
+      "entity": "Wolfspeed",
+      "event": "Successor balance after regulatory clearance",
+      "on": "2026-03-29",
+      "availableBy": "2026-05-07",
+      "sources": [
+        "W-Q326"
+      ],
+      "kind": "balance",
+      "record": "Equity component now separate from debt balance.",
+      "review": "Review presentation change and intercreditor agreement.",
+      "values": {
+        "principal_usd_m": "203.6",
+        "discount_usd_m": "76.7",
+        "net_usd_m": "126.9",
+        "effective_pct": "12.3",
+        "fair_usd_m": "198.6"
+      }
+    },
+    {
+      "id": "approvalFV",
+      "entity": "Wolfspeed",
+      "event": "Successor accounting at approval",
+      "on": "2026-01-29",
+      "availableBy": "2026-05-07",
+      "sources": [
+        "W-Q326"
+      ],
+      "kind": "retrospective",
+      "record": "Issuer equity, warrant and conversion feature accounting at clearance.",
+      "review": "Do not add a conversion feature already embedded in a combined note value. These are issuer measurements.",
+      "values": {
+        "stock_usd_m": "292.1",
+        "warrant_usd_m": "31.5",
+        "conversion_usd_m": "87.9"
+      }
+    },
+    {
+      "id": "rh126",
+      "entity": "Renesas",
+      "event": "Half-year interests",
+      "on": "2026-06-30",
+      "availableBy": "2026-08-06",
+      "sources": [
+        "R-26H1"
+      ],
+      "kind": "governance",
+      "record": "Shares, warrants and convertible notes reported. Issuer excludes consolidation and equity method.",
+      "review": "Check voting and exercise limitations and substantive rights before relying on that conclusion.",
+      "values": {
+        "held_shares": "16852372",
+        "warrantUnderlying_shares": "4943555"
+      }
+    },
+    {
+      "id": "fy26",
+      "entity": "Wolfspeed",
+      "event": "Successor year end",
+      "on": "2026-06-28",
+      "availableBy": "2026-08-20",
+      "sources": [
+        "W-FY26",
+        "W-NOTE"
+      ],
+      "kind": "balance",
+      "record": "Successor note principal, net carrying amount, effective interest rate and Level 3 fair value.",
+      "review": "Resolve coupon dates with the signed terms and confirm market, dilution and transfer constraints.",
+      "values": {
+        "principal_usd_m": "203.6",
+        "discount_usd_m": "74.0",
+        "net_usd_m": "129.6",
+        "effective_pct": "12.3",
+        "fair_usd_m": "517.8"
+      }
+    },
+    {
+      "id": "rq326",
+      "entity": "Renesas",
+      "event": "Consolidation assessment",
+      "on": "2026-09-30",
+      "availableBy": "2026-10-29",
+      "sources": [
+        "R-26Q3"
+      ],
+      "kind": "governance",
+      "record": "Same share and warrant counts disclosed. Issuer reports neither control nor significant influence and excludes equity method.",
+      "review": "Check subsequent changes. This is the reporting group’s assessment at that date.",
+      "values": {
+        "held_shares": "16852372",
+        "warrantUnderlying_shares": "4943555"
+      }
+    },
+    {
+      "id": "q127",
+      "entity": "Wolfspeed",
+      "event": "Successor quarter end",
+      "on": "2026-09-27",
+      "availableBy": "2026-11-05",
+      "sources": [
+        "W-Q127",
+        "W-NOTE"
+      ],
+      "kind": "balance",
+      "record": "Same displayed principal. Net carrying value higher and estimated Level 3 fair value lower than June. Narrative coupon dates conflict with indenture.",
+      "review": "A market exit and ultimate recovery remain unknown.",
+      "values": {
+        "principal_usd_m": "203.6",
+        "discount_usd_m": "71.3",
+        "net_usd_m": "132.3",
+        "effective_pct": "12.3",
+        "fair_usd_m": "328.9"
+      }
+    }
+  ]
+}

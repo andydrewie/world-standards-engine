@@ -1,0 +1,80 @@
+Directed rerun on cb5d471 with test_boundaries.py before repair
+
+FAIL: test_bank_is_only_advising (tests.commerce.test_boundaries.Attribution.test_bank_is_only_advising) (name='credit')
+AssertionError: None != 'block'
+FAIL: test_bank_is_only_advising (tests.commerce.test_boundaries.Attribution.test_bank_is_only_advising) (name='guarantee')
+AssertionError: None != 'block'
+FAIL: test_dependent_reviewer_receipt (tests.commerce.test_boundaries.Attribution.test_dependent_reviewer_receipt) (access='review')
+AssertionError: 'uncorroborated' != 'usable'
+FAIL: test_invoice_and_collateral_are_different_rights (tests.commerce.test_boundaries.Attribution.test_invoice_and_collateral_are_different_rights) (name='advance')
+AssertionError: 'beneficiary-right' not found in []
+FAIL: test_invoice_and_collateral_are_different_rights (tests.commerce.test_boundaries.Attribution.test_invoice_and_collateral_are_different_rights) (name='reserve')
+AssertionError: 'beneficiary-right' not found in ['competing-claims']
+FAIL: test_invoice_and_collateral_are_different_rights (tests.commerce.test_boundaries.Attribution.test_invoice_and_collateral_are_different_rights) (name='factor')
+AssertionError: 'beneficiary-right' not found in ['competing-claims']
+FAIL: test_invoice_and_collateral_are_different_rights (tests.commerce.test_boundaries.Attribution.test_invoice_and_collateral_are_different_rights) (name='inventory')
+AssertionError: 'beneficiary-right' not found in ['competing-claims']
+FAIL: test_invoice_and_collateral_are_different_rights (tests.commerce.test_boundaries.Attribution.test_invoice_and_collateral_are_different_rights) (name='po')
+AssertionError: 'beneficiary-right' not found in ['competing-claims']
+FAIL: test_shared_collateral_is_visible_even_without_an_opinion (tests.commerce.test_boundaries.Attribution.test_shared_collateral_is_visible_even_without_an_opinion) (access='private')
+AssertionError: 'conflict' != 'supported'
+FAIL: test_shared_collateral_is_visible_even_without_an_opinion (tests.commerce.test_boundaries.Attribution.test_shared_collateral_is_visible_even_without_an_opinion) (access=None)
+AssertionError: 'conflict' != 'supported'
+FAIL: test_identity_beyond_the_immediate_parties (tests.commerce.test_boundaries.ReusedEvidence.test_identity_beyond_the_immediate_parties) (member='affiliate')
+AssertionError: 'seek-evidence' != 'human-review'
+FAIL: test_independent_change_of_scope (tests.commerce.test_boundaries.ReusedEvidence.test_independent_change_of_scope) (keep='screening', proposal={'amountMinor': 35000000}, changes={})
+AssertionError: 'screening' not found in []
+FAIL: test_independent_change_of_scope (tests.commerce.test_boundaries.ReusedEvidence.test_independent_change_of_scope) (keep='screening', proposal={'use': 'cloud-service'}, changes={})
+AssertionError: 'screening' not found in []
+FAIL: test_independent_change_of_scope (tests.commerce.test_boundaries.ReusedEvidence.test_independent_change_of_scope) (keep='screening', proposal={'use': 'commercial-cloud'}, changes={'dataCenter': True, 'groupAccess': True, 'aggregateTPP': 12000001})
+AssertionError: 'screening' not found in []
+FAIL: test_independent_change_of_scope (tests.commerce.test_boundaries.ReusedEvidence.test_independent_change_of_scope) (keep='end-use', proposal={'shipment': 'MOVE-2'}, changes={})
+AssertionError: 'end-use' not found in []
+FAIL: test_independent_change_of_scope (tests.commerce.test_boundaries.ReusedEvidence.test_independent_change_of_scope) (keep='end-use', proposal={}, changes={'origin': 'TW', 'leg': 'reexport'})
+AssertionError: 'end-use' not found in []
+FAIL: test_minor_owner_is_also_physical_custodian (tests.commerce.test_boundaries.ReusedEvidence.test_minor_owner_is_also_physical_custodian)
+AssertionError: 'filing-scope' not found in []
+FAIL: test_unchanged_custody_identity_cannot_rewrite_a_conflict (tests.commerce.test_boundaries.ReusedEvidence.test_unchanged_custody_identity_cannot_rewrite_a_conflict) (field='seal')
+AssertionError: 'hold-proposal' != 'human-review'
+FAIL: test_unchanged_custody_identity_cannot_rewrite_a_conflict (tests.commerce.test_boundaries.ReusedEvidence.test_unchanged_custody_identity_cannot_rewrite_a_conflict) (field='serialLast')
+AssertionError: 'hold-proposal' != 'human-review'
+FAIL: test_earlier_claim_inconsistent_with_new_draw (tests.commerce.test_boundaries.RevisedBalance.test_earlier_claim_inconsistent_with_new_draw) (instrument='advance', amount=3500000, restored=True)
+AssertionError: 'human-review' != 'hold-proposal'
+FAIL: test_earlier_claim_inconsistent_with_new_draw (tests.commerce.test_boundaries.RevisedBalance.test_earlier_claim_inconsistent_with_new_draw) (instrument='reserve', amount=3500000, restored=True)
+AssertionError: 'human-review' != 'hold-proposal'
+FAIL: test_earlier_claim_inconsistent_with_new_draw (tests.commerce.test_boundaries.RevisedBalance.test_earlier_claim_inconsistent_with_new_draw) (instrument='factor', amount=3499999, restored=False)
+AssertionError: 'hold-proposal' != 'human-review'
+FAIL: test_earlier_claim_inconsistent_with_new_draw (tests.commerce.test_boundaries.RevisedBalance.test_earlier_claim_inconsistent_with_new_draw) (instrument='factor', amount=3500000, restored=True)
+AssertionError: 'human-review' != 'hold-proposal'
+FAIL: test_earlier_claim_inconsistent_with_new_draw (tests.commerce.test_boundaries.RevisedBalance.test_earlier_claim_inconsistent_with_new_draw) (instrument='inventory', amount=3500000, restored=True)
+AssertionError: 'human-review' != 'hold-proposal'
+FAIL: test_earlier_claim_inconsistent_with_new_draw (tests.commerce.test_boundaries.RevisedBalance.test_earlier_claim_inconsistent_with_new_draw) (instrument='po', amount=3500000, restored=True)
+AssertionError: 'human-review' != 'hold-proposal'
+FAIL: test_earlier_claim_inconsistent_with_new_draw (tests.commerce.test_boundaries.RevisedBalance.test_earlier_claim_inconsistent_with_new_draw) (instrument='credit', amount=3500000, restored=True)
+AssertionError: 'human-review' != 'hold-proposal'
+FAIL: test_earlier_claim_inconsistent_with_new_draw (tests.commerce.test_boundaries.RevisedBalance.test_earlier_claim_inconsistent_with_new_draw) (instrument='guarantee', amount=3500000, restored=True)
+AssertionError: 'human-review' != 'hold-proposal'
+FAIL: test_latest_independent_opinion_must_be_about_the_same_issue (tests.commerce.test_boundaries.RevisedBalance.test_latest_independent_opinion_must_be_about_the_same_issue) (name='reserve', changes={'security': 'none'})
+AssertionError: 'competing-claims' not found in []
+FAIL: test_latest_independent_opinion_must_be_about_the_same_issue (tests.commerce.test_boundaries.RevisedBalance.test_latest_independent_opinion_must_be_about_the_same_issue) (name='factor', changes={'security': 'first', 'seniorMinor': 1})
+AssertionError: 'competing-claims' not found in []
+FAIL: test_latest_independent_opinion_must_be_about_the_same_issue (tests.commerce.test_boundaries.RevisedBalance.test_latest_independent_opinion_must_be_about_the_same_issue) (name='inventory', changes={'security': 'disputed'})
+AssertionError: 'competing-claims' not found in []
+FAIL: test_latest_independent_opinion_must_be_about_the_same_issue (tests.commerce.test_boundaries.RevisedBalance.test_latest_independent_opinion_must_be_about_the_same_issue) (name='po', changes={'security': 'none'})
+AssertionError: 'competing-claims' not found in []
+FAIL: test_latest_independent_opinion_must_be_about_the_same_issue (tests.commerce.test_boundaries.RevisedBalance.test_latest_independent_opinion_must_be_about_the_same_issue) (name='factor', changes={'collectionBasis': 'denied'})
+AssertionError: 'beneficiary-right' not found in []
+FAIL: test_latest_independent_opinion_must_be_about_the_same_issue (tests.commerce.test_boundaries.RevisedBalance.test_latest_independent_opinion_must_be_about_the_same_issue) (name='advance', changes={'collectionBasis': 'denied'})
+AssertionError: 'beneficiary-right' not found in []
+FAIL: test_removed_cost_on_either_side_of_its_due_date (tests.commerce.test_boundaries.RevisedBalance.test_removed_cost_on_either_side_of_its_due_date) (basis='committed', day='2026-12-17')
+AssertionError: 'hold-proposal' != 'human-review'
+FAIL: test_removed_cost_on_either_side_of_its_due_date (tests.commerce.test_boundaries.RevisedBalance.test_removed_cost_on_either_side_of_its_due_date) (basis='forecast', day='2026-12-15')
+AssertionError: 'hold-proposal' != 'human-review'
+FAIL: test_removed_cost_on_either_side_of_its_due_date (tests.commerce.test_boundaries.RevisedBalance.test_removed_cost_on_either_side_of_its_due_date) (basis='forecast', day='2026-12-17')
+AssertionError: 'hold-proposal' != 'human-review'
+FAIL: test_schedule_rolls_without_refresh (tests.commerce.test_boundaries.RevisedBalance.test_schedule_rolls_without_refresh) (basis='committed', day='2026-12-17')
+AssertionError: 'hold-proposal' != 'human-review'
+FAIL: test_schedule_rolls_without_refresh (tests.commerce.test_boundaries.RevisedBalance.test_schedule_rolls_without_refresh) (basis='forecast', day='2026-12-17')
+AssertionError: 'hold-proposal' != 'human-review'
+Ran 12 tests in 13.279s
+FAILED (failures=38)

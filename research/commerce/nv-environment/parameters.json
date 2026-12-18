@@ -1,0 +1,36 @@
+{
+  "units": "All study case rates are assumptions. No NVIDIA transaction is modelled.",
+  "products": {
+    "H100": {"source": "EN-NV-H100", "board_kg_co2e": 1312, "memory_kg": 546, "ic_kg": 332, "thermal_kg": 230, "fp16_pflops": 16, "supplier_mass_above_pct": 92, "grams_per_exaflop": "0.66"},
+    "B200": {"source": "EN-NV-B200", "board_kg_co2e": 2274, "memory_kg": 1123, "ic_kg": 643, "thermal_kg": 267, "fp16_pflops": 36, "supplier_mass_above_pct": 90, "grams_per_exaflop": "0.50"}
+  },
+  "intensity_source": "EN-NV-PCF",
+  "wafer_examples": {
+    "source": "EN-TS-2025", "year": 2025, "N3": 2109, "N5": 1702, "N7-N10": 1966, "N16-N90": 860, "8-inch average": 412
+  },
+  "epa_rates": {
+    "source": "EN-EPA-v13", "columns": "without margins, margins, with margins in kg CO2e per 2022 purchaser-price USD",
+    "factors": {"334111": ["0.03", "0.028", "0.058"], "334413": ["0.188", "0.028", "0.215"], "484121": ["0.595", "0", "0.595"], "488510": ["0.162", "0", "0.162"]}
+  },
+  "sensitivity": {
+    "pcf_fractional_stress_pct": 20,
+    "spend_2022_usd": 1000000,
+    "fixed_quantity_price_rise_pct": 20,
+    "assumed_minimum_scale_pct": [100, 95, 90, 80],
+    "meter_error_multipliers": [1, 2, 5, 10],
+    "relative_effective_time": ["0.5", "0.75", "1", "1.25"]
+  },
+  "toy_power_pool": {"clean_mwh": 100, "other_mwh": 100, "other_t_per_mwh": "0.60"},
+  "toy_cohorts": {
+    "units": "Synthetic transactions only. Each compares a purchase and a separate direct-use estimate.",
+    "sector": "334413", "operating_watts": 200, "kg_per_kwh": "0.40",
+    "alternatives": [
+      {"count": 1000, "purchase_usd_per_unit": 1000, "lifetime_hours": 4000},
+      {"count": 500, "purchase_usd_per_unit": 2000, "lifetime_hours": 8000}
+    ]
+  },
+  "labor_assumptions": {
+    "usd_per_hour": 120, "minutes_per_site_C": 15, "minutes_per_site_D": 25,
+    "extra_review_minutes": 45, "delay_days_if_new_exception": 1
+  }
+}

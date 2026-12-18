@@ -1,0 +1,92 @@
+{
+  "version": "hq-amendment/1",
+  "reviewedOn": "2026-12-17",
+  "action": "2026-11-18",
+  "knowledge": "2026-11-18",
+  "originalCommit": "a50ae2a088c0e3d92c6058d1374060b05366cbc4",
+  "beforeSource": "de0f380377d24589b86e2d854740b1a0405728d98bce31247ace497044ac742c",
+  "beforeResultSHA256": "7ab7ad6db36d731fbe03adae9196019fd2d1b0524034d2a8ab6e22489402c02b",
+  "affected": "The prior version tested only the earlier §744.23 paragraph for the headquarters finding. Treat pre-change negative headquarters results for 3A090.a as superseded and rerun dependent files.",
+  "authority": [
+    "ear7426",
+    "ear74423",
+    "bisMayFAQ"
+  ],
+  "laterCorroboration": "frRemote p.74973. A retrospective explanation cannot be used as contemporaneous public knowledge.",
+  "cases": [
+    {
+      "patch": {
+        "userHQ": "CN",
+        "licenseMatches": false
+      },
+      "before": "outside",
+      "beforeOverall": "open",
+      "inputSHA256": "e2491389a97fe0361760c257a451acb124eb575edd60acbc7afe307d2e23e58e",
+      "beforeSHA256": "b140fab6c0cced45b70be67b2219bc3e681e92bc3006204dda4360c34fbd4b41",
+      "expect": "open",
+      "expectOverall": "open",
+      "why": "The D:5 case needs its own pre-change enforcement analysis."
+    },
+    {
+      "patch": {
+        "parentHQ": "MO"
+      },
+      "before": "outside",
+      "beforeOverall": "supported",
+      "inputSHA256": "2e1663f57fadf789624ded63c69d06697e3e1140d522a711b5d0a5469dd05c4f",
+      "beforeSHA256": "15890ad233e82c31a7983f77f461b28c4d2af6449f5f195fa3120020c0f9b7c7",
+      "expect": "supported",
+      "expectOverall": "supported",
+      "why": "The assumed authorization must cover the contemporaneous headquarters basis."
+    },
+    {
+      "patch": {
+        "userHQ": null
+      },
+      "before": "outside",
+      "beforeOverall": "supported",
+      "inputSHA256": "ac5c1b3961731585cad3068dfb665078f0c5e1a9cc7fcf0e4c1c42643cf3d439",
+      "beforeSHA256": "15890ad233e82c31a7983f77f461b28c4d2af6449f5f195fa3120020c0f9b7c7",
+      "expect": "open",
+      "expectOverall": "open",
+      "why": "A missing headquarters stops a negative inference even with a license flag."
+    },
+    {
+      "patch": {
+        "parentHQ": null,
+        "licenseMatches": false
+      },
+      "before": "outside",
+      "beforeOverall": "open",
+      "inputSHA256": "897a320cf49945dec0fda94960fe7f1ae8e3c6417ed0e1e36587715fe9d814b1",
+      "beforeSHA256": "b140fab6c0cced45b70be67b2219bc3e681e92bc3006204dda4360c34fbd4b41",
+      "expect": "open",
+      "expectOverall": "open",
+      "why": "An unresolved parent also prevents exclusion."
+    },
+    {
+      "patch": {
+        "parentHQ": "CN",
+        "userHQ": null,
+        "licenseDenied": true
+      },
+      "before": "outside",
+      "beforeOverall": "block",
+      "inputSHA256": "b98aa6f47dbdbba01a8431532d52b642a25d122fa2cbb62c5f8d85ccaa8a92e4",
+      "beforeSHA256": "f13672a8523629eea2fd00272ca13ad2aa44f6e9534bee1f91163375a76dfe83",
+      "expect": "block",
+      "expectOverall": "block",
+      "why": "Established parent link and a refusal do not require a second positive headquarters link."
+    },
+    {
+      "patch": {},
+      "before": "outside",
+      "beforeOverall": "supported",
+      "inputSHA256": "bb5ee99656b0d174ee16c2b455cf7a6576ecf8abe7b24dab425afc6e5d605e9b",
+      "beforeSHA256": "15890ad233e82c31a7983f77f461b28c4d2af6449f5f195fa3120020c0f9b7c7",
+      "expect": "outside",
+      "expectOverall": "supported",
+      "why": "Known Singapore headquarters and parent are outside the selected link."
+    }
+  ]
+}

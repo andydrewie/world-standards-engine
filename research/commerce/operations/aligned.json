@@ -1,0 +1,424 @@
+{
+  "control": "GROUP-A",
+  "effective": "2026-12-15",
+  "id": "DECL-08",
+  "issuer": "ASSEMBLY-A",
+  "records": [
+    {
+      "access": "buyer-internal",
+      "boundary": "complete-lot",
+      "claim": "13a4b11e04883c52f031e1b3ffa0258c702220768a8885c21a0e566128ce5e96",
+      "control": "OWNER-CAPACITY",
+      "end": "2026-10-31",
+      "family": "capacity",
+      "id": "OBS-CAPACITY",
+      "instrument": "SOURCE-CAPACITY",
+      "issuer": "REPORTER-CAPACITY",
+      "known": "2026-12-05",
+      "lineage": "separate",
+      "method": "installed-and-available",
+      "quality": "bounded",
+      "review": {
+        "by": "PRACTICE-B",
+        "control": "GROUP-B",
+        "covers": "cf100bcbcad4819cf407d2befdd1a24493f4b3fb79ab281ae7a40d89c5f73e7b",
+        "id": "OP-OBS-CAPACITY",
+        "independent": true,
+        "issued": "2026-12-10",
+        "known": "2026-12-10",
+        "level": "reasonable",
+        "opinion": "unmodified",
+        "through": "2026-12-31",
+        "withdrawn": null
+      },
+      "roots": [
+        "RAW-CAPACITY"
+      ],
+      "start": "2026-10-01",
+      "subject": {
+        "lot": "LOT-08",
+        "order": "PO-800",
+        "product": "AC-8",
+        "quantity": 800,
+        "site": "FAB-1"
+      },
+      "through": "2026-12-31",
+      "unit": "starts-and-bps",
+      "values": {
+        "ratedStarts": [
+          1250,
+          1250
+        ],
+        "utilizationBps": [
+          8000,
+          8000
+        ]
+      },
+      "withdrawn": null
+    },
+    {
+      "access": "buyer-internal",
+      "boundary": "complete-lot",
+      "claim": "13a4b11e04883c52f031e1b3ffa0258c702220768a8885c21a0e566128ce5e96",
+      "control": "OWNER-MATERIALS",
+      "end": "2026-10-31",
+      "family": "materials",
+      "id": "OBS-MATERIALS",
+      "instrument": "SOURCE-MATERIALS",
+      "issuer": "REPORTER-MATERIALS",
+      "known": "2026-12-05",
+      "lineage": "separate",
+      "method": "net-feed",
+      "quality": "bounded",
+      "review": {
+        "by": "PRACTICE-B",
+        "control": "GROUP-B",
+        "covers": "63a811843e6b06b6c5f0f0b60213dfa417d5647f76851c3c44f95cdfaaba3707",
+        "id": "OP-OBS-MATERIALS",
+        "independent": true,
+        "issued": "2026-12-10",
+        "known": "2026-12-10",
+        "level": "reasonable",
+        "opinion": "unmodified",
+        "through": "2026-12-31",
+        "withdrawn": null
+      },
+      "roots": [
+        "RAW-MATERIALS"
+      ],
+      "start": "2026-10-01",
+      "subject": {
+        "lot": "LOT-08",
+        "order": "PO-800",
+        "product": "AC-8",
+        "quantity": 800,
+        "site": "FAB-1"
+      },
+      "through": "2026-12-31",
+      "unit": "g",
+      "values": {
+        "closing": [
+          50000,
+          50000
+        ],
+        "opening": [
+          100000,
+          100000
+        ],
+        "other": [
+          50000,
+          50000
+        ],
+        "receipts": [
+          1000000,
+          1000000
+        ],
+        "returns": [
+          0,
+          0
+        ]
+      },
+      "withdrawn": null
+    },
+    {
+      "access": "buyer-internal",
+      "boundary": "complete-lot",
+      "claim": "13a4b11e04883c52f031e1b3ffa0258c702220768a8885c21a0e566128ce5e96",
+      "control": "OWNER-ELECTRICITY",
+      "end": "2026-10-31",
+      "family": "electricity",
+      "id": "OBS-ELECTRICITY",
+      "instrument": "SOURCE-ELECTRICITY",
+      "issuer": "REPORTER-ELECTRICITY",
+      "known": "2026-12-05",
+      "lineage": "separate",
+      "method": "all-sources-meter",
+      "quality": "bounded",
+      "review": {
+        "by": "PRACTICE-B",
+        "control": "GROUP-B",
+        "covers": "7d9e0b82c2effd5826d9b6e3e2f4ecc719f4f0d6da3f8977c281c9df7cbc1460",
+        "id": "OP-OBS-ELECTRICITY",
+        "independent": true,
+        "issued": "2026-12-10",
+        "known": "2026-12-10",
+        "level": "reasonable",
+        "opinion": "unmodified",
+        "through": "2026-12-31",
+        "withdrawn": null
+      },
+      "roots": [
+        "RAW-ELECTRICITY"
+      ],
+      "start": "2026-10-01",
+      "subject": {
+        "lot": "LOT-08",
+        "order": "PO-800",
+        "product": "AC-8",
+        "quantity": 800,
+        "site": "FAB-1"
+      },
+      "through": "2026-12-31",
+      "unit": "Wh",
+      "values": {
+        "meter": [
+          12000000,
+          12200000
+        ]
+      },
+      "withdrawn": null
+    },
+    {
+      "access": "buyer-internal",
+      "boundary": "complete-lot",
+      "claim": "13a4b11e04883c52f031e1b3ffa0258c702220768a8885c21a0e566128ce5e96",
+      "control": "OWNER-PROCESS",
+      "end": "2026-10-31",
+      "family": "process",
+      "id": "OBS-PROCESS",
+      "instrument": "SOURCE-PROCESS",
+      "issuer": "REPORTER-PROCESS",
+      "known": "2026-12-05",
+      "lineage": "separate",
+      "method": "direct-after-abatement-ar5-100",
+      "quality": "bounded",
+      "review": {
+        "by": "PRACTICE-B",
+        "control": "GROUP-B",
+        "covers": "3b7694063fbe5a60867b3397bfcdc8291236afacd4f6138ec7116385d9cd79a4",
+        "id": "OP-OBS-PROCESS",
+        "independent": true,
+        "issued": "2026-12-10",
+        "known": "2026-12-10",
+        "level": "reasonable",
+        "opinion": "unmodified",
+        "through": "2026-12-31",
+        "withdrawn": null
+      },
+      "roots": [
+        "RAW-PROCESS"
+      ],
+      "start": "2026-10-01",
+      "subject": {
+        "lot": "LOT-08",
+        "order": "PO-800",
+        "product": "AC-8",
+        "quantity": 800,
+        "site": "FAB-1"
+      },
+      "through": "2026-12-31",
+      "unit": "gCO2e",
+      "values": {
+        "emitted": [
+          40000,
+          42000
+        ]
+      },
+      "withdrawn": null
+    },
+    {
+      "access": "buyer-internal",
+      "boundary": "complete-lot",
+      "claim": "13a4b11e04883c52f031e1b3ffa0258c702220768a8885c21a0e566128ce5e96",
+      "control": "OWNER-YIELD",
+      "end": "2026-10-31",
+      "family": "yield",
+      "id": "OBS-YIELD",
+      "instrument": "SOURCE-YIELD",
+      "issuer": "REPORTER-YIELD",
+      "known": "2026-12-05",
+      "lineage": "separate",
+      "method": "accepted-units-ceiling",
+      "quality": "bounded",
+      "review": {
+        "by": "PRACTICE-B",
+        "control": "GROUP-B",
+        "covers": "c0a7450196c2d7710326ed7f217ba7583955814875480f2323f0f6ae4b8efa9b",
+        "id": "OP-OBS-YIELD",
+        "independent": true,
+        "issued": "2026-12-10",
+        "known": "2026-12-10",
+        "level": "reasonable",
+        "opinion": "unmodified",
+        "through": "2026-12-31",
+        "withdrawn": null
+      },
+      "roots": [
+        "RAW-YIELD"
+      ],
+      "start": "2026-10-01",
+      "subject": {
+        "lot": "LOT-08",
+        "order": "PO-800",
+        "product": "AC-8",
+        "quantity": 800,
+        "site": "FAB-1"
+      },
+      "through": "2026-12-31",
+      "unit": "bps",
+      "values": {
+        "goodBps": [
+          8000,
+          8000
+        ]
+      },
+      "withdrawn": null
+    },
+    {
+      "access": "buyer-internal",
+      "boundary": "complete-lot",
+      "claim": "13a4b11e04883c52f031e1b3ffa0258c702220768a8885c21a0e566128ce5e96",
+      "control": "OWNER-PRODUCT",
+      "end": "2026-10-31",
+      "family": "product",
+      "id": "OBS-PRODUCT",
+      "instrument": "SOURCE-PRODUCT",
+      "issuer": "REPORTER-PRODUCT",
+      "known": "2026-12-05",
+      "lineage": "separate",
+      "method": "packed-gate-mass-ar5-100",
+      "quality": "bounded",
+      "review": {
+        "by": "PRACTICE-B",
+        "control": "GROUP-B",
+        "covers": "11f835d2c8801c7df3b2687df2308d0488d691b832dd80e12c5ef185130d56fe",
+        "id": "OP-OBS-PRODUCT",
+        "independent": true,
+        "issued": "2026-12-10",
+        "known": "2026-12-10",
+        "level": "reasonable",
+        "opinion": "unmodified",
+        "through": "2026-12-31",
+        "withdrawn": null
+      },
+      "roots": [
+        "RAW-PRODUCT"
+      ],
+      "start": "2026-10-01",
+      "subject": {
+        "lot": "LOT-08",
+        "order": "PO-800",
+        "product": "AC-8",
+        "quantity": 800,
+        "site": "FAB-1"
+      },
+      "through": "2026-12-31",
+      "unit": "gCO2e-per-unit",
+      "values": {
+        "intensity": [
+          7450,
+          7550
+        ]
+      },
+      "withdrawn": null
+    },
+    {
+      "access": "buyer-internal",
+      "boundary": "complete-lot",
+      "claim": "13a4b11e04883c52f031e1b3ffa0258c702220768a8885c21a0e566128ce5e96",
+      "control": "OWNER-FREIGHT",
+      "end": "2026-11-24",
+      "family": "freight",
+      "id": "OBS-FREIGHT",
+      "instrument": "SOURCE-FREIGHT",
+      "issuer": "REPORTER-FREIGHT",
+      "known": "2026-12-05",
+      "lineage": "separate",
+      "method": "carrier-wtw-no-rf-ar5-100",
+      "quality": "bounded",
+      "review": {
+        "by": "PRACTICE-B",
+        "control": "GROUP-B",
+        "covers": "ed0c538c7df90c57e77969ecf6a5b3118e81202aca7db142d11219497643ec92",
+        "id": "OP-OBS-FREIGHT",
+        "independent": true,
+        "issued": "2026-12-10",
+        "known": "2026-12-10",
+        "level": "reasonable",
+        "opinion": "unmodified",
+        "through": "2026-12-31",
+        "withdrawn": null
+      },
+      "roots": [
+        "RAW-FREIGHT"
+      ],
+      "start": "2026-11-01",
+      "subject": {
+        "lot": "LOT-08",
+        "order": "PO-800",
+        "product": "AC-8",
+        "quantity": 800,
+        "site": "FAB-1"
+      },
+      "through": "2026-12-31",
+      "unit": "gCO2e-per-load",
+      "values": {
+        "allocated": [
+          215000,
+          225000
+        ]
+      },
+      "withdrawn": null
+    },
+    {
+      "access": "buyer-internal",
+      "boundary": "complete-lot",
+      "claim": "13a4b11e04883c52f031e1b3ffa0258c702220768a8885c21a0e566128ce5e96",
+      "control": "OWNER-RENEWABLE",
+      "end": "2026-10-31",
+      "family": "renewable",
+      "id": "OBS-RENEWABLE",
+      "instrument": "SOURCE-RENEWABLE",
+      "issuer": "REPORTER-RENEWABLE",
+      "known": "2026-12-05",
+      "lineage": "separate",
+      "method": "retired-matched-attributes",
+      "quality": "bounded",
+      "review": {
+        "by": "PRACTICE-B",
+        "control": "GROUP-B",
+        "covers": "d434a6f0c7d7172d13d86073fcb2f4fa109eac440ab50e840cbfe7bb89f17a95",
+        "id": "OP-OBS-RENEWABLE",
+        "independent": true,
+        "issued": "2026-12-10",
+        "known": "2026-12-10",
+        "level": "reasonable",
+        "opinion": "unmodified",
+        "through": "2026-12-31",
+        "withdrawn": null
+      },
+      "roots": [
+        "RAW-RENEWABLE"
+      ],
+      "start": "2026-10-01",
+      "subject": {
+        "lot": "LOT-08",
+        "order": "PO-800",
+        "product": "AC-8",
+        "quantity": 800,
+        "site": "FAB-1"
+      },
+      "through": "2026-12-31",
+      "unit": "MWh",
+      "values": {
+        "retired": [
+          12,
+          12
+        ]
+      },
+      "withdrawn": null
+    }
+  ],
+  "sensitivity": {
+    "stock": 0,
+    "subcontract": 0
+  },
+  "subject": {
+    "lot": "LOT-08",
+    "order": "PO-800",
+    "product": "AC-8",
+    "quantity": 800,
+    "site": "FAB-1"
+  },
+  "version": "operations/1"
+}

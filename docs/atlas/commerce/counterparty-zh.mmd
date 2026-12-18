@@ -1,0 +1,35 @@
+flowchart TB
+    accTitle: 改由關係企業收款能清償債務嗎？
+    %% title: 改由關係企業收款<br/>能清償債務嗎？
+    accDescr: 發票仍與訂單相符。改由 Orchard Collections 收款，涉及收款人的佐證須重查。法務要確認收款權，財務須透過原有聯絡管道查證帳戶。
+    %% topic: 變更收款人
+    %% group: 同一集團
+    seller["賣方<br/>Orchard Devices"]
+    affiliate["擬變更的收款人<br/>Orchard Collections"]
+    invoice["發票仍相符"]
+    %% reopen: 誰負責查核新收款人？
+    identity["法人身分"]
+    ownership["所有權"]
+    mandate["買方授權"]
+    %% secretary: 董事會秘書
+    screening["交易限制"]
+    collection["收款權"]
+    account["回電查證帳戶"]
+    exposure["總曝險"]
+    %% compliance: 法遵
+    %% legal: 法務
+    %% treasury: 財務
+    %% credit: 授信
+    action["先確認付款能否清償債務。<br/>向原有聯絡人回電查證帳戶。"]
+    seller ---|同一集團| affiliate
+    seller --- invoice
+    affiliate -->|法遵| identity & ownership & screening
+    affiliate -->|董事會秘書| mandate
+    affiliate -->|法務| collection
+    affiliate -->|財務| account
+    affiliate -->|授信| exposure
+    collection & account --> action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class invoice ink
+    classDef risk fill:#ffead4,color:#792e11,stroke:#923f1c
+    class affiliate risk

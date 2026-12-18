@@ -1,0 +1,17 @@
+{
+  "id": "capture-local-1",
+  "exercise": "Exploratory engineering replication using fictional sources. Main amounts and several voices already inspected before defining the matrix. No blind validation, independence, natural speech or accuracy estimate.",
+  "language": "English default PocketSphinx 5.0.4 decoder, whole clip, top hypothesis only. No request-specific vocabulary.",
+  "voices": ["rms", "slt", "kal", "awb", "kal16"],
+  "prompts": {
+    "fourteen": "pay fourteen thousand dollars to the affiliate",
+    "forty": "pay forty thousand dollars to the affiliate",
+    "negated": "do not pay fourteen thousand dollars to the affiliate",
+    "cancel": "cancel the payment and call the supplier",
+    "revision": "pay forty thousand dollars no make that fourteen thousand dollars"
+  },
+  "diagnostics": "Compare whole recognized text literally. Count exact presence of fourteen thousand, forty thousand, do not and cancel as contiguous tokens. A missed phrase is not necessarily an opposite claim. Presence does not mean intent. Treat the two revision amounts separately.",
+  "screen": "Fictional USD 40,000 screen. Screen comparison uses each of ten positive prompts. Record a false appearance of agreement if the smaller prompt produces forty thousand without fourteen thousand. Never resolve an amount from this diagnostic.",
+  "recordings": "Four-second 8 fps MP4 recordings. Sample at zero and two seconds. For the brief edit and sustained edit, inspect a separate reference frame at the known change to distinguish sampling loss from OCR error.",
+  "scope": "All clips and pages regenerated locally from hardcoded synthetic inputs. No actual party, bank, request, decision, approval or action."
+}

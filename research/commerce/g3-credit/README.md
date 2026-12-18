@@ -1,0 +1,33 @@
+# Can W03 and W06 pass without additional evidence?
+
+**No, on their archived inputs.** Keep both original missed referrals in the historical score. Both earned `human-review` under the frozen key. Applying today's stricter evidential scope to those same bytes gives `seek-evidence`. Neither result authorizes funding. The defensible migration carries forward the documents and the reasons for review. It cannot promise the old decision.
+
+## Why lookup or backfilling cannot work
+
+The two files have the same `merchant/2` policy label, `wse.commerce/1` protocol, `commerce-review/1` engine label and formal kernel lock as the current build. They also share CASE-factor, revision 1, PO-800, SALE-45, INV-8 and LINE-4. Their implementation digests differ between generations. Their collateral terms differ between cases. No label, revision or shared key proves identical coverage.
+
+Each contains 15 links and 30 statements dated November 14. Twenty-four statements cover unchanged topics. The remaining six have narrower scopes. A comparison with the other four factoring controls in the 112-position archive found zero records across all six that match any of the required expanded topics for these two requests. Searching another test file is a diagnostic, never authority to import its contents.
+
+| Topic | Absent in both earlier statements | What remains to be established |
+|---|---|---|
+| Exposure | Buyer and entity fingerprint, invoice, contract | Whether the $60,000 prior exposure covers this debtor and receivable |
+| Priority | Governing law | Whether the opinion on this ranking and collateral addresses the applicable regime |
+| Assignment | Buyer and fingerprint, contract, law | Debtor confirmation, notice and defenses on this obligation |
+
+The payer is the bank. The buyer is a different person. An invoice match or account callback covering the buyer cannot extend an exposure assessment or debtor confirmation. **None of the 30 earlier scopes mentions governing law.** NY and CA produce identical documentary keys under the filed projections, but distinct current assignment and priority keys. CA independently triggers a legal review in this policy. This is a collision of documentary scope, not a claim that the previous engine approved CA. Likewise a changed contract or changed buyer fingerprint affects other links but leaves the old exposure and assignment keys unchanged. Even a currently unique match within the order does not establish what another author actually examined.
+
+Gross exposure is conditionally $95,000 against a $100,000 cap. Cash after commitments, stress and reserve leaves $35,000. W03 leaves $50,000 less $15,000 senior claims, exactly $35,000. W06 leaves $42,500 after 15% haircut. Before proper support both exact recognized collateral and final maximum are unknown. W06's $20,000 filing was effective December 13 but first known December 16. It does not affect the December 15 view. Moving knowledge to December 16 while keeping the original action date stops W06 on the invoice claim and possible duplicate request. The corresponding W03 replay requires reassessment. No finding of actual fraud follows.
+
+## Reduce work without reducing safeguards
+
+1. Give historical users the dated result, original bytes, implementation and scope fingerprints, plus a distinct current reassessment. Never grant a pass by digest exemption. For new users, show the three missing evidence scopes with responsible desks. Keep the fourth issue, security-limit, as a dependent recheck. A broader-scope claimant and appropriate independent verifier for each affected topic may suffice without replacing 24 unrelated records. The six additional records in the diagnostic are fictional supplements issued separately. They were unavailable in the two earlier requests.
+2. A distinct failure occurs when **current scoped statements are already filed but the attached link headers are stale**. In both constructed variants a header-only draft recreated the exact complete supplemental archive, unchanged evidence included. Offer a scope diff for the holder to validate and resubmit. Preserve parent identity, authorization, dates, all objections, source provenance and both decisions. If the header is itself signed or substantive, require its proper issuer. The test guard is deliberately restricted to these known parent shapes. It confers no authority.
+3. Retain the unchanged formal rule. An open condition requires evidence in a current review unless a stop dominates. Retrospective assessment comes after stops. Four permissions remain false. Never convert an open finding to support, import a sibling's review or copy the proposed terms into old assertions. An intentionally invalid in-memory rewrite of six old statements produced a favorable referral in both cases. This demonstrates the adapter's authentication boundary. An unresolved older narrow objection can also disappear from the current scope while a complete new pair passes. The draft guard refuses that case pending explicit reconciliation. A current adverse verifier caused a hold.
+
+## Reproduction
+
+From this directory, with the existing checkout and compiled commerce kernel available, run `python3 -B probe.py --check`. Use `--root PATH` to select another checkout. No network or runtime writes. The script checks archive and input SHA-256, compares actual decision fields with results.json, and reports whether the implementation digest still matches. Predictions in protocol.md were fixed before 28 new contrasts. All 28 original-variant and alignment route pairs and draft screens matched. Each pre-alignment decision was repeated. This is an unblinded diagnostic using two known historical controls, with no estimate of prevalence, productivity or general correctness.
+
+The first run used the wrong output field name code and stopped before scoring. Correcting it to reason produced first-results.json. The final run separated unavailable records from objections before reading values in the draft guard and added an archive inventory. Decisions and predictions did not change. No test request or observation was written back.
+
+Within research/commerce, consult challenge/probes-second.json.xz, challenge-current/{catalog.json,requests.jsonl.xz,diagnostic}, record/decisions.md §6 and finance/instruments.md under Receivables. See wse/commerce/profile.py required and bind, evidence.py _index and assess, obligations.py _priority, engine.py _current and engine/Wse/Commerce.lean reconcile and route. The scope comparison projects current relationship terms onto the keys in each archived link. The original historical response comes from archived bytes, not emulation.

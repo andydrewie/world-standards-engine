@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="813" viewBox="0 0 1060 813" lang="zh-Hant" role="img" aria-labelledby="title" aria-describedby="description" font-family="Liberation Sans,Arial,Noto Sans CJK TC,PingFang TC,Microsoft JhengHei,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title id="title">剩餘額度夠兩筆申請嗎？</title>
+<desc id="description">虛構的 AC-8 出口案有兩項內部上限，分別為 1,200 台及 600 萬美元。已出貨 400 台、200 萬美元，剩餘 800 台、400 萬美元。A 申請全部餘額，B 申請 1 台、5,000 美元。兩筆分開看都未超額。已出貨與兩筆申請合計 1,201 台、6,005,000 美元，應暫緩整批申請。兩者沒有優先順序，也都未獲准出貨。</desc>
+<!-- Mermaid SHA-256 1fc877049aa46696c3a2a4c255c9ece15ad96e3b682459ed128ab3d48395396a -->
+<rect x="1" y="1" width="1058" height="811" rx="14" fill="#fbf8ef" stroke="#d5dbcf" stroke-width="1.5"/>
+<g id="masthead">
+<text x="40" y="45" fill="#913d19" font-size="21" font-weight="700" text-anchor="start">16</text>
+<path d="M74.65 28.2L74.65 45" fill="none" stroke="#913d19" stroke-width="2"/>
+<text x="88.3" y="45" fill="#913d19" font-size="21" font-weight="700" text-anchor="start">AC-8 · 內部額度</text>
+<text x="40" y="101" fill="#0c3436" font-size="47" font-weight="700" text-anchor="start" font-family="Liberation Serif,Times New Roman,Noto Serif CJK TC,Songti TC,serif">剩餘額度夠兩筆申請嗎？</text>
+<path d="M40 126L1020 126" fill="none" stroke="#a4bcb3" stroke-width="1.5"/>
+</g>
+<g id="one-shared-line">
+<text x="40" y="171" fill="#345757" font-size="21" font-weight="700" text-anchor="start">模擬出口額度  ·  不得超額</text>
+<text x="1020" y="171" fill="#0c3436" font-size="26" font-weight="700" text-anchor="end">1,200 台  ·  US$6,000,000</text>
+<rect x="40" y="195" width="326.6666666666667" height="104" rx="0" fill="#0c3436" stroke="none" stroke-width="2"/>
+<rect x="366.6666666666667" y="195" width="653.3333333333333" height="104" rx="0" fill="#dcefe3" stroke="none" stroke-width="2"/>
+<text x="203.33333333333334" y="232" fill="#fffefa" font-size="21" font-weight="400" text-anchor="middle">已出貨</text>
+<text x="203.33333333333334" y="271" fill="#fffefa" font-size="20" font-weight="700" text-anchor="middle">400 台  ·  US$2,000,000</text>
+<text x="693.3333333333334" y="232" fill="#09685d" font-size="22" font-weight="400" text-anchor="middle">兩組共用的剩餘額度</text>
+<text x="693.3333333333334" y="274" fill="#09685d" font-size="29" font-weight="700" text-anchor="middle">800 台  ·  US$4,000,000</text>
+<path d="M724 299V342H817V371M724 342H243V371" fill="none" stroke="#09685d" stroke-width="2.5"/>
+<rect x="370" y="318" width="320" height="46" rx="0" fill="#fbf8ef" stroke="none" stroke-width="2"/>
+<text x="530" y="350" fill="#0c3436" font-size="21" font-weight="700" text-anchor="middle">兩筆同時提出的申請</text>
+</g>
+<g id="separate-proposals">
+<circle cx="243" cy="391" r="20" fill="#205477" stroke="none" stroke-width="2"/>
+<text x="243" y="399" fill="#fffefa" font-size="21" font-weight="700" text-anchor="middle">A</text>
+<text x="243" y="452" fill="#0c3436" font-size="24" font-weight="700" text-anchor="middle">800 台  ·  US$4,000,000</text>
+<text x="243" y="486" fill="#09685d" font-size="22" font-weight="700" text-anchor="middle">單看未超額</text>
+<circle cx="817" cy="391" r="20" fill="#205477" stroke="none" stroke-width="2"/>
+<text x="817" y="399" fill="#fffefa" font-size="21" font-weight="700" text-anchor="middle">B</text>
+<text x="817" y="452" fill="#0c3436" font-size="24" font-weight="700" text-anchor="middle">1 台  ·  US$5,000</text>
+<text x="817" y="486" fill="#09685d" font-size="22" font-weight="700" text-anchor="middle">單看未超額</text>
+<path d="M243 504V530H817V504M530 530V570" fill="none" stroke="#913d19" stroke-width="2.5"/>
+<circle cx="530" cy="530" r="18" fill="#913d19" stroke="none" stroke-width="2"/>
+<path d="M522 530L538 530" fill="none" stroke="#fffefa" stroke-width="3"/>
+<path d="M530 522L530 538" fill="none" stroke="#fffefa" stroke-width="3"/>
+</g>
+<g id="combined-use">
+<rect x="40" y="566" width="980" height="112" rx="8" fill="#ffead4" stroke="none" stroke-width="2"/>
+<text x="61" y="630" fill="#0c3436" font-size="24" font-weight="700" text-anchor="start">已出貨 + A + B</text>
+<path d="M325 586L325 658" fill="none" stroke="#913d19" stroke-width="1.5"/>
+<text x="505" y="618" fill="#913d19" font-size="37" font-weight="700" text-anchor="middle" font-family="Liberation Serif,Times New Roman,Noto Serif CJK TC,Songti TC,serif">1,201 台</text>
+<text x="505" y="653" fill="#913d19" font-size="21" font-weight="700" text-anchor="middle">超出 1 台</text>
+<text x="839" y="618" fill="#913d19" font-size="37" font-weight="700" text-anchor="middle" font-family="Liberation Serif,Times New Roman,Noto Serif CJK TC,Songti TC,serif">US$6,005,000</text>
+<text x="839" y="653" fill="#913d19" font-size="21" font-weight="700" text-anchor="middle">超出 US$5,000</text>
+</g>
+<g id="takeaway">
+<path d="M1 705H1059V798Q1059 812 1045 812H15Q1 812 1 798Z" fill="#0c3436" stroke="none" stroke-width="0"/>
+<path d="M39 758L76 758" fill="none" stroke="#ffce8a" stroke-width="3.5"/>
+<path d="M0 0L-10 -5.5V5.5Z" fill="#ffce8a" transform="translate(76 758) rotate(0.0) scale(1.3)"/>
+<text x="100" y="748" fill="#ffce8a" font-size="25" font-weight="700" text-anchor="start">暫緩整批申請。</text>
+<text x="100" y="782" fill="#fffefa" font-size="23" font-weight="400" text-anchor="start">兩筆申請沒有優先順序，也都未獲准出貨。</text>
+<text x="1020" y="748" fill="#dcefe3" font-size="21" font-weight="700" text-anchor="end">實驗模型</text>
+<text x="1020" y="780" fill="#fffefa" font-size="21" font-weight="400" text-anchor="end">模擬案例</text>
+</g>
+</svg>

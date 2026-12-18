@@ -1,0 +1,17 @@
+id	scene	asOf	baseline	candidate	reviewDays	baselineDays	extraFeeMinor	dailyCostMinor	stakeMinor	status	sameRecordLeadDays	additionalRecords	incrementalCostMinor	extraUnreadyDays	baselineTimely	candidateTimely	breakEvenMinor	breakEvenRule	netIfNoRemedyMinor	netIfEffectiveMinor	netIfLegitimateMinor
+Q01	receipt	2025-06-08	A	D	4	0	17	1001	23017	conditional	-	1	23017	0	0	1	23017	at-least	-23017	0	-23017
+Q02	receipt	2025-06-08	A	D	4	0	17	1001	23018	conditional	-	1	23017	0	0	1	23017	at-least	-23017	1	-23017
+Q03	receipt	2025-06-08	A	D	4	0	17	1001	23016	conditional	-	1	23017	0	0	1	23017	at-least	-23017	-1	-23017
+Q04	receipt	2025-06-08	C	D	1	1	125	30000	8150	conditional	3	0	8125	0	1	1	-	never	-8125	-8125	-8125
+Q05	receipt	2025-06-08	C	D	2	2	125	30000	8150	conditional	3	0	8125	0	0	1	8125	at-least	-8125	25	-8125
+Q06	receipt	2025-06-08	C	D	5	1	125	30000	8150	conditional	3	0	8125	0	1	0	-	never	-8125	-16275	-8125
+Q07	receipt	2025-06-10	D	C	2	1	100	30000	7901	conditional	-3	0	-7900	0	1	0	7900	at-most	7900	-1	7900
+Q08	receipt	2025-06-10	A	D	4	1	23001	6000	100000	conditional	5	0	46001	2	0	1	46001	at-least	-46001	53999	-58001
+Q09	equal	2025-06-09	A	D	3	3	501	450	10001	conditional	0	0	501	0	1	1	-	never	-501	-501	-501
+Q10	clerical	2025-06-10	A	D	2	2	101	155091	150000	conditional	0	0	23101	2	0	0	-	never	-23101	-23101	-333283
+Q11	missing	2025-06-10	A	C	1	2	901	13000	222222	conditional	-	1	15901	-2	0	0	-	never	-15901	-15901	10099
+Q12	tenant	2026-12-08	C	D	4	1	2	95000	50000	conditional	4	0	8002	0	0	1	8002	at-least	-8002	41998	-8002
+Q13	tenant	2026-12-08	C	D	5	0	2	95000	50000	conditional	4	0	8002	0	1	0	-	never	-8002	-58002	-8002
+Q14	receipt	2025-06-06	C	D	1	2	19	3100	200000	before-deadline	-	1	23019	-	-	-	-	-	-	-	-
+Q15	valuation	2025-06-09	A	D	0	0	999	1100	8888	valuation-missing	0	0	999	-	-	-	-	-	-	-	-
+Q16	instruction	2025-04-11	A	D	3	2	77	920	40001	conditional	0	0	77	0	1	0	-	never	-77	-40078	-77

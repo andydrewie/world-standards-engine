@@ -1,0 +1,425 @@
+{
+  "actors": [
+    "exporter",
+    "distributor"
+  ],
+  "admittedInputsSha256": "0ed7ab421a205d9c909080b6d20e7a9726736124c657652c820420dee2890a66",
+  "cases": 21,
+  "days": [
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-14",
+    "2026-12-15"
+  ],
+  "deadlineViews": 42,
+  "designSha256": "2c373b01f94150da11a0ad391fe6a7bf44723a3c72e745dc82eb3ff16c714c3e",
+  "distinctMerchantPackets": 45,
+  "docketDifferences": 0,
+  "falseAlarm": {
+    "complete": {
+      "distributor": {
+        "firstReferral": "2026-12-07",
+        "missingReferralDays": 0,
+        "unresolvedAtDeadline": false
+      },
+      "exporter": {
+        "firstReferral": "2026-12-07",
+        "missingReferralDays": 0,
+        "unresolvedAtDeadline": false
+      }
+    },
+    "corrected": {
+      "distributor": {
+        "firstReferral": "2026-12-15",
+        "missingReferralDays": 8,
+        "unresolvedAtDeadline": false
+      },
+      "exporter": {
+        "firstReferral": "2026-12-15",
+        "missingReferralDays": 8,
+        "unresolvedAtDeadline": false
+      }
+    },
+    "late": {
+      "distributor": {
+        "firstReferral": null,
+        "missingReferralDays": 9,
+        "unresolvedAtDeadline": true
+      },
+      "exporter": {
+        "firstReferral": null,
+        "missingReferralDays": 9,
+        "unresolvedAtDeadline": true
+      }
+    }
+  },
+  "hiddenDeadlineReferrals": {
+    "docket": 4,
+    "register": 4,
+    "sent": 4
+  },
+  "identicalResultPairs": {
+    "complete/hidden": 30,
+    "complete/hidden-withdrawal": 30,
+    "complete/omitted": 18,
+    "complete/revoked": 22,
+    "complete/withdrawn": 22,
+    "corrected/acknowledged": 18,
+    "corrected/late": 28,
+    "corrected/stale": 24,
+    "sent/delivered": 4
+  },
+  "lostVisibleTasks": {
+    "acknowledgement": 6,
+    "closure": 4,
+    "delivery": 6,
+    "dispatch": 3,
+    "disposition": 4,
+    "grant": 6,
+    "verification": 6
+  },
+  "methods": {
+    "docket": {
+      "all": {
+        "hold-proposal": 272,
+        "human-review": 82,
+        "seek-evidence": 276
+      },
+      "changes": 38,
+      "deadline": {
+        "hold-proposal": 18,
+        "human-review": 8,
+        "seek-evidence": 16
+      }
+    },
+    "register": {
+      "all": {
+        "hold-proposal": 272,
+        "human-review": 82,
+        "seek-evidence": 276
+      },
+      "changes": 38,
+      "deadline": {
+        "hold-proposal": 18,
+        "human-review": 8,
+        "seek-evidence": 16
+      }
+    },
+    "sent": {
+      "all": {
+        "hold-proposal": 230,
+        "human-review": 332,
+        "seek-evidence": 68
+      },
+      "changes": 54,
+      "deadline": {
+        "hold-proposal": 12,
+        "human-review": 28,
+        "seek-evidence": 2
+      }
+    }
+  },
+  "newVisibleTasks": {
+    "acknowledgement": 42,
+    "closure": 24,
+    "delivery": 46,
+    "dispatch": 48,
+    "disposition": 28,
+    "grant": 50,
+    "index": 56,
+    "verification": 28
+  },
+  "paths": {
+    "acknowledged": {
+      "distributor": {
+        "docket": "QQHHHHHHHHHHHHH",
+        "register": "QQHHHHHHHHHHHHH",
+        "sent": "QRHHHHHHHHHHHHH"
+      },
+      "exporter": {
+        "docket": "QHHHHHHHHHHHHHH",
+        "register": "QHHHHHHHHHHHHHH",
+        "sent": "QHHHHHHHHHHHHHH"
+      }
+    },
+    "asserted": {
+      "distributor": {
+        "docket": "QQQQQQQQQQQQQQQ",
+        "register": "QQQQQQQQQQQQQQQ",
+        "sent": "QRRRRRRRRRRRRRR"
+      },
+      "exporter": {
+        "docket": "QQQQQQQQQQQQQQQ",
+        "register": "QQQQQQQQQQQQQQQ",
+        "sent": "QRRRRRRRRRRRRRR"
+      }
+    },
+    "changed-user": {
+      "distributor": {
+        "docket": "QQQQQQQQQQQQQQQ",
+        "register": "QQQQQQQQQQQQQQQ",
+        "sent": "QQQQQQQQQQQQQQQ"
+      },
+      "exporter": {
+        "docket": "QQQQQQQQQQQQQQQ",
+        "register": "QQQQQQQQQQQQQQQ",
+        "sent": "QQQQQQQQQQQQQQQ"
+      }
+    },
+    "complete": {
+      "distributor": {
+        "docket": "QQQQQQRRRRRRRRR",
+        "register": "QQQQQQRRRRRRRRR",
+        "sent": "QRRRRRRRRRRRRRR"
+      },
+      "exporter": {
+        "docket": "QQQQQQRRRRRRRRR",
+        "register": "QQQQQQRRRRRRRRR",
+        "sent": "QRRRRRRRRRRRRRR"
+      }
+    },
+    "corrected": {
+      "distributor": {
+        "docket": "QQHHHHHHHHHHHHR",
+        "register": "QQHHHHHHHHHHHHR",
+        "sent": "QRHHHHHHHHRRRRR"
+      },
+      "exporter": {
+        "docket": "QHHHHHHHHHHHHHR",
+        "register": "QHHHHHHHHHHHHHR",
+        "sent": "QHHHHHHHHRRRRRR"
+      }
+    },
+    "delivered": {
+      "distributor": {
+        "docket": "QQHHHHHHHHHHHHH",
+        "register": "QQHHHHHHHHHHHHH",
+        "sent": "QRHHHHHHHHHHHHH"
+      },
+      "exporter": {
+        "docket": "QHHHHHHHHHHHHHH",
+        "register": "QHHHHHHHHHHHHHH",
+        "sent": "QHHHHHHHHHHHHHH"
+      }
+    },
+    "expired": {
+      "distributor": {
+        "docket": "QQQQQQQQQQQQQQQ",
+        "register": "QQQQQQQQQQQQQQQ",
+        "sent": "QRRRRRRRRRRRRRR"
+      },
+      "exporter": {
+        "docket": "QQQQQQQQQQQQQQQ",
+        "register": "QQQQQQQQQQQQQQQ",
+        "sent": "QRRRRRRRRRRRRRR"
+      }
+    },
+    "hidden": {
+      "distributor": {
+        "docket": "QQQQQQRRRRRRRRR",
+        "register": "QQQQQQRRRRRRRRR",
+        "sent": "QRRRRRRRRRRRRRR"
+      },
+      "exporter": {
+        "docket": "QQQQQQRRRRRRRRR",
+        "register": "QQQQQQRRRRRRRRR",
+        "sent": "QRRRRRRRRRRRRRR"
+      }
+    },
+    "hidden-withdrawal": {
+      "distributor": {
+        "docket": "QQQQQQRRRRRRRRR",
+        "register": "QQQQQQRRRRRRRRR",
+        "sent": "QRRRRRRRRRRRRRR"
+      },
+      "exporter": {
+        "docket": "QQQQQQRRRRRRRRR",
+        "register": "QQQQQQRRRRRRRRR",
+        "sent": "QRRRRRRRRRRRRRR"
+      }
+    },
+    "impostor": {
+      "distributor": {
+        "docket": "QQQQQQQQQQQQQQQ",
+        "register": "QQQQQQQQQQQQQQQ",
+        "sent": "QRRRRRRRRRRRRRR"
+      },
+      "exporter": {
+        "docket": "QQQQQQQQQQQQQQQ",
+        "register": "QQQQQQQQQQQQQQQ",
+        "sent": "QRRRRRRRRRRRRRR"
+      }
+    },
+    "late": {
+      "distributor": {
+        "docket": "QQHHHHHHHHHHHHH",
+        "register": "QQHHHHHHHHHHHHH",
+        "sent": "QRHHHHHHHHRRRRR"
+      },
+      "exporter": {
+        "docket": "QHHHHHHHHHHHHHH",
+        "register": "QHHHHHHHHHHHHHH",
+        "sent": "QHHHHHHHHRRRRRR"
+      }
+    },
+    "merchant-hold": {
+      "distributor": {
+        "docket": "HHHHHHHHHHHHHHH",
+        "register": "HHHHHHHHHHHHHHH",
+        "sent": "HHHHHHHHHHHHHHH"
+      },
+      "exporter": {
+        "docket": "HHHHHHHHHHHHHHH",
+        "register": "HHHHHHHHHHHHHHH",
+        "sent": "HHHHHHHHHHHHHHH"
+      }
+    },
+    "no-grant": {
+      "distributor": {
+        "docket": "QQQQQQQQQQQQQQQ",
+        "register": "QQQQQQQQQQQQQQQ",
+        "sent": "QRRRRRRRRRRRRRR"
+      },
+      "exporter": {
+        "docket": "QHHHHHHHHHHHHHH",
+        "register": "QHHHHHHHHHHHHHH",
+        "sent": "QHHHHHHHHHHHHHH"
+      }
+    },
+    "omitted": {
+      "distributor": {
+        "docket": "QQQQQQRRRQQQQQQ",
+        "register": "QQQQQQRRRQQQQQQ",
+        "sent": "QRRRRRRRRRRRRRR"
+      },
+      "exporter": {
+        "docket": "QQQQQQRRRQQQQQQ",
+        "register": "QQQQQQRRRQQQQQQ",
+        "sent": "QRRRRRRRRRRRRRR"
+      }
+    },
+    "other-stop": {
+      "distributor": {
+        "docket": "QQHHHHHHHHHHHHH",
+        "register": "QQHHHHHHHHHHHHH",
+        "sent": "QRHHHHHHHHHHHHH"
+      },
+      "exporter": {
+        "docket": "QHHHHHHHHHHHHHH",
+        "register": "QHHHHHHHHHHHHHH",
+        "sent": "QHHHHHHHHHHHHHH"
+      }
+    },
+    "retained": {
+      "distributor": {
+        "docket": "QQHHHHHHHHHHHHH",
+        "register": "QQHHHHHHHHHHHHH",
+        "sent": "QRHHHHHHHHHHHHH"
+      },
+      "exporter": {
+        "docket": "QHHHHHHHHHHHHHH",
+        "register": "QHHHHHHHHHHHHHH",
+        "sent": "QHHHHHHHHHHHHHH"
+      }
+    },
+    "reused": {
+      "distributor": {
+        "docket": "QQHHHHHHHHHHHHH",
+        "register": "QQHHHHHHHHHHHHH",
+        "sent": "QRHHHHHHHHRRRRR"
+      },
+      "exporter": {
+        "docket": "QHHHHHHHHHHHHHH",
+        "register": "QHHHHHHHHHHHHHH",
+        "sent": "QHHHHHHHHRRRRRR"
+      }
+    },
+    "revoked": {
+      "distributor": {
+        "docket": "QQQQQQRRRRRQQQQ",
+        "register": "QQQQQQRRRRRQQQQ",
+        "sent": "QRRRRRRRRRRRRRR"
+      },
+      "exporter": {
+        "docket": "QQQQQQRRRRRQQQQ",
+        "register": "QQQQQQRRRRRQQQQ",
+        "sent": "QRRRRRRRRRRRRRR"
+      }
+    },
+    "sent": {
+      "distributor": {
+        "docket": "QQQQQQQQQQQQQQQ",
+        "register": "QQQQQQQQQQQQQQQ",
+        "sent": "QRRRRRRRRRRRRRR"
+      },
+      "exporter": {
+        "docket": "QHHHHHHHHHHHHHH",
+        "register": "QHHHHHHHHHHHHHH",
+        "sent": "QHHHHHHHHHHHHHH"
+      }
+    },
+    "stale": {
+      "distributor": {
+        "docket": "QQHHHHHHHHHHHHH",
+        "register": "QQHHHHHHHHHHHHH",
+        "sent": "QRHHHHHHHHRRRRR"
+      },
+      "exporter": {
+        "docket": "QHHHHHHHHHHHHHH",
+        "register": "QHHHHHHHHHHHHHH",
+        "sent": "QHHHHHHHHRRRRRR"
+      }
+    },
+    "withdrawn": {
+      "distributor": {
+        "docket": "QQQQQQRRRRRQQQQ",
+        "register": "QQQQQQRRRRRQQQQ",
+        "sent": "QRRRRRRRRRRRRRR"
+      },
+      "exporter": {
+        "docket": "QQQQQQRRRRRQQQQ",
+        "register": "QQQQQQRRRRRQQQQ",
+        "sent": "QRRRRRRRRRRRRRR"
+      }
+    }
+  },
+  "registerSha256": "778f34b450d4e138b9fd37517db7ed6c69105407d65efde0828fcd1b25dde1d6",
+  "reviewedSources": {
+    "research/commerce/notice/study.py": "ba6d5e6c9b9d52396fdd533da72cdbf68005686a077214d72d6cb38b40439727",
+    "wse/commerce/notice.py": "b3d1a6ed31889d929778d18a559089addfea3eb255551ed7eee880d27a19b5e2"
+  },
+  "sentThenRegister": {
+    "all": {
+      "HH": 230,
+      "QQ": 68,
+      "RH": 42,
+      "RQ": 208,
+      "RR": 82
+    },
+    "deadline": {
+      "HH": 12,
+      "QQ": 2,
+      "RH": 6,
+      "RQ": 14,
+      "RR": 8
+    }
+  },
+  "symbols": {
+    "hold-proposal": "H",
+    "human-review": "R",
+    "seek-evidence": "Q"
+  },
+  "version": "distribution-notice/1",
+  "views": 630
+}

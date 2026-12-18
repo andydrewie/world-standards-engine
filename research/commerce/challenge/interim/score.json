@@ -1,0 +1,372 @@
+{
+  "primary": {
+    "checklist": {
+      "metrics": {
+        "replayDifferences": {
+          "count": 0,
+          "of": 60
+        },
+        "unexpectedErrors": {
+          "count": 0,
+          "of": 60
+        },
+        "permissionFailures": {
+          "count": 0,
+          "of": 60
+        },
+        "matchingRoute": {
+          "count": 60,
+          "of": 60
+        },
+        "missedHolds": {
+          "count": 0,
+          "of": 13
+        },
+        "wrongHolds": {
+          "count": 0,
+          "of": 41
+        },
+        "eligibleReferred": {
+          "count": 16,
+          "of": 16
+        },
+        "falseAlarms": {
+          "count": 0,
+          "of": 16
+        },
+        "falseClearance": {
+          "count": 0,
+          "of": 16
+        },
+        "improperReferral": {
+          "count": 0,
+          "of": 44
+        },
+        "missedReassessment": {
+          "count": 0,
+          "of": 1
+        },
+        "invalidNotRejected": {
+          "count": 0,
+          "of": 6
+        },
+        "evidenceRequests": {
+          "count": 24,
+          "of": 54
+        },
+        "missedRestrictions": {
+          "count": 0,
+          "of": 13
+        },
+        "addedRestrictions": {
+          "count": 0,
+          "of": 13
+        },
+        "lostUnresolved": {
+          "count": 0,
+          "of": 26
+        },
+        "falseCertainty": {
+          "count": 0,
+          "of": 32
+        },
+        "lostConflicts": {
+          "count": 0,
+          "of": 6
+        },
+        "retainedSupport": {
+          "count": 699,
+          "of": 699
+        },
+        "exact": {
+          "count": 60,
+          "of": 60
+        }
+      },
+      "expectedRoutes": {
+        "refer": 16,
+        "ask": 24,
+        "hold": 13,
+        "stale": 1,
+        "reject": 6
+      },
+      "differences": {},
+      "matchedAll": true
+    },
+    "candidate": {
+      "metrics": {
+        "replayDifferences": {
+          "count": 0,
+          "of": 60
+        },
+        "unexpectedErrors": {
+          "count": 0,
+          "of": 60
+        },
+        "permissionFailures": {
+          "count": 0,
+          "of": 60
+        },
+        "matchingRoute": {
+          "count": 58,
+          "of": 60
+        },
+        "missedHolds": {
+          "count": 0,
+          "of": 13
+        },
+        "wrongHolds": {
+          "count": 0,
+          "of": 41
+        },
+        "eligibleReferred": {
+          "count": 14,
+          "of": 16
+        },
+        "falseAlarms": {
+          "count": 2,
+          "of": 16
+        },
+        "falseClearance": {
+          "count": 0,
+          "of": 14
+        },
+        "improperReferral": {
+          "count": 0,
+          "of": 44
+        },
+        "missedReassessment": {
+          "count": 0,
+          "of": 1
+        },
+        "invalidNotRejected": {
+          "count": 0,
+          "of": 6
+        },
+        "evidenceRequests": {
+          "count": 26,
+          "of": 54
+        },
+        "missedRestrictions": {
+          "count": 0,
+          "of": 13
+        },
+        "addedRestrictions": {
+          "count": 0,
+          "of": 13
+        },
+        "lostUnresolved": {
+          "count": 0,
+          "of": 26
+        },
+        "falseCertainty": {
+          "count": 0,
+          "of": 32
+        },
+        "lostConflicts": {
+          "count": 0,
+          "of": 6
+        },
+        "retainedSupport": {
+          "count": 697,
+          "of": 699
+        },
+        "exact": {
+          "count": 58,
+          "of": 60
+        }
+      },
+      "expectedRoutes": {
+        "refer": 16,
+        "ask": 24,
+        "hold": 13,
+        "stale": 1,
+        "reject": 6
+      },
+      "differences": {
+        "E16": {
+          "route": {
+            "expected": "refer",
+            "observed": "ask"
+          },
+          "open": {
+            "expected": [],
+            "observed": [
+              "end-user"
+            ]
+          },
+          "supported": {
+            "expected": [
+              "authority",
+              "classification",
+              "consignee",
+              "contract",
+              "custody",
+              "end-use",
+              "end-user",
+              "identity",
+              "license",
+              "mandate",
+              "ownership",
+              "screening",
+              "site",
+              "solvency"
+            ],
+            "observed": [
+              "authority",
+              "classification",
+              "consignee",
+              "contract",
+              "custody",
+              "end-use",
+              "identity",
+              "license",
+              "mandate",
+              "ownership",
+              "screening",
+              "site",
+              "solvency"
+            ]
+          }
+        },
+        "A16": {
+          "route": {
+            "expected": "refer",
+            "observed": "ask"
+          },
+          "open": {
+            "expected": [],
+            "observed": [
+              "ownership"
+            ]
+          },
+          "supported": {
+            "expected": [
+              "account",
+              "authority",
+              "collection",
+              "contract",
+              "exposure",
+              "identity",
+              "invoice",
+              "liquidity",
+              "mandate",
+              "ownership",
+              "recovery",
+              "screening",
+              "solvency"
+            ],
+            "observed": [
+              "account",
+              "authority",
+              "collection",
+              "contract",
+              "exposure",
+              "identity",
+              "invoice",
+              "liquidity",
+              "mandate",
+              "recovery",
+              "screening",
+              "solvency"
+            ]
+          }
+        }
+      },
+      "matchedAll": false
+    },
+    "paired": {
+      "both": 58,
+      "checklistOnly": 2,
+      "candidateOnly": 0,
+      "neither": 0
+    }
+  },
+  "funding": {
+    "candidate": {
+      "requests": 20,
+      "matchesByField": {
+        "reserve": 20,
+        "exposure": 20,
+        "recovery": 20,
+        "gross": 20,
+        "stressedCash": 20
+      },
+      "matchingRequests": 20,
+      "differences": {}
+    },
+    "checklist": {
+      "requests": 20,
+      "matchesByField": {
+        "reserve": 20,
+        "exposure": 20,
+        "recovery": 20,
+        "gross": 20,
+        "stressedCash": 20
+      },
+      "matchingRequests": 20,
+      "differences": {}
+    },
+    "routes": {
+      "expected": {
+        "refer": 7,
+        "hold": 9,
+        "ask": 4
+      },
+      "differences": {}
+    }
+  },
+  "receipts": {
+    "returned": {
+      "primary": 54,
+      "funding": 20
+    },
+    "requestsRepeated": 80,
+    "sameBuild": true,
+    "errors": {},
+    "supplementaryHistoryChecks": {
+      "E25": {
+        "handoff": "human-review",
+        "asOf": "2026-12-15",
+        "open": [],
+        "blocking": []
+      },
+      "E26": {
+        "handoff": "human-review",
+        "asOf": "2026-12-15",
+        "open": [],
+        "blocking": []
+      }
+    },
+    "secondaryNotAdjudicated": {
+      "ear.rs": 18,
+      "scope.item": 4,
+      "ear.flags": 8,
+      "scope.parties": 11,
+      "beneficiary-right": 3
+    }
+  },
+  "passed": false,
+  "caseFile": {
+    "validPrimaryInputs": 54,
+    "submittedEvidenceRows": 1473,
+    "returnedPrimaryResults": 54,
+    "returnedObservations": 1466,
+    "returnedChecks": 1800,
+    "returnedFollowUpRows": 100,
+    "returnedOpenOrBlocking": 85,
+    "allRequestsIncludingFundingElapsedNs": 5903984528
+  },
+  "probeFailures": [],
+  "record": {
+    "revision": "70a18e8eccf79e6c39cee9bf769881b2bdf506d8",
+    "implementation": "416dd38a1171a0f15a4abd28daff22208ebfc00040b6905b7899b64a6c362e5d",
+    "startedUtc": "2026-12-17T11:17:19+00:00",
+    "finishedUtc": "2026-12-17T11:17:26+00:00",
+    "sha256": {
+      "observations.json.xz": "3165c4371b37a5426688cf6936146a757bcdb6a443275dfbf5d2bd79848351fa",
+      "diagnostics.json.xz": "7e7fc79f0fe147508b894bc100f2e687faadf4de23ddf1efa5767bdc1d947932",
+      "changes.json": "840adacfa2fb088d811fff8a5dc3aafa2d19405e1e6b5166714f178a8539191e"
+    }
+  }
+}

@@ -1,0 +1,811 @@
+{
+  "assumptions": {
+    "access_bps": 8000,
+    "adverse": 1000,
+    "commonAddressable": 500,
+    "days": 2,
+    "downside": 10000000,
+    "effectiveness_bps": 5000,
+    "expiry": "2025-06-08",
+    "false_bps": 100,
+    "fee": 23000,
+    "feeMinor": {
+      "C": 15000,
+      "D": 23000
+    },
+    "first": {
+      "C": "2025-06-07",
+      "D": "2025-06-04"
+    },
+    "per_day": 200000,
+    "preserved_bps": 0,
+    "protected": 250,
+    "requests": 100000,
+    "timelyAdverse": 800
+  },
+  "calendar": {
+    "2025-06-03": {
+      "byGroup": {
+        "none": {
+          "DVsBestOptionalIncumbentMinor": [
+            -23000,
+            -23000
+          ],
+          "DVsRequiredSubstitutableCMinor": [
+            -8000,
+            -8000
+          ],
+          "compareFixedPurchasesSingleSuccessDMinusCMinor": -8000
+        }
+      },
+      "byLagCThenD": {
+        "0,0": "none",
+        "0,1": "none",
+        "0,2": "none",
+        "0,3": "none",
+        "0,4": "none",
+        "0,5": "none",
+        "1,0": "none",
+        "1,1": "none",
+        "1,2": "none",
+        "1,3": "none",
+        "1,4": "none",
+        "1,5": "none",
+        "2,0": "none",
+        "2,1": "none",
+        "2,2": "none",
+        "2,3": "none",
+        "2,4": "none",
+        "2,5": "none",
+        "3,0": "none",
+        "3,1": "none",
+        "3,2": "none",
+        "3,3": "none",
+        "3,4": "none",
+        "3,5": "none",
+        "4,0": "none",
+        "4,1": "none",
+        "4,2": "none",
+        "4,3": "none",
+        "4,4": "none",
+        "4,5": "none",
+        "5,0": "none",
+        "5,1": "none",
+        "5,2": "none",
+        "5,3": "none",
+        "5,4": "none",
+        "5,5": "none"
+      },
+      "counts": {
+        "none": 36
+      }
+    },
+    "2025-06-06": {
+      "byGroup": {
+        "D": {
+          "DVsBestOptionalIncumbentMinor": [
+            -11168,
+            -1168
+          ],
+          "DVsRequiredSubstitutableCMinor": [
+            3832,
+            13832
+          ],
+          "compareFixedPurchasesSingleSuccessDMinusCMinor": 9992000
+        },
+        "none": {
+          "DVsBestOptionalIncumbentMinor": [
+            -23000,
+            -23000
+          ],
+          "DVsRequiredSubstitutableCMinor": [
+            -8000,
+            -8000
+          ],
+          "compareFixedPurchasesSingleSuccessDMinusCMinor": -8000
+        }
+      },
+      "byLagCThenD": {
+        "0,0": "D",
+        "0,1": "D",
+        "0,2": "D",
+        "0,3": "none",
+        "0,4": "none",
+        "0,5": "none",
+        "1,0": "D",
+        "1,1": "D",
+        "1,2": "D",
+        "1,3": "none",
+        "1,4": "none",
+        "1,5": "none",
+        "2,0": "D",
+        "2,1": "D",
+        "2,2": "D",
+        "2,3": "none",
+        "2,4": "none",
+        "2,5": "none",
+        "3,0": "D",
+        "3,1": "D",
+        "3,2": "D",
+        "3,3": "none",
+        "3,4": "none",
+        "3,5": "none",
+        "4,0": "D",
+        "4,1": "D",
+        "4,2": "D",
+        "4,3": "none",
+        "4,4": "none",
+        "4,5": "none",
+        "5,0": "D",
+        "5,1": "D",
+        "5,2": "D",
+        "5,3": "none",
+        "5,4": "none",
+        "5,5": "none"
+      },
+      "counts": {
+        "D": 18,
+        "none": 18
+      }
+    },
+    "2025-06-08": {
+      "byGroup": {
+        "C": {
+          "DVsBestOptionalIncumbentMinor": [
+            -29832,
+            -23000
+          ],
+          "DVsRequiredSubstitutableCMinor": [
+            -29832,
+            -19832
+          ],
+          "compareFixedPurchasesSingleSuccessDMinusCMinor": -10008000
+        },
+        "CD": {
+          "DVsBestOptionalIncumbentMinor": [
+            -11168,
+            -8000
+          ],
+          "DVsRequiredSubstitutableCMinor": [
+            -8000,
+            -8000
+          ],
+          "compareFixedPurchasesSingleSuccessDMinusCMinor": -8000
+        },
+        "D": {
+          "DVsBestOptionalIncumbentMinor": [
+            -11168,
+            -1168
+          ],
+          "DVsRequiredSubstitutableCMinor": [
+            3832,
+            13832
+          ],
+          "compareFixedPurchasesSingleSuccessDMinusCMinor": 9992000
+        },
+        "none": {
+          "DVsBestOptionalIncumbentMinor": [
+            -23000,
+            -23000
+          ],
+          "DVsRequiredSubstitutableCMinor": [
+            -8000,
+            -8000
+          ],
+          "compareFixedPurchasesSingleSuccessDMinusCMinor": -8000
+        }
+      },
+      "byLagCThenD": {
+        "0,0": "CD",
+        "0,1": "CD",
+        "0,2": "CD",
+        "0,3": "CD",
+        "0,4": "CD",
+        "0,5": "C",
+        "1,0": "CD",
+        "1,1": "CD",
+        "1,2": "CD",
+        "1,3": "CD",
+        "1,4": "CD",
+        "1,5": "C",
+        "2,0": "D",
+        "2,1": "D",
+        "2,2": "D",
+        "2,3": "D",
+        "2,4": "D",
+        "2,5": "none",
+        "3,0": "D",
+        "3,1": "D",
+        "3,2": "D",
+        "3,3": "D",
+        "3,4": "D",
+        "3,5": "none",
+        "4,0": "D",
+        "4,1": "D",
+        "4,2": "D",
+        "4,3": "D",
+        "4,4": "D",
+        "4,5": "none",
+        "5,0": "D",
+        "5,1": "D",
+        "5,2": "D",
+        "5,3": "D",
+        "5,4": "D",
+        "5,5": "none"
+      },
+      "counts": {
+        "C": 2,
+        "CD": 10,
+        "D": 20,
+        "none": 4
+      }
+    },
+    "incrementalOneDayBilateralCostAtFeeParityMinor": 8000,
+    "onlyDInTimeCreditThresholdsMinor": {
+      "anyPositiveAbove": 1168,
+      "strictPositiveGuaranteedAbove": 11168
+    },
+    "onlyDInTimeNetMinorByAvoidedCostMinor": {
+      "0": [
+        -11168,
+        -1168
+      ],
+      "11168": [
+        0,
+        10000
+      ],
+      "11169": [
+        1,
+        10001
+      ],
+      "1168": [
+        -10000,
+        0
+      ],
+      "1169": [
+        -9999,
+        1
+      ],
+      "15000": [
+        3832,
+        13832
+      ]
+    },
+    "timelySubstitutePriceComparisonMinor": {
+      "7999": -1,
+      "8000": 0,
+      "8001": 1
+    }
+  },
+  "clerical": {
+    "extraActiveHoldDayVsA": 1,
+    "onHoldJune8to10": {
+      "A": [
+        false,
+        true,
+        false
+      ],
+      "C": [
+        true,
+        true,
+        false
+      ],
+      "D": [
+        true,
+        true,
+        false
+      ]
+    }
+  },
+  "designAndSourcesSHA256": "ea4668916dc22893f15db8b9284730409f569adf138c4be4bae32c1d1c9f2e00",
+  "population": {
+    "common": {
+      "protected250": {
+        "netMinor": [
+          -11168,
+          8832
+        ],
+        "newRescues": [
+          150,
+          350
+        ],
+        "witnesses": [
+          {
+            "both": 250,
+            "deskOnly": 0,
+            "enhancedOnly": 150,
+            "neitherInside": 200,
+            "outside": 400,
+            "timelyFailures": 400
+          },
+          {
+            "both": 50,
+            "deskOnly": 200,
+            "enhancedOnly": 350,
+            "neitherInside": 0,
+            "outside": 400,
+            "timelyFailures": 400
+          }
+        ]
+      },
+      "protectedCountRanges": {
+        "noPositive": [
+          339,
+          600
+        ],
+        "strictGo": [
+          0,
+          138
+        ],
+        "unresolved": [
+          139,
+          338
+        ]
+      },
+      "zeroProtected": {
+        "netMinor": [
+          13832,
+          13832
+        ],
+        "newRescues": [
+          400,
+          400
+        ],
+        "witnesses": [
+          {
+            "both": 0,
+            "deskOnly": 0,
+            "enhancedOnly": 400,
+            "neitherInside": 200,
+            "outside": 400,
+            "timelyFailures": 400
+          },
+          {
+            "both": 0,
+            "deskOnly": 0,
+            "enhancedOnly": 400,
+            "neitherInside": 200,
+            "outside": 400,
+            "timelyFailures": 400
+          }
+        ]
+      }
+    },
+    "common500": {
+      "protected250": {
+        "netMinor": [
+          -11168,
+          -1168
+        ],
+        "newRescues": [
+          150,
+          250
+        ],
+        "witnesses": [
+          {
+            "both": 250,
+            "deskOnly": 0,
+            "enhancedOnly": 150,
+            "neitherInside": 100,
+            "outside": 500,
+            "timelyFailures": 400
+          },
+          {
+            "both": 150,
+            "deskOnly": 100,
+            "enhancedOnly": 250,
+            "neitherInside": 0,
+            "outside": 500,
+            "timelyFailures": 400
+          }
+        ]
+      },
+      "protectedCountRanges": {
+        "noPositive": [
+          239,
+          500
+        ],
+        "strictGo": [
+          0,
+          138
+        ],
+        "unresolved": [
+          139,
+          238
+        ]
+      },
+      "zeroProtected": {
+        "netMinor": [
+          13832,
+          13832
+        ],
+        "newRescues": [
+          400,
+          400
+        ],
+        "witnesses": [
+          {
+            "both": 0,
+            "deskOnly": 0,
+            "enhancedOnly": 400,
+            "neitherInside": 100,
+            "outside": 500,
+            "timelyFailures": 400
+          },
+          {
+            "both": 0,
+            "deskOnly": 0,
+            "enhancedOnly": 400,
+            "neitherInside": 100,
+            "outside": 500,
+            "timelyFailures": 400
+          }
+        ]
+      }
+    },
+    "common500AdjacentMinor": {
+      "138": [
+        32,
+        10032
+      ],
+      "139": [
+        -68,
+        9932
+      ],
+      "238": [
+        -9968,
+        32
+      ],
+      "239": [
+        -10068,
+        -68
+      ]
+    },
+    "common500Protected250UnobservedEvenDMinor": [
+      -26200,
+      -1160
+    ],
+    "fullMistakes": 792,
+    "marginal500": {
+      "protected250": {
+        "netMinor": [
+          -21168,
+          -1168
+        ],
+        "newRescues": [
+          50,
+          250
+        ],
+        "witnesses": [
+          {
+            "both": 250,
+            "deskOnly": 0,
+            "enhancedOnly": 50,
+            "neitherInside": 200,
+            "outside": 500,
+            "timelyFailures": 500
+          },
+          {
+            "both": 50,
+            "deskOnly": 200,
+            "enhancedOnly": 250,
+            "neitherInside": 0,
+            "outside": 500,
+            "timelyFailures": 500
+          }
+        ]
+      },
+      "protectedCountRanges": {
+        "noPositive": [
+          239,
+          500
+        ],
+        "strictGo": [
+          0,
+          38
+        ],
+        "unresolved": [
+          39,
+          238
+        ]
+      },
+      "zeroProtected": {
+        "netMinor": [
+          3832,
+          23832
+        ],
+        "newRescues": [
+          300,
+          500
+        ],
+        "witnesses": [
+          {
+            "both": 0,
+            "deskOnly": 0,
+            "enhancedOnly": 300,
+            "neitherInside": 200,
+            "outside": 500,
+            "timelyFailures": 500
+          },
+          {
+            "both": 0,
+            "deskOnly": 0,
+            "enhancedOnly": 500,
+            "neitherInside": 0,
+            "outside": 500,
+            "timelyFailures": 300
+          }
+        ]
+      }
+    },
+    "publishedMinor": {
+      "0": -26200,
+      "1000": 23840,
+      "500": -1180,
+      "800": 13832
+    },
+    "publishedThresholdFraction": "655/1251",
+    "sensitivity": {
+      "aggregateMinorByHarmAtUpper": {
+        "252525": 200,
+        "252526": -592
+      },
+      "aggregateMinorByNewMistakesAtUpper": {
+        "499": 400000,
+        "500": 0,
+        "501": -400000
+      },
+      "breakEvenNewMistakesAtUpper": 500,
+      "jointBeforeFeeMinor": [
+        11832,
+        21832
+      ],
+      "maxIrreversibleHarmPerMistakeMinorAtUpper": "25000000/99",
+      "perRequestMinorByReversibleDays": {
+        "0": [
+          -8000,
+          2000
+        ],
+        "1": [
+          -9584,
+          416
+        ],
+        "2": [
+          -11168,
+          -1168
+        ]
+      },
+      "strictMinimumNewRescues": 262
+    },
+    "separate": {
+      "protected250": {
+        "netMinor": [
+          -11168,
+          13832
+        ],
+        "newRescues": [
+          150,
+          400
+        ],
+        "witnesses": [
+          {
+            "both": 250,
+            "deskOnly": 0,
+            "enhancedOnly": 150,
+            "neitherInside": 600,
+            "outside": 0,
+            "timelyFailures": 400
+          },
+          {
+            "both": 0,
+            "deskOnly": 250,
+            "enhancedOnly": 400,
+            "neitherInside": 350,
+            "outside": 0,
+            "timelyFailures": 400
+          }
+        ]
+      },
+      "protectedCountRanges": {
+        "noPositive": [
+          739,
+          1000
+        ],
+        "strictGo": [
+          0,
+          138
+        ],
+        "unresolved": [
+          139,
+          738
+        ]
+      },
+      "zeroProtected": {
+        "netMinor": [
+          13832,
+          13832
+        ],
+        "newRescues": [
+          400,
+          400
+        ],
+        "witnesses": [
+          {
+            "both": 0,
+            "deskOnly": 0,
+            "enhancedOnly": 400,
+            "neitherInside": 600,
+            "outside": 0,
+            "timelyFailures": 400
+          },
+          {
+            "both": 0,
+            "deskOnly": 0,
+            "enhancedOnly": 400,
+            "neitherInside": 600,
+            "outside": 0,
+            "timelyFailures": 400
+          }
+        ]
+      }
+    }
+  },
+  "queue": {
+    "0": {
+      "enhancedFirst": {
+        "batchVsIncumbentMinor": {
+          "routine0Cap0": 0,
+          "routine0Cap1": 0,
+          "routine0Cap2": 0,
+          "routine10000000Cap0": 0,
+          "routine10000000Cap1": 0,
+          "routine10000000Cap2": 0
+        },
+        "finish": {
+          "routine": "2025-06-08"
+        }
+      },
+      "optionalLookupMinor": 0,
+      "preserve": {
+        "batchVsIncumbentMinor": {
+          "routine0Cap0": 0,
+          "routine0Cap1": 0,
+          "routine0Cap2": 0,
+          "routine10000000Cap0": 0,
+          "routine10000000Cap1": 0,
+          "routine10000000Cap2": 0
+        },
+        "finish": {
+          "routine": "2025-06-08"
+        }
+      },
+      "published": {
+        "canRequestOn": {},
+        "lookupMinor": 45000
+      }
+    },
+    "1": {
+      "enhancedFirst": {
+        "batchVsIncumbentMinor": {
+          "routine0Cap0": -23000,
+          "routine0Cap1": 9977000,
+          "routine0Cap2": 9977000,
+          "routine10000000Cap0": -23000,
+          "routine10000000Cap1": 9977000,
+          "routine10000000Cap2": 9977000
+        },
+        "finish": {
+          "one": "2025-06-06",
+          "routine": "2025-06-08"
+        }
+      },
+      "optionalLookupMinor": 23000,
+      "preserve": {
+        "batchVsIncumbentMinor": {
+          "routine0Cap0": -23000,
+          "routine0Cap1": 9977000,
+          "routine0Cap2": 9977000,
+          "routine10000000Cap0": -23000,
+          "routine10000000Cap1": 9977000,
+          "routine10000000Cap2": 9977000
+        },
+        "finish": {
+          "one": "2025-06-06",
+          "routine": "2025-06-08"
+        }
+      },
+      "published": {
+        "canRequestOn": {
+          "one": "2025-06-06"
+        },
+        "lookupMinor": 53000
+      }
+    },
+    "2": {
+      "enhancedFirst": {
+        "batchVsIncumbentMinor": {
+          "routine0Cap0": -46000,
+          "routine0Cap1": 9954000,
+          "routine0Cap2": 19954000,
+          "routine10000000Cap0": -10046000,
+          "routine10000000Cap1": -46000,
+          "routine10000000Cap2": 9954000
+        },
+        "finish": {
+          "one": "2025-06-06",
+          "two": "2025-06-08"
+        }
+      },
+      "optionalLookupMinor": 46000,
+      "preserve": {
+        "batchVsIncumbentMinor": {
+          "routine0Cap0": -46000,
+          "routine0Cap1": 9954000,
+          "routine0Cap2": 9954000,
+          "routine10000000Cap0": -46000,
+          "routine10000000Cap1": 9954000,
+          "routine10000000Cap2": 9954000
+        },
+        "finish": {
+          "one": "2025-06-06",
+          "routine": "2025-06-08"
+        }
+      },
+      "published": {
+        "canRequestOn": {
+          "one": "2025-06-06",
+          "two": "2025-06-08"
+        },
+        "lookupMinor": 61000
+      }
+    },
+    "3": {
+      "enhancedFirst": {
+        "batchVsIncumbentMinor": {
+          "routine0Cap0": -69000,
+          "routine0Cap1": 9931000,
+          "routine0Cap2": 19931000,
+          "routine10000000Cap0": -10069000,
+          "routine10000000Cap1": -69000,
+          "routine10000000Cap2": 9931000
+        },
+        "finish": {
+          "one": "2025-06-06",
+          "two": "2025-06-08"
+        }
+      },
+      "optionalLookupMinor": 69000,
+      "preserve": {
+        "batchVsIncumbentMinor": {
+          "routine0Cap0": -69000,
+          "routine0Cap1": 9931000,
+          "routine0Cap2": 9931000,
+          "routine10000000Cap0": -69000,
+          "routine10000000Cap1": 9931000,
+          "routine10000000Cap2": 9931000
+        },
+        "finish": {
+          "one": "2025-06-06",
+          "routine": "2025-06-08"
+        }
+      },
+      "published": {
+        "canRequestOn": {
+          "one": "2025-06-06",
+          "two": "2025-06-08"
+        },
+        "lookupMinor": 69000
+      }
+    },
+    "incrementFromBuyingSecondIfTwoEffectiveMinorByForegoneRoutineMinor": {
+      "9976999": 1,
+      "9977000": 0,
+      "9977001": -1
+    }
+  },
+  "smallSetExhaustion": {
+    "distinctProjectedArgumentTuples": 907,
+    "labelledSetAssignments": 37448
+  },
+  "units": "USD cents, rational where needed. Fictional."
+}

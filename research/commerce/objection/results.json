@@ -1,0 +1,101 @@
+{
+  "singleOrder": {
+    "decisions": {
+      "alreadyClosedBeforeFinalOpen": 440,
+      "mustHold": 1168,
+      "mustRefer": 75,
+      "neverCloseFalseHold": 74,
+      "noRegisterWrongReferral": 1168
+    },
+    "deniedPrefixes": 1730,
+    "histories": 1243,
+    "historySlots": 7458,
+    "prefixes": 1730,
+    "steps": 6,
+    "views": {
+      "everyStep": {
+        "everAcceptedKnown": 229,
+        "everAcceptedKnownTrue": 202,
+        "everChallengedKnown": 29,
+        "everChallengedKnownTrue": 0,
+        "everObjectKnown": 1243,
+        "everObjectKnownTrue": 1242,
+        "groups": 28,
+        "historiesUnique": 1,
+        "outstandingCountKnown": 121,
+        "pauseSlotsKnown": 7458,
+        "twoTicketsKnown": 39,
+        "twoTicketsKnownTrue": 0
+      },
+      "lastOnly": {
+        "everAcceptedKnown": 0,
+        "everAcceptedKnownTrue": 0,
+        "everChallengedKnown": 0,
+        "everChallengedKnownTrue": 0,
+        "everObjectKnown": 1168,
+        "everObjectKnownTrue": 1168,
+        "groups": 2,
+        "historiesUnique": 0,
+        "outstandingCountKnown": 75,
+        "pauseSlotsKnown": 1243,
+        "twoTicketsKnown": 0,
+        "twoTicketsKnownTrue": 0
+      },
+      "lastRepeated": {
+        "everAcceptedKnown": 0,
+        "everAcceptedKnownTrue": 0,
+        "everChallengedKnown": 0,
+        "everChallengedKnownTrue": 0,
+        "everObjectKnown": 1168,
+        "everObjectKnownTrue": 1168,
+        "groups": 2,
+        "historiesUnique": 0,
+        "outstandingCountKnown": 75,
+        "pauseSlotsKnown": 1243,
+        "twoTicketsKnown": 0,
+        "twoTicketsKnownTrue": 0
+      },
+      "middleAndLast": {
+        "everAcceptedKnown": 66,
+        "everAcceptedKnownTrue": 66,
+        "everChallengedKnown": 0,
+        "everChallengedKnownTrue": 0,
+        "everObjectKnown": 1234,
+        "everObjectKnownTrue": 1234,
+        "groups": 4,
+        "historiesUnique": 0,
+        "outstandingCountKnown": 75,
+        "pauseSlotsKnown": 2486,
+        "twoTicketsKnown": 0,
+        "twoTicketsKnownTrue": 0
+      },
+      "noReceipt": {
+        "everAcceptedKnown": 0,
+        "everAcceptedKnownTrue": 0,
+        "everChallengedKnown": 0,
+        "everChallengedKnownTrue": 0,
+        "everObjectKnown": 0,
+        "everObjectKnownTrue": 0,
+        "groups": 1,
+        "historiesUnique": 0,
+        "outstandingCountKnown": 0,
+        "pauseSlotsKnown": 0,
+        "twoTicketsKnown": 0,
+        "twoTicketsKnownTrue": 0
+      }
+    }
+  },
+  "withdrawal": {
+    "checkpointRestoredAlone": "seek-evidence",
+    "current": "human-review",
+    "history": "hold-proposal",
+    "normalizedSubsetSha256": "31c3ff95243a23e760fc64c64f68578ca52c1f8632a7bfb6df6d13685bd02117",
+    "original": "hold-proposal",
+    "rawRecordNeededAfterWithdrawal": false,
+    "recordRestoredAlone": "seek-evidence",
+    "restoredTogether": "human-review",
+    "unauthorizedRetentionRefused": 3,
+    "unavailable": "seek-evidence",
+    "withdrawnSourceIncludedInReply": false
+  }
+}

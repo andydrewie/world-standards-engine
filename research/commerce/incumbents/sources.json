@@ -1,0 +1,671 @@
+{
+  "version": "incumbent-sources/1",
+  "through": "2026-12-17",
+  "scope": "Product functionality and documented limits. IDs identify primary records. Records from one supplier or facility are related observations. No software or customer dataset was purchased, tested or authenticated.",
+  "rights": {
+    "filing": "Issuer text filed with SEC. No reuse license assumed.",
+    "association": "Public release from industry body. No reuse license assumed.",
+    "vendor": "Public vendor documentation or commercial release. No reuse license assumed.",
+    "agency": "Official public US agency material. Third-party content excluded.",
+    "protocol": "IETF standards document. Retain RFC publication terms."
+  },
+  "records": [
+    {
+      "filename": "rfc.orig",
+      "id": "AS2",
+      "issuer": "IETF / RFC Editor",
+      "edition": "RFC 4130, Applicability Statement 2, Standards Track, July 2005",
+      "knownBy": "2005-07-31",
+      "dateBasis": "Last day of the printed publication month",
+      "rights": "protocol",
+      "locator": "§§2.3.2 and 7.3.1, signed receipt considerations",
+      "supports": "Sender verifies the signed receipt and matches the returned integrity check. A processing error can still require a signed receipt reporting the error.",
+      "limits": "A signature alone cannot establish successful processing, human action, legal effect or current security adequacy.",
+      "url": "https://www.rfc-editor.org/rfc/rfc4130.txt",
+      "retrieved": "2026-12-17T13:34:59Z",
+      "type": "text/plain;charset=utf-8",
+      "size": 99857,
+      "sha256": "d283faf11ca98fc6c2d92d6c089925cc30a4d019e15b940950697c85aa30062c",
+      "modified": null,
+      "passages": [
+        {
+          "lines": [
+            7,
+            16
+          ],
+          "sha256": "079a940eb8592911b13579b4abffe6fdafb3ebbd1eb60c4c8ebc7f14a2e84985"
+        },
+        {
+          "lines": [
+            320,
+            334
+          ],
+          "sha256": "a750339a57ab58ee1756fb1bd33f3d95107bba6f32cde747e099ef8c49f38362"
+        },
+        {
+          "lines": [
+            1386,
+            1391
+          ],
+          "sha256": "21b7b760a0a7670d6f25fcad6af42d23a627aadeeaf2a7970a313808646d9dfb"
+        }
+      ]
+    },
+    {
+      "filename": "ofac.orig",
+      "id": "LIST",
+      "issuer": "US Treasury, OFAC",
+      "edition": "Sanctions List Search, FAQ 246",
+      "knownBy": "2021-04-28",
+      "dateBasis": "Dated FAQ answer",
+      "rights": "agency",
+      "locator": "Question 246, answer and release date",
+      "supports": "Name search can use character, string and phonetic matching. Other fields use character matching.",
+      "limits": "A similar name alone cannot resolve identity, ownership, end use or a distinct export restriction.",
+      "url": "https://ofac.treasury.gov/faqs/246",
+      "retrieved": "2026-12-17T13:34:59Z",
+      "type": "text/html; charset=UTF-8",
+      "size": 37842,
+      "sha256": "c9690e39cd23b0a14baafcd405ae07087cc407f74cc560c2d3432eed6804057c",
+      "modified": null,
+      "passages": [
+        {
+          "lines": [
+            58,
+            62
+          ],
+          "sha256": "37f9bb2b13b9177b5e0741aa36fafea8518d9d00ca3b41c071671a5207e39dca"
+        }
+      ]
+    },
+    {
+      "filename": "ofac892.orig",
+      "id": "VERSION",
+      "issuer": "US Treasury, OFAC",
+      "edition": "Sanctions List Search, FAQ 892",
+      "knownBy": "2021-04-28",
+      "dateBasis": "Dated FAQ about a 25 January 2021 upgrade",
+      "rights": "agency",
+      "locator": "Question 892, answer and release date",
+      "supports": "An additional algorithm could change results. OFAC recommends repeating tests after tool changes.",
+      "limits": "No guarantee of future scores or measured sensitivity. Preserve the search settings and version.",
+      "url": "https://ofac.treasury.gov/faqs/892",
+      "retrieved": "2026-12-17T13:35:48Z",
+      "type": "text/html; charset=UTF-8",
+      "size": 39062,
+      "sha256": "ae1d035c4fde2b489c3538aee838daa7fe356e242bde628362f6f015321e438d",
+      "modified": null,
+      "passages": [
+        {
+          "lines": [
+            58,
+            64
+          ],
+          "sha256": "d677f29a2c6932f0a3139acbaa693e31b5862f15f1e80b160dd1e074896ceb1e"
+        }
+      ]
+    },
+    {
+      "filename": "dg22a.orig",
+      "id": "DES",
+      "issuer": "The Descartes Systems Group Inc.",
+      "edition": "FY ended 31 January 2022, Form 40-F, Exhibit 99.1, Annual Information Form",
+      "knownBy": "2022-04-14",
+      "dateBasis": "SEC filing day, accession 0001104659-22-045933",
+      "rights": "filing",
+      "locator": "pp. 15–16 Execution and Mobile Solutions, p. 20 Export Compliance, pp. 24–25 Datamyne, MK Denied Party Screening and Visual Compliance",
+      "supports": "Supplier described mobile electronic delivery evidence and ShipTrack status updates, export license validation and audit, buyer–seller trade research, configurable screening, classification and compliance workflows.",
+      "limits": "The same company supplies these descriptions. No coverage, module integration, accuracy or customer deployment is inferred.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050140/000110465922045933/dsgx-20220131xex99d1.htm",
+      "retrieved": "2026-12-17T13:41:29Z",
+      "type": "text/html",
+      "size": 567362,
+      "sha256": "f19dfa8add4a3b2dd075980d1d252dc199566da0455451fa972c008c70a6d1b4",
+      "modified": "Thu, 14 Apr 2022 18:26:51 GMT",
+      "passages": [
+        {
+          "lines": [
+            451,
+            460
+          ],
+          "sha256": "9a00c7e9736df10f990f30c478de48bc0f37c4fcc5f369f9b5fb977992df2689"
+        },
+        {
+          "lines": [
+            551,
+            552
+          ],
+          "sha256": "131202e3dc2e7408adfbc9e0a8299635683524fed93d1676baf3bb9d0d6e40a8"
+        },
+        {
+          "lines": [
+            674,
+            685
+          ],
+          "sha256": "fa56c9cef7d37e3d475376ad9576eea6910b64dc976abfc8f609870f45d0e593"
+        }
+      ]
+    },
+    {
+      "filename": "sap2023.orig",
+      "id": "SAP",
+      "issuer": "SAP SE",
+      "edition": "FY2022 Form 20-F",
+      "knownBy": "2023-03-02",
+      "dateBasis": "SEC filing day, accession 0001104659-23-027626",
+      "rights": "filing",
+      "locator": "Subsidiaries, Acquisitions, and Joint Ventures, Acquisitions, Taulia paragraph",
+      "supports": "SAP reported its March 2022 majority acquisition of working-capital provider Taulia and both integrated and standalone availability.",
+      "limits": "No customer funding terms, bank commitment or historical transaction can be inferred.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465923027626/sap-20221231x20f.htm",
+      "retrieved": "2026-12-17T13:42:19Z",
+      "type": "text/html",
+      "size": 12042353,
+      "sha256": "47b3335902ea206ae452cb423b8719583b1d9a7a484705abe7a372eebe65d2f4",
+      "modified": "Thu, 02 Mar 2023 12:04:23 GMT",
+      "passages": [
+        {
+          "lines": [
+            1262,
+            1265
+          ],
+          "sha256": "d4e01ec7fa4a9a71d38c012c6b073a9f33c26cc20694e7e3d7d757226d7c451f"
+        }
+      ]
+    },
+    {
+      "filename": "abs23.orig",
+      "id": "TFR",
+      "issuer": "Association of Banks in Singapore",
+      "edition": "ABS launches Trade Finance Registry to counter trade finance fraud, version 3",
+      "knownBy": "2023-07-07",
+      "dateBasis": "Release dated 23 June 2023. PDF changed 7 July. Use the later version date.",
+      "rights": "association",
+      "locator": "p. 1, opening four paragraphs",
+      "supports": "Participating banks register trade financing and can be notified of a potential duplicate. The release describes corporate data matching without disclosing raw fields to other participating banks.",
+      "limits": "No universal coverage, de-duplication accuracy, privacy assurance, assignment priority or automatic refusal.",
+      "url": "https://abs.org.sg/docs/library/abs-launches-trade-finance-registry-to-counter-trade-finance-fraud_v3.pdf",
+      "retrieved": "2026-12-17T13:35:48Z",
+      "type": "application/pdf",
+      "size": 157710,
+      "sha256": "72a9bd1f9d0d910b939c4821f0c3358f68d88e6ff3a7c8903a9885068a9db830",
+      "modified": "Fri, 07 Jul 2023 03:30:54 GMT",
+      "passages": [
+        {
+          "lines": [
+            6,
+            22
+          ],
+          "sha256": "a006e9bc33b7e8ff294cdcd537e8b5b9315dd158810280c0ca7590b441065714"
+        }
+      ]
+    },
+    {
+      "filename": "f24k.orig",
+      "id": "FDX",
+      "issuer": "FedEx Corporation",
+      "edition": "FY ended 31 May 2024, Form 10-K",
+      "knownBy": "2024-07-15",
+      "dateBasis": "SEC filing day, accession 0000950170-24-083577",
+      "rights": "filing",
+      "locator": "Item 1, p. 8, Shipping Management and Precision Tracking",
+      "supports": "Issuer describes consolidated shipment tracking, SenseAware Mobile location updates and package-level visibility. Its example of photo evidence concerns residential shipments released without signature.",
+      "limits": "No sensor-to-chip binding, verified end user, or proof that the residential process applied to a commercial order.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1048911/000095017024083577/fdx-20240531.htm",
+      "retrieved": "2026-12-17T13:38:48Z",
+      "type": "text/html",
+      "size": 6056844,
+      "sha256": "11d0bf9536433061da7e814e512a35981fa1c078199c4392f5d1037e9034311d",
+      "modified": "Mon, 15 Jul 2024 20:18:20 GMT",
+      "passages": [
+        {
+          "lines": [
+            229,
+            236
+          ],
+          "sha256": "07677c37f26b73611e890a687f03deee009a7aab49f69a1e39b8dc83b66de146"
+        }
+      ]
+    },
+    {
+      "filename": "otscan.orig",
+      "id": "SCAN",
+      "issuer": "Oracle",
+      "edition": "Fusion Cloud Transportation Management 24B, Barcode Scanner for Shipment Ship Unit Scan",
+      "knownBy": "2024-08-31",
+      "dateBasis": "Page JSON-LD publication and modification day",
+      "rights": "vendor",
+      "locator": "Mobile application, barcode match and optional scan, Tips and Considerations",
+      "supports": "A barcode may match a shipment-unit ID or reference. A user may manually select a unit or omit the quantity. The layout hides the scanner by default until configured.",
+      "limits": "A matching database row or quantity cannot alone establish that an independent scan took place.",
+      "url": "https://docs.oracle.com/en/cloud/saas/readiness/logistics/24b/otm24b/24B-otm-wn-f32885.htm",
+      "retrieved": "2026-12-17T13:38:48Z",
+      "type": "text/html",
+      "size": 7556,
+      "sha256": "17a402e61835d9f2ec90b64bf438da4245cfc70810ba9c1280fce1a7f52b50ad",
+      "modified": null,
+      "passages": [
+        {
+          "lines": [
+            5,
+            19
+          ],
+          "sha256": "e45051c052a92576136b9f5bb537177f8cbc2a9a1d4f9f97c569e1bd466f6443"
+        }
+      ]
+    },
+    {
+      "filename": "opdup.orig",
+      "id": "PEG",
+      "issuer": "Oracle",
+      "edition": "Fusion Cloud Supply Chain Planning 24B, Avoid Duplicate Pegging Details Using a Summarized Pegging View",
+      "knownBy": "2024-11-20",
+      "dateBasis": "Page JSON-LD publication and modification day",
+      "rights": "vendor",
+      "locator": "Supplies and Demands, View Summarized Pegging illustration",
+      "supports": "Multiple links between supplies and end demands can repeat an order. A summarized view groups them by unique order. Oracle illustrates 15 rows consolidated into four.",
+      "limits": "Each commercial right and lot still needs reconciliation. A planning illustration is no error rate or economic outcome.",
+      "url": "https://docs.oracle.com/en/cloud/saas/readiness/scm/24b/scp24b/24B-sc-planning-wn-f31792.htm",
+      "retrieved": "2026-12-17T13:38:47Z",
+      "type": "text/html",
+      "size": 9664,
+      "sha256": "5dfeddb13f79b94a26771ae5441b2b42ecbb19bcc1240c39c1625da28d6347d4",
+      "modified": null,
+      "passages": [
+        {
+          "lines": [
+            5,
+            12
+          ],
+          "sha256": "c1670d4b5eff065493f2c3f3a5bdd471e9ee23e96294f663704b41e230d354e2"
+        }
+      ]
+    },
+    {
+      "filename": "opr.orig",
+      "id": "PLAN",
+      "issuer": "Oracle",
+      "edition": "Fusion Cloud Supply Chain Planning 24B, Pinpoint Root Cause of Late Demands Due to Material and Capacity Constraints",
+      "knownBy": "2024-11-20",
+      "dateBasis": "Page JSON-LD publication and modification day",
+      "rights": "vendor",
+      "locator": "Analyze Late Demand, scenario 1, shared supply and CPU example",
+      "supports": "A planner can trace effects of component constraints on multiple demands even through a shared downstream supply.",
+      "limits": "No inference of commercial flexibility, customer diversion, contractual cancellation or recognized impairment.",
+      "url": "https://docs.oracle.com/en/cloud/saas/readiness/scm/24b/scp24b/24B-sc-planning-wn-f31794.htm",
+      "retrieved": "2026-12-17T13:38:47Z",
+      "type": "text/html",
+      "size": 14182,
+      "sha256": "6afe6fb2f5ca062f15129dfa1b5131d0602146a43f557bafbf07c96d4e1268e7",
+      "modified": null,
+      "passages": [
+        {
+          "lines": [
+            5,
+            19
+          ],
+          "sha256": "c9819ac938092523ff7145b09bac5bc110b553cab35c65a71c5afe3d3dd5f609"
+        }
+      ]
+    },
+    {
+      "filename": "omwt.orig",
+      "id": "WEIGHT",
+      "issuer": "Oracle",
+      "edition": "Fusion Cloud Global Trade Management 24C, New Property for Prorate RPLS Empty Parameter Weight",
+      "knownBy": "2025-01-10",
+      "dateBasis": "JSON-LD modified 10 January 2025, first published 31 August 2024",
+      "rights": "vendor",
+      "locator": "Opening two paragraphs and Steps to Enable",
+      "supports": "Restricted-party screening can prorate the weight of empty parameters. Default false. The vendor describes preserving a previously enabled setting during transition.",
+      "limits": "No empirical performance improvement implied. Missing evidence remains missing.",
+      "url": "https://docs.oracle.com/en/cloud/saas/readiness/logistics/24c/gtm24c/24C-gtm-wn-f33690.htm",
+      "retrieved": "2026-12-17T13:38:47Z",
+      "type": "text/html",
+      "size": 6058,
+      "sha256": "a0029573b195abd4c37d58ff32763b464738f1c8aea0a2953f2934b56ee05ad2",
+      "modified": null,
+      "passages": [
+        {
+          "lines": [
+            5,
+            10
+          ],
+          "sha256": "3c1151ca4caa588417c78e32d56f45720aa81aa4f50624b5ab8b9c6e3e89cee6"
+        }
+      ]
+    },
+    {
+      "filename": "ommail.orig",
+      "id": "MAIL",
+      "issuer": "Oracle",
+      "edition": "Fusion Cloud Global Trade Management 24C, Mail Audit and Resend",
+      "knownBy": "2025-01-10",
+      "dateBasis": "JSON-LD modified 10 January 2025, first published 31 August 2024",
+      "rights": "vendor",
+      "locator": "Status definitions, SENT, Mail Audit and Saved Mail",
+      "supports": "Audit data can include send time, recipient, context and status. Sent mail may fail downstream. Resend requires retained content.",
+      "limits": "Sending does not establish delivery, acknowledgement, corrected scope or disposition.",
+      "url": "https://docs.oracle.com/en/cloud/saas/readiness/logistics/24c/gtm24c/24C-gtm-wn-f33244.htm",
+      "retrieved": "2026-12-17T13:38:47Z",
+      "type": "text/html",
+      "size": 11093,
+      "sha256": "9ea7dd1f0e9ca67b2e28a4f063ccc4610c875045ab0fa030f0c21a59f97f272a",
+      "modified": null,
+      "passages": [
+        {
+          "lines": [
+            5,
+            19
+          ],
+          "sha256": "23b37dbed1fe1993bafbb3a5c3b4568fbb5a308018f4a5d9b32d877e1d58710f"
+        }
+      ]
+    },
+    {
+      "filename": "oack.orig",
+      "id": "POIN",
+      "issuer": "Oracle",
+      "edition": "Fusion Cloud Inventory Management 24C, Receive cXML Purchase Order Acknowledgments from Your Suppliers",
+      "knownBy": "2025-01-10",
+      "dateBasis": "JSON-LD modified 10 January 2025, first published 31 August 2024",
+      "rights": "vendor",
+      "locator": "OBN-cXML-1-2-011-ConfirmationRequest-In and Steps to Enable",
+      "supports": "Supplier cXML acknowledgements can update procurement status through Oracle Business Network with message activation and a configured partner association.",
+      "limits": "No assertion of automatic consent, enforceable relief or compatibility with a different outbound message format.",
+      "url": "https://docs.oracle.com/en/cloud/saas/readiness/scm/24c/inv24c/24C-inventory-wn-f33000.htm",
+      "retrieved": "2026-12-17T13:38:48Z",
+      "type": "text/html",
+      "size": 10249,
+      "sha256": "5780ad7d7050dca4f3dfcc993bfffde5183699b86b81c13fa7ea00529b04a2d5",
+      "modified": null,
+      "passages": [
+        {
+          "lines": [
+            5,
+            12
+          ],
+          "sha256": "39bd5ffc171c6cdbd8cff48ef830df51f191dee0baf8e64eaccc8bb155178af4"
+        }
+      ]
+    },
+    {
+      "filename": "oreply.orig",
+      "id": "POOUT",
+      "issuer": "Oracle",
+      "edition": "Fusion Cloud Inventory Management 24C, Send Oracle B2B Purchase Order Acknowledgments to Your Customers",
+      "knownBy": "2025-01-10",
+      "dateBasis": "JSON-LD modified 10 January 2025, first published 31 August 2024",
+      "rights": "vendor",
+      "locator": "Order and order-change acknowledgement types, Steps to Enable",
+      "supports": "Oracle B2B messages can confirm items, quantities, dates and changed terms after setup with partners.",
+      "limits": "No implied interoperability with cXML, confirmation of an export restriction or permission to change an order.",
+      "url": "https://docs.oracle.com/en/cloud/saas/readiness/scm/24c/inv24c/24C-inventory-wn-f32999.htm",
+      "retrieved": "2026-12-17T13:38:48Z",
+      "type": "text/html",
+      "size": 8868,
+      "sha256": "7890dfa43d169e4db95ea121f40990556196fdd9a54a5b9df0a6f1fbd027253d",
+      "modified": null,
+      "passages": [
+        {
+          "lines": [
+            5,
+            11
+          ],
+          "sha256": "a40463ba6d7e78bad1508cd82d5d57e61bba1f147c166ed21528ce679252e94c"
+        }
+      ]
+    },
+    {
+      "filename": "abs25.orig",
+      "id": "BILL",
+      "issuer": "Trade Finance Registry and SGTraDex",
+      "edition": "Joint release on Bill of Lading Genuineness Check",
+      "knownBy": "2025-02-12",
+      "dateBasis": "Dated launch release, same-day issuer HTTP version",
+      "rights": "association",
+      "locator": "p. 1 headline, opening and final paragraphs, p. 2 first participants and end-to-end pathway",
+      "supports": "Bank queries can reach carrier data through TFR and SGTraDex. Portcast and Ocean Network Express were initial participants. The earlier duplicate check had support from 40 banks and over 18,000 queries. Around 70% of TFR participants were slated to use the bill check.",
+      "limits": "Planned use is distinct from adoption. Queries are neither unique transactions nor detections. Ocean bills do not establish other transport modes, actual contents, final users or account authority.",
+      "url": "https://abs.org.sg/docs/library/trade-finance-registry-and-sgtradex-further-strengthen-trade-finance-risk-mitigation-with-real-time-bill-of-lading-genuineness-check.pdf",
+      "retrieved": "2026-12-17T13:35:48Z",
+      "type": "application/pdf",
+      "size": 169817,
+      "sha256": "ad42146105ffebc88380d83a218996f50db3e11048402cd51692ceb24a9c8458",
+      "modified": "Wed, 12 Feb 2025 06:19:02 GMT",
+      "passages": [
+        {
+          "lines": [
+            9,
+            23
+          ],
+          "sha256": "09ed156b533f6f3fc9ea3da220ddc657983c8627a9e9c222efa0aed17a775637"
+        },
+        {
+          "lines": [
+            31,
+            36
+          ],
+          "sha256": "c9ab2ed94fb67ad68890ba4e9c87303b7873443a8ee400e2631403c7bdfebcfe"
+        },
+        {
+          "lines": [
+            46,
+            60
+          ],
+          "sha256": "ec7bd3fd665e66a84e9e19da559c913305f5490f8ad18d3ee22bd2adfa7c6c37"
+        }
+      ]
+    },
+    {
+      "filename": "sapt.orig",
+      "id": "EARLY",
+      "issuer": "SAP SE",
+      "edition": "Announcement of intent to acquire Taulia, 27 January 2022",
+      "knownBy": "2026-08-17",
+      "dateBasis": "Current article metadata modified 17 August 2026. Exclude this wording from prior cutoffs.",
+      "rights": "vendor",
+      "locator": "Opening paragraphs, early-payment description",
+      "supports": "SAP describes early payment via supply chain finance, dynamic discounting and receivables finance.",
+      "limits": "Illustrates product types. No price, accounting classification or payment obligation is established.",
+      "url": "https://news.sap.com/2022/01/sap-to-acquire-taulia/",
+      "retrieved": "2026-12-17T13:40:07Z",
+      "type": "text/html; charset=UTF-8",
+      "size": 100905,
+      "sha256": "9c6511d7f9f6d1fbaac3f29580cf4caeb72ad4e80210694b9f58bf38d4732c6b",
+      "modified": null,
+      "passages": [
+        {
+          "lines": [
+            5,
+            10
+          ],
+          "sha256": "93547fd606981559113b51ac9b99e68bbb7ce66b06eb2e0dd33cfe76dcb9a20b"
+        }
+      ]
+    },
+    {
+      "filename": "msku.orig",
+      "id": "ERP",
+      "issuer": "Microsoft",
+      "edition": "Dynamics 365 Supply Chain Management, advanced export management for products and sales orders",
+      "knownBy": "2026-11-26",
+      "dateBasis": "Article dated 15 February 2024, metadata updated 18 November 2026, HTTP version dated 26 November. Use this version prospectively.",
+      "rights": "vendor",
+      "locator": "Released products, Checking and enforcing export control rules for sales orders",
+      "supports": "Released items can retain prior settings. Checks can recur at order stages. Manual checks lack history and license consumption. A line override can permit processing after a recorded failure.",
+      "limits": "No assertion of earlier-version behavior from this page, customer configuration, sufficient rule coverage or lawful override.",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/export-control-use",
+      "retrieved": "2026-12-17T13:35:46Z",
+      "type": "text/html",
+      "size": 57347,
+      "sha256": "eac9736915a79222ccbe3e4857b7b8732c4ae8eb1613ba4458f7dd9b1af3d660",
+      "modified": "Thu, 26 Nov 2026 19:04:30 GMT",
+      "passages": [
+        {
+          "lines": [
+            49,
+            49
+          ],
+          "sha256": "fd4c336af19773d941071ee36b491b58b07893fb7efadf15aecb004b4998784a"
+        },
+        {
+          "lines": [
+            59,
+            63
+          ],
+          "sha256": "3788dd10c933ea04f4aad8012424b41b2a732eebef2ec8f3665c65fa6d22b077"
+        }
+      ]
+    },
+    {
+      "filename": "az.orig",
+      "id": "AZURE",
+      "issuer": "Microsoft",
+      "edition": "Azure Logic Apps, MDN acknowledgments for AS2 messages",
+      "knownBy": "2026-12-12",
+      "dateBasis": "Article metadata dated 10 July 2026. HTTP version dated 12 December. Use the later day.",
+      "rights": "vendor",
+      "locator": "Introduction through Non-repudiation of receipt",
+      "supports": "Trading partners can compare message identifiers and integrity checks. A response may be generated even on an error.",
+      "limits": "No legal conclusion, business acceptance or application-specific closure.",
+      "url": "https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-enterprise-integration-as2-mdn-acknowledgment",
+      "retrieved": "2026-12-17T13:35:23Z",
+      "type": "text/html",
+      "size": 53266,
+      "sha256": "d02c12263b71026cc7233c1b438586ad42cb1b7f107fc4624707e0e9b477b607",
+      "modified": "Sat, 12 Dec 2026 06:07:29 GMT",
+      "passages": [
+        {
+          "lines": [
+            28,
+            41
+          ],
+          "sha256": "6913fb9338bc957c58950b42bfe96922f180493ee4347c562b8597a9cc38bd95"
+        }
+      ]
+    },
+    {
+      "filename": "awsh.orig",
+      "id": "AWS",
+      "issuer": "Amazon Web Services",
+      "edition": "AWS Transfer Family user guide, document history",
+      "knownBy": "2026-12-17",
+      "dateBasis": "Current HTTP version on retrieval day. Retrospective entry dated 25 July 2022.",
+      "rights": "vendor",
+      "locator": "History row for fully managed AS2 support, 25 July 2022",
+      "supports": "The vendor dates support for sending and receiving partner files inside or outside AWS to July 2022.",
+      "limits": "Retrospective description only. No particular signed response, active agreement, rights or user action follows.",
+      "url": "https://docs.aws.amazon.com/transfer/latest/userguide/doc-history.html",
+      "retrieved": "2026-12-17T13:35:23Z",
+      "type": "text/html",
+      "size": 39156,
+      "sha256": "312b2e788f1b9a9d416580270d3ed1c59677535515aa436a2972ddec74c656be",
+      "modified": "Thu, 17 Dec 2026 10:25:04 GMT",
+      "passages": [
+        {
+          "lines": [
+            132,
+            137
+          ],
+          "sha256": "62dbe4f2d5c542d1429bf1b8f0957e51b19e4394661c0593a2562c6d7f8cd87d"
+        }
+      ]
+    },
+    {
+      "filename": "fed.orig",
+      "id": "POD",
+      "issuer": "FedEx",
+      "edition": "Track API documentation",
+      "knownBy": "2026-12-17",
+      "dateBasis": "Undated live article, use retrieval day",
+      "rights": "vendor",
+      "locator": "Request Signature Proof of Delivery (SPOD), first note",
+      "supports": "After delivery an available signature image requires the associated shipper billing account number in the request. A proof document can omit that image.",
+      "limits": "The article notes geographic and availability limits. It cannot authenticate the ultimate user. No account or tracking service was queried.",
+      "url": "https://developer.fedex.com/api/en-us/catalog/track/docs.html",
+      "retrieved": "2026-12-17T13:35:00Z",
+      "type": "text/html",
+      "size": 66480,
+      "sha256": "632f3dc0487a56701acffc36c723239ede22f921b08d8be5f7907b01e1c20dab",
+      "modified": "Thu, 17 Dec 2026 04:42:55 GMT",
+      "passages": [
+        {
+          "lines": [
+            48,
+            52
+          ],
+          "sha256": "9c0bda3df5b80886ab65a342f7845f8c27b0f4abd524a15c312c819bac398355"
+        }
+      ]
+    },
+    {
+      "filename": "spt.orig",
+      "id": "PAN",
+      "issuer": "S&P Global Market Intelligence",
+      "edition": "Panjiva Supply Chain Intelligence product page",
+      "knownBy": "2026-12-17",
+      "dateBasis": "Undated live product description, use retrieval day",
+      "rights": "vendor",
+      "locator": "Saved-search alerts, shipment-level fields, bill of lading",
+      "supports": "A vendor describes alerts on shipment activity and bill fields such as commodity description, consignee and shipper.",
+      "limits": "No records purchased or searched. Entity linkage, timeliness, serial identity and completeness remain unresolved.",
+      "url": "https://www.spglobal.com/market-intelligence/en/solutions/products/panjiva-supply-chain-intelligence",
+      "retrieved": "2026-12-17T13:40:07Z",
+      "type": "text/html;charset=utf-8",
+      "size": 1887302,
+      "sha256": "482f69824c097758639e97bb7d645b537997d8b1b234715f1d6c9b3dfadb5c68",
+      "modified": "Thu, 17 Dec 2026 13:34:21 GMT",
+      "passages": [
+        {
+          "lines": [
+            1140,
+            1140
+          ],
+          "sha256": "d0bab56c2367504b0ca64d7c6cb5f78660a145ff781713796299df3b782ea148"
+        },
+        {
+          "lines": [
+            1180,
+            1184
+          ],
+          "sha256": "fc216a3c078cbc220341de25613ccd5358dd1eb7cbecf6b42ee3dc66179f40a1"
+        }
+      ]
+    },
+    {
+      "filename": "csl.orig",
+      "id": "CSL",
+      "issuer": "US Department of Commerce, International Trade Administration",
+      "edition": "Consolidated Screening List",
+      "knownBy": "2026-12-17",
+      "dateBasis": "Live version only, use retrieval day",
+      "rights": "agency",
+      "locator": "Opening description and user warning, Nonproliferation Sanctions, 1 October 2026 scope notice",
+      "supports": "Search, files and an API consolidate several lists. The site directs users to official publications and identifies exclusions for certain designations.",
+      "limits": "This consolidated view alone cannot clear a transaction. Do not apply the current exclusion notice to earlier views.",
+      "url": "https://www.trade.gov/consolidated-screening-list",
+      "retrieved": "2026-12-17T13:34:59Z",
+      "type": "text/html; charset=utf-8",
+      "size": 265551,
+      "sha256": "bf692bc5197685d1dab077bd1cde077ac3d5631f899b32d8649793271db1385f",
+      "modified": "Thu, 17 Dec 2026 04:00:10 GMT",
+      "passages": [
+        {
+          "lines": [
+            173,
+            179
+          ],
+          "sha256": "2b7e1c6f4eac2319a3aacb4b76beed66bb17f7997cdc5ceec04d9a38dd6ecf01"
+        },
+        {
+          "lines": [
+            206,
+            206
+          ],
+          "sha256": "b017abec9ee0912116862e61995b86bcab38fec66f66072fa8ae715b607d13b3"
+        }
+      ]
+    }
+  ]
+}

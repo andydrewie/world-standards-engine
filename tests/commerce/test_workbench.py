@@ -37,7 +37,8 @@ class Workbench(unittest.TestCase):
             body = obj if type(obj) is bytes else wire.canonical(obj)
             if method == "POST" and 'Content-Length' not in h and 'Content-Length' not in omit:
                 conn.putheader("Content-Length", str(len(body)))
-            conn.endheaders(body)
+            # Unframed bytes after a GET can reset the socket as the server closes it.
+            conn.endheaders(body if method == "POST" else None)
             r = conn.getresponse()
             data = r.read()
             self.assertEqual(r.status, status, data[:200])
